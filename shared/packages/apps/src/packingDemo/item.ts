@@ -9,7 +9,7 @@ export default class Item extends Box {
 
 	getDimensions() {
 		const dimensions = super.getDimensions();
-		dimensions.push({field: 'quantity', label: 'Quantity', value: Number(this.quantity)});
+		dimensions.push({field: 'quantity', label: 'Quantity', raw: this.quantity as unknown, value: Number(this.quantity)});
 		return dimensions;
 	}
 

@@ -7,10 +7,10 @@ describe("getDimensions", () => {
 		const dimensions = item.getDimensions();
 
 		expect(dimensions).toEqual([
-			{field: "length", label: "Length", value: 10},
-			{field: "width", label: "Width", value: 20},
-			{field: "height", label: "Height", value: 30},
-			{field: "quantity", label: "Quantity", value: 4},
+			{field: "length", label: "Length", raw: 10, value: 10},
+			{field: "width", label: "Width", raw: 20, value: 20},
+			{field: "height", label: "Height", raw: 30, value: 30},
+			{field: "quantity", label: "Quantity", raw: 4, value: 4},
 		]);
 	});
 });
@@ -30,6 +30,18 @@ describe("validation", () => {
 		const errors = item.allErrorMessages;
 
 		expect(errors).toEqual(["Quantity must be between 1 and 65535"]);
+	});
+
+	test.each([
+		["null", null],
+		["an empty string", ""],
+		["only spaces", "  "],
+	])("a blank quantity (%s) asks for the quantity", (_name, quantity) => {
+		const item = new Item(10, 20, 30, quantity as unknown as number);
+
+		const errors = item.allErrorMessages;
+
+		expect(errors).toEqual(["Enter the quantity"]);
 	});
 
 	test("a fractional quantity is not an integer", () => {

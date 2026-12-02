@@ -9,6 +9,8 @@ links:
     url: 'https://docs.binacle.net'
   - title: 'Demo'
     url: 'https://demo.binacle.net'
+  - title: 'Verify a release'
+    url: '/verify/'
   - title: 'GitHub'
     url: 'https://github.com/binacle-labs/Binacle.Net'
     external: true

@@ -1,6 +1,6 @@
 ---
 title: Binacle.Net Demo
-seo_title: Try the 3D bin packing API in your browser - Binacle.Net
+seo_title: Try the 3D bin packing API in your browser - Binacle.Net Demo
 heading: Pick a box to start
 description: Try Binacle.Net in your browser. Put in your own box sizes and a list of items and watch them packed in 3D, or decode a ViPaq string. No signup.
 permalink: /

@@ -11,15 +11,15 @@ describe("size", () => {
 });
 
 describe("getDimensions", () => {
-	test("names the three sides by property and by label, and coerces the values with Number", () => {
+	test("names the three sides by property and by label, keeps the raw value, and coerces it with Number", () => {
 		const box = new Box("10" as unknown as number, 20, 30);
 
 		const dimensions = box.getDimensions();
 
 		expect(dimensions).toEqual([
-			{field: "length", label: "Length", value: 10},
-			{field: "width", label: "Width", value: 20},
-			{field: "height", label: "Height", value: 30},
+			{field: "length", label: "Length", raw: "10", value: 10},
+			{field: "width", label: "Width", raw: 20, value: 20},
+			{field: "height", label: "Height", raw: 30, value: 30},
 		]);
 	});
 });
@@ -87,33 +87,25 @@ describe("not a number", () => {
 		expect(errors).toEqual(["Length must be a number", "Length must be an integer"]);
 	});
 
-	test("undefined becomes NaN, so it reads as not a number rather than missing", () => {
-		const box = new Box(undefined as unknown as number, 20, 30);
+	test.each([
+		["null", null],
+		["undefined", undefined],
+		["an empty string", ""],
+		["only spaces", "   "],
+	])("%s reads as blank, not as out of range", (_name, side) => {
+		const box = new Box(side as unknown as number, 20, 30);
 
 		const errors = box.allErrorMessages;
 
-		expect(errors).toEqual(["Length must be a number", "Length must be an integer"]);
+		expect(errors).toEqual(["Enter the length"]);
 	});
 
-	// getDimensions has already run the value through Number, so null arrives as 0 and the "is required"
-	// branch in errorState can never fire. The message below is what a user actually sees for a blank field.
-	test("null becomes zero, so it reads as out of range rather than missing", () => {
-		const box = new Box(null as unknown as number, 20, 30);
+	test("each blank side names its own field", () => {
+		const box = new Box(null, "" as unknown as number, "  " as unknown as number);
 
 		const errors = box.allErrorMessages;
 
-		expect(errors).toEqual(["Length must be between 1 and 65535"]);
-	});
-
-	test("no dimension value ever reaches the required check", () => {
-		const boxes = [
-			new Box(null as unknown as number, null as unknown as number, null as unknown as number),
-			new Box(undefined as unknown as number, undefined as unknown as number, undefined as unknown as number),
-		];
-
-		const errors = boxes.flatMap(box => box.allErrorMessages);
-
-		expect(errors.filter(message => message.endsWith("is required"))).toEqual([]);
+		expect(errors).toEqual(["Enter the length", "Enter the width", "Enter the height"]);
 	});
 });
 

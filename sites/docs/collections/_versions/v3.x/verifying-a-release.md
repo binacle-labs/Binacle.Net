@@ -29,6 +29,9 @@ docker buildx imagetools inspect binacle/binacle-net:3
 > The check has not failed; there is nothing there to check.
 {: .block-warning}
 
+The short version, the two commands and why, is
+[Verify a release](https://www.binacle.net/verify/) on the main site.
+
 ## 🛠️ Install cosign
 
 `cosign` is a single binary. Install it from the [Sigstore docs](https://docs.sigstore.dev/) or download it

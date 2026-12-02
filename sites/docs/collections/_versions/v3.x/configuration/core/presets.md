@@ -41,7 +41,7 @@ used directly in your packing operations.
 | Location | `/app/Config_Files`{:.mono} |
 | Full Path | `/app/Config_Files/Presets.json`{:.mono} |
 
-#### Default configuration
+### Default configuration
 
 ```json
 {

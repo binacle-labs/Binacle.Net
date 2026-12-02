@@ -49,7 +49,7 @@ A ViPaq blob is a two byte header followed by a body:
 
 Two bytes, one job each. Byte 0 says **how to read** the body, byte 1 says **how wide** its integers are.
 
-##### Byte 0 - form
+### Byte 0 - form
 
 | Size | Name | Note | Width |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Two bytes, one job each. Byte 0 says **how to read** the body, byte 1 says **how
 | `4`{:.mono} | `Layout`{:.mono} | `0` row-major, `1` columnar |
 | `3-0`{:.mono} | `reserved`{:.mono} | always `0`, a decoder rejects anything else |
 
-##### Byte 1 - integer widths
+### Byte 1 - integer widths
 
 | Size | Name | Note | Width |
 |---|---|---|---|
@@ -103,7 +103,7 @@ The body carries the item count, the bin dimensions, then the items:
 
 `Layout` decides only how the items are arranged. The count and the bin dimensions are the same either way.
 
-##### Row-major (`Layout = 0`)
+### Row-major (`Layout = 0`)
 
 Each item is written whole - its three dimensions, then its three coordinates - before the next item.
 
@@ -118,7 +118,7 @@ Each item is written whole - its three dimensions, then its three coordinates - 
 | repeats | `next item`{:.more} | same six fields | 2 |
 {: .bit-diagram aria-label="Row-major: one item as L, W, H, X, Y, Z in turn, then the next item, and so on." }
 
-##### Columnar (`Layout = 1`)
+### Columnar (`Layout = 1`)
 
 Each field is written for every item before moving on to the next field. Six runs, each as long as the item count.
 
@@ -207,7 +207,7 @@ Five known-good strings, ready to paste. Each is the `viPaqData` field of a `pac
 the demo's own worked examples, packed with First Fit Decreasing. Paste one into the
 [ViPaq Decoder]({% vlink /configuration/ui-module/index.md %}) and it draws the bin with the items in it.
 
-##### Five boxes, packed full
+### Five boxes, packed full
 
 Bin `30x20x20`, holding one `20x20x20` and four `10x10x10`. 100% full.
 
@@ -216,7 +216,7 @@ AAAFAB4UFBQUFAAAAAoKChQAAAoKChQKAAoKChQACgoKChQKCg==
 ```
 {: data-name="viPaqData" data-wrap="" }
 
-##### Ten boxes, two sizes
+### Ten boxes, two sizes
 
 Bin `60x35x25`, holding six `25x8x25`, two `16x10x25` and two `10x16x25`. 88% full.
 
@@ -225,7 +225,7 @@ AAAKADwjGRkIGQAAABkIGRkAABkIGQAIABkIGRkIABkIGQAQABkIGRkQABAKGQAYABAKGRkYAAoQGTIA
 ```
 {: data-name="viPaqData" data-wrap="" }
 
-##### Twenty-four cubes
+### Twenty-four cubes
 
 Bin `40x30x25`, holding twenty-four `10x10x10`. 80% full.
 
@@ -234,7 +234,7 @@ AAAYACgeGQoKCgAAAAoKCgoAAAoKCgAKAAoKCgAACgoKChQAAAoKCgoKAAoKCgoACgoKCgAUAAoKCgAK
 ```
 {: data-name="viPaqData" data-wrap="" }
 
-##### Thirteen boxes, mixed sizes
+### Thirteen boxes, mixed sizes
 
 Bin `35x30x25`, holding one `20x18x16`, four `15x15x10` and eight `10x10x8`. 81% full.
 
@@ -243,7 +243,7 @@ AAANACMeGRQSEAAAAA8PChQAAA8PChQPAA8PChQACg8PChQPCgoKCAASAAoKCAAAEAoKCAoSAAoKCAAS
 ```
 {: data-name="viPaqData" data-wrap="" }
 
-##### Eight flat items
+### Eight flat items
 
 Bin `50x50x12`, holding eight `24x24x5`. 77% full.
 
