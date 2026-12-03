@@ -63,7 +63,7 @@ excerpt: |
             </label>
             <div class="form__actions">
               <button type="submit" class="button button--primary"
-                      :disabled="submitting"
+                      :aria-disabled="submitting ? 'true' : null"
                       :aria-busy="submitting ? 'true' : null"
                       x-text="submitButtonText()">Get results</button>
               <button type="button" class="button" x-bind="randomize">Randomize</button>

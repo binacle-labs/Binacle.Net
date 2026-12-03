@@ -191,6 +191,10 @@ export const packingDemoApp = defineComponent((options: PackingDemoOptions = {})
 		}
 	},
 	async onSubmit() {
+		// The button stays enabled while it works, so it keeps focus; a second press is dropped here.
+		if (this.submitting) {
+			return;
+		}
 		this.formErrors = this.listErrors();
 		if (!this.isValid()) {
 			this.submitFailed = true;

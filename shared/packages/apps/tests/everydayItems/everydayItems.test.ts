@@ -226,6 +226,17 @@ describe("the request", () => {
 		expect(app.status).toBe("Packing...");
 		expect(app.submitting).toBe(true);
 	});
+
+	test("a second press while it is out sends nothing", async () => {
+		const fetchMock = mockFetch(stubResponse(200, packed()));
+		const {app} = createApp();
+
+		const first = app.onSubmit();
+		await app.onSubmit();
+		await first;
+
+		expect(fetchMock).toHaveBeenCalledTimes(1);
+	});
 });
 
 describe("the answer", () => {

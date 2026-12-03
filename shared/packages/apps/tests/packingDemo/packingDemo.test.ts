@@ -759,6 +759,19 @@ describe("the request", () => {
 		expect(fetchMock.mock.calls[0][0]).toBe(packEndpoint);
 	});
 
+	test("a second press while one is in flight sends nothing", async () => {
+		const {app} = createApp();
+		app.model.bins = [new Bin(10, 10, 10)];
+		app.model.items = [new Item(2, 2, 2, 1)];
+		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
+
+		const first = app.onSubmit();
+		await app.onSubmit();
+		await first;
+
+		expect(fetchMock).toHaveBeenCalledTimes(1);
+	});
+
 	test("a baseUrl is put in front of the endpoint", async () => {
 		const {app} = createApp({baseUrl: "https://api.example.com"});
 		app.model.bins = [new Bin(10, 10, 10)];

@@ -102,6 +102,10 @@ export const everydayItemsApp = defineComponent((options: EverydayItemsOptions =
 		this.$dispatch('update-scene', async () => scene);
 	},
 	onSubmit() {
+		// The button stays enabled while it works, so it keeps focus; a second press is dropped here.
+		if (this.submitting) {
+			return;
+		}
 		return this.pack(true);
 	},
 	async pack(reveal: boolean) {

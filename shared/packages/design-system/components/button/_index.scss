@@ -20,7 +20,9 @@
     min-height: var(--hit);
   }
 
-  &:disabled {
+  // aria-disabled keeps focus on the button while it works.
+  &:disabled,
+  &[aria-disabled="true"] {
     opacity: 0.55;
     cursor: progress;
   }
