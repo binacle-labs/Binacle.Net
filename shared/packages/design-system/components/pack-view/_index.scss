@@ -83,10 +83,10 @@
   color: var(--ground-muted);
 }
 
-// The item's size and place, a step smaller and fainter than its name.
+// The item's size and place, a step smaller than its name. Not fainter than muted: that fails contrast on the tint.
 .pack-view__placed {
   font-size: 9.5px;
-  color: color-mix(in oklab, var(--ground-muted) 75%, var(--ground));
+  color: var(--ground-muted);
 }
 
 .pack-view__controls {

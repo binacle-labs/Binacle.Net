@@ -14,11 +14,11 @@ The default setup includes **Swagger UI**, **Scalar UI** and  **UI Module** for 
 
 ## 🖥️ Run Locally with Docker
 
-##### 1️⃣ Install Docker
+### 1️⃣ Install Docker
 
 Download and install Docker from [docker.com](https://www.docker.com/get-started).
 
-##### 2️⃣ Launch Binacle.Net
+### 2️⃣ Launch Binacle.Net
 
 Run this command in your terminal:
 
@@ -33,7 +33,7 @@ docker run -d --name binacle-net \
 
 This starts Binacle.Net with Swagger and Scalar UI and the UI Module enabled on port 8080.
 
-##### 3️⃣ Access Locally
+### 3️⃣ Access Locally
 
 - Swagger UI: [http://localhost:8080/swagger/](http://localhost:8080/swagger/)
 - Scalar UI: [http://localhost:8080/scalar/](http://localhost:8080/scalar/)

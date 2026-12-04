@@ -1,4 +1,4 @@
-import {BoxGeometry, BufferGeometry, Color, EdgesGeometry, Mesh, MeshBasicMaterial, Object3D, PerspectiveCamera, Scene, WebGLRenderer} from "three";
+import {BoxGeometry, BufferGeometry, Color, EdgesGeometry, Mesh, MeshBasicMaterial, Object3D, PerspectiveCamera, Scene, Spherical, WebGLRenderer} from "three";
 import {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";
 import {LineMaterial} from "three/examples/jsm/lines/LineMaterial.js";
 import {LineSegments2} from "three/examples/jsm/lines/LineSegments2.js";
@@ -15,6 +15,11 @@ import {scenePosition} from "./scenePosition";
 const PLAY_MS = 1000;
 const PLAY_LABEL = "Play the placement order";
 const STOP_LABEL = "Stop";
+const KEY_TURN = Math.PI / 12;
+const KEY_ZOOM = 1.2;
+
+// Gives each view's hidden key hint an id of its own when a page holds more than one.
+let packViewCount = 0;
 
 export interface ShowOptions {
 	note?: string;
@@ -89,12 +94,16 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 	const placed = figure.querySelector<HTMLElement>("[data-placed]");
 	const controlsBar = figure.querySelector<HTMLElement>("[data-pack-view-controls]");
 
+	// A screen reader reads the line out each time a step changes it.
+	placed?.setAttribute("role", "status");
+
 	const canvas = renderer.domElement;
 
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(40, 1, 1, 1000);
 	renderer.setPixelRatio(window.devicePixelRatio);
 	canvas.classList.add("pack-view__canvas");
+	canvas.setAttribute("role", "img");
 	stage.prepend(canvas);
 
 	const loader = document.createElement("div");
@@ -168,6 +177,42 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		orbit.maxDistance = distance * 2.5;
 		orbit.update();
 		camera.updateProjectionMatrix();
+	}
+
+	// Moves the camera itself, then lets the orbit apply the same limits a drag or a pinch would meet.
+	function turnView(azimuth: number, polar: number) {
+		const sphere = new Spherical().setFromVector3(camera.position.clone().sub(orbit.target));
+		sphere.theta += azimuth;
+		sphere.phi += polar;
+		sphere.makeSafe();
+		camera.position.setFromSpherical(sphere).add(orbit.target);
+		orbit.update();
+	}
+
+	function zoomView(factor: number) {
+		camera.position.sub(orbit.target).multiplyScalar(factor).add(orbit.target);
+		orbit.update();
+	}
+
+	function viewKey(event: KeyboardEvent): (() => void) | null {
+		// Checked before Shift, since "+" takes Shift on most keyboards.
+		if (event.key === "+" || event.key === "=") {
+			return () => zoomView(1 / KEY_ZOOM);
+		}
+		if (event.key === "-") {
+			return () => zoomView(KEY_ZOOM);
+		}
+		if (!event.shiftKey) {
+			return null;
+		}
+		const turns: Record<string, [number, number]> = {
+			ArrowLeft: [-KEY_TURN, 0],
+			ArrowRight: [KEY_TURN, 0],
+			ArrowUp: [0, -KEY_TURN],
+			ArrowDown: [0, KEY_TURN]
+		};
+		const turn = turns[event.key];
+		return turn ? () => turnView(...turn) : null;
 	}
 
 	function dispose(object: Object3D) {
@@ -261,7 +306,23 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		element.replaceChildren(count, " ", detail);
 	}
 
+	function describeCanvas() {
+		if (!bin) {
+			canvas.setAttribute("aria-label", "3D view, nothing to show yet");
+			return;
+		}
+		const size = `${bin.length} x ${bin.width} x ${bin.height}`;
+		let state = "empty";
+		if (waiting) {
+			state = "packing";
+		} else if (items.length) {
+			state = `${shown} of ${items.length} items placed`;
+		}
+		canvas.setAttribute("aria-label", `3D view of the bin, ${size}, ${state}`);
+	}
+
 	function readout() {
+		describeCanvas();
 		if (binDim) {
 			binDim.hidden = !bin;
 			const number = binDim.querySelector("[data-bin-dim-number]");
@@ -356,8 +417,25 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 
 	if (controls) {
 		figure.tabIndex = 0;
+		figure.setAttribute("role", "group");
+		figure.setAttribute("aria-label", "Packing result");
+		const keysHint = document.createElement("span");
+		keysHint.className = "visually-hidden";
+		keysHint.id = `pack-view-keys-${++packViewCount}`;
+		keysHint.textContent = "Left and right arrows step through the items, Home empties the bin, End places every item, Space plays. Shift and the arrows turn the view, plus and minus zoom.";
+		figure.append(keysHint);
+		figure.setAttribute("aria-describedby", keysHint.id);
 		figure.addEventListener("keydown", event => {
-			if (!items.length || event.target !== figure) {
+			if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) {
+				return;
+			}
+			const view = viewKey(event);
+			if (view) {
+				event.preventDefault();
+				view();
+				return;
+			}
+			if (!items.length || event.shiftKey) {
 				return;
 			}
 			const keys: Record<string, () => void> = {

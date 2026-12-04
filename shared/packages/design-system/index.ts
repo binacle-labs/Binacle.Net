@@ -12,3 +12,4 @@ export {initThemeButton} from "./components/theme-button/themeButton";
 export {currentTheme} from "theme-switcher";
 export {initStickySidebar} from "./layout/sidebar/stickySidebar";
 export {initNavFade} from "./layout/site-header/navFade";
+export {initScrollFocus} from "./utilities/scrollFocus";

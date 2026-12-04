@@ -102,19 +102,31 @@
   padding-left: 17px;
 }
 
-// A group: its own page, and a marker that opens the pages under it.
+// A group: its own page, and a marker beside it that opens the pages under it. The link sits outside the
+// marker, since a link inside a summary is a control inside a control.
+.sidebar__item--group {
+  position: relative;
+
+  > .sidebar__link {
+    margin-right: 28px;
+  }
+}
+
 .sidebar__summary {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: flex;
-  align-items: stretch;
+  height: 30px;
   list-style: none;
   cursor: pointer;
 
-  &::-webkit-details-marker {
-    display: none;
+  @media (width < tiers.$desktop) {
+    height: var(--hit);
   }
 
-  > .sidebar__link {
-    flex: 1;
+  &::-webkit-details-marker {
+    display: none;
   }
 
   &::after {

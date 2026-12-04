@@ -13,6 +13,7 @@ main:has(> .band--deep:last-child) + .site-footer {
 .site-footer__line {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px 16px;
 
   // A line that has to wrap splits evenly, so no name sits alone.
@@ -21,7 +22,11 @@ main:has(> .band--deep:last-child) + .site-footer {
   }
 }
 
+// Tall enough to tap without hitting the line below when the links wrap on a phone.
 .site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   text-decoration: none;
 
   &:hover {

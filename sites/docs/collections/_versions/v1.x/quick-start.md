@@ -18,12 +18,12 @@ The following setup runs Binacle.Net with **Swagger UI** and the **UI Module**.
 
 The fastest way to try Binacle.Net is by running it in a Docker container.
 
-##### 1️⃣ Install Docker
+### 1️⃣ Install Docker
 
 Ensure Docker is installed on your system. If not, follow the instructions on
 the [Docker website](https://www.docker.com/get-started/).
 
-##### 2️⃣ Run Binacle.Net
+### 2️⃣ Run Binacle.Net
 
 Open your terminal and run:
 
@@ -37,7 +37,7 @@ This command will:
 - ✔️ Start the container with the **Swagger UI** and **UI Module** enabled.
 - ✔️ Expose the API on port 8080.
 
-##### 3️⃣ Access Binacle.Net
+### 3️⃣ Access Binacle.Net
 
 - **Swagger UI**: http://localhost:8080/swagger/
 - **UI Module**: http://localhost:8080/

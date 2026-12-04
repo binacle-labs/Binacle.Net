@@ -4,6 +4,7 @@ import {
 	initCopyButton,
 	initDrawer,
 	initLightbox,
+	initScrollFocus,
 	initStickySidebar,
 	initTabs,
 	initThemeButton,
@@ -27,7 +28,9 @@ function initVersionSelect(): void {
 // The menu is one include for every page, so the build cannot know which groups hold this one.
 function openCurrentGroups(): void {
 	const current = document.querySelector('[data-sidebar-nav] [aria-current="page"]');
-	let group = current?.closest("details");
+	// A group's own link sits just before its list.
+	const own = current?.nextElementSibling;
+	let group = own instanceof HTMLDetailsElement ? own : current?.closest("details");
 	while (group) {
 		group.open = true;
 		group = group.parentElement?.closest("details");
@@ -68,5 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	initTabs();
 	initSections();
 	initCodeWrap();
+	initScrollFocus();
 	initCopyButton();
 });

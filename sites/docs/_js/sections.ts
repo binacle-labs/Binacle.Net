@@ -53,6 +53,12 @@ export function initSections(): void {
 			openList(false);
 		}
 	});
+	button.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && !list.hidden) {
+			openList(false);
+			toggle.focus();
+		}
+	});
 
 	let picked = -1;
 	const mark = (): void => {

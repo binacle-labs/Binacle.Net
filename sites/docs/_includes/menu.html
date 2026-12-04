@@ -10,9 +10,10 @@ Reads include.menu_level, never an assign of it: an assign is global, so a neste
     {% if child_menu_items.size == 0 %}
     <li class="sidebar__item">{{ menu_link }}</li>
     {% else %}
-    <li class="sidebar__item">
+    <li class="sidebar__item sidebar__item--group">
+        {{ menu_link }}
         <details class="sidebar__group">
-            <summary class="sidebar__summary">{{ menu_link }}</summary>
+            <summary class="sidebar__summary"><span class="visually-hidden">Pages under {{ item.menu_title | default: item.title }}</span></summary>
             {% assign next_level = include.menu_level | plus: 1 %}
             {% include menu.html menu_items=child_menu_items menu_level=next_level %}
         </details>

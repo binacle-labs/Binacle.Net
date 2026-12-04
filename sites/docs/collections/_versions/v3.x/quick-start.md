@@ -14,11 +14,11 @@ and the **UI Module** so you can also try it from a browser. All three are off b
 
 ## 🖥️ Run it with Docker
 
-1. #### 1️⃣ Install Docker
+1. ### 1️⃣ Install Docker
 
    Download and install Docker from [docker.com](https://www.docker.com/get-started).
 
-2. #### 2️⃣ Launch Binacle.Net
+2. ### 2️⃣ Launch Binacle.Net
 
    ```bash
    docker run -d --name binacle-net \
@@ -32,7 +32,7 @@ and the **UI Module** so you can also try it from a browser. All three are off b
    The tag `{{ page.version_tag }}` follows every minor and patch release in this line and never a breaking change.
    Pin it rather than `latest`, which follows every release, including the next major.
 
-3. #### 3️⃣ Open it
+3. ### 3️⃣ Open it
 
    - Swagger UI: [http://localhost:8080/swagger/](http://localhost:8080/swagger/)
    - Scalar UI: [http://localhost:8080/scalar/](http://localhost:8080/scalar/)

@@ -23,6 +23,13 @@
   }
 }
 
+// Tab scrolls the next link in above the button, not under it.
+html:has(.section-button) {
+  @media (width < tiers.$desktop) {
+    scroll-padding-bottom: 68px;
+  }
+}
+
 // Less see-through than the box: on a phone it sits over the text, not beside it.
 .section-button__toggle,
 .section-button__list {
