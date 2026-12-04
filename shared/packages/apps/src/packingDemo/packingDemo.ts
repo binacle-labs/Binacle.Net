@@ -265,7 +265,7 @@ export const packingDemoApp = defineComponent((options: PackingDemoOptions = {})
 		this.results = response.results;
 		this.selectedResult = firstSuccessfulResult || null;
 		this.resultsAlgorithm = request.parameters.algorithm;
-		this.submitStatus = this.results.length > 0 ? '' : 'No results.';
+		this.submitStatus = this.resultCountText();
 		return firstSuccessfulResult ? {...this.sceneOf(firstSuccessfulResult), reveal: true} : this.binScene();
 	},
 	sceneOf(result: PackBinResponse): PackScene {
@@ -278,6 +278,14 @@ export const packingDemoApp = defineComponent((options: PackingDemoOptions = {})
 	selectResult(result: PackBinResponse) {
 		this.selectedResult = result;
 		this.$dispatch('update-scene', async () => this.sceneOf(result));
+	},
+	// The status line is live, so this is how a screen reader learns the answer came back.
+	resultCountText() {
+		const count = this.results.length;
+		if (count < 1) {
+			return 'No results.';
+		}
+		return count === 1 ? '1 result.' : `${count} results.`;
 	},
 	resultStatusText(result: PackBinResponse) {
 		return resultStatusTexts[result.status] ?? 'Unknown';

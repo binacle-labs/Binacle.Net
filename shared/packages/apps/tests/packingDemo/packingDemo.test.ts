@@ -464,7 +464,18 @@ describe("pressing the submit button", () => {
 		expect(app.submitting).toBe(false);
 	});
 
-	test("results clear the status line, because the panel itself is the answer", async () => {
+	test("results say how many came back on the status line", async () => {
+		const {app} = createApp();
+		app.model.bins = [new Bin(10, 10, 10), new Bin(20, 20, 20)];
+		app.model.items = [new Item(2, 2, 2, 1)];
+		mockFetch(stubResponse(200, packingResponse([packedData(), packedData()])));
+
+		await app.onSubmit();
+
+		expect(app.submitStatus).toBe("2 results.");
+	});
+
+	test("a single result says so in the singular", async () => {
 		const {app} = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
@@ -472,7 +483,7 @@ describe("pressing the submit button", () => {
 
 		await app.onSubmit();
 
-		expect(app.submitStatus).toBe("");
+		expect(app.submitStatus).toBe("1 result.");
 	});
 
 	test("an empty body says so on the status line", async () => {
