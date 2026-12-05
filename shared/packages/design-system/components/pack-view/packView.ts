@@ -417,7 +417,6 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 
 	if (controls) {
 		figure.tabIndex = 0;
-		figure.setAttribute("role", "group");
 		figure.setAttribute("aria-label", "Packing result");
 		const keysHint = document.createElement("span");
 		keysHint.className = "visually-hidden";

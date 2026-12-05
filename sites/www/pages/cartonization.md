@@ -26,8 +26,8 @@ holds it. [See the request](#example).
 ## What it does
 {: .band--wide .band--tint data-label="" }
 
-Give it your box sizes and a list of items. It tells you which of those boxes hold the order and which is the
-smallest that does. Ask the pack endpoints instead and it also returns the coordinates of every item inside the box.
+Give it your box sizes and a list of items. It tells you which of those boxes hold the order, and your code picks
+the smallest. Ask the pack endpoints instead and it also returns the coordinates of every item inside the box.
 
 The answer comes back as JSON your backend can act on: the box, the items that went in, the items that did not, and
 how full the box ends up.
@@ -65,9 +65,9 @@ One image, one port.
 
 {% include command.html id="run" %}
 
-Box sets are configured as presets, which
-[the integration guide](https://docs.binacle.net/configuration/core/presets/#-choosing-your-bin-set) covers along
-with how to get your product dimensions into a shape it can use.
+Box sets are configured as presets.
+[Choosing your bin set](https://docs.binacle.net/configuration/core/presets/#-choosing-your-bin-set), in the docs,
+covers them, along with what your product dimensions must look like.
 
 ## Where to go next
 {: data-label="Next" }

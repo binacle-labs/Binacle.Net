@@ -14,7 +14,7 @@ structured_data:
 {: .hero }
 
 Binacle.Net answers which box an order goes in, in milliseconds. Give it your box sizes and a list of items and it
-returns the smallest box that holds them, and where every item sits. It is a free and open source 3D bin packing API
+tells you which of them hold the items, and where every item sits. It is a free and open source 3D bin packing API
 that you host yourself.
 
 Built for checkout: your customer picks a locker or a box, and Binacle.Net says whether the order fits before they
@@ -29,7 +29,7 @@ pay.
 [Read the source on GitHub](https://github.com/binacle-labs/Binacle.Net)
 {: .hero__source }
 
-{% include picture.html name="hero" cropped="hero-crop" caption="compartment-L · AllItemsFit" size="kettle-boxed · 24 x 20 x 28" %}
+{% include picture.html name="hero" cropped="hero-crop" caption="compartment-L · fits" size="kettle-boxed · 24 x 20 x 28" %}
 
 1. [The problem](#problem)
 2. [Scope](#scope)
@@ -89,13 +89,6 @@ Binacle.Net works one box at a time.
 - **Costs** Support is a GitHub discussion, not an SLA
 {: .labelled-list }
 
----
-
-Strictly, that makes this the single-container case - a 3D knapsack rather than bin packing, and the word the
-logistics trade uses is cartonization. Most people looking for it search for 3D bin packing, so that is the term used
-here.
-{: .prose .muted }
-
 ## What you can ask it
 {: .band--numbered .band--wide .band--number-in-row .band--tint #api data-label="The API" }
 
@@ -109,13 +102,13 @@ went in and what did not; it has no coordinates in it.
 
 {% include exchange.html block=site.data.exchange.fit fold=true %}
 
-The medium locker holds all three items. The small one takes only one of them.
+The medium box holds all three items. The small one takes only one of them.
 {: .verdict }
 
 ## Where people use it
 {: .band--numbered .band--split .band--number-in-row .band--tint .split--text-left #use-cases data-label="Use cases" }
 
-The same 3D bin packing API answers three different questions, depending on who is asking.
+The same 3D bin packing API answers two different questions, depending on who is asking.
 
 - {% include door-picture.html name="door-carton" %}
   [Cartonization]({{ '/cartonization/' | relative_url }}) - Warehouse and shipping teams call it picking the right box
@@ -123,9 +116,6 @@ The same 3D bin packing API answers three different questions, depending on who 
 - {% include door-picture.html name="door-locker" %}
   [Parcel lockers]({{ '/parcel-lockers/' | relative_url }}) - If your customers collect from a locker, the question is
   whether an order fits a parcel compartment before they choose one.
-- {% include door-picture.html name="door-pack" %}
-  [How it works]({{ '/how-it-works/' | relative_url }}) - If you are deciding whether to integrate it, read how the
-  packing itself works - the two functions, the three algorithms, and what a yes and a no each mean.
 {: .doors .doors--pictured }
 
 ## Who makes this
@@ -145,7 +135,7 @@ The three flags turn on three optional pages, and the API needs none of them.
 
 | Flag | Page | Path |
 |---|---|---|
-| `UI_MODULE` | The packing demo | `/` |
+| `UI_MODULE` | The web UI | `/` |
 | `SWAGGER_UI` | Swagger UI | `/swagger/` |
 | `SCALAR_UI` | Scalar | `/scalar/` |
 

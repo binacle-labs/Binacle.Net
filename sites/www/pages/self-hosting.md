@@ -1,6 +1,6 @@
 ---
 permalink: /self-hosting/
-title: Self-hosting
+title: Self-hosting with Docker
 heading: Self-hosting Binacle.Net.
 description: >-
   Binacle.Net is one image you run on your own machine. It turns on only what you ask for: the API is always
@@ -20,7 +20,8 @@ Your customers' dimensions never leave your network, and there is no per-call fe
 
 {% include command.html id="run" %}
 
-The quick way in. For a real deployment, start from one of the setups below.
+This turns on the API, the web UI, Swagger and Scalar. The three on the floor - OpenTelemetry, packing logs and
+health checks - stay off until you switch them on. For a real deployment, start from one of the setups below.
 {: .verdict }
 
 ## Six setups
@@ -33,8 +34,8 @@ download and edit.
 
 - [Minimal](https://docs.binacle.net/samples/docker/minimal/) - The smallest configuration that still answers
   requests.
-- [Quickstart](https://docs.binacle.net/samples/docker/quickstart/) - Trying Binacle.Net out, with the docs and the
-  web UI.
+- [Quickstart](https://docs.binacle.net/samples/docker/quickstart/) - Trying Binacle.Net out, with Swagger UI,
+  Scalar and the web UI on.
 - [Prod](https://docs.binacle.net/samples/docker/prod/) - The API behind your own backend.
 - [Service](https://docs.binacle.net/samples/docker/service/) - Binacle.Net offered to callers you do not control.
 - [Full](https://docs.binacle.net/samples/docker/full/) - Everything on at once, for a machine nobody else can reach.

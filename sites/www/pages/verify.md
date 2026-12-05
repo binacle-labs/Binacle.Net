@@ -1,6 +1,6 @@
 ---
 permalink: /verify/
-title: Verify a release
+title: Verify the image with cosign
 heading: Verify a release.
 description: >-
   Check that a Binacle.Net image is the one the release workflow built. Every image from 3.0.0 onward is signed
@@ -35,7 +35,7 @@ docker buildx imagetools inspect binacle/binacle-net:3
 ```
 {: data-name="Bill of materials &middot; bash" }
 
-Use cosign 2.6.0 or later, or 3.0.1 or later. An older binary fails the check the same way a tampered image would.
+Use cosign 2.6.0 or later. On cosign 3, use 3.0.1 or later. An older binary fails the check the same way a tampered image would.
 {: .verdict }
 
 ## Why both cosign flags matter

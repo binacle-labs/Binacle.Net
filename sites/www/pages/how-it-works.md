@@ -17,7 +17,7 @@ Both are part of the same [3D bin packing API]({{ '/' | relative_url }}): one im
 answer you need.
 {: .muted }
 
-{% include picture.html name="pack" caption="locker-M · FullyPacked" size="40 x 30 x 20" %}
+{% include picture.html name="pack" caption="box-M · all placed" size="40 x 30 x 20" %}
 
 Every position is from the pack response below. [See the request](#example).
 {: .verdict }
@@ -64,7 +64,7 @@ All three sort the items by decreasing size and then differ in where they put ea
 `WFD`
 
 - Places each item in the space that leaves the most room around it
-- **Costs** Spreads items out, which helps with distribution more often than with space
+- **Costs** Leaves room around each item on purpose, so it does not aim for a tight fit
 {: .labelled-list }
 
 ### Best Fit Decreasing
@@ -72,7 +72,7 @@ All three sort the items by decreasing size and then differ in where they put ea
 `BFD`
 
 - Keeps the space left around each placement as small as it can
-- **Costs** Examines the candidate spaces for each item rather than taking the first that fits
+- **Costs** Checks every space before it places an item, so each placement takes more work
 {: .labelled-list }
 
 ---
@@ -115,7 +115,7 @@ patch release. Do not integrate against it by accident.
 All of it is in [one repository](https://github.com/binacle-labs/Binacle.Net), under AGPL-3.0 - the packing engine,
 the API, and the tests that hold the algorithms to what this page says they do.
 
-If you would rather watch it than read it, [the packing demo](https://demo.binacle.net/packing/) runs the three
+If you would rather watch it than read it, [the online demo](https://demo.binacle.net/packing/) runs the three
 algorithms in the browser on boxes and items you type in.
 
 Or run the image and point your own data at it:

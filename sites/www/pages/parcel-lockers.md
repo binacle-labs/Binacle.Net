@@ -46,15 +46,16 @@ instead of letting the customer pick one that fails later.
 ## What it needs from you
 {: .band--wide data-label="Integrating" }
 
-- Use centimetres for all measurements, and keep the values as integers.
+- Use whole numbers, in one unit, for every bin and every item. Centimetres are usual, but any unit works. Round
+  up, not down - a size rounded down describes an item smaller than the real one.
 - Represent products as rectangular prisms - length, width, height. Irregular shapes have to be boxed first.
 - Use the maximum measurement of a product, not the nominal one. A box that is 24 cm on the label and 24.6 cm in the
   hand is the one that comes back.
 - Track weight yourself. Binacle.Net measures space and nothing else, so the carrier's weight limit is a check your
   code still has to make.
 
-[The integration guide](https://docs.binacle.net/configuration/core/presets/#-choosing-your-bin-set) has the rest,
-including the two ways to choose a bin set and where the call goes in a checkout flow.
+[Choosing your bin set](https://docs.binacle.net/configuration/core/presets/#-choosing-your-bin-set), in the docs,
+has the two ways to pick one.
 
 ## Compartment sizes come from your carrier
 {: .band--compact data-label="A limit" }

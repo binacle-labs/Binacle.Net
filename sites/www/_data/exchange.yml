@@ -16,19 +16,19 @@
 # the API on 23 Aug 2026, so do not trim it out of an example to make one shorter.
 
 fit:
-  verified: "2026-11-05, just serve api at c8c1dbbe, api and lib the same as tag v3.1.0"
+  verified: "2026-12-05, just serve api at bc4975cb"
   method: "POST"
   path: "/api/v3/fit/by-custom"
   request: |
     {
       "parameters": { "algorithm": "FFD" },
       "bins": [
-        { "id": "locker-S", "length": 30, "width": 20, "height": 15 },
-        { "id": "locker-M", "length": 40, "width": 30, "height": 20 }
+        { "id": "box-S", "length": 30, "width": 20, "height": 15 },
+        { "id": "box-M", "length": 40, "width": 30, "height": 20 }
       ],
       "items": [
-        { "id": "box-a", "quantity": 2, "length": 10, "width": 10, "height": 10 },
-        { "id": "box-b", "quantity": 1, "length": 25, "width": 18, "height": 12 }
+        { "id": "mug-box", "quantity": 2, "length": 10, "width": 10, "height": 10 },
+        { "id": "shoebox", "quantity": 1, "length": 25, "width": 18, "height": 12 }
       ]
     }
   response: |
@@ -37,19 +37,19 @@ fit:
       "data": [
         {
           "result": "NotAllItemsFit",
-          "bin": { "id": "locker-S", "length": 30, "width": 20, "height": 15 },
-          "fittedItems": [ { "id": "box-b", "length": 25, "width": 18, "height": 12 } ],
-          "unfittedItems": [ { "id": "box-a", "quantity": 2 } ],
+          "bin": { "id": "box-S", "length": 30, "width": 20, "height": 15 },
+          "fittedItems": [ { "id": "shoebox", "length": 25, "width": 18, "height": 12 } ],
+          "unfittedItems": [ { "id": "mug-box", "quantity": 2 } ],
           "fittedBinVolumePercentage": 60.0,
           "fittedItemsVolumePercentage": 72.97
         },
         {
           "result": "AllItemsFit",
-          "bin": { "id": "locker-M", "length": 40, "width": 30, "height": 20 },
+          "bin": { "id": "box-M", "length": 40, "width": 30, "height": 20 },
           "fittedItems": [
-            { "id": "box-b", "length": 25, "width": 18, "height": 12 },
-            { "id": "box-a", "length": 10, "width": 10, "height": 10 },
-            { "id": "box-a", "length": 10, "width": 10, "height": 10 }
+            { "id": "shoebox", "length": 25, "width": 18, "height": 12 },
+            { "id": "mug-box", "length": 10, "width": 10, "height": 10 },
+            { "id": "mug-box", "length": 10, "width": 10, "height": 10 }
           ],
           "unfittedItems": [],
           "fittedBinVolumePercentage": 30.83,
@@ -59,16 +59,16 @@ fit:
     }
 
 pack:
-  verified: "2026-11-05, just serve api at c8c1dbbe, api and lib the same as tag v3.1.0"
+  verified: "2026-12-05, just serve api at bc4975cb"
   method: "POST"
   path: "/api/v3/pack/by-custom"
   request: |
     {
       "parameters": { "algorithm": "FFD" },
-      "bins": [ { "id": "locker-M", "length": 40, "width": 30, "height": 20 } ],
+      "bins": [ { "id": "box-M", "length": 40, "width": 30, "height": 20 } ],
       "items": [
-        { "id": "box-a", "quantity": 2, "length": 10, "width": 10, "height": 10 },
-        { "id": "box-b", "quantity": 1, "length": 25, "width": 18, "height": 12 }
+        { "id": "mug-box", "quantity": 2, "length": 10, "width": 10, "height": 10 },
+        { "id": "shoebox", "quantity": 1, "length": 25, "width": 18, "height": 12 }
       ]
     }
   response: |
@@ -77,11 +77,11 @@ pack:
       "data": [
         {
           "result": "FullyPacked",
-          "bin": { "id": "locker-M", "length": 40, "width": 30, "height": 20 },
+          "bin": { "id": "box-M", "length": 40, "width": 30, "height": 20 },
           "packedItems": [
-            { "id": "box-b", "length": 25, "width": 18, "height": 12, "x": 0,  "y": 0,  "z": 0 },
-            { "id": "box-a", "length": 10, "width": 10, "height": 10, "x": 25, "y": 0,  "z": 0 },
-            { "id": "box-a", "length": 10, "width": 10, "height": 10, "x": 0,  "y": 18, "z": 0 }
+            { "id": "shoebox", "length": 25, "width": 18, "height": 12, "x": 0,  "y": 0,  "z": 0 },
+            { "id": "mug-box", "length": 10, "width": 10, "height": 10, "x": 25, "y": 0,  "z": 0 },
+            { "id": "mug-box", "length": 10, "width": 10, "height": 10, "x": 0,  "y": 18, "z": 0 }
           ],
           "unpackedItems": [],
           "packedItemsVolumePercentage": 100,
