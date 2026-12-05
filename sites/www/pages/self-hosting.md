@@ -20,7 +20,7 @@ Your customers' dimensions never leave your network, and there is no per-call fe
 
 {% include command.html id="run" %}
 
-This turns on the API, the web UI, Swagger and Scalar. The three on the floor - OpenTelemetry, packing logs and
+This turns on the API, the web UI, Swagger UI and Scalar. The three on the floor - OpenTelemetry, packing logs and
 health checks - stay off until you switch them on. For a real deployment, start from one of the setups below.
 {: .verdict }
 

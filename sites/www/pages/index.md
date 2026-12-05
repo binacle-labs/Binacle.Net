@@ -79,14 +79,14 @@ Binacle.Net works one box at a time.
 
 ### A yes is reliable
 
-- If it says the items fit, they fit, and the pack routes show you how
+- If it says the items fit, they fit, and the pack endpoints show you how
 - **Costs** A no is not a proof - there may be an arrangement it did not find
 {: .labelled-list }
 
 ### Free and open source
 
 - AGPL-3.0, no signup, no tier
-- **Costs** Support is a GitHub discussion, not an SLA
+- **Costs** Support is a GitHub discussion, with no promised response time
 {: .labelled-list }
 
 ## What you can ask it
@@ -96,6 +96,8 @@ Two functions. **Fit** checks whether a set of items goes into a box. **Pack** w
 
 Either takes your boxes in the request - `by-custom` - or by the name of a preset you configured once -
 `by-preset/{preset}`.
+
+The API calls every box, locker or pallet a bin.
 
 The pack endpoints run the same algorithms and also return the position of every item. A fit response tells you what
 went in and what did not; it has no coordinates in it.
@@ -141,5 +143,3 @@ The three flags turn on three optional pages, and the API needs none of them.
 
 The API itself is under `/api/v3`. Everything else is optional, and
 [the quick start](https://docs.binacle.net/quick-start/) has the rest.
-
-Try it out.

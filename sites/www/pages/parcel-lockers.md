@@ -24,7 +24,7 @@ The kettle from the example below, against three compartments 61 wide. [See the 
 ## What it costs when nobody checks
 {: .band--wide .band--tint data-label="The problem" }
 
-The order is packed and labelled for a compartment it does not go into. Someone finds that out at the locker, not at
+The order is packed and labeled for a compartment it does not go into. Someone finds that out at the locker, not at
 the desk. The parcel is rerouted to an address or comes back to you, and the customer has already paid for the
 delivery they chose.
 
@@ -40,14 +40,15 @@ Send the compartments you can actually book, and the items in the cart.
 Only the large compartment takes this order. Offer that one, or offer a courier.
 {: .verdict }
 
-Every compartment comes back with its own verdict, so the checkout page can grey out the sizes that will not work
+Every compartment comes back with its own verdict, so the checkout page can gray out the sizes that will not work
 instead of letting the customer pick one that fails later.
 
 ## What it needs from you
 {: .band--wide data-label="Integrating" }
 
-- Use whole numbers, in one unit, for every bin and every item. Centimetres are usual, but any unit works. Round
-  up, not down - a size rounded down describes an item smaller than the real one.
+- Use whole numbers, in one unit, for every bin - the API's word for each compartment - and every item. Centimeters
+  are usual, but any unit works. Round up, not down - a size rounded down describes an item smaller than the real
+  one.
 - Represent products as rectangular prisms - length, width, height. Irregular shapes have to be boxed first.
 - Use the maximum measurement of a product, not the nominal one. A box that is 24 cm on the label and 24.6 cm in the
   hand is the one that comes back.

@@ -10,8 +10,8 @@ description: >-
 # {{ page.heading }}
 {: .band--split .split--text-left }
 
-Cartonization is choosing which box an order goes in before anyone packs it. It is the name warehouse and shipping
-software gives the job, and underneath it is one question: do these items fit in this box, and which box is the
+Cartonization, also called box selection, is choosing which box an order goes in before anyone packs it. It is the
+name warehouse and shipping software gives the job, and underneath it is one question: do these items fit in this box, and which box is the
 smallest that holds them.
 
 Binacle.Net answers that question in milliseconds, on hardware you control.
@@ -22,6 +22,14 @@ Binacle.Net answers that question in milliseconds, on hardware you control.
 The order from the example below, against a preset of three boxes 60 by 40. Medium, the 20, is the smallest that
 holds it. [See the request](#example).
 {: .verdict }
+
+## What it costs when nobody checks
+{: .band--wide .band--tint data-label="The problem" }
+
+A packer picks a box by eye. Too big, and you pay to ship air - carriers price a parcel by its size as well as its
+weight. Too small, and the order is unpacked and packed again while the next one waits.
+
+The check itself is one call, made before anyone reaches for a box.
 
 ## What it does
 {: .band--wide .band--tint data-label="" }
