@@ -212,13 +212,13 @@ describe("the algorithm dropdown", () => {
 		expect(app.algorithms[0].value).toBe("Best");
 	});
 
-	// Two entries reading as a Best would leave a visitor no way to tell them apart.
+	// Best Fit Decreasing sits in the same list, so this entry must not read as a second one.
 	test("Best does not read as a second Best Fit", () => {
 		const {app} = createApp();
 
 		const best = app.algorithms.find(x => x.value === "Best")!;
 
-		expect(best.text).toBe("Try all, keep the best");
+		expect(best.text).toBe("Best - keeps whichever packs the most");
 		expect(best.text).not.toMatch(/Best Fit/);
 	});
 
@@ -1131,7 +1131,7 @@ describe("getResults", () => {
 
 		expect(dispatched).toEqual([{
 			name: "error-occurred",
-			detail: {title: "Error while fetching packing results", errors: ["Failed to fetch"]},
+			detail: {title: "Could not get packing results", errors: ["Failed to fetch"]},
 		}]);
 	});
 
@@ -1528,7 +1528,7 @@ describe("the words on a result row", () => {
 	test("the fill keeps two decimals", () => {
 		const {app} = createApp();
 
-		expect(app.resultBinFillText(packedData({packedBinVolumePercentage: 65}))).toBe("65.00%");
+		expect(app.resultBinFillText(packedData({packedBinVolumePercentage: 65}))).toBe("65.00% full");
 	});
 
 	test("the items volume keeps two decimals", () => {

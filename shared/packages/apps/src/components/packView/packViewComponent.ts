@@ -57,7 +57,7 @@ export const packViewComponent = defineComponent(() => {
 				}
 			} catch (error) {
 				this.$logger.error("[Binacle] Error while updating scene", error);
-				this.$dispatch("error-occurred", ["Error while updating packing visualizer. Please try again later."]);
+				this.$dispatch("error-occurred", ["The 3D view could not draw this result."]);
 				if (update === latest) {
 					draw(null);
 				}

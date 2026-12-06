@@ -187,7 +187,7 @@ describe("adding a result", () => {
 
 		decoder.addResult();
 
-		expect(decoder.status).toBe("No ViPaq data to deserialize");
+		expect(decoder.status).toBe("Paste a ViPaq string first.");
 	});
 
 	test("a token already in the list is refused", async () => {
@@ -198,7 +198,7 @@ describe("adding a result", () => {
 
 		decoder.addResult();
 
-		expect(decoder.status).toBe("This ViPaq data has already been added");
+		expect(decoder.status).toBe("This string is already in the list.");
 	});
 
 	test("a token already in the list stays in the input", async () => {
@@ -219,7 +219,7 @@ describe("adding a result", () => {
 		decoder.addResult();
 		await settle();
 
-		expect(decoder.status).toBe("Error deserializing ViPaq data");
+		expect(decoder.status).toBe("This is not a ViPaq string, or part of it is missing.");
 	});
 
 	test("a token that is not base64 adds nothing", async () => {
@@ -239,12 +239,12 @@ describe("adding a result", () => {
 		decoder.addResult();
 		await settle();
 
-		expect(decoder.status).toBe("Error deserializing ViPaq data");
+		expect(decoder.status).toBe("This is not a ViPaq string, or part of it is missing.");
 	});
 
 	test("a good token clears the last error", async () => {
 		const {decoder} = createDecoder();
-		decoder.status = "Error deserializing ViPaq data";
+		decoder.status = "This is not a ViPaq string, or part of it is missing.";
 		decoder.model.result = await encodeToken();
 
 		decoder.addResult();
@@ -353,7 +353,7 @@ describe("a token round-tripping through localStorage", () => {
 		decoder.init();
 		await settle();
 
-		expect(dispatched[0].detail[0]).toBe("Error deserializing saved ViPaq data");
+		expect(dispatched[0].detail[0]).toBe("Your saved results could not be read.");
 	});
 });
 
@@ -470,7 +470,7 @@ describe("the words on a result row", () => {
 	test("the fill keeps two decimals", () => {
 		const {decoder} = createDecoder();
 
-		expect(decoder.resultBinFillText(result)).toBe("3.50%");
+		expect(decoder.resultBinFillText(result)).toBe("3.50% full");
 	});
 });
 

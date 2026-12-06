@@ -1,7 +1,7 @@
 ---
 id: sites/www-design
 description: Why the www site's templates are shaped the way they are - the traps that bite silently, and the constraints a rewrite would break without noticing.
-verified: 2026-11-26
+verified: 2026-12-06
 check: W1 against the expand_year call in _includes/footer.html carrying no argument; W2 against the theme-init script tag in _layouts/default.html being in head with no defer or async, the second webpack config in webpack.config.js, and _js/theme-init.ts importing @binacle/design-system/theme-init; W3 against _sass/main.scss and the build:css script in package.json; W4 against theme-switcher in _includes/header.html being defined by main.js; W5 against exchange.html still being an include and every page calling it; W7 against the scope table in _includes/scope.md, which the home and cartonization pages include; W9 against the fit-row__verdicts lists holding the verdicts as text, and the header's img taking site.logo.src; W10 against sites/www/_includes/drawings/, whose SVGs carry no fill attribute outside a mask, and every page pulling its drawing in with an include
 paths:
   - "sites/www/**"
@@ -61,13 +61,13 @@ control.** Anything added later follows the same rule.
 
 ## W5 - the exchange card is an include so its payloads cannot rot
 
-`_includes/exchange.html` appears on all four pages and reads from one `_data/exchange.yml`. **Inline copies
+`components/exchange.html`, from the design system, appears on all four pages and reads from one `_data/exchange.yml`. **Inline copies
 would be re-run on one page and go stale on the other three.**
 
 Every exchange in that file was really run. The JSON is escaped into a plain code block, with no highlighting.
 
 ```liquid
-{% include exchange.html block=site.data.exchange.fit fold=true %}
+{% include components/exchange.html block=site.data.exchange.fit fold=true %}
 
 The medium locker holds all three items. The small one takes only one of them.
 {: .verdict }

@@ -1,0 +1,82 @@
+# A real exchange, never hand-written: the request is the form's starting values, sent the way Get results sends it.
+# Re-run: `just serve api`, POST the request to https://localhost:7194, paste the response back with its values unchanged.
+
+packing:
+  # Markdown, over the request. No numbers from the response: a re-run would leave them wrong.
+  about: |
+    This is what **Get results** sends with the starting values.
+
+    The call is API v4, which can still change. For code you keep, use v3 - see
+    [the API versions in the docs](https://docs.binacle.net/api/).
+  verified: "2026-12-06, just serve api at 34490994"
+  method: "POST"
+  path: "/api/v4/pack/compare-bins"
+  request: |
+    {
+      "parameters": { "algorithm": "Best" },
+      "bins": [
+        { "id": "bin-1", "length": 45, "width": 30, "height": 25 },
+        { "id": "bin-2", "length": 40, "width": 30, "height": 30 }
+      ],
+      "items": [
+        { "id": "item-1", "length": 12, "width": 10, "height": 15, "quantity": 5 },
+        { "id": "item-2", "length": 18, "width": 10, "height": 12, "quantity": 4 },
+        { "id": "item-3", "length": 8, "width": 15, "height": 12, "quantity": 4 }
+      ]
+    }
+  response: |
+    {
+      "results": [
+        {
+          "status": "FullyPacked",
+          "bin": { "id": "bin-1", "length": 45, "width": 30, "height": 25 },
+          "algorithmUsed": "FFD",
+          "packedItems": [
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 0, "z": 0 },
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 18, "y": 0, "z": 0 },
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 10, "z": 0 },
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 0, "z": 12 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 18, "y": 10, "z": 0 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 0, "y": 20, "z": 0 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 18, "y": 20, "z": 0 },
+            { "id": "item-1", "length": 15, "width": 10, "height": 12, "x": 18, "y": 0, "z": 12 },
+            { "id": "item-1", "length": 15, "width": 10, "height": 12, "x": 0, "y": 10, "z": 12 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 36, "y": 0, "z": 0 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 36, "y": 15, "z": 0 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 36, "y": 0, "z": 12 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 36, "y": 15, "z": 12 }
+          ],
+          "unpackedItems": [],
+          "packedItemsVolumePercentage": 100,
+          "packedBinVolumePercentage": 69.33
+        },
+        {
+          "status": "FullyPacked",
+          "bin": { "id": "bin-2", "length": 40, "width": 30, "height": 30 },
+          "algorithmUsed": "BFD",
+          "packedItems": [
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 0, "z": 0 },
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 0, "z": 12 },
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 10, "z": 0 },
+            { "id": "item-2", "length": 18, "width": 10, "height": 12, "x": 0, "y": 10, "z": 12 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 0, "y": 20, "z": 0 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 0, "y": 20, "z": 15 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 18, "y": 0, "z": 0 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 18, "y": 0, "z": 15 },
+            { "id": "item-1", "length": 12, "width": 10, "height": 15, "x": 18, "y": 10, "z": 0 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 30, "y": 0, "z": 0 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 30, "y": 0, "z": 12 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 30, "y": 15, "z": 0 },
+            { "id": "item-3", "length": 8, "width": 15, "height": 12, "x": 30, "y": 15, "z": 12 }
+          ],
+          "unpackedItems": [],
+          "packedItemsVolumePercentage": 100,
+          "packedBinVolumePercentage": 65.00
+        }
+      ]
+    }
+
+# Not an exchange: the one command the home page shows. The major tag only, so a minor release does not touch it.
+command:
+  text: |
+    docker run -d --name binacle-net -p 8080:8080 -e SWAGGER_UI=True -e SCALAR_UI=True -e UI_MODULE=True binacle/binacle-net:3

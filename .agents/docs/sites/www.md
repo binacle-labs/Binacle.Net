@@ -1,7 +1,7 @@
 ---
 id: sites/www
 description: The published Jekyll marketing site at sites/www/ - its pages, the look it takes from the design system, the exchange data every API sample comes from, and what bites.
-verified: 2026-11-26
+verified: 2026-12-06
 check: The page list and permalinks match sites/www/pages/; _sass/main.scss holds only @use lines into @binacle/design-system and _js/main.ts only calls it; _config.yml has no `sass:` block and sets theme binacle-design-system; _layouts/default.html still calls {% page_meta %} then {% structured_data %}; the structured_data: organization: block in _config.yml is byte-identical to the one in sites/docs and sites/demo; the sitemaps: block still writes one file from pages; _data/exchange.yml still names v3 routes that exist in artifacts/openapi/Binacle.Net_v3.json, and its command still names the major tag; the name in tooling/cloudflare/www.wrangler.jsonc is still binacle-net-www
 paths:
   - "sites/www/**"
@@ -37,7 +37,7 @@ wins.
 | `_data/exchange.yml` | Every API request and response the site shows, and the `docker run` command |
 | `_data/fit_rows.yml` | The number and the verdict under each box of a fit-row picture. A new answer in `exchange.yml` may need a new verdict here |
 | `_data/header.yml`, `_data/footer.yml` | The nav and the footer links |
-| `_includes/` | Header, footer, `exchange`, `command`, `picture`, `door-picture`, `fit-row`, the `scope.md` table and `drawings/`, one SVG per picture |
+| `_includes/` | Header, footer, `picture`, `door-picture`, `fit-row`, the `scope.md` table and `drawings/`, one SVG per picture |
 
 **There is no sitemap file.** `jekyll-multi-sitemap` generates `/sitemap.xml` from the `sitemaps:` block in
 `_config.yml`, and `pages/robots.txt` is `{% robots %}` for the body and `{% sitemap_links %}` for its
@@ -90,7 +90,8 @@ reasons are `$sites/www-design#W8`.
 is hand-written. **A response that looks plausible but is not what the API returns is the one lie this audience
 catches**, and they are the least likely to forgive it.
 
-It is one data file and one include (`_includes/exchange.html`) rather than markup in each page, because the
+It is one data file and one include (`components/exchange.html`, from the design system, which the demo uses
+too) rather than markup in each page, because the
 same card appears on several pages: inline copies get re-run in one page and rot in the others. The other code
 blocks - the `cosign` and `docker buildx` lines on `/verify/`, the settings on `/self-hosting/` - are commands
 and config, not API answers, and sit in their pages.

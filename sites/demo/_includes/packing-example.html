@@ -1,0 +1,14 @@
+{%- assign block = site.data.exchange.packing -%}
+<section class="band band--compact">
+  <div class="container">
+    <details class="disclosure">
+      <summary class="disclosure__summary label">Example</summary>
+      <div class="band__body">
+        <div class="prose">
+          {{ block.about | markdownify }}
+        </div>
+        {% include components/exchange.html block=block %}
+      </div>
+    </details>
+  </div>
+</section>

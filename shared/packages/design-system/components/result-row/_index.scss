@@ -49,7 +49,7 @@
 .result-row__fill {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 7ch;
+  grid-template-columns: minmax(0, 1fr) 12ch;
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);

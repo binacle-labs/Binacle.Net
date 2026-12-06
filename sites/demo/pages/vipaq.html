@@ -4,14 +4,14 @@ permalink: /vipaq/
 structured_data:
   type: WebApplication
   name: ViPaq Decoder
-description: Paste a ViPaq string from a Binacle.Net response and see the packing layout drawn in 3D. Free and open source, no signup.
+description: Paste a ViPaq string from a Binacle.Net response and see the packing layout drawn in 3D.
 demo: true
 scripts:
   - type: "text/javascript"
     src: "/js/protocol_decoder.js"
 excerpt: |
-  The ViPaq Decoder enables you to decode ViPaq-encoded packing data, providing clear, interactive visualizations of
-  container layouts for easy analysis and validation.
+  Paste a ViPaq string from a Binacle.Net response and see the packing drawn in 3D. The string carries the whole
+  layout, so it is decoded here in your browser and nothing is sent anywhere.
 ---
 
 <div x-data="protocol_decoder_app">
@@ -23,8 +23,8 @@ excerpt: |
           <div class="workbench__intro">
             <div class="prose">
               <h1>ViPaq Decoder</h1>
-              <p>The ViPaq Decoder enables you to decode ViPaq-encoded packing data, providing clear, interactive
-                visualizations of container layouts for easy analysis and validation.</p>
+              <p>Paste a ViPaq string from a Binacle.Net response and see the packing drawn in 3D. The string
+                carries the whole layout, so it is decoded here in your browser and nothing is sent anywhere.</p>
             </div>
             <ol class="labelled-list labelled-list--key">
               <li class="labelled-list__item"><span class="label">01 Paste</span>A ViPaq string from a Binacle.Net response, or one from Samples.</li>
@@ -66,10 +66,10 @@ excerpt: |
                   <button type="button" class="result-row"
                           :aria-current="isSelected(result) ? 'true' : null"
                           @click="selectResult(result)">
-                    <span class="result-row__title">Bin <span class="mono" x-text="resultBinSizeText(result)"></span></span>
+                    <span class="result-row__title"><span class="mono" x-text="resultBinSizeText(result)"></span></span>
                     <span class="label" x-text="resultItemCountText(result)"></span>
-                    <span class="result-row__fill" :aria-label="'Packed bin volume ' + resultBinFillText(result)">
-                      <span class="result-row__fill-track"><span class="result-row__fill-line" :style="'width:' + resultBinFillText(result)"></span></span>
+                    <span class="result-row__fill" :aria-label="resultBinFillText(result)">
+                      <span class="result-row__fill-track"><span class="result-row__fill-line" :style="'width:' + result.packedBinVolumeShare() + '%'"></span></span>
                       <span class="result-row__fill-number" x-text="resultBinFillText(result)"></span>
                     </span>
                   </button>
@@ -89,7 +89,7 @@ excerpt: |
         <button type="button" class="close-button close-button--boxed" aria-label="Close" @click="hide">&times;</button>
       </div>
       <div class="panel__body">
-        <p class="muted">Each is the ViPaq string of a packed bin. Copy one and paste it into the input.</p>
+        <p class="muted">Each is the ViPaq string of a packed bin. Press Use to draw one, or Copy to paste it somewhere else.</p>
         <div>
           <template x-for="sample in samples" :key="sample.name">
             <div class="sample">
@@ -113,5 +113,7 @@ excerpt: |
     </dialog>
   </section>
 </div>
+
+{% include run-yourself.html %}
 
 {% include errors-dialog.html %}

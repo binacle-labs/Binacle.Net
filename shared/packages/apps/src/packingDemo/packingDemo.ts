@@ -34,7 +34,7 @@ const resultStatusTexts: Record<string, string> = {
 // The API's Algorithm values, in the words a visitor reads. The dropdown and the result row read this one
 // table, so the two can never disagree. Best is first because it is what the page opens on.
 const algorithmTexts: Record<string, string> = {
-	Best: 'Try all, keep the best',
+	Best: 'Best - keeps whichever packs the most',
 	FFD: 'First Fit Decreasing',
 	BFD: 'Best Fit Decreasing',
 	WFD: 'Worst Fit Decreasing',
@@ -184,7 +184,7 @@ export const packingDemoApp = defineComponent((options: PackingDemoOptions = {})
 		} catch (error) {
 			this.$logger.error("[Binacle] Error while fetching packing results", error);
 			this.$dispatch('error-occurred', {
-				title: "Error while fetching packing results",
+				title: "Could not get packing results",
 				errors: [error instanceof Error ? error.message : String(error)]
 			});
 			return null;
@@ -303,7 +303,7 @@ export const packingDemoApp = defineComponent((options: PackingDemoOptions = {})
 	},
 	// Two decimals, as the API sends them: JSON drops the zeros of a 65.00.
 	resultBinFillText(result: PackBinResponse) {
-		return `${result.packedBinVolumePercentage.toFixed(2)}%`;
+		return `${result.packedBinVolumePercentage.toFixed(2)}% full`;
 	},
 	resultItemsFillText(result: PackBinResponse) {
 		return `Packed items volume ${result.packedItemsVolumePercentage.toFixed(2)}%`;

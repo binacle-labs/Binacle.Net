@@ -300,7 +300,7 @@ describe("the answer", () => {
 		expect(app.resultTitle(result)).toBe("Large box");
 		expect(app.resultBinSizeText(result)).toBe("62 x 45 x 36");
 		expect(app.resultItemCountText(result)).toBe("2 items");
-		expect(app.resultBinFillText(result)).toBe("14.50%");
+		expect(app.resultBinFillText(result)).toBe("14.50% full");
 	});
 
 	test("an edit while it is out drops it, and the view keeps the box", async () => {

@@ -1,7 +1,7 @@
 ---
 id: sites/demo
 description: The published Jekyll demo site at sites/demo/ - a box picker home and the three interactive demos, Everyday Items, Custom Sizes and the ViPaq decoder. The look it takes from the design system, its bundles and its assets. `$sites/demo` always means sites/demo/.
-verified: 2026-11-08
+verified: 2026-12-06
 check: The page list and permalinks match sites/demo/pages/; _sass/main.scss holds only @use lines into @binacle/design-system; _config.yml has no `sass:` block, sets theme binacle-design-system and lists the same plugins as below; the nav is _data/header.yml; the bundle table matches the entries and cacheGroups in webpack.config.js; the demo/prefetch split still matches _data/includes.yml and _layouts/default.html; the sitemaps: block still writes one file from pages; gulpfile.js still gives demo no assets/lib; the name in tooling/cloudflare/demo.wrangler.jsonc is still binacle-net-demo
 also_update:
   - shared/apps
@@ -28,7 +28,8 @@ just build demo   # the same site built once, into artifacts/demo
 built this way is `$shared/design-system`.
 
 **Some includes are not in `_includes/`.** `theme: binacle-design-system` in `_config.yml` makes Jekyll read the
-package's `_includes/` after this site's. The copy button comes from there. An include here of the same name
+package's `_includes/` after this site's. The copy button, the request and response card (`exchange`) and the
+`docker run` line (`command`) come from there; the command text is in this site's `_data/exchange.yml`. An include here of the same name
 wins.
 
 ## Pages
@@ -39,7 +40,7 @@ wins.
 | `pages/items.html` | `/items/` | *Everyday Items* - pick a box, add things, see where each lands |
 | `pages/packing.html` | `/packing/` | *Custom Sizes* - your own bins and items, and the algorithm |
 | `pages/vipaq.html` | `/vipaq/` | The ViPaq decoder |
-| `pages/404.html` | `/404.html` | Error page |
+| `pages/404.md` | `/404.html` | Error page |
 
 **The nav is `_data/header.yml`**, written by hand. A new page is not in it until it is added there.
 

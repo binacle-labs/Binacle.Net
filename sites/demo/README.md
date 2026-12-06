@@ -7,8 +7,8 @@ Its host is <https://demo.binacle.net>.
 
 | Path | What it is |
 |---|---|
-| `pages/` | The whole site - the chooser `index.md`, `items.html`, `packing.html`, `vipaq.html`, `404.html`, `robots.txt` |
-| `_data/` | The header's links, the footer, and the script and style includes |
+| `pages/` | The whole site - the chooser `index.md`, `items.html`, `packing.html`, `vipaq.html`, `404.md`, `robots.txt` |
+| `_data/` | The header's links, the footer, the script and style includes, the example request and the home's command (`exchange.yml`), and the line under the tool pages |
 | `_layouts/`, `_includes/` | Templates and partials. `default.html` is the bare document and `page.html` the wrapper every page gets |
 | `_includes/drawings/` | The box cards and the home page's packed box, as SVG. A page pulls one in as an include, so its CSS reaches it |
 | `_sass/` | `main.scss`, which names the parts of [`shared/packages/design-system`](../../shared/packages/design-system) this site uses |
@@ -44,7 +44,7 @@ overrides that for a deploy.
 
 ## ⚙️ One thing that bites
 
-`pages/404.html` carries `permalink: /404.html`. Cloudflare is configured with `not_found_handling:
+`pages/404.md` carries `permalink: /404.html`. Cloudflare is configured with `not_found_handling:
 "404-page"`, which looks for that exact name in the site root.
 
 Custom Liquid filters and the Google Tag Manager tags come from the local gems in [`ruby/`](../../ruby),

@@ -1,6 +1,6 @@
 ---
 title: Binacle.Net Demo
-seo_title: Try the 3D bin packing API in your browser - Binacle.Net Demo
+seo_title: Pack a box in your browser - Binacle.Net Demo
 heading: Pick a box to start
 description: Try Binacle.Net in your browser. Put in your own box sizes and a list of items and watch them packed in 3D, or decode a ViPaq string. No signup.
 permalink: /
@@ -19,7 +19,7 @@ boxes:
 # {{ page.heading }}
 {: .hero }
 
-Binacle.Net answers which box an order goes in. Pick one of three boxes, add some everyday things, and see where
+Binacle.Net answers which box an order goes in, in milliseconds. Pick one of three boxes, add some everyday things, and see where
 each one goes.
 
 {% include box-cards.html %}
@@ -34,8 +34,7 @@ each one goes.
 
 - [Custom Sizes]({{ '/packing/' | relative_url }}) - Put in your own bins and items, pick an algorithm, and watch
   Binacle.Net pack them.
-- [ViPaq Decoder]({{ '/vipaq/' | relative_url }}) - Decode, analyze, and visualize packing layouts with the ViPaq
-  Protocol
+- [ViPaq Decoder]({{ '/vipaq/' | relative_url }}) - Paste a ViPaq string from a response and see the packing drawn in 3D.
 {: .doors .doors--row }
 
 ## Run it yourself
@@ -43,9 +42,4 @@ each one goes.
 
 One command starts Binacle.Net on your machine. [The Quick Start](https://docs.binacle.net/quick-start/) has the rest.
 
-{::nomarkdown}
-<div class="command band__command" data-command>
-    <pre class="command__pre"><span class="command__prompt">$ </span><code id="run-text">docker run -d --name binacle-net -p 8080:8080 -e SWAGGER_UI=True -e SCALAR_UI=True -e UI_MODULE=True binacle/binacle-net:3</code></pre>
-    {% include components/copy-button.html class="command__copy" copy="run-text" %}
-</div>
-{:/nomarkdown}
+{% include components/command.html id="run" class="band__command" %}

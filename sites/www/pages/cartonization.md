@@ -45,7 +45,7 @@ how full the box ends up.
 
 Configure your box set once, then send nothing but the order.
 
-{% include exchange.html block=site.data.exchange.carton fold=true %}
+{% include components/exchange.html block=site.data.exchange.carton fold=true %}
 
 The Medium box is the smallest of the three that holds this order.
 {: .verdict }
@@ -71,7 +71,7 @@ placement; what you spend on shipping it is yours to decide.
 
 One image, one port.
 
-{% include command.html id="run" %}
+{% include components/command.html id="run" %}
 
 Box sets are configured as presets.
 [Choosing your bin set](https://docs.binacle.net/configuration/core/presets/#-choosing-your-bin-set), in the docs,

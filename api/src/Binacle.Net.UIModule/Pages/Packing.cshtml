@@ -15,7 +15,7 @@
 						<p>@Model.Applet.Description</p>
 					</div>
 					<ol class="labelled-list labelled-list--key">
-						<li class="labelled-list__item"><span class="label">01 Bins</span>The boxes you have. Every bin is tried.</li>
+						<li class="labelled-list__item"><span class="label">01 Bins</span>The boxes, lockers or pallets you have. The API calls each one a bin, and tries every one.</li>
 						<li class="labelled-list__item"><span class="label">02 Items</span>What goes in them, with how many of each.</li>
 						<li class="labelled-list__item"><span class="label">03 Get results</span>One row per bin: how full it is and what did not fit.</li>
 						<li class="labelled-list__item"><span class="label">04 Step through</span>Play the order the items went in, or step one at a time. Drag to turn the view.</li>
@@ -80,7 +80,7 @@
 								        x-on:click="selectResult(result)">
 									<span class="result-row__title"><span class="mono" x-text="resultBinSizeText(result)"></span></span>
 									<span class="label" x-text="resultItemCountText(result)"></span>
-									<span class="result-row__fill" :aria-label="'Packed bin volume ' + resultBinFillText(result)">
+									<span class="result-row__fill" :aria-label="resultBinFillText(result)">
 										<span class="result-row__fill-track"><span class="result-row__fill-line" :style="'width:' + result.packedBinVolumePercentage + '%'"></span></span>
 										<span class="result-row__fill-number" x-text="resultBinFillText(result)"></span>
 									</span>

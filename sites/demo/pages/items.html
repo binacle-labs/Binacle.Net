@@ -4,14 +4,14 @@ permalink: /items/
 structured_data:
   type: WebApplication
   name: Everyday Items
-description: Pick a box, add the things that go in it, and see where each one lands in 3D. Free and open source, no signup.
+description: Pick a box, add the things that go in it, and see where each one lands in 3D.
 demo: true
 scripts:
   - type: "text/javascript"
     src: "/js/everyday_items.js"
 excerpt: |
-  Pick a box, add the things that go in it, and see where each one lands. Every item of a kind
-  has the same colour, so you can follow it.
+  Pick a box, add the things that go in it, and see where each one lands. Items of the same type share a
+  color, so you can follow them.
 ---
 
 <section class="band" x-data="everyday_items_app({ baseUrl: '{{ site.api_url }}' })">
@@ -22,13 +22,13 @@ excerpt: |
         <div class="workbench__intro">
           <div class="prose">
             <h1>Everyday Items</h1>
-            <p>Pick a box, add the things that go in it, and see where each one lands. Every item of a kind
-              has the same colour, so you can follow it.</p>
+            <p>Pick a box, add the things that go in it, and see where each one lands. Items of the same type share a
+              color, so you can follow them.</p>
           </div>
           <ol class="labelled-list labelled-list--key">
             <li class="labelled-list__item"><span class="label">01 Box</span>One of three sizes.</li>
             <li class="labelled-list__item"><span class="label">02 Items</span>Add or take away with + and -. The sizes are fixed.</li>
-            <li class="labelled-list__item"><span class="label">03 Pack</span>Tap a kind in the list to see where it went.</li>
+            <li class="labelled-list__item"><span class="label">03 Pack</span>Tap an item type in the list to see where it went.</li>
             <li class="labelled-list__item"><span class="label">04 Step through</span>Play the order the items went in, or step one at a time. Drag to turn the view.</li>
           </ol>
         </div>
@@ -92,7 +92,7 @@ excerpt: |
                 <div class="result-row result-row--static">
                   <span class="result-row__title"><span x-text="resultTitle(result)"></span> <span class="mono" x-text="resultBinSizeText(result)"></span></span>
                   <span class="label" x-text="resultItemCountText(result)"></span>
-                  <span class="result-row__fill" :aria-label="'Packed box volume ' + resultBinFillText(result)">
+                  <span class="result-row__fill" :aria-label="resultBinFillText(result)">
                     <span class="result-row__fill-track"><span class="result-row__fill-line" :style="'width:' + result.packedBinVolumePercentage + '%'"></span></span>
                     <span class="result-row__fill-number" x-text="resultBinFillText(result)"></span>
                   </span>
@@ -115,5 +115,7 @@ excerpt: |
     </div>
   </div>
 </section>
+
+{% include run-yourself.html %}
 
 {% include errors-dialog.html %}

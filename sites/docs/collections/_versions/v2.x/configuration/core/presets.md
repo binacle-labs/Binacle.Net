@@ -129,8 +129,6 @@ docker compose up
 > Using the long syntax in the Docker Compose file allows you to specify a relative path rather than an absolute one.
 {: .block-note}
 
-<br>
-
 ```yml
 services:
   binacle-net:

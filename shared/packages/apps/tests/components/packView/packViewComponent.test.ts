@@ -188,7 +188,7 @@ describe("a failed update", () => {
 		await component.updateScene(() => Promise.reject(failure));
 
 		expect($logger.error).toHaveBeenCalledWith("[Binacle] Error while updating scene", failure);
-		expect($dispatch).toHaveBeenCalledWith("error-occurred", ["Error while updating packing visualizer. Please try again later."]);
+		expect($dispatch).toHaveBeenCalledWith("error-occurred", ["The 3D view could not draw this result."]);
 	});
 
 	test("clears the view, or the loader would run on", async () => {

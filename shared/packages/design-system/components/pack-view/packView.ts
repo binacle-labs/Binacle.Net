@@ -298,7 +298,7 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 
 		const size = document.createElement("span");
 		size.className = "pack-view__placed";
-		size.textContent = `${item.length} x ${item.width} x ${item.height} (${item.x}, ${item.y}, ${item.z})`;
+		size.textContent = `${item.length} x ${item.width} x ${item.height} at ${item.x}, ${item.y}, ${item.z}`;
 
 		const detail = document.createElement("span");
 		detail.append(name ? `${name}, ` : "", size);

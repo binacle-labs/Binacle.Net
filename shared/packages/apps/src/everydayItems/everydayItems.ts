@@ -171,7 +171,7 @@ export const everydayItemsApp = defineComponent((options: EverydayItemsOptions =
 		} catch (error) {
 			this.$logger.error("[Binacle] Error while fetching packing results", error);
 			this.$dispatch('error-occurred', {
-				title: "Error while fetching packing results",
+				title: "Could not get packing results",
 				errors: [error instanceof Error ? error.message : String(error)]
 			});
 			return null;
@@ -211,7 +211,7 @@ export const everydayItemsApp = defineComponent((options: EverydayItemsOptions =
 	},
 	// Two decimals, as the API sends them: JSON drops the zeros of a 65.00.
 	resultBinFillText(result: PackBinResponse) {
-		return `${result.packedBinVolumePercentage.toFixed(2)}%`;
+		return `${result.packedBinVolumePercentage.toFixed(2)}% full`;
 	},
 	// One row per item type that was asked for.
 	resultItemTypes() {

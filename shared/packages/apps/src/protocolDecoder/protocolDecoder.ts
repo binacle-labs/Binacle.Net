@@ -41,7 +41,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 					}
 				})
 				.catch(error => {
-					this.$dispatch('error-occurred', ['Error deserializing saved ViPaq data', error]);
+					this.$dispatch('error-occurred', ['Your saved results could not be read.', error]);
 				});
 		});
 	},
@@ -77,13 +77,13 @@ export const protocolDecoderApp = defineComponent(() => ({
 	addResult(){
 		this.status = '';
 		if (!this.model.result) {
-			this.status = 'No ViPaq data to deserialize';
+			this.status = 'Paste a ViPaq string first.';
 			return;
 		}
 
 		const found = this.results.find(x => x.encodedResult === this.model.result);
 		if(found){
-			this.status = 'This ViPaq data has already been added';
+			this.status = 'This string is already in the list.';
 			return;
 		}
 
@@ -108,7 +108,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 	},
 	failToDecode(error: unknown) {
 		this.$logger.error("[Binacle] Error deserializing ViPaq data", error);
-		this.status = 'Error deserializing ViPaq data';
+		this.status = 'This is not a ViPaq string, or part of it is missing.';
 	},
 	isSelected(result: DecodedPackingResult): boolean {
 		return this.selectedResult === result;
@@ -138,7 +138,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 	},
 	// Two decimals, as on the packing demo.
 	resultBinFillText(result: DecodedPackingResult){
-		return `${result.packedBinVolumeShare().toFixed(2)}%`;
+		return `${result.packedBinVolumeShare().toFixed(2)}% full`;
 	}
 
 }));

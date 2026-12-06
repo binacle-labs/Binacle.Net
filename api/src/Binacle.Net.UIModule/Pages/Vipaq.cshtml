@@ -57,10 +57,10 @@
 									<button type="button" class="result-row"
 									        :aria-current="isSelected(result) ? 'true' : null"
 									        x-on:click="selectResult(result)">
-										<span class="result-row__title">Bin <span class="mono" x-text="resultBinSizeText(result)"></span></span>
+										<span class="result-row__title"><span class="mono" x-text="resultBinSizeText(result)"></span></span>
 										<span class="label" x-text="resultItemCountText(result)"></span>
-										<span class="result-row__fill" :aria-label="'Packed bin volume ' + resultBinFillText(result)">
-											<span class="result-row__fill-track"><span class="result-row__fill-line" :style="'width:' + resultBinFillText(result)"></span></span>
+										<span class="result-row__fill" :aria-label="resultBinFillText(result)">
+											<span class="result-row__fill-track"><span class="result-row__fill-line" :style="'width:' + result.packedBinVolumeShare() + '%'"></span></span>
 											<span class="result-row__fill-number" x-text="resultBinFillText(result)"></span>
 										</span>
 									</button>
@@ -81,7 +81,7 @@
 				<button type="button" class="close-button close-button--boxed" aria-label="Close" x-on:click="hide">&times;</button>
 			</div>
 			<div class="panel__body">
-				<p class="muted">Each is the ViPaq string of a packed bin. Copy one and paste it into the input.</p>
+				<p class="muted">Each is the ViPaq string of a packed bin. Press Use to draw one, or Copy to paste it somewhere else.</p>
 				<div>
 					<template x-for="sample in samples" :key="sample.name">
 						<div class="sample">

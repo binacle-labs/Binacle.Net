@@ -1,13 +1,17 @@
 copyright: "(c) 2023-{now} Chris Mavrommatis"
 
-license:
-  title: "AGPL-3.0"
-  url: "https://github.com/binacle-labs/Binacle.Net/blob/main/LICENSE.AGPL-3.0"
+licenses:
+  - covers: "Code"
+    title: "AGPL-3.0"
+    url: "https://github.com/binacle-labs/Binacle.Net/blob/main/LICENSE.AGPL-3.0"
+  - covers: "Content"
+    title: "CC BY 4.0"
+    url: "https://creativecommons.org/licenses/by/4.0/"
 
 links:
   - title: 'Binacle.Net'
     url: 'https://www.binacle.net'
-  - title: 'Documentation'
+  - title: 'Docs'
     url: 'https://docs.binacle.net'
   - title: 'GitHub'
     url: 'https://github.com/binacle-labs/Binacle.Net'

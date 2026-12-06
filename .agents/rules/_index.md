@@ -105,4 +105,9 @@ are fetched when their `when:` fires. See [README.md](README.md) for the trigger
   description: "The one reference matrix - what every file type may point at, what it may never point at, and the four exceptions. Docs and design point at each other; nothing outside .agents/ points into it, ever."
   when: "adding any link, $ reference or pointer, anywhere in the repo"
   load: always
+- file: words-in-markdown-not-html.md
+  description: "On the sites, the words a reader reads go in markdown or a data file, never in HTML. And no raw HTML inside markdown."
+  when: "writing or editing words on a site page, or adding a page, a band or an include to a site"
+  load: on-trigger
+  paths: ["sites/**/*.html", "sites/**/*.md", "sites/**/_data/**"]
 ```

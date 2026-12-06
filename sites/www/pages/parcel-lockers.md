@@ -35,7 +35,7 @@ The check itself is one call, and it happens while the locker options are still 
 
 Send the compartments you can actually book, and the items in the cart.
 
-{% include exchange.html block=site.data.exchange.locker fold=true %}
+{% include components/exchange.html block=site.data.exchange.locker fold=true %}
 
 Only the large compartment takes this order. Offer that one, or offer a courier.
 {: .verdict }
@@ -73,7 +73,7 @@ booking the compartment stays between you and your carrier.
 
 One image, one port.
 
-{% include command.html id="run" %}
+{% include components/command.html id="run" %}
 
 If your team calls this [picking the right box for an order]({{ '/cartonization/' | relative_url }}), it is the same
 call with your own boxes in place of the compartments.

@@ -24,7 +24,7 @@ pay.
 [Try the demo](https://demo.binacle.net){: .button .button--primary }
 {: .actions }
 
-{% include command.html id="hero" class="hero__command" %}
+{% include components/command.html id="hero" class="hero__command" %}
 
 [Read the source on GitHub](https://github.com/binacle-labs/Binacle.Net)
 {: .hero__source }
@@ -102,7 +102,7 @@ The API calls every box, locker or pallet a bin.
 The pack endpoints run the same algorithms and also return the position of every item. A fit response tells you what
 went in and what did not; it has no coordinates in it.
 
-{% include exchange.html block=site.data.exchange.fit fold=true %}
+{% include components/exchange.html block=site.data.exchange.fit fold=true %}
 
 The medium box holds all three items. The small one takes only one of them.
 {: .verdict }
@@ -133,7 +133,7 @@ One image, one port.
 
 The three flags turn on three optional pages, and the API needs none of them.
 
-{% include command.html id="run" %}
+{% include components/command.html id="run" %}
 
 | Flag | Page | Path |
 |---|---|---|

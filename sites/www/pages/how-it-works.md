@@ -38,7 +38,7 @@ A fit response has no coordinates in it. If you need placement, call pack.
 
 Same shape as a fit request. The difference is in the response.
 
-{% include exchange.html block=site.data.exchange.pack %}
+{% include components/exchange.html block=site.data.exchange.pack %}
 
 All three items are placed, and the response says exactly where each one sits.
 {: .verdict }
@@ -120,7 +120,7 @@ algorithms in the browser on boxes and items you type in.
 
 Or run the image and point your own data at it:
 
-{% include command.html id="run" class="band__command" %}
+{% include components/command.html id="run" class="band__command" %}
 
 Start with [the quick start](https://docs.binacle.net/quick-start/), or
 [core concepts](https://docs.binacle.net/core-concepts/) for the longer version of this page.
