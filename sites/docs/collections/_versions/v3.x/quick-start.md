@@ -32,11 +32,15 @@ and the **web UI** so you can also try it from a browser. All three are off by d
    The tag `{{ page.version_tag }}` follows every minor and patch release in this line and never a breaking change.
    Pin it rather than `latest`, which follows every release, including the next major.
 
+   The same setup as a compose file, with your own presets:
+   [Samples, Quick Start]({% vlink /samples/docker/quickstart/index.md %}).
+
 3. ### 3️⃣ Open it
 
    - Swagger UI: [http://localhost:8080/swagger/](http://localhost:8080/swagger/)
    - Scalar UI: [http://localhost:8080/scalar/](http://localhost:8080/scalar/)
-   - Web UI: [http://localhost:8080/](http://localhost:8080/) - the Packing Demo and the ViPaq Decoder
+   - Web UI: [http://localhost:8080/](http://localhost:8080/) - the Packing Demo, the ViPaq Decoder and This
+     Instance
 {: .steps }
 
 ## 📦 Send a request

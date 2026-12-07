@@ -9,21 +9,17 @@ nav:
   icon: ☸️
 ---
 
-Sample configurations for running Binacle.Net on an existing Kubernetes cluster.
+Run Binacle.Net on a Kubernetes cluster you already have, beside your shops, where only the cluster can reach
+it.
 
-All the samples assume you:
-- Have an existing Kubernetes cluster.
-- Have one or more eshops already running in the cluster, typically with Nginx Ingress Controller.
-- Will run Binacle.Net in the same cluster and not exposed.
-- Have `kubectl` configured to interact with your cluster.
+The samples assume you:
+- Have a Kubernetes cluster running.
+- Run one or more online shops in it, usually behind an ingress controller.
+- Will run Binacle.Net in the same cluster, reachable only from inside it.
+- Have `kubectl` set up for that cluster.
 
 ## 1️⃣ Minimal
-A minimal Kubernetes setup with the essentials. Minimal suits a cluster well, since you rarely want the UI
-exposed in one.
+The API, your presets, and a volume for the logs. Nothing else is switched on, which suits a cluster: you
+rarely want the web UI exposed in one.
 
-Key features:
-- Basic API functionality
-- Lightweight configuration for easy setup and testing
-- Customizable bin configurations via `Presets.json`
-
-Visit [Minimal]({% vlink /samples/kubernetes/minimal/index.md %}) for more details.
+[Minimal]({% vlink /samples/kubernetes/minimal/index.md %}) has the files and the steps.

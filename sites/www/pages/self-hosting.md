@@ -34,7 +34,7 @@ download and edit.
 
 - [Minimal](https://docs.binacle.net/samples/docker/minimal/) - The smallest configuration that still answers
   requests.
-- [Quickstart](https://docs.binacle.net/samples/docker/quickstart/) - Trying Binacle.Net out, with Swagger UI,
+- [Quick Start](https://docs.binacle.net/samples/docker/quickstart/) - Trying Binacle.Net out, with Swagger UI,
   Scalar and the web UI on.
 - [Prod](https://docs.binacle.net/samples/docker/prod/) - The API behind your own backend.
 - [Service](https://docs.binacle.net/samples/docker/service/) - Binacle.Net offered to callers you do not control.
