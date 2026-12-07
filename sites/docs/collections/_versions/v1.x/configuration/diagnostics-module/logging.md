@@ -24,7 +24,7 @@ By default, Binacle.Net logs to both the Console and File outputs, ensuring real
 ## 📁 File Logging
 ✅ Logs are stored in the `/app/data/logs/` directory. Logs are created daily with the following naming format:
 
-```bash
+```text
 log-{date}.txt
 ```
 

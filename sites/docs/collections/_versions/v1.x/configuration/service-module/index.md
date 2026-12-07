@@ -14,12 +14,12 @@ The Service Module enables Binacle.Net to function as a managed service in publi
 - ✅ User management
 - ✅ Authentication
 
-Authenticated users can bypass rate limits, ensuring seamless access to API endpoints.
+Authenticated users can bypass rate limits, so they can reach the API endpoints without limits.
 
 > This module is disabled by default.
 {: .block-note}
 
-> ⚠️ **{{ page.version_label }} is the last version with public Service Module documentation.**
+> **{{ page.version_label }} is the last version with public Service Module documentation.**
 >
 > The module was rebuilt in v2.0.0 and its public documentation was withdrawn from that release onward. These
 > pages describe {{ page.version_label }} and are not a guide to any later version. From v2.0.0 the module is also
@@ -69,7 +69,7 @@ To prevent excessive requests, unauthenticated users are rate-limited.
 ## 📡 API Endpoints
 Once enabled, the Service Module exposes additional API endpoints for user authentication and management.
 
-🔗 [See User's API details →]({% vlink /api/users.md %})
+🔗 [See Users API details →]({% vlink /api/users.md %})
 
 ## 🔧 Activating the Service Module
 To enable the Service Module, set the environment variable:

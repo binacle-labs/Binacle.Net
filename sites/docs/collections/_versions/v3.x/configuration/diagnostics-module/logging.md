@@ -23,7 +23,7 @@ Out of the box, every line goes to both places.
 ## 📁 File logging
 ✅ One file a day in `/app/data/logs/`, named by its date, one JSON object per line:
 
-```bash
+```text
 yyyyMMdd.ndjson
 ```
 

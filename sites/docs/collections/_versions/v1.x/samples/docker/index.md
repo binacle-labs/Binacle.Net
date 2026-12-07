@@ -27,7 +27,7 @@ Run Binacle.Net with all features enabled for a complete experience.
 - Full-featured Binacle.Net setup
 - UI Module for interactive demos
 - Service Module with Azurite as a local storage provider
-- Customizable bin configurations via Presets.json
+- Customizable bin configurations via `Presets.json`
 - OpenTelemetry integration for monitoring
 - Aspire Dashboard for observability
 

@@ -37,16 +37,16 @@ item data and observing how items are packed into bins.
 The Protocol Decoder enables users to decode ViPaq-encoded packing data and visualize the container layouts interactively.
 It helps analyze packing arrangements and navigate through the layout easily.
 
-- 📌 To obtain ViPaq data, use [Version 3]({% vlink /api/index.md %}) of the API.
+- 📌 To obtain ViPaq data, use [Version 3]({% vlink /api/v3.md %}) of the API.
 
 
 ## 🔧 Activating the UI Module
-To enable the UIModule, set the environment variable:
+To enable the UI Module, set the environment variable:
 ```bash
 UI_MODULE=True
 ```
 
-## 🛠️ Configuration
+## 🛠️ API URL
 The UI Module attempts to auto-detect the **Binacle.Net API URL** by default.
 However, in some cases, particularly when using proxies or forwarding services, automatic detection may fail,
 leading to issues with the Packing Demo or API communication.

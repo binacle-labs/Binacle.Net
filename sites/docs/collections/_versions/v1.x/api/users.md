@@ -23,7 +23,7 @@ The User Management API is available after enabling the Service Module, along wi
 ---
 
 ## 🔑 Auth Token
-`POST /api/auth/token`
+`POST /api/auth/token` <br>
 Authenticate and obtain a JWT token for making the calls without rate limits.
 
 **Request Example**
@@ -64,10 +64,11 @@ Authenticate and obtain a JWT token for making the calls without rate limits.
 **Request Example**
 ```json
 {
-  "type": "User", // User/Admin
-  "status": "Active" // Active/Inactive
+  "type": "User",
+  "status": "Active"
 }
 ```
+`type` is `User` or `Admin`; `status` is `Active` or `Inactive`.
 
 ### Change Password
 `PATCH /api/users/{email}`

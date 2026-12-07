@@ -10,7 +10,7 @@ nav:
 ---
 
 
-This sample demonstrates how to set up and run Binacle.Net with the UI Module Enabled.
+This sample demonstrates how to set up and run Binacle.Net with the UI Module enabled.
 
 ## 🛠️ Prerequisites
 
@@ -32,8 +32,8 @@ Edit the `Presets.json` file to adjust the bin configurations as per your needs.
 
 Create a `.env` file in the same directory with the content:
 ```text
- COMPOSE_PROJECT_NAME=binacle-net-ui-setup
-```  
+COMPOSE_PROJECT_NAME=binacle-net-ui-setup
+```
 
 This will set the project name for Docker Compose, allowing you to run multiple instances without conflicts.
 
@@ -46,7 +46,7 @@ docker compose up
 This will launch the Binacle.Net API with:
 - 📖 **Custom Presets**: Loaded from your `Presets.json`.
 - 🌐 **Swagger UI**: http://localhost:8080/swagger/ for easy API exploration.
-- 🌐 **Scalar UI**: http://localhost:8080/scalar/ as an alternative to Swagger API.
+- 🌐 **Scalar UI**: http://localhost:8080/scalar/ as an alternative to Swagger UI.
 - 🖥️ **UI Module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
 - 📂 **Logs Folder**: A `./data/logs` folder will be created to store API logs for monitoring and debugging.
 
@@ -74,16 +74,6 @@ Your custom presets will now be active in the API.
   http://localhost:8080/<br>
   Interact with Binacle.Net through a user-friendly interface.
 
-## ⚙️ Customizing Presets
-To modify bin configurations:
-1. Open the `Presets.json` file in your preferred editor.
-2. Make your changes to the bin definitions.
-3. Restart the application to apply the updates:<br>
-    ```bash
-    docker compose down
-    docker compose up
-    ```
-
 ## 📂 Logs Folder
 When running the application, a `./data` folder will be created to store application data, including logs for monitoring and debugging.
 It's important to ensure that the `./data` and `./data/logs` directories have write permissions for proper functionality.
@@ -93,12 +83,9 @@ Run the following commands to create the directory and set the required permissi
 
 ```bash
 mkdir -p ./data/logs
-sudo chmod -R 777 ./data
+sudo chown -R 1654:1654 ./data
 ```
-This will grant full access to `./data` and its subdirectories.
-
-> 777 gives full access to all users. Adjust permissions as needed for security.
-{:.block-note}
+The container does not run as root. This gives the folder to user `1654`, the user it runs as.
 
 ## 📄 Additional Resources
 - [Binacle.Net Documentation](https://docs.binacle.net/)

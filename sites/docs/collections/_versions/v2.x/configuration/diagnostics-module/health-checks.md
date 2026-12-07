@@ -11,7 +11,7 @@ nav:
 
 Health checks are vital for ensuring the reliability and availability of your application.
 
-In Binacle.Net, health checks offer a structured way to monitor system health and integrate seamlessly
+In Binacle.Net, health checks offer a structured way to monitor system health and integrate
 with external monitoring tools. Enabling health checks helps you to:
 
 - ✅ Detect failures early to prevent service disruptions.
@@ -57,13 +57,14 @@ However, you can restrict access by specifying allowed IPs or subnets in the `Re
 ```json
 {
   "RestrictedIPs": [
-    "192.168.1.1",                // Single IP
-    "192.168.1.0-192.168.1.255",  // IP Range
-    "192.168.1.0/24",             // CIDR notation 
-    "10.0.0.0/8"                  // Larger subnet range
+    "192.168.1.1",
+    "192.168.1.0-192.168.1.255",
+    "192.168.1.0/24",
+    "10.0.0.0/8"
   ]
 }
 ```
+An entry is a single IP, an IP range, or a CIDR subnet.
 This ensures that only authorized systems can query the health check endpoint.
 
 ## 🛠️ Built-in Checks

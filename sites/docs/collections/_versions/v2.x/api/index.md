@@ -19,7 +19,7 @@ Read [Core Concepts]({% vlink /core-concepts.md %}) first - it is what fit, pack
 Version 2 of the Binacle.Net API provides endpoints for fitting and packing items into bins,
 using either predefined presets or custom bin dimensions.
 
-Unlike version 3 the algorithm used is fixed and cannot be changed.
+Unlike version 3, the algorithm used is fixed and cannot be changed.
 
 ➡️ Learn more about [Version 2]({% vlink /api/v2.md %})
 

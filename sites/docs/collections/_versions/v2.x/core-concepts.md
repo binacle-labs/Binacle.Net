@@ -12,7 +12,7 @@ Binacle.Net answers one question: given some bins and some items, which bin hold
 item go. This page is what you need to know before calling it - the shape of the data, the two operations,
 and the algorithms behind them.
 
-## 📏 Dimensions
+## 📐 Dimensions
 
 Every bin and every item is a box: a length, a width and a height. Binacle.Net knows nothing else about them.
 

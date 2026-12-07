@@ -1,5 +1,5 @@
 ---
-title: Open Telemetry
+title: OpenTelemetry
 description: >-
   Push traces, metrics and logs from Binacle.Net to Grafana, Jaeger, Prometheus or Azure Application
   Insights. The OpenTelemetry.json settings.

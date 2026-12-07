@@ -10,7 +10,7 @@ nav:
 ---
 
 
-The **Service Module** of Binacle.Net has undergone a complete redesign and restructuring,  
+The **Service Module** of Binacle.Net has undergone a complete redesign and restructuring,
 introducing fundamental changes that break compatibility with all existing integrations.
 
 ⚠️ **Public documentation for the Service Module is no longer available.**
@@ -23,7 +23,7 @@ documented, supported or version managed for public use.
 Access is managed through accounts and subscriptions rather than anonymous and registered users.
 
 ### 👤 Anonymous Access
-Anonymous users can still make requests to Binacle.Net and are subject  
+Anonymous users can still make requests to Binacle.Net and are subject
 to a fixed **global throttling limit** that applies collectively to all anonymous traffic.
 
 ### 🗝️ Accounts

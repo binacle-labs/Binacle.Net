@@ -10,7 +10,7 @@ nav:
 
 Getting started with Binacle.Net is simple.
 
-The default setup includes **Swagger UI**, **Scalar UI** and  **UI Module** for easy testing and interaction.
+The default setup includes **Swagger UI**, **Scalar UI** and **UI Module** for easy testing and interaction.
 
 ## 🖥️ Run Locally with Docker
 
@@ -27,11 +27,11 @@ docker run -d --name binacle-net \
   -p 8080:8080 \
   -e SWAGGER_UI=True \
   -e SCALAR_UI=True \
-  -e UI_MODULE=True \ 
+  -e UI_MODULE=True \
   binacle/binacle-net:{{ page.version_tag }}
 ```
 
-This starts Binacle.Net with Swagger and Scalar UI and the UI Module enabled on port 8080.
+This starts Binacle.Net with Swagger UI and Scalar UI and the UI Module enabled on port 8080.
 
 ### 3️⃣ Access Locally
 

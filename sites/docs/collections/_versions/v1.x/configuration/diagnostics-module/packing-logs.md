@@ -66,7 +66,7 @@ For more information on overriding configurations, refer to the
     - `LegacyFitting`: Logs from **v1 & v2 fitting functions**.
     - `Packing`: Logs from **v3 packing functions**.
 
-For each type the options is as follows.
+For each type, the options are as follows.
 - `Path` (_string_): Directory where log files are stored.
 - `FileName` (_string_): Log file name. `{0}` represents the date.
 - `DateFormat` (_string_): Defines the format for `{0}` in FileName (e.g., `yyyyMMdd`).
@@ -74,5 +74,5 @@ For each type the options is as follows.
     - `0` = Unlimited <br>
       Limited only by available system memory.
     - `> 0` = Limits the log queue size. <br>
-      If requests come in and the log writter can't keep up causing the 
+      If requests come in and the log writer can't keep up causing the 
       queue to exceed this limit, then the newest logs will be dropped to prevent system overload.

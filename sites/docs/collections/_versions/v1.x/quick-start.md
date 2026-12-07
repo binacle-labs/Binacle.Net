@@ -52,7 +52,7 @@ provided [Samples]({% vlink /samples/docker/index.md %}) for a quick start:
 - 🔹 [Minimal Setup]({% vlink /samples/docker/minimal-setup/index.md %}): Set up
   Binacle.Net with minimal configuration.
 - 🔹 [Full Deployment]({% vlink /samples/docker/full-deployment/index.md %}): Run
-  Binacle.Net with all features enabled, including Azurite for local storage, Open Telemetry and Aspire Dashboard.
+  Binacle.Net with all features enabled, including Azurite for local storage, OpenTelemetry and Aspire Dashboard.
 - 🔹 [UI Module Only]({% vlink /samples/docker/ui-module-only/index.md %}): Run
   Binacle.Net with just the UI Module for quick visual demos.
 

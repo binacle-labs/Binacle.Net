@@ -45,8 +45,8 @@ Edit the `Presets.json` file to adjust the bin configurations as per your needs.
 
 Create a `.env` file in the same directory with the content:
 ```text
- COMPOSE_PROJECT_NAME=binacle-net-full-deployment
-```  
+COMPOSE_PROJECT_NAME=binacle-net-full-deployment
+```
 
 This will set the project name for Docker Compose, allowing you to run multiple instances without conflicts.
 
@@ -83,9 +83,9 @@ This will launch Binacle.Net with the following features:
   Monitor real-time metrics and performance of Binacle.Net services.
 
 
-## ⚙️Customizing the Configuration
+## ⚙️ Customizing the Configuration
 
-- 🗂️**Custom Presets**:  
+- 🗂️ **Custom Presets**:  
   Edit the `Presets.json` file to modify bin configurations. Changes will take effect after restarting the application:
   ```bash
   docker compose down
@@ -109,25 +109,22 @@ Run the following commands to create the directory and set the required permissi
 
 ```bash
 mkdir -p ./data/logs
-sudo chmod -R 777 ./data
+sudo chown -R 1654:1654 ./data
 ```
-This will grant full access to `./data` and its subdirectories.
-
-> 777 gives full access to all users. Adjust permissions as needed for security.
-{:.block-note }
+The container does not run as root. This gives the folder to user `1654`, the user it runs as.
 
 ## 🛠️ Getting the Aspire Dashboard Login Token
 The Aspire Dashboard generates a login URL with a token for access.
 
 View the Logs: After starting the deployment, run the following command:
 ```bash
-docker-compose logs -f aspire-dashboard
+docker compose logs -f aspire-dashboard
 ```
 Locate the Login URL: In the logs, find a line like:
 ```text
 Login to the dashboard at http://localhost:18888/login?t=your_token_here.
 ```
-Access the Dashboard: Copy the URL and open it in your browser. You'll be logged in automatically
+Access the Dashboard: Copy the URL and open it in your browser. You'll be logged in automatically.
 
 ## 📄 Additional Resources
 - [Docker Compose Reference](https://docs.docker.com/compose/)

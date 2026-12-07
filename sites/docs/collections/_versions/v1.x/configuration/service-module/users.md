@@ -18,7 +18,7 @@ To ensure there's always an admin available, a default admin account is provided
 This section will guide you through configuring the default admin and managing admin accounts effectively.
 
 ## 🛠️ Configuration
-The user setting are configured via the `Users.json` file.
+The user settings are configured via the `Users.json` file.
 
 **Default configuration:**
 ```json
@@ -43,7 +43,7 @@ For more information on this refer to the
 {: .block-warning}
 
 ## 🔧 Configuration Options
-- **DefaultAdminUser** : Specifies the default admin user. The fomat is `{email}:{password}`.
+- **DefaultAdminUser** : Specifies the default admin user. The format is `{email}:{password}`.
 
 > The Service Module will always ensure the default admin exists in the database. 
 > 

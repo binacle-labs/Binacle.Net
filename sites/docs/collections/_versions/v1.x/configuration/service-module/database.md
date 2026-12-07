@@ -36,7 +36,7 @@ The database is configured via the `ConnectionStrings.json` file.
 
 ## 🏢 Azure Storage (Azure Tables)
 To use Azure Storage, you must first create an Azure Storage account. 
-The Service Module specifically interacts with Azure Tables and will automatically create a table named users.
+The Service Module specifically interacts with Azure Tables and will automatically create a table named `users`.
 
 > If a table with this name already exists, ensure there are no conflicts, or consider using a different storage account.
 {: .block-warning}

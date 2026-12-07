@@ -23,13 +23,13 @@ Key Features:
 
 Visit the [Minimal Setup]({% vlink /samples/docker/minimal-setup/index.md %}) for more details.
 
-### 2️⃣ UI Setup
+## 2️⃣ UI Setup
 A sample focused on running Binacle.Net with all the UI features.
 This setup is ideal for users interacting with Binacle.Net for the first time or for demo purposes.
 
 Key Features:
 - UI Module for interactive demos
-- Swagger & Scalar UI for API exploration
+- Swagger UI & Scalar UI for API exploration
 - Customizable bin configurations via Presets.json
 
 Visit the [UI Setup]({% vlink /samples/docker/ui-setup/index.md %}) for more details.
