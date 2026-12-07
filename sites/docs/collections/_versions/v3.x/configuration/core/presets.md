@@ -16,11 +16,11 @@ carrying the bins.
 The shipped file holds example presets; replacing it with your own bins is the first thing to do, because
 until then every answer describes someone else's packaging.
 
-> Centimetres are assumed, but any unit works as long as every bin and every item uses the same one, as
-> integers. [Core Concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
+> Every bin and every item takes whole numbers in the same unit, usually centimeters.
+> [Core Concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
 {: .block-caution}
 
-## 📦 Choosing Your Bin Set
+## 📦 Choosing your bin set
 
 A preset is whatever you pack into, and there are two ways to define it:
 
@@ -33,13 +33,12 @@ A preset is whatever you pack into, and there are two ways to define it:
 Both are just bins in the file. Keep one preset per set and name it after what it is.
 
 ## 🛠️ Configuration
-Presets are stored in the `Presets.json` file. This file contains predefined bin configurations that can be
-used directly in your packing operations.
+The presets live in `Presets.json`.
 
 | Where | Path |
 |---|---|
 | Location | `/app/Config_Files`{:.mono} |
-| Full Path | `/app/Config_Files/Presets.json`{:.mono} |
+| Full path | `/app/Config_Files/Presets.json`{:.mono} |
 
 ### Default configuration
 
@@ -74,26 +73,21 @@ used directly in your packing operations.
 ```
 {: data-name="Presets.json" }
 
-Although you can modify the presets using any method described in the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page,
-it's generally recommended to replace the entire file rather than making incremental changes.
-
-Please refer to the [Configuration > Direct File Edits]({% vlink /configuration/index.md %}#-direct-file-edits)
-section of the page for more information on overriding configurations.
+Any way on the [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page
+can change a preset, but replace the whole file. An override is merged with the shipped file, so the example
+presets would stay beside yours. [Direct file edits]({% vlink /configuration/index.md %}#-direct-file-edits)
+says how.
 
 ---
 
-## 🔄 Overriding Presets
-There are multiple ways to override the default `Presets.json` file, particularly when using Docker.
+## 🔄 Overriding presets
+Two ways to put your own file in place of the shipped one with Docker.
 
-Below are two methods for overriding the presets file in a Docker environment:
-
-### 🖥️ Option 1: Command Line
-1. Download the [Presets.json]({% vlink /downloads/Presets.json %}){:download="" target="_blank"}
-   file and modify it according to your needs.
-2. Place the modified `Presets.json` file anywhere on your system.
-3. Open your terminal and navigate to the directory containing your modified Presets.json file.
-4. Run the following Docker command to mount the updated presets file:
+### 🖥️ Option 1: Command line
+1. Download [Presets.json]({% vlink /downloads/Presets.json %}){:download="" target="_blank"} and change it
+   to your bins.
+2. In a terminal, go to the folder that holds it.
+3. Run this, which mounts your file over the shipped one:
 
 ```bash
 docker run --name binacle-net \
@@ -113,26 +107,23 @@ docker run --name binacle-net ^
 ```
 {: data-tab="Windows" }
 
-> Since we are using a bind mount for a single file, the full path must be provided.
+> A bind mount of a single file needs its full path. `$(pwd)` and `%cd%` fill it in.
 {: .block-note}
 
 ### 📝 Option 2: Docker Compose
-If you prefer to use Docker Compose, follow these steps:
-
-1. Create a Docker Compose file (compose.yaml) if you don't already have one.
-2. Download the [Presets.json]({% vlink /downloads/Presets.json %}){:download="" target="_blank"}
-   file and modify it according to your needs.
-3. Place the modified Presets.json file in the same directory as your compose.yaml.
-4. Navigate to the directory containing both the Presets.json and compose.yaml files.
-5. Run the following command:
+1. Download [Presets.json]({% vlink /downloads/Presets.json %}){:download="" target="_blank"} and change it
+   to your bins.
+2. Put it next to your `compose.yaml`. The template is below.
+3. From that folder, run:
 
 ```bash
 docker compose up
 ```
 
-#### Docker Compose File Template
+#### Docker Compose file template
 
-> Using the long syntax in the Docker Compose file allows you to specify a relative path rather than an absolute one.
+> The long volume syntax stops with an error when `Presets.json` is missing. The short one,
+> `./Presets.json:/app/Config_Files/Presets.json`, would make an empty folder in its place.
 {: .block-note}
 
 ```yml
@@ -148,7 +139,7 @@ services:
         read_only: true
     environment:
       - SWAGGER_UI=True
-      - SCALAR_UI=True 
+      - SCALAR_UI=True
 ```
 {: data-name="compose.yaml" }
 

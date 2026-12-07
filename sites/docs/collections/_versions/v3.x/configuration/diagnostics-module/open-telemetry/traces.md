@@ -42,7 +42,7 @@ The values are the ones on the
 
 A failed operation marks its span as an error, records the exception, and sets `error.type`.
 
-## 🧠 Library Spans {#library-spans}
+## 🧠 Library spans {#library-spans}
 
 The packing library, `Binacle.Lib`, has its own spans, under the `{operation} {mode}` span:
 

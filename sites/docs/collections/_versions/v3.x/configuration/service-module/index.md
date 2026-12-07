@@ -27,7 +27,7 @@ If you self-host with the Service Module enabled, read every minor release befor
 
 ## 🔓 It is still open source
 
-The module ships in the source and in the image under the same licence as the rest of Binacle.Net. You can run
+The module ships in the source and in the image under the same license as the rest of Binacle.Net. You can run
 it, read it and change it.
 
 ## 🐳 What does exist

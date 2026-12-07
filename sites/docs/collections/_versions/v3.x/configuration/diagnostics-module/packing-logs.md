@@ -9,17 +9,16 @@ nav:
   icon: 📦
 ---
 
-Packing Logs track API usage by logging requests, parameters, and results. These logs help you analyze:
+Packing logs write every fit and pack request to a file - the bins, the items and the result - so you can
+see:
 
-- 📊 **Service Usage**: Understand how the API is being utilized.
-- 📏 **Popular Sizes**: Identify the most frequently requested package dimensions.
-- 📦 **Packing Efficiency**: Determine the frequency of successful packings.
-- 🔄 **Function Popularity**: Track which packing or fitting functions are used most often.
+- 📊 **Usage**: how much the API is called.
+- 📏 **Popular sizes**: which bin and item sizes come up most.
+- 📦 **How often it fits**: how many requests have every item placed.
+- 🔄 **Popular functions**: which fit and pack functions are called most.
 
-Packing Logs are stored in **NDJSON** (newline-delimited JSON) format.
-
-Binacle.Net does not perform any built-in analysis; the logs are simply generated, and interpretation is left
-to external tools.
+The files are **NDJSON** (newline-delimited JSON), one request per line. Binacle.Net only writes them;
+reading them is up to your own tools.
 
 > **The configuration was flattened in v3.0.0 and the change is breaking.** A configuration left in the old
 > nested shape with `Enabled: true` now fails startup validation. See
@@ -27,9 +26,8 @@ to external tools.
 {: .block-warning}
 
 ## 🛠️ Configuration
-Packing Logs are configured via the `PackingLogs.json` file.
+The settings live in `PackingLogs.json`. The default:
 
-**Default configuration:**
 ```json
 {
   "PackingLogs": {
@@ -43,26 +41,26 @@ Packing Logs are configured via the `PackingLogs.json` file.
 }
 ```
 
-You can modify the Packing Logs using **Production Overrides** by creating a
-`PackingLogs.Production.json` file, or by using **Environment Variables**.
+To change one, add a `PackingLogs.Production.json` holding only what changes, or set an environment variable.
+
 - 📁 **Location**: `/app/Config_Files/DiagnosticsModule`
-- 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/PackingLogs.Production.json`
+- 📌 **Full path**: `/app/Config_Files/DiagnosticsModule/PackingLogs.Production.json`
 
-For more information on overriding configurations, refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+The [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page has every
+way to override a setting.
 
-## 🔧 Configuration Options
-- `Enabled` (_boolean_): Enables or disables packing logs.
-- `Path` (_string_): Directory where log files are stored.
-- `FileName` (_string_): Log file name. `{0}` represents the date, and it is required.
-- `DateFormat` (_string_): Defines the format for `{0}` in FileName (e.g., `yyyyMMdd`).
-- `ChannelLimit` (_integer_): Maximum queue size for logs:
-    - `0` = Unlimited \
-      Limited only by available system memory.
-    - `> 0` = Limits the log queue size. \
-      If requests come in and the log writter can't keep up causing the
-      queue to exceed this limit, then the newest logs will be dropped to prevent system overload.
-- `RetentionDays` (_integer?_): Delete log files older than this many days. See below.
+## 🔧 Configuration options
+- `Enabled` (_boolean_): turns packing logs on.
+- `Path` (_string_): the folder the files are written to.
+- `FileName` (_string_): the file name. `{0}` stands for the date, and it is required.
+- `DateFormat` (_string_): how the date in `{0}` is written, such as `yyyyMMdd`.
+- `ChannelLimit` (_integer_): how many entries may wait to be written:
+    - `0` = no limit \
+      Only the machine's memory limits it.
+    - `> 0` = at most this many. \
+      When requests arrive faster than the file is written and the queue is full, the newest entries are
+      dropped, so the app does not run out of memory.
+- `RetentionDays` (_integer?_): delete files older than this many days. See below.
 
 Fitting and packing share one log. Both write to the same file.
 

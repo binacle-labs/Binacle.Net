@@ -40,7 +40,7 @@ Each attribute key is under `binacle.packing.`, such as `binacle.packing.mode`:
 | `result.algorithm` | `ffd`, `wfd`, `bfd` - under `best`, the one that was picked |
 | `result.status` | `fully_packed`, `partially_packed`, `not_packed`, `early_exit` |
 
-## 📜 Packing Logs
+## 📜 Packing logs
 
 With [packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}) on, the
 `Binacle.Net.DiagnosticsModule` meter adds:

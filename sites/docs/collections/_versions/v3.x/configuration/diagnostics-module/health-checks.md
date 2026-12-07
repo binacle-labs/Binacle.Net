@@ -9,24 +9,20 @@ nav:
   icon: ❤️‍🩹
 ---
 
-Health checks are vital for ensuring the reliability and availability of your application.
+Turn health checks on and Binacle.Net answers on one path whether it is up. Use it to:
 
-In Binacle.Net, health checks offer a structured way to monitor system health and integrate seamlessly
-with external monitoring tools. Enabling health checks helps you to:
-
-- ✅ Detect failures early to prevent service disruptions.
-- 🚦 Integrate with load balancers to route traffic only to healthy instances.
-- 📊 Monitor system health in real-time with external tools like Prometheus and Grafana.
+- ✅ Hear about a failure from your monitor, before your users notice.
+- 🚦 Let a load balancer send traffic only to healthy instances.
+- 📊 Watch it over time in tools such as Prometheus and Grafana.
 
 > **`RestrictedIPs` changed in v3.0.0 and the changes are breaking.** If you have an allow-list, read
-> [Restricting Access](#-restricting-access) before upgrading - existing CIDR entries now cover far fewer
+> [Restricting access](#-restricting-access) before upgrading - existing CIDR entries now cover far fewer
 > addresses than they did, and some entries now fail startup.
 {: .block-warning}
 
 ## 🛠️ Configuration
-Health checks are configured via the `HealthChecks.json` file.
+The settings live in `HealthChecks.json`. The default:
 
-**Default configuration:**
 ```json
 {
   "HealthChecks": {
@@ -39,27 +35,25 @@ Health checks are configured via the `HealthChecks.json` file.
 }
 ```
 
-You can modify the health check settings through **Production Overrides** by creating a
-`HealthChecks.Production.json` file, or by using **Environment Variables**.
+To change one, add a `HealthChecks.Production.json` holding only what changes, or set an environment
+variable.
 
 - 📁 **Location**: `/app/Config_Files/DiagnosticsModule`
-- 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/HealthChecks.Production.json`
+- 📌 **Full path**: `/app/Config_Files/DiagnosticsModule/HealthChecks.Production.json`
 
-For more information on overriding configurations, refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+The [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page has every
+way to override a setting.
 
+## 🔧 Configuration options
+- `Enabled` (_boolean_): turns health checks on.
+- `Path` (_string_, default `/_health`): the path the health checks answer on.
+- `RestrictedIPs` (_array_): which callers may call the path. Empty means everyone.
+- `RestrictedChecks` (_array_): which checks run. Empty means all of them.
+- `AccessKey` (_string_): a key, sent in the `X-Health-Key` header, that lets a request in from any address.
+  Empty means no key. See [Access key](#access-key).
 
-## 🔧 Configuration Options
-- `Enabled` (_boolean_): Enables (`true`) or disables (`false`) health checks.
-- `Path` (_string_): The endpoint path that health checks respond to (default: `/_health`).
-- `RestrictedIPs` (_array_): Which callers may query the endpoint. Empty means everyone.
-- `RestrictedChecks` (_array_): Which checks run. Empty means all of them.
-- `AccessKey` (_string_): A key that lets a request in from any address, sent in the `X-Health-Key` header.
-  Empty means no key. See [Access Key](#access-key).
-
-## 🔒 Restricting Access
-By default, health checks are publicly accessible.
-You can restrict access by listing the addresses allowed to query them:
+## 🔒 Restricting access
+Out of the box, anyone can call the path. List the addresses allowed to call it:
 
 ```json
 {
@@ -127,7 +121,7 @@ forwarded headers resolve the real caller. Behind a proxy, load balancer or CDN,
 [Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}) as well, or the list can never match
 your monitoring system.
 
-## 🔑 Access Key {#access-key}
+## 🔑 Access key {#access-key}
 `RestrictedIPs` only works when your monitor has a fixed address. When it does not, such as a probe on a home
 connection, give it a key instead. A request that sends the key gets in from any address.
 
@@ -166,12 +160,12 @@ curl -H "X-Health-Key: <your-key>" https://<your-host>/_health
 > **Use HTTPS.** Over plain HTTP the key travels in the clear, and anyone on the path can read it.
 {: .block-warning}
 
-## 🛠️ Built-in Checks
-Binacle.Net comes with these health checks:
+## 🛠️ Built-in checks
+Binacle.Net has these checks:
 
 - ✅ **System**: always present.
 - ✅ **Database**: present only when the [Service Module]({% vlink /configuration/service-module/index.md %})
-  is enabled. Verifies the health of the database connection.
+  is on. Checks the database connection.
 
 `RestrictedChecks` is an **allow-list, not a skip-list**. When it is empty every check runs. When it is not
 empty, **only** the checks it names run:

@@ -13,7 +13,7 @@ Binacle.Net turns on only what you ask for. Most of it is modules, each with its
 This page is the configuration system: where the files are, the ways to override a setting, and which one
 wins when two disagree. The settings themselves are on the module pages linked at the end.
 
-## 📂 Configuration Files
+## 📂 Configuration files
 
 Every configuration file lives under `/app/Config_Files`. This is the whole tree in {{ page.version_label }}:
 
@@ -33,7 +33,7 @@ app
 `ForwardedHeaders.json` ships with the feature turned off. `Cors.json` is not in the image at all - add it only
 if a browser calls the API directly, since until you do, no origin is allowed through.
 
-## ⚙️ Overriding Configuration
+## ⚙️ Overriding configuration
 
 There are four ways to change a setting. Which one to use depends on what the setting is:
 
@@ -57,7 +57,7 @@ The examples below use this `Settings.json`:
 }
 ```
 
-### 🌍 Environment Variables
+### 🌍 Environment variables
 
 An environment variable beats every file. Name it after the setting's path, with `__` between the levels:
 
@@ -66,7 +66,7 @@ Settings__Enabled=True
 Settings__Logs__Retention=5
 ```
 
-### 📝 Production Overrides
+### 📝 Production overrides
 
 Put a `Settings.Production.json` next to `Settings.json` holding only what changes:
 
@@ -83,7 +83,7 @@ Put a `Settings.Production.json` next to `Settings.json` holding only what chang
 
 The two files are merged, so the rest of `Settings.json` still applies.
 
-### 📄 Direct File Edits
+### 📄 Direct file edits
 
 Replace the whole file:
 
@@ -94,7 +94,7 @@ Replace the whole file:
 > when you mean to own the whole file - which is the normal way to supply `Presets.json`.
 {: .block-warning}
 
-### 🔄 Connection String Fallbacks
+### 🔄 Connection string fallbacks
 
 A connection string can also come from an environment variable named after the connection, uppercased, with
 `_CONNECTION_STRING` on the end. This is the place for a connection string that holds credentials.
@@ -103,7 +103,7 @@ A connection string can also come from an environment variable named after the c
 DATABASE_CONNECTION_STRING=endpoint=https://localhost:1413
 ```
 
-## ⚖️ Configuration Precedence
+## ⚖️ Configuration precedence
 
 When more than one method sets the same value, the highest row wins:
 
@@ -149,6 +149,6 @@ and **not publicly documented**. A minor release can break it; a patch will not.
 
 ### 🖥️ UI Module
 
-Two browser pages: the packing demo and the ViPaq decoder. Off by default.
+The web UI: the Packing Demo, the ViPaq Decoder and This Instance. Off by default.
 
 - [🔍 UI Module]({% vlink /configuration/ui-module/index.md %})

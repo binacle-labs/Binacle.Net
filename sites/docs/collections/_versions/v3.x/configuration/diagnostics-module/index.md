@@ -9,16 +9,17 @@ nav:
   icon: 📊
 ---
 
+The Diagnostics Module is what tells you how Binacle.Net is doing: logging, health checks, packing logs and
+OpenTelemetry.
 
-The Diagnostics Module provides essential diagnostic features, including logging, health checks, and telemetry.
-- This module is always active and cannot be disabled.
-- Logging is enabled by default.
-- Other features (health checks, OpenTelemetry, packing logs) require explicit opt-in.
+- It is always on and cannot be turned off.
+- Logging runs out of the box.
+- The other three are off until you turn them on.
 
 ## ⚙️ Configuration
-All configuration files for the Diagnostics Module are located in the `/app/Config_Files/DiagnosticsModule` directory.
+Its files live in `/app/Config_Files/DiagnosticsModule`.
 
-### 📑 Directory Structure
+### 📑 Directory structure
 ```text
 app
 └── Config_Files
@@ -30,25 +31,17 @@ app
 ```
 
 ## 🛠️ Logging
-Binacle.Net utilizes Serilog for logging.
+Serilog, to the console and to one file a day. The
+[Logging]({% vlink /configuration/diagnostics-module/logging.md %}) page has the settings.
 
-For setup and customization, see the
-[Logging]({% vlink /configuration/diagnostics-module/logging.md %}) page.
+## 🩺 Health checks
+One path a load balancer or a monitor can call to ask whether Binacle.Net is up. The
+[Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}) page has the settings.
 
-## 🩺 Health Checks
-Health Checks monitor the status of Binacle.Net, ensuring reliability.
-
-For more information, refer to the [Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}) page.
-
-## 📦 Packing Logs
-Packing Logs track API usage by logging requests and their corresponding results for later analysis.
-
-For detailed information on configuring and using packing logs,
-see the [Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}) page.
+## 📦 Packing logs
+Every fit and pack request written to a file, with its result, for you to read with your own tools. The
+[Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}) page has the settings.
 
 ## 📊 OpenTelemetry
-OpenTelemetry enables distributed tracing, metrics collection,
-and logging to provide comprehensive insights into your application's performance.
-
-To integrate and configure OpenTelemetry for these features,
-visit the [OpenTelemetry]({% vlink /configuration/diagnostics-module/open-telemetry/index.md %}) page.
+Traces, metrics and logs sent to the backend you already watch. The
+[OpenTelemetry]({% vlink /configuration/diagnostics-module/open-telemetry/index.md %}) page has the settings.
