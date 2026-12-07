@@ -9,7 +9,7 @@ nav:
 ---
 
 One command runs it, one request shows what it does. The setup below turns on **Swagger UI**, **Scalar UI**
-and the **UI Module** so you can also try it from a browser. All three are off by default.
+and the **web UI** so you can also try it from a browser. All three are off by default.
 {:.lede}
 
 ## 🖥️ Run it with Docker
@@ -36,12 +36,12 @@ and the **UI Module** so you can also try it from a browser. All three are off b
 
    - Swagger UI: [http://localhost:8080/swagger/](http://localhost:8080/swagger/)
    - Scalar UI: [http://localhost:8080/scalar/](http://localhost:8080/scalar/)
-   - UI Module: [http://localhost:8080/](http://localhost:8080/) - the packing demo and the ViPaq decoder
+   - Web UI: [http://localhost:8080/](http://localhost:8080/) - the Packing Demo and the ViPaq Decoder
 {: .steps }
 
 ## 📦 Send a request
 
-Two bins, three kinds of item. Which bin holds them, and where does each item go?
+Two bins, three item types. Which bin holds them, and where does each item go?
 
 ```bash
 curl -s http://localhost:8080/api/v3/pack/by-custom \

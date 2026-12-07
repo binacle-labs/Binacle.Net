@@ -10,20 +10,20 @@ nav:
 
 Two API versions are available in {{ page.version_label }}.
 
-**API v2 was removed in v3.0.0.** If you still call it, see the
+**API V2 was removed in v3.0.0.** If you still call it, see the
 [v2.x documentation]({% vlink v2.x /index.md %}) for the old contract and the
 [Release Notes]({% vlink release-notes.md %}) for how to move off it.
 
-Read [Core Concepts]({% vlink /core-concepts.md %}) first - it is what fit, pack and the algorithm names mean.
+Read [Core Concepts]({% vlink /core-concepts.md %}) first - it says what fit, pack and the algorithm names mean.
 
 ---
 
 ## ✅ Version 3
 
-Version 3 provides fitting and packing over a set of bins, using either a preset or custom bin dimensions.
-Every endpoint takes an algorithm and returns one result per bin.
+V3 fits and packs your items into a set of bins, from a preset or your own sizes. Every endpoint takes an
+algorithm and returns one result per bin.
 
-V3 is **stable and recommended**. It is unchanged in this release apart from the ViPaq payload, which uses the
+V3 is **stable and recommended**. It did not change in v3.0.0 apart from the ViPaq payload, which uses the
 new format.
 
 ➡️ Learn more about [Version 3]({% vlink /api/v3.md %})

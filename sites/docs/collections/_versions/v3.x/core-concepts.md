@@ -9,24 +9,24 @@ nav:
 ---
 
 Binacle.Net answers one question: given some bins and some items, which bin holds them, and where does each
-item go. This page is what you need to know before calling it - the shape of the data, the two operations,
+item go. In logistics this is called [cartonization](https://www.binacle.net/cartonization/). This page is
+what you need to know before calling it - the shape of the data, the two operations,
 and the algorithms behind them.
 {:.lede}
 
-## 📏 Dimensions
+## 📐 Dimensions
 
 Every bin and every item is a box: a length, a width and a height. Binacle.Net knows nothing else about them.
 
 {% include drawing.html name="box" %}
 
-- **Integers, in one unit.** Centimetres are assumed, but any unit works as long as every bin and every item
-  uses the same one. Convert before you send, and round up - a value rounded down describes an item that is
-  smaller than the one in the warehouse.
+- **Use whole numbers, in one unit,** for every bin and every item. Centimeters are usual, but any unit works.
+  Round up, not down - a size rounded down describes an item smaller than the real one.
 - **Box the irregular ones.** A bottle, a tube or a bag is sent as the smallest box it fits in.
 - **Weight is not a dimension.** Binacle.Net does not read it. If a carrier has a weight limit, check it in
   your own code before or after the call.
 
-## 🧩 Fit and Pack
+## 🧩 Fit and pack
 
 Binacle.Net does two things, and every endpoint is one or the other.
 

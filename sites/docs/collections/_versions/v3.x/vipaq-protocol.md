@@ -36,7 +36,7 @@ A ViPaq blob is a two byte header followed by a body:
 | Size | Name | Note | Width |
 |---|---|---|---|
 | 2 B | `Header` | Never compressed | 1 |
-| varies | `Body` | Compressed if smaller | 3 |
+| the rest | `Body` | Compressed if smaller | 3 |
 {: .bit-diagram aria-label="A two byte header, never compressed, then the body, compressed if smaller." }
 
 - The header is **never compressed**. The body is built first, compressed if that makes it smaller, and the
@@ -93,8 +93,8 @@ The body carries the item count, the bin dimensions, then the items:
 | Size | Name | Note | Width |
 |---|---|---|---|
 | 2 B | `Item count` | uint16 | 2 |
-| 3 or 6 B | `Bin L, W, H` | Bin width | 3 |
-| varies | `Items` | Item widths | 4 |
+| 3 or 6 B | `Bin L, W, H` | size set by byte 1 | 3 |
+| 6 values per item | `Items` | sizes set by byte 1 | 4 |
 {: .bit-diagram aria-label="The body: a two byte item count, the bin dimensions, then the items." }
 
 - **Item count** is always a 2 byte `uint16`, whatever the width fields say.
@@ -135,7 +135,7 @@ Each field is written for every item before moving on to the next field. Six run
 Columnar puts values of similar size next to each other, which usually compresses better. Row-major is easier to
 read in a hex dump. Neither is required - the header bit says which was used.
 
-## 🔢 Integer Widths
+## 🔢 Integer widths
 
 Each of the three sections - bin dimensions, item dimensions, item coordinates - is stored at one width, chosen
 independently:
@@ -165,11 +165,11 @@ wrapper. The compressed stream is the DEFLATE bit stream and nothing else.
 Compression is not applied by size. The encoder compresses the body, keeps whichever of the two is shorter, and
 sets the bit to say which it kept - so a blob is never made larger by compressing it. A decoder accepts both.
 
-## 🔤 Text Form
+## 🔤 Text form
 
-The stored and shared artifact is **base64**, and the format is optimized for it.
+The string you store and share is the blob written as **base64**.
 
-- Standard base64 ([RFC 4648 §4](https://www.rfc-editor.org/rfc/rfc4648#section-4)), alphabet `A-Z a-z 0-9 + /`,
+- Standard base64 ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648#section-4)), alphabet `A-Z a-z 0-9 + /`,
   padded with `=`. Not the URL-safe alphabet.
 - No line wrapping and no whitespace.
 
@@ -252,7 +252,7 @@ AAAIADIyDBgYBQAAABgYBRgAABgYBQAYABgYBQAABRgYBRgYABgYBRgABRgYBQAYBRgYBRgYBQ==
 ```
 {: data-name="viPaqData" data-wrap="" }
 
-## 📖 Full Specification
+## 📖 Full specification
 
 The normative wire specification, including the decoding order, everything a decoder must reject, and further
 worked examples, lives with the source:

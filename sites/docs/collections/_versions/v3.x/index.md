@@ -1,6 +1,6 @@
 ---
-title       : Welcome to Binacle.Net Docs!
-seo_title   : Open source 3D bin packing API - Binacle.Net Docs
+title       : Binacle.Net Docs
+seo_title   : API, Docker setup and configuration - Binacle.Net Docs
 layout      : home
 breadcrumbs : false
 description: >-
@@ -14,8 +14,8 @@ nav:
 ---
 
 Binacle.Net answers which box an order goes in, in milliseconds. Give it your box sizes and a list of items
-and it returns the smallest box that holds them, and where every item sits. It is a free and open source 3D
-bin packing API that you run yourself, shipped as a Docker image.
+and it tells you which of them hold the items, and where every item sits. It is a free and open source 3D
+bin packing API that you host yourself.
 {: .prose--marketing }
 
 These docs cover the HTTP API, configuration, deployment, and the ViPaq result format. If you just want to
