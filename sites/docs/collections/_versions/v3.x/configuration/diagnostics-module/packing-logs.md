@@ -1,10 +1,10 @@
 ---
-title: Packing Logs
+title: Packing logs
 description: >-
   Record every fit and pack request as NDJSON so you can see which bin sizes and functions get used. The
   configuration was flattened in v3.0.0.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 3
   icon: 📦
 ---

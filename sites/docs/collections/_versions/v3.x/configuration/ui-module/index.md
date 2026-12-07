@@ -1,7 +1,7 @@
 ---
-title: UI Module
+title: UI module
 description: >-
-  The UI Module adds the web UI: try Binacle.Net from a browser without writing API calls, and see what your
+  The UI module adds the web UI: try Binacle.Net from a browser without writing API calls, and see what your
   instance loaded. Off by default, and it has no settings of its own.
 nav:
   parent: Configuration
@@ -9,7 +9,7 @@ nav:
   icon: 🖥️
 ---
 
-The UI Module adds the web UI: three pages, served by the API itself, so you can try Binacle.Net from a browser
+The UI module adds the web UI: three pages, served by the API itself, so you can try Binacle.Net from a browser
 without writing a request.
 
 > This module is off by default.
@@ -27,13 +27,13 @@ Paste a ViPaq string and see the packing drawn. Step through the layout to check
 - 📌 To get a ViPaq string, set `includeViPaqData` on a packing request in
   [V3]({% vlink /api/v3.md %}) or [V4]({% vlink /api/v4.md %}) of the API.
 - 📌 The decoder reads the **v3.0.0 format only**. Data produced by v2.1.1 and earlier is rejected - see
-  [ViPaq Protocol]({% vlink vipaq-protocol.md %}).
+  [ViPaq protocol]({% vlink vipaq-protocol.md %}).
 
 ## 🔍 This Instance
 What this container is running, what is switched on, and the presets it loaded. Open it after a change to check
 that your configuration arrived the way you meant it to.
 
-## 🔧 Activating the UI Module
+## 🔧 Activating the UI module
 Set one environment variable:
 
 ```bash

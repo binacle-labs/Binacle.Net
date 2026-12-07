@@ -10,7 +10,7 @@ nav:
 
 Three API versions are available, each suited to different requirements.
 
-Read [Core Concepts]({% vlink /core-concepts.md %}) first - it is what fit, pack and the algorithm names mean.
+Read [Core concepts]({% vlink /core-concepts.md %}) first - it is what fit, pack and the algorithm names mean.
 
 ---
 
@@ -51,9 +51,9 @@ It also introduces ViPaq, a protocol for encoding packing information efficientl
 ---
 
 ## 👥 Users
-The User Management API is available after enabling the **Service Module**, along with the Authentication API endpoint.
+The User Management API is available after enabling the **Service module**, along with the Authentication API endpoint.
 
 ➡️ Learn more about [User Management]({% vlink /api/users.md %})
 
-➡️ Learn more about the [Service Module]({% vlink /configuration/service-module/index.md %})
+➡️ Learn more about the [Service module]({% vlink /configuration/service-module/index.md %})
 

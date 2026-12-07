@@ -1,7 +1,7 @@
 ---
-title: UI Module Only
+title: UI module only
 description: >-
-  Docker Compose for Binacle.Net with only the UI Module enabled, so you can try packing from a browser.
+  Docker Compose for Binacle.Net with only the UI module enabled, so you can try packing from a browser.
   The files to download and run.
 nav:
   order: 3
@@ -9,7 +9,7 @@ nav:
   icon: 3️⃣
 ---
 
-This sample demonstrates how to set up and run Binacle.Net with the UI Module enabled.
+This sample demonstrates how to set up and run Binacle.Net with the UI module enabled.
 
 ## 🛠️ Prerequisites
 
@@ -45,7 +45,7 @@ docker compose up
 
 This will launch the Binacle.Net API with:
 - 🌐 **Swagger UI**: http://localhost:8080/swagger/ for easy API exploration.
-- 🖥️ **UI Module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
+- 🖥️ **UI module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
 - 📂 **Logs Folder**: A `./data/logs` folder will be created to store API logs for monitoring and debugging.
 
 
@@ -54,7 +54,7 @@ This will launch the Binacle.Net API with:
   http://localhost:8080/swagger/  
   Use this to explore and test API endpoints directly.
 
-- **UI Module (Packing Demo)**:  
+- **UI module (Packing Demo)**:  
   http://localhost:8080/  
   Interact with Binacle.Net through a user-friendly interface.
 

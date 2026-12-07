@@ -1,16 +1,16 @@
 ---
-title: Rate Limiter
+title: Rate limiter
 description: >-
   Rate limiting on the calculation endpoints in Binacle.Net. The RateLimiter.json settings, and how
   signed-in callers bypass it.
 nav:
-  parent: Service Module
+  parent: Service module
   order: 4
   icon: 📉
 ---
 
 
-When the **Service Module** is enabled, **rate limiting** is applied to calculation endpoints 
+When the **Service module** is enabled, **rate limiting** is applied to calculation endpoints 
 to prevent abuse and ensure fair usage. 
 
 By default, Binacle.Net enforces a predefined rate limit, but you can customize these settings to fit your needs.
@@ -27,7 +27,7 @@ The rate limiter is configured via the `RateLimiter.json` file.
 }
 ```
 
-You can modify the Rate Limiter using **Production Overrides** by creating a `RateLimiter.Production.json`
+You can modify the Rate limiter using **Production Overrides** by creating a `RateLimiter.Production.json`
 file, or by using **Environment Variables**.
 - 📁 **Location**: `/app/Config_Files/ServiceModule`
 - 📌 **Full Path**: `/app/Config_Files/ServiceModule/RateLimiter.Production.json`
@@ -43,13 +43,13 @@ The Anonymous setting defines the rate limit for unauthenticated users.
 This global limit applies collectively to all anonymous users, meaning if the limit is set to 10 requests per minute,
 it applies across all anonymous users, not individually.
 
-## ⚙️ Rate Limiter Configuration
+## ⚙️ Rate limiter configuration
 The rate limiter follows this syntax:
 ```text
 {RateLimiterType}::{Number of requests}/{Time in seconds}[-{Segments}]
 ```
 
-🔑 **Supported Rate Limiter Types**
+🔑 **Supported Rate limiter types**
 - **Fixed Window** (`FixedWindow`)
 - **Sliding Window** (`SlidingWindow`)
 

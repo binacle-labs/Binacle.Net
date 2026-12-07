@@ -1,5 +1,5 @@
 ---
-title: Forwarded Headers
+title: Forwarded headers
 description: >-
   Put the caller's real address back when a proxy, load balancer, CDN or tunnel sits in front of Binacle.Net.
   New in v3.0.0, and nothing crashes without it.
@@ -80,7 +80,7 @@ IPv4 address is four plain decimal parts, IPv6 is in its short lowercase form, a
 Anything else fails startup validation instead of trusting a host you did not name.
 
 The rule and the spellings it refuses are on the
-[Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}#entry-format) page.
+[Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %}#entry-format) page.
 
 ## 📦 In a container
 

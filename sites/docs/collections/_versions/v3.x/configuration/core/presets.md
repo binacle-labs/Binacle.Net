@@ -17,7 +17,7 @@ The shipped file holds example presets; replacing it with your own bins is the f
 until then every answer describes someone else's packaging.
 
 > Every bin and every item takes whole numbers in the same unit, usually centimeters.
-> [Core Concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
+> [Core concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
 {: .block-caution}
 
 ## 📦 Choosing your bin set

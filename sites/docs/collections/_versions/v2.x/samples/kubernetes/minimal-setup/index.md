@@ -1,6 +1,6 @@
 ---
-title: Kubernetes Minimal Setup
-menu_title: Minimal Setup
+title: Kubernetes minimal setup
+menu_title: Minimal setup
 description: >-
   A minimal Kubernetes deployment of Binacle.Net: deployment, service, a presets ConfigMap and a PVC. The
   manifests to download.

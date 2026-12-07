@@ -4,7 +4,7 @@ description: >-
   Push traces, metrics and logs from Binacle.Net to Grafana, Jaeger, Prometheus or Azure Application
   Insights. The OpenTelemetry.json settings.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 4
   icon: 📡
 ---

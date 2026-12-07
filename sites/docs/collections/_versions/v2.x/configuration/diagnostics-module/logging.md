@@ -4,7 +4,7 @@ description: >-
   Serilog logging in Binacle.Net: console and daily file output, the supported settings, and where the
   log files are written.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 1
   icon: 📜
 ---

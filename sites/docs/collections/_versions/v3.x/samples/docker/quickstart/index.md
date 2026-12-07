@@ -1,6 +1,6 @@
 ---
-title: Docker Quick Start
-menu_title: Quick Start
+title: Docker quick start
+menu_title: Quick start
 description: >-
   Docker Compose for a first look at Binacle.Net, with Swagger UI, Scalar UI and the web UI on. Download two
   files and run one command.
@@ -11,7 +11,7 @@ nav:
 ---
 
 Binacle.Net with everything you need to look at it: Swagger UI, Scalar UI and the web UI. Take it when you are
-trying it out for the first time. It is the [Quick Start]({% vlink /quick-start.md %}) page's setup as a compose
+trying it out for the first time. It is the [Quick start]({% vlink /quick-start.md %}) page's setup as a compose
 file, with your own presets and a folder for the logs.
 
 > This setup is for looking at Binacle.Net, not for running it. For a real deployment take

@@ -1,15 +1,15 @@
 ---
 title: Authentication
 description: >-
-  JWT authentication for the Service Module in Binacle.Net. The JwtAuth.json settings, and how a token
+  JWT authentication for the Service module in Binacle.Net. The JwtAuth.json settings, and how a token
   bypasses the rate limiter.
 nav:
-  parent: Service Module
+  parent: Service module
   order: 2
   icon: 🔐
 ---
 
-The **Service Module** in Binacle.Net uses **stateless JWT tokens** to authenticate users and bypass the rate limiter. 
+The **Service module** in Binacle.Net uses **stateless JWT tokens** to authenticate users and bypass the rate limiter. 
 These tokens are generated through the authentication endpoint and remain valid for a specified duration.
 
 

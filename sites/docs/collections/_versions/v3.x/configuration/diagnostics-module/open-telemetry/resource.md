@@ -1,5 +1,5 @@
 ---
-title: OpenTelemetry Resource
+title: OpenTelemetry resource
 menu_title: Resource
 description: >-
   The resource attributes every Binacle.Net trace, metric and log record carries, which setting wins when two

@@ -1,5 +1,5 @@
 ---
-title: Generate a Client
+title: Generate a client
 description: >-
   Generate a typed API client from Binacle.Net's published OpenAPI documents. hey-api for TypeScript, Kiota for
   C#, two commands each.

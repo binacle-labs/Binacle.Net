@@ -12,9 +12,9 @@ Two API versions are available in {{ page.version_label }}.
 
 **API V2 was removed in v3.0.0.** If you still call it, see the
 [v2.x documentation]({% vlink v2.x /index.md %}) for the old contract and the
-[Release Notes]({% vlink release-notes.md %}) for how to move off it.
+[Release notes]({% vlink release-notes.md %}) for how to move off it.
 
-Read [Core Concepts]({% vlink /core-concepts.md %}) first - it says what fit, pack and the algorithm names mean.
+Read [Core concepts]({% vlink /core-concepts.md %}) first - it says what fit, pack and the algorithm names mean.
 
 ---
 

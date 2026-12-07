@@ -1,7 +1,7 @@
 ---
-title: UI Setup
+title: UI setup
 description: >-
-  Docker Compose for Binacle.Net with the UI Module enabled, so you can try packing from a browser. The
+  Docker Compose for Binacle.Net with the UI module enabled, so you can try packing from a browser. The
   files to download and run.
 nav:
   order: 2
@@ -10,7 +10,7 @@ nav:
 ---
 
 
-This sample demonstrates how to set up and run Binacle.Net with the UI Module enabled.
+This sample demonstrates how to set up and run Binacle.Net with the UI module enabled.
 
 ## 🛠️ Prerequisites
 
@@ -47,7 +47,7 @@ This will launch the Binacle.Net API with:
 - 📖 **Custom Presets**: Loaded from your `Presets.json`.
 - 🌐 **Swagger UI**: http://localhost:8080/swagger/ for easy API exploration.
 - 🌐 **Scalar UI**: http://localhost:8080/scalar/ as an alternative to Swagger UI.
-- 🖥️ **UI Module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
+- 🖥️ **UI module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
 - 📂 **Logs Folder**: A `./data/logs` folder will be created to store API logs for monitoring and debugging.
 
 ## ⚙️ Customizing Presets
@@ -70,7 +70,7 @@ Your custom presets will now be active in the API.
   http://localhost:8080/scalar/ <br>
   Use this as an alternative method for exploring and testing API endpoints.
 
-- **UI Module (Packing Demo)**:<br>
+- **UI module (Packing Demo)**:<br>
   http://localhost:8080/<br>
   Interact with Binacle.Net through a user-friendly interface.
 

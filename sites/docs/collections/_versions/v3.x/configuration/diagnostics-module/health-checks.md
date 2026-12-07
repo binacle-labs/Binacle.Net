@@ -1,10 +1,10 @@
 ---
-title: Health Checks
+title: Health checks
 description: >-
   Turn on health checks in Binacle.Net, restrict them by IP or by key, and wire them to a load balancer or
   Prometheus. IP matching changed in v3.0.0.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 2
   icon: ❤️‍🩹
 ---
@@ -106,7 +106,7 @@ lowercase form.
 {: .block-caution}
 
 The same rule applies to `TrustedProxies` in
-[Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}).
+[Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}).
 
 ### Host bits are masked off
 
@@ -118,7 +118,7 @@ one ended up.
 
 The list is compared against the address the request came from, which is your **proxy's** address until
 forwarded headers resolve the real caller. Behind a proxy, load balancer or CDN, enable
-[Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}) as well, or the list can never match
+[Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}) as well, or the list can never match
 your monitoring system.
 
 ## 🔑 Access key {#access-key}
@@ -164,7 +164,7 @@ curl -H "X-Health-Key: <your-key>" https://<your-host>/_health
 Binacle.Net has these checks:
 
 - ✅ **System**: always present.
-- ✅ **Database**: present only when the [Service Module]({% vlink /configuration/service-module/index.md %})
+- ✅ **Database**: present only when the [Service module]({% vlink /configuration/service-module/index.md %})
   is on. Checks the database connection.
 
 `RestrictedChecks` is an **allow-list, not a skip-list**. When it is empty every check runs. When it is not

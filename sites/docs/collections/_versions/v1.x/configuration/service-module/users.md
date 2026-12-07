@@ -1,17 +1,17 @@
 ---
-title: Users Configuration
+title: Users configuration
 menu_title: Users
 description: >-
-  Admin accounts in the Service Module of Binacle.Net. The Users.json settings, the default admin, and
+  Admin accounts in the Service module of Binacle.Net. The Users.json settings, the default admin, and
   how to manage other users.
 nav:
-  parent: Service Module
+  parent: Service module
   order: 3
   icon: 👥
 ---
 
 
-In the **Service Module**, only **admin users** have the ability to manage other users. 
+In the **Service module**, only **admin users** have the ability to manage other users. 
 
 To ensure there's always an admin available, a default admin account is provided. 
 
@@ -45,7 +45,7 @@ For more information on this refer to the
 ## 🔧 Configuration Options
 - **DefaultAdminUser** : Specifies the default admin user. The format is `{email}:{password}`.
 
-> The Service Module will always ensure the default admin exists in the database. 
+> The Service module will always ensure the default admin exists in the database. 
 > 
 > However, it does not enforce whether the account is active.
 {: .block-note}

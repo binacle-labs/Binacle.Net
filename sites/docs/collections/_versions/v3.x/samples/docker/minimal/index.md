@@ -1,5 +1,5 @@
 ---
-title: Docker Minimal
+title: Docker minimal
 menu_title: Minimal
 description: >-
   The smallest Docker Compose setup that still answers requests: the API, your presets, and somewhere to write
@@ -50,7 +50,7 @@ docker compose up
 The API answers on `http://localhost:8080/`, and writes its logs to `data/logs`.
 
 There is no Swagger UI or Scalar UI in this setup. The [API]({% vlink /api/index.md %}) pages cover the
-endpoints, or take [Quick Start]({% vlink /samples/docker/quickstart/index.md %}) to have both.
+endpoints, or take [Quick start]({% vlink /samples/docker/quickstart/index.md %}) to have both.
 
 ## 📄 Additional resources
 - [Docker Compose reference](https://docs.docker.com/compose/)

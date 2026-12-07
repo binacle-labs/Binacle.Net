@@ -1,5 +1,5 @@
 ---
-title: OpenTelemetry Traces
+title: OpenTelemetry traces
 menu_title: Traces
 description: >-
   The spans Binacle.Net sends for each fit and pack request, their attributes, and the packing library's own

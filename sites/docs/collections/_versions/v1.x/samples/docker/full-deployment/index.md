@@ -1,7 +1,7 @@
 ---
-title: Full Deployment
+title: Full deployment
 description: >-
-  Docker Compose for Binacle.Net with everything on: Azurite for the Service Module, OpenTelemetry, and
+  Docker Compose for Binacle.Net with everything on: Azurite for the Service module, OpenTelemetry, and
   the Aspire Dashboard.
 nav:
   order: 2
@@ -10,7 +10,7 @@ nav:
 ---
 
 This guide demonstrates how to set up and run Binacle.Net with all features enabled,
-including Azurite as the database provider for the Service Module, OpenTelemetry for monitoring, and Aspire Dashboard 
+including Azurite as the database provider for the Service module, OpenTelemetry for monitoring, and Aspire Dashboard 
 for observability.
 
 
@@ -61,8 +61,8 @@ This will launch Binacle.Net with the following features:
 - 🌐 **Swagger UI**: http://localhost:8080/swagger/ for easy API exploration.
 - 💾 **Azurite Storage Emulator**: Simulates Azure Storage locally. Data is persisted in the `./azurite` folder 
   across container restarts.
-- ⚙️ **Service Module**: Uses Azurite as its database provider for local storage operations.
-- 🖥️ **UI Module**: Accessible via http://localhost:8080/, offering an interactive packing demo.
+- ⚙️ **Service module**: Uses Azurite as its database provider for local storage operations.
+- 🖥️ **UI module**: Accessible via http://localhost:8080/, offering an interactive packing demo.
 - 📊 **OpenTelemetry**: Collects telemetry data for monitoring and exports it to the **Aspire Dashboard**.
 - 📈 **Aspire Dashboard**: Accessible via http://localhost:18888 for real-time metrics and performance monitoring.
 - 📂 **Logs Folder**: A `./data/logs` folder will be created to store application logs for monitoring and debugging.
@@ -74,7 +74,7 @@ This will launch Binacle.Net with the following features:
   http://localhost:8080/swagger/ <br>
   Use this to explore and test API endpoints directly.
 
-- **UI Module (Packing Demo)**:<br>
+- **UI module (Packing Demo)**:<br>
   http://localhost:8080/<br>
   Interact with Binacle.Net through a user-friendly interface.
 

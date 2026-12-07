@@ -1,7 +1,7 @@
 ---
-title: Diagnostics Module
+title: Diagnostics module
 description: >-
-  The Diagnostics Module is always on: logging by default, health checks, OpenTelemetry and packing logs on
+  The Diagnostics module is always on: logging by default, health checks, OpenTelemetry and packing logs on
   request. Where its config files live.
 nav:
   parent: Configuration
@@ -9,7 +9,7 @@ nav:
   icon: 📊
 ---
 
-The Diagnostics Module is what tells you how Binacle.Net is doing: logging, health checks, packing logs and
+The Diagnostics module is what tells you how Binacle.Net is doing: logging, health checks, packing logs and
 OpenTelemetry.
 
 - It is always on and cannot be turned off.
@@ -36,11 +36,11 @@ Serilog, to the console and to one file a day. The
 
 ## 🩺 Health checks
 One path a load balancer or a monitor can call to ask whether Binacle.Net is up. The
-[Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}) page has the settings.
+[Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %}) page has the settings.
 
 ## 📦 Packing logs
 Every fit and pack request written to a file, with its result, for you to read with your own tools. The
-[Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}) page has the settings.
+[Packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}) page has the settings.
 
 ## 📊 OpenTelemetry
 Traces, metrics and logs sent to the backend you already watch. The

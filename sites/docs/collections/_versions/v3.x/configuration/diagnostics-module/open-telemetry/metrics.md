@@ -1,5 +1,5 @@
 ---
-title: OpenTelemetry Metrics
+title: OpenTelemetry metrics
 menu_title: Metrics
 description: >-
   The metrics Binacle.Net sends on its own meters - packing time, items, results and the packing log queue -

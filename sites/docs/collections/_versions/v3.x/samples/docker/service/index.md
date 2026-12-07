@@ -9,7 +9,7 @@ nav:
   icon: 4️⃣
 ---
 
-**Binacle.Net offered to other people.** The Service Module is on, so accounts, JWT authentication and
+**Binacle.Net offered to other people.** The Service module is on, so accounts, JWT authentication and
 per-caller rate limiting, with a database behind it. Plus Swagger UI, Scalar UI, health checks and packing logs.
 
 Use this when callers you do not control reach the API directly. If your own backend is the only caller you do
@@ -20,8 +20,8 @@ The web UI and `/_debug` are off on purpose. Other people can reach this deploym
 caller's whole request back, including their `Authorization` header. Swagger UI and Scalar UI stay on: they show
 the API, nothing about the caller.
 
-> The Service Module has **no public documentation** - see the
-> [Service Module]({% vlink /configuration/service-module/index.md %}) page. This sample is a working
+> The Service module has **no public documentation** - see the
+> [Service module]({% vlink /configuration/service-module/index.md %}) page. This sample is a working
 > starting point.
 {: .block-note}
 
@@ -102,7 +102,7 @@ origins with exact scheme, host and port.
 Copy `ForwardedHeaders.json` from the [Prod]({% vlink /samples/docker/prod/index.md %}) sample and uncomment the
 mount. It matters more here than anywhere else: without it, rate limiting partitions on your proxy's address
 rather than the caller's, so one heavy client exhausts the bucket for everybody. See
-[Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}).
+[Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}).
 
 ## 📄 Additional resources
 - [Docker Compose reference](https://docs.docker.com/compose/)

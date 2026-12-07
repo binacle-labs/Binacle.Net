@@ -18,7 +18,7 @@ All the samples assume you:
 - Will run Binacle.Net in the same cluster and not exposed.
 - Have `kubectl` configured to interact with your cluster.
 
-## 1️⃣ Minimal Setup
+## 1️⃣ Minimal setup
 This sample demonstrates a minimal Kubernetes setup for Binacle.Net with essential features.
 Minimal setup is ideal for Kubernetes clusters as you rarely want to expose the UI in such environments.
 
@@ -27,4 +27,4 @@ Key Features:
 - Lightweight configuration for easy setup and testing
 - Customizable bin configurations via Presets.json
 
-Visit the [Minimal Setup]({% vlink /samples/kubernetes/minimal-setup/index.md %}) for more details.
+Visit the [Minimal setup]({% vlink /samples/kubernetes/minimal-setup/index.md %}) for more details.

@@ -69,7 +69,7 @@ bucket, and every log line records your proxy's address.
 If a CDN sits in front, set `ForwardedForHeaderName` to the header **it** sends - `CF-Connecting-IP` for
 Cloudflare, `X-Real-IP` for many nginx setups, `X-Azure-ClientIP` for Azure Front Door.
 
-The full settings are on the [Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}) page.
+The full settings are on the [Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}) page.
 
 ## 📡 Observability
 
@@ -86,7 +86,7 @@ container does.
 
 `PackingLogs__RetentionDays` deletes files older than that many days, once a day; leaving it unset keeps
 everything forever, which fills a disk eventually. See
-[Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}).
+[Packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}).
 
 ## 📄 Additional resources
 - [Docker Compose reference](https://docs.docker.com/compose/)

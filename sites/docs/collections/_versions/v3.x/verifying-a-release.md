@@ -1,5 +1,5 @@
 ---
-title: Verifying a Release
+title: Verifying a release
 description: >-
   Check that a Binacle.Net image is the one the release workflow built. Two commands: cosign verify, then
   inspect the SBOM and build provenance.

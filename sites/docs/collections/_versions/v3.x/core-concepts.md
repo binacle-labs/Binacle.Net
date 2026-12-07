@@ -1,5 +1,5 @@
 ---
-title: Core Concepts
+title: Core concepts
 description: >-
   What Binacle.Net needs from your dimensions, the two questions it answers - fit and pack - and what the
   FFD, WFD, BFD and Best algorithms each do.

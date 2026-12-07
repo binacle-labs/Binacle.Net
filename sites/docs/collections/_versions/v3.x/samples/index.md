@@ -14,7 +14,7 @@ Starting points for running Binacle.Net. Each one is a folder of files to downlo
 Five setups, from nothing switched on to everything.
 
 - [Minimal]({% vlink /samples/docker/minimal/index.md %}): the smallest setup that still answers requests.
-- [Quick Start]({% vlink /samples/docker/quickstart/index.md %}): a first look, with Swagger UI, Scalar UI and the web UI on.
+- [Quick start]({% vlink /samples/docker/quickstart/index.md %}): a first look, with Swagger UI, Scalar UI and the web UI on.
 - [Prod]({% vlink /samples/docker/prod/index.md %}): the API behind your own backend. **Most deployments want this one.**
 - [Service]({% vlink /samples/docker/service/index.md %}): Binacle.Net offered to callers you do not control.
 - [Full]({% vlink /samples/docker/full/index.md %}): everything on at once, for a machine nobody else can reach.
@@ -37,7 +37,7 @@ patch release in the {{ page.version_tag }} line and never a breaking change. A 
 a new major on the next pull, which is what `latest` would do.
 
 The one exception is [Service]({% vlink /samples/docker/service/index.md %}), which pins `3.2`, the minor. A
-minor release may change the Service Module, so that sample moves to a new minor only when you move it.
+minor release may change the Service module, so that sample moves to a new minor only when you move it.
 
 ## 📄 Copying these files
 Every file on these pages is under the **MIT License**, not the license that covers the API code. Copy one into

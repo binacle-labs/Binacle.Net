@@ -40,6 +40,6 @@ each one goes.
 ## Run it yourself
 {: .band--wide #run data-label="For developers" }
 
-One command starts Binacle.Net on your machine. [The Quick Start](https://docs.binacle.net/quick-start/) has the rest.
+One command starts Binacle.Net on your machine. [Quick start](https://docs.binacle.net/quick-start/) in the docs has the rest.
 
 {% include components/command.html id="run" class="band__command" %}

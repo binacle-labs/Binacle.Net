@@ -1,7 +1,7 @@
 ---
-title: UI Module
+title: UI module
 description: >-
-  The UI Module in Binacle.Net adds a browser interface for trying the API. Off by default. Its
+  The UI module in Binacle.Net adds a browser interface for trying the API. Off by default. Its
   configuration files and settings.
 nav:
   parent: Configuration
@@ -9,14 +9,14 @@ nav:
   icon: 🖥️
 ---
 
-The UI Module provides a user-friendly interface for interacting with Binacle.Net, allowing users to explore its features visually. 
+The UI module provides a user-friendly interface for interacting with Binacle.Net, allowing users to explore its features visually. 
 This makes it easier to demonstrate and understand the system's capabilities without making direct API calls.
 
 > This module is disabled by default.
 {: .block-note}
 
 ## ⚙️ Configuration
-All configuration files for the UI Module are located in the `/app/Config_Files/UiModule` directory.
+All configuration files for the UI module are located in the `/app/Config_Files/UiModule` directory.
 
 ### 📑 Directory Structure
 ```text
@@ -40,14 +40,14 @@ It helps analyze packing arrangements and navigate through the layout easily.
 - 📌 To obtain ViPaq data, use [Version 3]({% vlink /api/v3.md %}) of the API.
 
 
-## 🔧 Activating the UI Module
-To enable the UI Module, set the environment variable:
+## 🔧 Activating the UI module
+To enable the UI module, set the environment variable:
 ```bash
 UI_MODULE=True
 ```
 
 ## 🛠️ API URL
-The UI Module attempts to auto-detect the **Binacle.Net API URL** by default.
+The UI module attempts to auto-detect the **Binacle.Net API URL** by default.
 However, in some cases, particularly when using proxies or forwarding services, automatic detection may fail,
 leading to issues with the Packing Demo or API communication.
 

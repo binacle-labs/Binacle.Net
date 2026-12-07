@@ -1,7 +1,7 @@
 ---
-title: Service Module
+title: Service module
 description: >-
-  The Service Module turns Binacle.Net into a service with accounts, authentication and rate limiting.
+  The Service module turns Binacle.Net into a service with accounts, authentication and rate limiting.
   No public documentation is provided for it.
 nav:
   parent: Configuration
@@ -10,10 +10,10 @@ nav:
 ---
 
 
-The **Service Module** turns Binacle.Net into a service for callers you do not control: accounts, JWT
+The **Service module** turns Binacle.Net into a service for callers you do not control: accounts, JWT
 authentication, per-caller rate limiting, and a database behind them. It is built for the hosted service.
 
-⚠️ **No public documentation is provided for the Service Module.**
+⚠️ **No public documentation is provided for the Service module.**
 
 ## 📌 What that means
 
@@ -23,7 +23,7 @@ authentication, per-caller rate limiting, and a database behind them. It is buil
 - **A breaking change to it does not force a major version.** A **minor** release can break it. A **patch**
   will not.
 
-If you self-host with the Service Module enabled, read every minor release before upgrading.
+If you self-host with the Service module enabled, read every minor release before upgrading.
 
 ## 🔓 It is still open source
 

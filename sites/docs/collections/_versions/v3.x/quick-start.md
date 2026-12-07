@@ -1,5 +1,5 @@
 ---
-title: Quick Start
+title: Quick start
 description: >-
   Run Binacle.Net with one Docker command, open Swagger UI, Scalar UI and the web UI, then send your first
   packing request and read the answer.
@@ -33,7 +33,7 @@ and the **web UI** so you can also try it from a browser. All three are off by d
    Pin it rather than `latest`, which follows every release, including the next major.
 
    The same setup as a compose file, with your own presets:
-   [Samples, Quick Start]({% vlink /samples/docker/quickstart/index.md %}).
+   [Samples, Quick start]({% vlink /samples/docker/quickstart/index.md %}).
 
 3. ### 3️⃣ Open it
 
@@ -99,7 +99,7 @@ That is V3, the stable API. [V4]({% vlink /api/v4.md %}) answers the "which bin"
 
 ## ➡️ Where to go next
 
-- [Core Concepts]({% vlink /core-concepts.md %}) - What a dimension must be, and what the algorithms do.
+- [Core concepts]({% vlink /core-concepts.md %}) - What a dimension must be, and what the algorithms do.
 - [API]({% vlink /api/index.md %}) - Every endpoint, for V3 and V4.
 - [Presets]({% vlink /configuration/core/presets.md %}) - Your own bins by name, so a request need not carry them.
 - [Samples]({% vlink /samples/index.md %}) - Docker Compose and Kubernetes setups to copy, including one for running behind your own backend.

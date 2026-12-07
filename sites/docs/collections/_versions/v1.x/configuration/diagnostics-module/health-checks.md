@@ -1,10 +1,10 @@
 ---
-title: Health Checks
+title: Health checks
 description: >-
   Configure health checks in Binacle.Net: the endpoints, IP restrictions, and wiring them to a load
   balancer or Prometheus.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 2
   icon: ❤️‍🩹
 ---
@@ -71,7 +71,7 @@ This ensures that only authorized systems can query the health check endpoint.
 ## 🛠️ Built-in Checks
 Binacle.Net comes with built-in health checks, including:
 
-- ✅ **Database Check**: (Available with the [**Service Module**]({% vlink /configuration/service-module/database.md %})) Verifies the health of the database connection.
+- ✅ **Database Check**: (Available with the [**Service module**]({% vlink /configuration/service-module/database.md %})) Verifies the health of the database connection.
 
 You can disable specific health checks by listing them in the `RestrictedChecks` array. 
 For example, to disable the **Database Check**, you can configure it like this:

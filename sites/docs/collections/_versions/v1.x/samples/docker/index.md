@@ -2,7 +2,7 @@
 title: Docker
 description: >-
   Docker Compose samples for Binacle.Net: a minimal setup, a full deployment with every module on, and
-  one with only the UI Module.
+  one with only the UI module.
 nav:
   order: 1
   parent: Samples
@@ -11,33 +11,33 @@ nav:
 
 This section provides sample configurations to run Binacle.Net with Docker Compose, 
 showcasing different features and modules. 
-You can choose the setup that fits your needs, from basic API functionality to full-featured setups with UI and Service Modules.
+You can choose the setup that fits your needs, from basic API functionality to full-featured setups with UI and Service modules.
 
-## 1️⃣ Minimal Setup
+## 1️⃣ Minimal setup
 This sample demonstrates a minimal Docker Compose setup for Binacle.Net with essential features.
 
 - Basic API functionality
 - Lightweight configuration for easy setup and testing
 
-Visit the [Minimal Setup]({% vlink /samples/docker/minimal-setup/index.md %}) for more details.
+Visit the [Minimal setup]({% vlink /samples/docker/minimal-setup/index.md %}) for more details.
 
-## 2️⃣ Full Deployment
+## 2️⃣ Full deployment
 Run Binacle.Net with all features enabled for a complete experience.
 
 - Full-featured Binacle.Net setup
-- UI Module for interactive demos
-- Service Module with Azurite as a local storage provider
+- UI module for interactive demos
+- Service module with Azurite as a local storage provider
 - Customizable bin configurations via `Presets.json`
 - OpenTelemetry integration for monitoring
 - Aspire Dashboard for observability
 
-Visit the [Full Deployment]({% vlink /samples/docker/full-deployment/index.md %}) for more details.
+Visit the [Full deployment]({% vlink /samples/docker/full-deployment/index.md %}) for more details.
 
-## 3️⃣ UI Module Only
-A sample focused on running Binacle.Net with just the UI Module enabled, ideal for interactive demos or visual testing.
+## 3️⃣ UI module only
+A sample focused on running Binacle.Net with just the UI module enabled, ideal for interactive demos or visual testing.
 
-- UI Module for interactive demos
+- UI module for interactive demos
 - Customizable bin configurations via `Presets.json`
 
-Visit the [UI Module Only]({% vlink /samples/docker/ui-module-only/index.md %}) for more details.
+Visit the [UI module only]({% vlink /samples/docker/ui-module-only/index.md %}) for more details.
 

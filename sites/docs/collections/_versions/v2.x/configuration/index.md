@@ -122,25 +122,25 @@ The API itself, the presets, and the switches for Swagger UI and Scalar UI.
 - [🔍 Core]({% vlink /configuration/core/index.md %})
 - [📖 Presets]({% vlink /configuration/core/presets.md %})
 
-### 📊 Diagnostics Module
+### 📊 Diagnostics module
 
 Logging, health checks, packing logs and telemetry. Always on; only logging is enabled out of the box.
 
-- [🔍 Diagnostics Module]({% vlink /configuration/diagnostics-module/index.md %})
+- [🔍 Diagnostics module]({% vlink /configuration/diagnostics-module/index.md %})
 - [📜 Logging]({% vlink /configuration/diagnostics-module/logging.md %})
-- [❤️‍🩹 Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %})
-- [📦 Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %})
+- [❤️‍🩹 Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %})
+- [📦 Packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %})
 - [📡 OpenTelemetry]({% vlink /configuration/diagnostics-module/open-telemetry.md %})
 
-### 🛡️ Service Module
+### 🛡️ Service module
 
 Accounts and subscriptions for callers you do not control. Built for the hosted service and **not publicly
 documented** from v2.0.0 onward. A breaking change to it does not force a major version.
 
-- [🔍 Service Module]({% vlink /configuration/service-module/index.md %})
+- [🔍 Service module]({% vlink /configuration/service-module/index.md %})
 
-### 🖥️ UI Module
+### 🖥️ UI module
 
 Two browser pages: the packing demo and the ViPaq decoder. Off by default.
 
-- [🔍 UI Module]({% vlink /configuration/ui-module/index.md %})
+- [🔍 UI module]({% vlink /configuration/ui-module/index.md %})

@@ -1,28 +1,28 @@
 ---
-title: Packing Logs
+title: Packing logs
 description: >-
   Record fit and pack requests as NDJSON in Binacle.Net, so you can see which bin sizes and which
   functions your callers use most.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 3
   icon: 📦
 ---
 
-Packing Logs track API usage by logging requests, parameters, and results. These logs help you analyze:
+Packing logs track API usage by logging requests, parameters, and results. These logs help you analyze:
 
 - 📊 **Service Usage**: Understand how the API is being utilized.
 - 📏 **Popular Sizes**: Identify the most frequently requested package dimensions.
 - 📦 **Packing Efficiency**: Determine the frequency of successful packings.
 - 🔄 **Function Popularity**: Track which packing or fitting functions are used most often.
 
-Packing Logs are stored in **NDJSON** (newline-delimited JSON) format.
+Packing logs are stored in **NDJSON** (newline-delimited JSON) format.
 
 Binacle.Net does not perform any built-in analysis; the logs are simply generated, and interpretation is left
 to external tools.
 
 ## 🛠️ Configuration
-Packing Logs are configured via the `PackingLogs.json` file.
+Packing logs are configured via the `PackingLogs.json` file.
 
 **Default configuration:**
 ```json
@@ -45,7 +45,7 @@ Packing Logs are configured via the `PackingLogs.json` file.
 }
 ```
 
-You can modify the Packing Logs using **Production Overrides** by creating a
+You can modify the Packing logs using **Production Overrides** by creating a
 `PackingLogs.Production.json` file, or by using **Environment Variables**.
 - 📁 **Location**: `/app/Config_Files/DiagnosticsModule`
 - 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/PackingLogs.Production.json`

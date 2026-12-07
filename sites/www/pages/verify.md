@@ -57,4 +57,4 @@ They were published before the signing pipeline existed. `cosign verify` answers
 nothing there to check.
 
 How to install cosign, and what a passing check prints, are in
-[Verifying a Release](https://docs.binacle.net/verifying-a-release/) in the docs.
+[Verifying a release](https://docs.binacle.net/verifying-a-release/) in the docs.

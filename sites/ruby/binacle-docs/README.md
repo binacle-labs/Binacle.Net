@@ -76,8 +76,8 @@ On every document under `_versions/<folder>/`:
   the colon.
 - `version_label` - the list entry's `label`, what the page calls its own version.
 - `title_suffix` - `(v2.1.1)`, from the label, for whatever writes the page title. Not on the current version:
-  its url carries no version, so its title carries none either. On the others it keeps `Quick Start (v2.1.1)`
-  apart from the root page `Quick Start`.
+  its url carries no version, so its title carries none either. On the others it keeps `Quick start (v2.1.1)`
+  apart from the root page `Quick start`.
 - `version_urls` - a map from every version to the url of this same page in that version, or to that
   version's index where the page does not exist. For a version selector that lands on the same page.
 - `robots` - `noindex, follow` on every version that is not `current`.

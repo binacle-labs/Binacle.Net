@@ -127,28 +127,28 @@ The API itself, the presets, and the switches for Swagger UI, Scalar UI and the 
 
 - [🔍 Core]({% vlink /configuration/core/index.md %})
 - [📖 Presets]({% vlink /configuration/core/presets.md %})
-- [🌐 Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %})
+- [🌐 Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %})
 - [🌍 CORS]({% vlink /configuration/core/cors.md %})
 
-### 📊 Diagnostics Module
+### 📊 Diagnostics module
 
 Logging, health checks, packing logs and telemetry. Always on; only logging is enabled out of the box.
 
-- [🔍 Diagnostics Module]({% vlink /configuration/diagnostics-module/index.md %})
+- [🔍 Diagnostics module]({% vlink /configuration/diagnostics-module/index.md %})
 - [📜 Logging]({% vlink /configuration/diagnostics-module/logging.md %})
-- [❤️‍🩹 Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %})
-- [📦 Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %})
+- [❤️‍🩹 Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %})
+- [📦 Packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %})
 - [📡 OpenTelemetry]({% vlink /configuration/diagnostics-module/open-telemetry/index.md %})
 
-### 🛡️ Service Module
+### 🛡️ Service module
 
 Accounts, JWT authentication and rate limiting, for callers you do not control. Built for the hosted service
 and **not publicly documented**. A minor release can break it; a patch will not.
 
-- [🔍 Service Module]({% vlink /configuration/service-module/index.md %})
+- [🔍 Service module]({% vlink /configuration/service-module/index.md %})
 
-### 🖥️ UI Module
+### 🖥️ UI module
 
 The web UI: the Packing Demo, the ViPaq Decoder and This Instance. Off by default.
 
-- [🔍 UI Module]({% vlink /configuration/ui-module/index.md %})
+- [🔍 UI module]({% vlink /configuration/ui-module/index.md %})

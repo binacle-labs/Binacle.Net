@@ -1,5 +1,5 @@
 ---
-title: Minimal Setup
+title: Minimal setup
 description: >-
   A minimal Docker Compose setup for Binacle.Net with your own presets and basic API functionality. The
   files to download and run.

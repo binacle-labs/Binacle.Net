@@ -1,5 +1,5 @@
 ---
-title: Kubernetes Minimal
+title: Kubernetes minimal
 menu_title: Minimal
 description: >-
   A minimal Kubernetes deployment of Binacle.Net: deployment, service, a presets ConfigMap and a PVC for logs.
@@ -57,8 +57,8 @@ http://binacle-net-service:8080/
 
 ## 🌐 Behind an ingress controller
 An ingress controller is a proxy, so the app sees its address rather than the caller's. If you restrict health
-checks by IP, or run the Service Module with rate limiting, enable
-[Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}) as well.
+checks by IP, or run the Service module with rate limiting, enable
+[Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}) as well.
 
 ## 📄 Additional resources
 - [Kubernetes documentation](https://kubernetes.io/docs/home/)

@@ -10,7 +10,7 @@ nav:
 
 Two API versions are available, each suited to different requirements.
 
-Read [Core Concepts]({% vlink /core-concepts.md %}) first - it is what fit, pack and the algorithm names mean.
+Read [Core concepts]({% vlink /core-concepts.md %}) first - it is what fit, pack and the algorithm names mean.
 
 ---
 

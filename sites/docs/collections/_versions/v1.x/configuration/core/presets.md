@@ -14,7 +14,7 @@ carrying the bins. The shipped file holds example presets; replacing it with you
 to do, because until then every answer describes someone else's packaging.
 
 > Centimetres are assumed, but any unit works as long as every bin and every item uses the same one, as
-> integers. [Core Concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
+> integers. [Core concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
 {: .block-caution}
 
 ## 📦 Choosing Your Bin Set

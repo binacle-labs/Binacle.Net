@@ -17,7 +17,7 @@ three files under `/app/Config_Files`, and each has its own page.
 | File | Page | What it holds |
 |---|---|---|
 | `Presets.json` | [📖 Presets]({% vlink /configuration/core/presets.md %}) | Your bin set, so a request need not carry the bins |
-| `ForwardedHeaders.json` | [🌐 Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}) | The caller's real address when a proxy or CDN sits in front |
+| `ForwardedHeaders.json` | [🌐 Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}) | The caller's real address when a proxy or CDN sits in front |
 | `Cors.json` | [🌍 CORS]({% vlink /configuration/core/cors.md %}) | The browser origins allowed to call the API directly |
 
 ## 🎛️ Switches
