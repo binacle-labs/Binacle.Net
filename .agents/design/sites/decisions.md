@@ -186,7 +186,7 @@ wiring is what takes the time — swapping the file later is one line per site.
 
 ### S2 — page first, brand last, separated by ` - `
 
-`Packing Demo - Binacle.Net`, not `Binacle.Net | Packing Demo`.
+`Custom Sizes - Binacle.Net`, not `Binacle.Net | Custom Sizes`.
 
 **Tabs and search results truncate at the end.** Brand-first makes every tab and every search row open with the
 same characters, so a reader with several open can tell none of them apart. The distinguishing words have to

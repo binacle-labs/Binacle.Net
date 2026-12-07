@@ -38,7 +38,7 @@ internal class IndexModel : PageModel
 	public IReadOnlyList<(string Title, string Path)> ReferenceDoors
 		=> FeatureSwitch.All
 			.Where(x => x.Feature is "SwaggerUI" or "ScalarUI")
-			.Select(x => (Title: x.Label, Path: this.PathFor(x)))
+			.Select(x => (Title: x.Name, Path: this.PathFor(x)))
 			.Where(x => x.Path is not null)
 			.Select(x => (x.Title, x.Path!))
 			.ToList();

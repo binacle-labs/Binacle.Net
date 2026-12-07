@@ -39,7 +39,7 @@ and the **web UI** so you can also try it from a browser. All three are off by d
 
    - Swagger UI: [http://localhost:8080/swagger/](http://localhost:8080/swagger/)
    - Scalar UI: [http://localhost:8080/scalar/](http://localhost:8080/scalar/)
-   - Web UI: [http://localhost:8080/](http://localhost:8080/) - the Packing Demo, the ViPaq Decoder and This
+   - Web UI: [http://localhost:8080/](http://localhost:8080/) - Custom Sizes, the ViPaq Decoder and This
      Instance
 {: .steps }
 

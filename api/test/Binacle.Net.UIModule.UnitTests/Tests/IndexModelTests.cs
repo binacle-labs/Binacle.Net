@@ -68,6 +68,6 @@ public class IndexModelTests
 	{
 		var page = IndexWith(("SwaggerUI", "/swagger"), ("HealthChecks", "/healthz"));
 
-		page.ReferenceDoors.ShouldBe([("Swagger", "/swagger")]);
+		page.ReferenceDoors.ShouldBe([("Swagger UI", "/swagger")]);
 	}
 }

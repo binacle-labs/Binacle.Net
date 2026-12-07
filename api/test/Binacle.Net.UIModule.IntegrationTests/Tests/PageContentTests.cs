@@ -31,7 +31,7 @@ public class PageContentTests : IClassFixture<UIModuleBinacleApi>
 	{
 		var page = await this.GetPage("/");
 
-		page.ShouldContain("Packing Demo");
+		page.ShouldContain("Custom Sizes");
 		page.ShouldContain("ViPaq Decoder");
 		page.ShouldContain("This Instance");
 		page.ShouldContain("href=\"/packing\"");

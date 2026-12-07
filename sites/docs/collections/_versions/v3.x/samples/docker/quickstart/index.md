@@ -57,7 +57,7 @@ Then open:
 - Swagger UI: [http://localhost:8080/swagger/](http://localhost:8080/swagger/) - read and call the endpoints
 - Scalar UI: [http://localhost:8080/scalar/](http://localhost:8080/scalar/) - the same endpoints in another
   viewer
-- Web UI: [http://localhost:8080/](http://localhost:8080/) - the Packing Demo, the ViPaq Decoder and This
+- Web UI: [http://localhost:8080/](http://localhost:8080/) - Custom Sizes, the ViPaq Decoder and This
   Instance
 
 The logs go to `data/logs`.

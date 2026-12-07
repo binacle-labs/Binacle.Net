@@ -1,7 +1,7 @@
 # apps
 
-The front end behind the interactive apps on the website - *Everyday Items*, the packing demo and the ViPaq
-protocol decoder. Alpine.js components, written in TypeScript. The 3D view they drive is in
+The front end behind the interactive apps on the website - *Everyday Items*, *Custom Sizes* and the
+*ViPaq Decoder*. Alpine.js components, written in TypeScript. The 3D view they drive is in
 [`design-system`](../design-system); this package holds its Alpine wrapper.
 
 It exports three Alpine plugins and nothing else:
@@ -58,7 +58,7 @@ webpack pass of each.
 `just serve demo` watches the site; `just serve api U` watches the module. **A change here lands on both, and
 neither can be updated without the other** - so widen a signature first, move each host, then narrow.
 
-*Everyday Items* and the packing demo call a live API through [`@binacle/api-client`](../../../api/packages/api-client), which owns the wire
+*Everyday Items* and *Custom Sizes* call a live API through [`@binacle/api-client`](../../../api/packages/api-client), which owns the wire
 shapes. The site takes the address from `api_url` in its `_config.yml`; the module passes an empty one, which
 means fetch relative from whatever host served the page. The decoder calls nothing
 - it decodes in the browser, through `@binacle/vipaq`.

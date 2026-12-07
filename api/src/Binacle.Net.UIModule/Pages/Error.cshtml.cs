@@ -15,7 +15,9 @@ internal class ErrorModel : PageModel
 	}
 
 	public string Title { get; private set; } = "Error";
+	public string Heading => this.IsNotFound ? "Nothing is at this address." : this.Title;
 	public string Message { get; private set; } = "Something went wrong while handling your request.";
+	public bool IsNotFound { get; private set; }
 	public string? RequestId { get; private set; }
 
 	public void OnGet(string? errorCode)
@@ -24,7 +26,9 @@ internal class ErrorModel : PageModel
 		// else is someone typing in the address bar, and a made-up status code is not a reply.
 		if (int.TryParse(errorCode, out var statusCode) && statusCode is >= 400 and <= 599)
 		{
-			this.Title = $"Error {statusCode}";
+			// A 404 reads as on the other sites; the rest name their code, which tells the one running it what broke.
+			this.IsNotFound = statusCode == 404;
+			this.Title = this.IsNotFound ? "Page not found" : $"Error {statusCode}";
 			this.Message = MessageFor(statusCode);
 
 			// A direct hit used to answer 200, so a monitor pointed at this address was told all was well.
@@ -41,7 +45,7 @@ internal class ErrorModel : PageModel
 
 	private static string MessageFor(int statusCode) => statusCode switch
 	{
-		404 => "That page does not exist. Check the address, or start again from the home page.",
+		404 => "The page you asked for is not on this instance.",
 		403 => "You do not have access to that page.",
 		500 => "Something went wrong on this instance. Try again, and check the server log if it keeps happening.",
 		_ => "Something went wrong while handling your request."

@@ -9,7 +9,7 @@ The TypeScript packages that more than one slice reads. Each is an npm workspace
 |---|---|---|
 | [`compact-notation`](compact-notation) | `@binacle/compact-notation`. Parses and writes the compact strings for bins and items, the twin of the C# parser in [`shared/src`](../src). Apache-2.0 | ViPaq, the apps' tests |
 | [`design-system`](design-system) | `@binacle/design-system`. The look the sites share: tokens, fonts, the mark, the 3D view, and each block's Sass, behaviour and markup in one folder | `www`, `docs`, `demo`, the UI module |
-| [`apps`](apps) | `@binacle/apps`. The interactive apps - *Everyday Items*, the packing demo and the ViPaq decoder - as Alpine.js plugins | `demo`, the UI module |
+| [`apps`](apps) | `@binacle/apps`. The interactive apps - *Everyday Items*, *Custom Sizes* and the *ViPaq Decoder* - as Alpine.js plugins | `demo`, the UI module |
 
 `apps` uses `design-system`; `design-system` uses nothing from `apps`.
 

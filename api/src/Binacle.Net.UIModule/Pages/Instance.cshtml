@@ -1,7 +1,7 @@
 @page "/instance"
 @model InstanceModel
 @{
-	ViewData["Title"] = Model.Applet.Title;
+	ViewData["Title"] = $"{Model.Applet.Title} - Binacle.Net";
 }
 
 <section class="band band--split">
@@ -71,7 +71,7 @@
 				<h2 class="band__heading">Presets</h2>
 				@if (Model.Presets.Count == 0)
 				{
-					<p>None. Add them to Presets.json and restart, or pack against your own boxes in the packing demo.</p>
+					<p>None. Add them to Presets.json and restart, or pack against your own boxes in Custom Sizes.</p>
 				}
 			</div>
 			@* Ids by position: a preset's name is free text and may not make a valid id. *@

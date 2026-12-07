@@ -1,14 +1,15 @@
-@* The licence link is baked into every shipped image, so its address cannot move. *@
+@* The license links are baked into every shipped image, so their addresses cannot move. *@
 <footer class="site-footer" data-site-footer>
 	<div class="container">
 		<p class="site-footer__line label">
 			<span>(c) 2023-@DateTime.Now.Year Chris Mavrommatis</span>
 			<span>Binacle.Net @Metadata.Version</span>
-			<a class="site-footer__link" href="@($"{Metadata.GitHub}/blob/main/{Metadata.LicenseFile}")">@Metadata.LicenseId</a>
+			<span>Code <a class="site-footer__link" href="@($"{Metadata.GitHub}/blob/main/{Metadata.LicenseFile}")">@Metadata.LicenseId</a></span>
+			<span>Content <a class="site-footer__link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
 		</p>
 		<p class="site-footer__line label">
 			<a class="site-footer__link" href="@Metadata.Website">Binacle.Net</a>
-			<a class="site-footer__link" href="@Metadata.Docs">Documentation</a>
+			<a class="site-footer__link" href="@Metadata.Docs">Docs</a>
 			<a class="site-footer__link" href="@Metadata.Demo">Demo</a>
 			<a class="site-footer__link site-footer__link--external" href="@Metadata.GitHub">GitHub</a>
 			<a class="site-footer__link site-footer__link--external" href="@Metadata.Dockerhub">Docker Hub</a>

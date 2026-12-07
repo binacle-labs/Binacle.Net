@@ -10,8 +10,8 @@
 			<div class="hero__copy">
 				<h1 class="split__title display-1">Binacle.Net</h1>
 				<div class="prose prose--marketing">
-					<p>Binacle.Net answers which box an order goes in. Give it your box sizes and a list of items and it
-						returns the smallest box that holds them, and where every item sits.</p>
+					<p>Binacle.Net answers which box an order goes in, in milliseconds. Give it your box sizes and a list of
+						items and it tells you which of them hold the items, and where every item sits.</p>
 				</div>
 				<p class="actions">
 					<a class="button button--primary" asp-page="@Model.Packing.Page">@Model.Packing.Title</a>
@@ -37,14 +37,14 @@
 
 <section class="band band--status band--tint">
 	<div class="container band__grid status-readout">
-		<p class="label status-readout__head status-readout__head--column"><a class="status-readout__link" asp-page="@Model.Instance.Page">This instance</a></p>
+		<p class="label status-readout__head status-readout__head--column"><a class="status-readout__link" asp-page="@Model.Instance.Page">@Model.Instance.Title</a></p>
 		<dl class="status-readout__cells">
 			<div class="status-readout__cell"><dt class="label">Version</dt><dd class="status-readout__value">@Model.Version</dd></div>
 			@foreach (var featureSwitch in Model.Switches)
 			{
 				var path = Model.PathFor(featureSwitch);
 				<div class="status-readout__cell">
-					<dt class="label">@featureSwitch.Label</dt>
+					<dt class="label">@featureSwitch.Name</dt>
 					@if (!Model.IsOn(featureSwitch))
 					{
 						<dd class="status-readout__value status-readout__value--off">off</dd>
@@ -73,7 +73,7 @@
 				<p class="actions"><a class="button" asp-page="@Model.Packing.Page">Open @Model.Packing.Title</a></p>
 			</div>
 			<ol class="labelled-list labelled-list--key labelled-list--lined">
-				<li class="labelled-list__item"><span class="label">01 Bins</span>The boxes you have. Every bin is tried.</li>
+				<li class="labelled-list__item"><span class="label">01 Bins</span>The boxes, lockers or pallets you have. The API calls each one a bin, and tries every one.</li>
 				<li class="labelled-list__item"><span class="label">02 Items</span>What goes in them, with how many of each.</li>
 				<li class="labelled-list__item"><span class="label">03 Get results</span>One row per bin: how full it is and what did not fit.</li>
 				<li class="labelled-list__item"><span class="label">04 Step through</span>Play the order the items went in, or step one at a time. Drag to turn the view.</li>
@@ -103,8 +103,8 @@
 <section class="band">
 	<div class="container">
 		<div class="band__body">
-			<h2 class="band__heading">This instance</h2>
-			<nav class="doors doors--row" aria-label="This instance">
+			<h2 class="band__heading">@Model.Instance.Title</h2>
+			<nav class="doors doors--row" aria-label="@Model.Instance.Title">
 				<a class="doors__link" asp-page="@Model.Instance.Page">
 					<h3 class="doors__title">@Model.Instance.Title</h3>
 					<p class="doors__text">@Model.Instance.ShortDescription</p>

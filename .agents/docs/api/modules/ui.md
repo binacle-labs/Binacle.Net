@@ -37,7 +37,7 @@ internal types. `Applet`, `AppletsService`, `UIModuleOptions` and every PageMode
 | Route | Page | What it does |
 |---|---|---|
 | `/` | `Index` | The default sample drawn as a still, a readout of this instance - version, each switch, the preset count - a band per demo, and links to the instance page and to Swagger and Scalar when they are on |
-| `/packing` | `Packing` | The packing demo. Calls the pack API from the browser, and shows the call it made as a `curl` command |
+| `/packing` | `Packing` | Custom Sizes. Calls the pack API from the browser, and shows the call it made as a `curl` command |
 | `/vipaq` | `Vipaq` | Pastes a ViPaq-encoded result and renders it. A `Samples` drawer lists known-good strings to use or copy. Calls nothing |
 | `/instance` | `Instance` | Version, environment and runtime, the switch list, the presets this instance loaded with a drawing of each box, and a link to GitHub Discussions |
 | `/error/{errorCode?}` | `Error` | The error page, and the `UseStatusCodePagesWithReExecute` target |

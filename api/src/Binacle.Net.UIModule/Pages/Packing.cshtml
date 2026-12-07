@@ -1,7 +1,7 @@
 @page "/packing"
 @model PackingModel
 @{
-	ViewData["Title"] = Model.Applet.Title;
+	ViewData["Title"] = $"{Model.Applet.Title} - Binacle.Net";
 }
 
 <section class="band" x-data="packing_demo_app({ baseUrl: '@Model.ApiBaseUrl' })">
@@ -13,6 +13,7 @@
 					<div class="prose">
 						<h1>@Model.Applet.Title</h1>
 						<p>@Model.Applet.Description</p>
+						<p>Use whole numbers, in one unit, for every bin and every item. Centimeters are usual, but any unit works.</p>
 					</div>
 					<ol class="labelled-list labelled-list--key">
 						<li class="labelled-list__item"><span class="label">01 Bins</span>The boxes, lockers or pallets you have. The API calls each one a bin, and tries every one.</li>

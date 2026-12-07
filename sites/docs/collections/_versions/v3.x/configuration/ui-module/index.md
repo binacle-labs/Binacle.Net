@@ -15,7 +15,7 @@ without writing a request.
 > This module is off by default.
 {: .block-note}
 
-## 📦 Packing Demo
+## 📦 Custom Sizes
 Put in your own bins and items, pick an algorithm, and watch it pack.
 
 - 🔹 Step through it one item at a time.

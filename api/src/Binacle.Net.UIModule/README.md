@@ -1,6 +1,6 @@
 # UI module
 
-The demo UI that ships inside the API - a packing demo and a ViPaq decoder, served as Razor Pages at `/`.
+The web UI that ships inside the API - Custom Sizes, the ViPaq Decoder and This Instance, served as Razor Pages at `/`.
 Optional: it only loads when the `UI_MODULE` feature is on.
 
 ```bash
@@ -24,8 +24,8 @@ feature check, so with the flag off none of this is registered and nothing here 
 | Route | What it serves |
 |---|---|
 | `/` | The default sample packed, the instance's switches, and a band per demo |
-| `/packing` | The packing demo |
-| `/vipaq` | The ViPaq decoder |
+| `/packing` | Custom Sizes |
+| `/vipaq` | The ViPaq Decoder |
 | `/instance` | Version, what is switched on, and the presets this instance loaded |
 | `/error/{errorCode?}` | The error page |
 

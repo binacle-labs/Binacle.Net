@@ -64,7 +64,7 @@ public class ErrorPageRoutingTests : IClassFixture<UIModuleBinacleApi>
 
 		response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
 		response.Content.Headers.ContentType?.MediaType.ShouldBe("text/html");
-		body.ShouldContain("That page does not exist.");
+		body.ShouldContain("Nothing is at this address.");
 	}
 
 	// The four prefixes Program.cs reserves, the one the UI module reserves for its own bundle, and the two the

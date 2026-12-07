@@ -10,7 +10,7 @@ internal class AppletsService
 		{
 			new Models.Applet
 			{
-				Title = "Packing Demo",
+				Title = "Custom Sizes",
 				ShortDescription = "Put in your own bins and items, pick an algorithm, and watch Binacle.Net pack them.",
 				Description = "Put in your own bins and items, pick an algorithm, and watch Binacle.Net pack them in 3D. Each algorithm searches differently, so the same items can land in different places.",
 				Page = "/Packing"

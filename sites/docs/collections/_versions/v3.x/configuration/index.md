@@ -149,6 +149,6 @@ and **not publicly documented**. A minor release can break it; a patch will not.
 
 ### 🖥️ UI module
 
-The web UI: the Packing Demo, the ViPaq Decoder and This Instance. Off by default.
+The web UI: Custom Sizes, the ViPaq Decoder and This Instance. Off by default.
 
 - [🔍 UI module]({% vlink /configuration/ui-module/index.md %})
