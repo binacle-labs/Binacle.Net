@@ -163,9 +163,9 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nothing. Horizon picked by an agent to make the file legible; strike it if wrong"
   horizon: undecided
 - file: tooling/linting.md
-  description: "Answered no - linting is one decision for the whole repository, not a per-language one. TypeScript has nothing, Ruby has a config nobody runs, C# has SonarCloud but no in-build linter. Every language gets the same treatment or none does."
-  state: deferred
-  waits-on: "a decision to lint every language in this repository to the same standard - TypeScript alone is not the question"
+  description: "Linting is one decision for the whole repository, not a per-language one. TypeScript now keeps Prettier and typescript-eslint settings in the repository; Sass, Ruby and C# are still to be answered the same way."
+  state: ready
+  waits-on: "Sass, Ruby and C# - where their linter settings live"
   horizon: undecided
   paths: ["packages/**", "shared/packages/**", "api/packages/**", "sites/**", "api/src/Binacle.Net.UIModule/**", "vipaq/packages/**", "ruby/**", ".editorconfig"]
 - file: tooling/regen-check-runs-nowhere.md

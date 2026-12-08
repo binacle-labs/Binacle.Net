@@ -1,8 +1,8 @@
-import {DEFAULT_OPTIONS, mergeOptions} from "./options";
-import type {ThemeStorage, ThemeSwitcherOptions} from "./options";
-import {applyMode, currentMode, currentTheme, isTheme, nextMode, startingMode} from "./theme";
-import type {DefaultTheme, Theme, ThemeMode} from "./theme";
-import {createStorage} from "./storage";
+import { DEFAULT_OPTIONS, mergeOptions } from "./options";
+import type { ThemeStorage, ThemeSwitcherOptions } from "./options";
+import { applyMode, currentMode, currentTheme, isTheme, nextMode, startingMode } from "./theme";
+import type { DefaultTheme, Theme, ThemeMode } from "./theme";
+import { createStorage } from "./storage";
 
 export class ThemeSwitcherButtonElement extends HTMLElement {
 	private static options: ThemeSwitcherOptions = DEFAULT_OPTIONS;
@@ -24,8 +24,8 @@ export class ThemeSwitcherButtonElement extends HTMLElement {
 		this.storage = createStorage(options);
 		this.button = renderButton(this, this.onClick);
 
-		const mode = this.storage.read()
-			?? startingMode(asDefaultTheme(this.dataset.defaultTheme) ?? options.defaultTheme);
+		const mode =
+			this.storage.read() ?? startingMode(asDefaultTheme(this.dataset.defaultTheme) ?? options.defaultTheme);
 		applyMode(mode);
 
 		label(this.button, mode);
@@ -68,7 +68,7 @@ function label(button: HTMLButtonElement, mode: ThemeMode): void {
 
 // Makes something CSS cannot reach - an img src, say - follow the theme.
 function swapAttributes(theme: Theme): void {
-	document.querySelectorAll<HTMLElement>("[data-swap]").forEach(element => {
+	document.querySelectorAll<HTMLElement>("[data-swap]").forEach((element) => {
 		const attribute = element.dataset.swap;
 		const value = theme === "dark" ? element.dataset.darktheme : element.dataset.lighttheme;
 		if (attribute && value !== undefined) {

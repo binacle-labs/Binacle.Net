@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import {parseDimensions, parseQuantity} from "@binacle/compact-notation";
+import { parseDimensions, parseQuantity } from "@binacle/compact-notation";
 
 // One source file is one sample: its entries are that sample's bins, and every entry repeats the same items.
 
@@ -27,12 +27,12 @@ function parseItem(compact: string): [number, number, number, number] {
 	if (bracket < 0) {
 		throw new Error(`Item '${compact}' carries no '[Q]' quantity.`);
 	}
-	const {length, width, height} = parseDimensions(compact.slice(0, bracket));
+	const { length, width, height } = parseDimensions(compact.slice(0, bracket));
 	return [length, width, height, parseQuantity(compact.slice(bracket))];
 }
 
 function parseBin(compact: string): [number, number, number] {
-	const {length, width, height} = parseDimensions(compact);
+	const { length, width, height } = parseDimensions(compact);
 	return [length, width, height];
 }
 
@@ -47,15 +47,15 @@ function readSample(file: string): Sample {
 	for (const entry of entries) {
 		if (entry.Items.join(" ") !== items.join(" ")) {
 			throw new Error(
-				`${file} disagrees on its items: ${entry.Name} has [${entry.Items}], ${entries[0].Name} has [${items}].`
+				`${file} disagrees on its items: ${entry.Name} has [${entry.Items}], ${entries[0].Name} has [${items}].`,
 			);
 		}
 	}
 
 	return {
 		name: path.basename(file, ".json"),
-		bins: entries.map(entry => parseBin(entry.Bin)),
-		items: items.map(parseItem)
+		bins: entries.map((entry) => parseBin(entry.Bin)),
+		items: items.map(parseItem),
 	};
 }
 
@@ -70,14 +70,14 @@ function render(samples: Sample[]): string {
 		"\titems: [number, number, number, number][];",
 		"}",
 		"",
-		"export const sampleData: SampleData[] = ["
+		"export const sampleData: SampleData[] = [",
 	];
 
 	for (const sample of samples) {
 		lines.push("\t{");
 		lines.push(`\t\tname: ${JSON.stringify(sample.name)},`);
-		lines.push(`\t\tbins: [${sample.bins.map(bin => `[${bin.join(", ")}]`).join(", ")}],`);
-		lines.push(`\t\titems: [${sample.items.map(item => `[${item.join(", ")}]`).join(", ")}]`);
+		lines.push(`\t\tbins: [${sample.bins.map((bin) => `[${bin.join(", ")}]`).join(", ")}],`);
+		lines.push(`\t\titems: [${sample.items.map((item) => `[${item.join(", ")}]`).join(", ")}]`);
 		lines.push("\t},");
 	}
 
@@ -87,7 +87,10 @@ function render(samples: Sample[]): string {
 
 function main(): void {
 	// The file name carries the order, and the first one is what the demo opens on.
-	const files = fs.readdirSync(sourceDir).filter(file => file.endsWith(".json")).sort();
+	const files = fs
+		.readdirSync(sourceDir)
+		.filter((file) => file.endsWith(".json"))
+		.sort();
 	if (files.length < 1) {
 		throw new Error(`${sourceDir} holds no scenario files.`);
 	}

@@ -1,16 +1,28 @@
-import {BoxGeometry, BufferGeometry, Color, EdgesGeometry, Mesh, MeshBasicMaterial, Object3D, PerspectiveCamera, Scene, Spherical, WebGLRenderer} from "three";
-import {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";
-import {LineMaterial} from "three/examples/jsm/lines/LineMaterial.js";
-import {LineSegments2} from "three/examples/jsm/lines/LineSegments2.js";
-import {LineSegmentsGeometry} from "three/examples/jsm/lines/LineSegmentsGeometry.js";
-import {Dimensions} from "./dimensions";
-import {fitDistance, lensFor, START_DIRECTION} from "./camera-fit";
-import {isInColor, rampStep} from "./colors";
-import {ICONS} from "./icons";
-import {PackItem} from "./pack-item";
-import {Palette, readPalette} from "./palette";
-import {printPositions} from "./print-positions";
-import {scenePosition} from "./scene-position";
+import {
+	BoxGeometry,
+	BufferGeometry,
+	Color,
+	EdgesGeometry,
+	Mesh,
+	MeshBasicMaterial,
+	Object3D,
+	PerspectiveCamera,
+	Scene,
+	Spherical,
+	WebGLRenderer,
+} from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
+import { Dimensions } from "./dimensions";
+import { fitDistance, lensFor, START_DIRECTION } from "./camera-fit";
+import { isInColor, rampStep } from "./colors";
+import { ICONS } from "./icons";
+import { PackItem } from "./pack-item";
+import { Palette, readPalette } from "./palette";
+import { printPositions } from "./print-positions";
+import { scenePosition } from "./scene-position";
 
 const PLAY_MS = 1000;
 const PLAY_LABEL = "Play the placement order";
@@ -44,13 +56,16 @@ type ControlName = "first" | "previous" | "play" | "next" | "last";
 // Drawn as triangles, not GL lines: WebGL ignores a GL line's width, and a depth offset does not reach it.
 function edges(geometry: BufferGeometry, color: string, offset = 0): LineSegments2 {
 	const lines = new LineSegmentsGeometry().fromEdgesGeometry(new EdgesGeometry(geometry));
-	return new LineSegments2(lines, new LineMaterial({
-		color,
-		linewidth: 1,
-		polygonOffset: offset > 0,
-		polygonOffsetFactor: offset,
-		polygonOffsetUnits: offset
-	}));
+	return new LineSegments2(
+		lines,
+		new LineMaterial({
+			color,
+			linewidth: 1,
+			polygonOffset: offset > 0,
+			polygonOffsetFactor: offset,
+			polygonOffsetUnits: offset,
+		}),
+	);
 }
 
 function printLines(itemType: string, item: PackItem, color: string): LineSegments2 | null {
@@ -60,12 +75,12 @@ function printLines(itemType: string, item: PackItem, color: string): LineSegmen
 	}
 	const geometry = new LineSegmentsGeometry();
 	geometry.setPositions(positions);
-	return new LineSegments2(geometry, new LineMaterial({color, linewidth: 1}));
+	return new LineSegments2(geometry, new LineMaterial({ color, linewidth: 1 }));
 }
 
 function createRenderer(stage: Element): WebGLRenderer | null {
 	try {
-		return new WebGLRenderer({antialias: true});
+		return new WebGLRenderer({ antialias: true });
 	} catch {
 		const note = document.createElement("p");
 		note.className = "pack-view__note";
@@ -83,7 +98,7 @@ export function createPackView(figure: HTMLElement): PackView {
 		const nothing = () => {
 			// Empty on purpose: the note in the stage has said why.
 		};
-		return {show: nothing, preview: nothing, wait: nothing, highlight: nothing, clear: nothing};
+		return { show: nothing, preview: nothing, wait: nothing, highlight: nothing, clear: nothing };
 	}
 	return createScene(figure, stage, renderer);
 }
@@ -119,14 +134,22 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 	// The wheel scrolls the page, so zoom needs Ctrl or Cmd. A phone has neither, so two fingers zoom there, and a
 	// vertical swipe stays the page's.
 	orbit.enableZoom = false;
-	canvas.addEventListener("wheel", event => {
-		orbit.enableZoom = event.ctrlKey || event.metaKey;
-	}, {capture: true});
-	canvas.addEventListener("pointerdown", event => {
-		if (event.pointerType === "touch") {
-			orbit.enableZoom = true;
-		}
-	}, {capture: true});
+	canvas.addEventListener(
+		"wheel",
+		(event) => {
+			orbit.enableZoom = event.ctrlKey || event.metaKey;
+		},
+		{ capture: true },
+	);
+	canvas.addEventListener(
+		"pointerdown",
+		(event) => {
+			if (event.pointerType === "touch") {
+				orbit.enableZoom = true;
+			}
+		},
+		{ capture: true },
+	);
 	canvas.style.touchAction = "pan-y";
 
 	let palette: Palette;
@@ -209,7 +232,7 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 			ArrowLeft: [-KEY_TURN, 0],
 			ArrowRight: [KEY_TURN, 0],
 			ArrowUp: [0, -KEY_TURN],
-			ArrowDown: [0, KEY_TURN]
+			ArrowDown: [0, KEY_TURN],
 		};
 		const turn = turns[event.key];
 		return turn ? () => turnView(...turn) : null;
@@ -217,10 +240,10 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 
 	function dispose(object: Object3D) {
 		scene.remove(object);
-		object.traverse(child => {
-			const {geometry, material} = child as Mesh;
+		object.traverse((child) => {
+			const { geometry, material } = child as Mesh;
 			geometry?.dispose();
-			[material ?? []].flat().forEach(each => each.dispose());
+			[material ?? []].flat().forEach((each) => each.dispose());
 		});
 	}
 
@@ -239,27 +262,32 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 
 	function drawItem(item: PackItem): DrawnItem {
 		const geometry = new BoxGeometry(item.length, item.height, item.width);
-		const materials = Array.from({length: 6}, () => new MeshBasicMaterial({
-			polygonOffset: true,
-			polygonOffsetFactor: 1,
-			polygonOffsetUnits: 1
-		}));
+		const materials = Array.from(
+			{ length: 6 },
+			() =>
+				new MeshBasicMaterial({
+					polygonOffset: true,
+					polygonOffsetFactor: 1,
+					polygonOffsetUnits: 1,
+				}),
+		);
 		const mesh = new Mesh(geometry, materials);
 		const position = scenePosition(bin!, item);
 		mesh.position.set(position.x, position.y, position.z);
 
 		const outline = edges(geometry, palette.itemLine);
 		mesh.add(outline);
-		const print = item.itemType && item.category ? printLines(item.itemType, item, palette.prints[item.category - 1]) : null;
+		const print =
+			item.itemType && item.category ? printLines(item.itemType, item, palette.prints[item.category - 1]) : null;
 		if (print) {
 			mesh.add(print);
 		}
-		return {mesh, outline, print};
+		return { mesh, outline, print };
 	}
 
 	function paint() {
-		drawn.forEach(({mesh, outline, print}, index) => {
-			const {itemType, category} = items[index];
+		drawn.forEach(({ mesh, outline, print }, index) => {
+			const { itemType, category } = items[index];
 			const own = category ? palette.categories[category - 1] : palette.ramp[rampStep(index, items.length)];
 			const inColor = isInColor(index, itemType, shown, items.length, lit);
 			const faces = inColor ? own : palette.rest;
@@ -412,7 +440,7 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		previous: createControl(controlsBar, ICONS.previous, "Take the last item out", () => setShown(shown - 1)),
 		play: createControl(controlsBar, ICONS.play, PLAY_LABEL, play),
 		next: createControl(controlsBar, ICONS.next, "Place the next item", () => setShown(shown + 1)),
-		last: createControl(controlsBar, ICONS.last, "Every item", () => setShown(items.length))
+		last: createControl(controlsBar, ICONS.last, "Every item", () => setShown(items.length)),
 	};
 
 	if (controls) {
@@ -421,10 +449,11 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		const keysHint = document.createElement("span");
 		keysHint.className = "visually-hidden";
 		keysHint.id = `pack-view-keys-${++packViewCount}`;
-		keysHint.textContent = "Left and right arrows step through the items, Home empties the bin, End places every item, Space plays. Shift and the arrows turn the view, plus and minus zoom.";
+		keysHint.textContent =
+			"Left and right arrows step through the items, Home empties the bin, End places every item, Space plays. Shift and the arrows turn the view, plus and minus zoom.";
 		figure.append(keysHint);
 		figure.setAttribute("aria-describedby", keysHint.id);
-		figure.addEventListener("keydown", event => {
+		figure.addEventListener("keydown", (event) => {
 			if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) {
 				return;
 			}
@@ -442,7 +471,7 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 				ArrowRight: () => setShown(shown + 1),
 				Home: () => setShown(0),
 				End: () => setShown(items.length),
-				" ": play
+				" ": play,
 			};
 			const action = keys[event.key];
 			if (!action || (timer !== null && event.key !== " ")) {
@@ -460,7 +489,10 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		render();
 	}
 
-	new MutationObserver(retheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+	new MutationObserver(retheme).observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ["data-theme"],
+	});
 	matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
 	new ResizeObserver(resize).observe(stage);
 
@@ -474,7 +506,7 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		figure.classList.remove("pack-view--waiting");
 		note = options.note ?? "";
 		lit = null;
-		drawn.forEach(({mesh}) => dispose(mesh));
+		drawn.forEach(({ mesh }) => dispose(mesh));
 		drawn = [];
 		bin = newBin;
 		items = newItems;
@@ -509,6 +541,6 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		},
 		clear() {
 			load(null, [], 0);
-		}
+		},
 	};
 }

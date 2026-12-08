@@ -1,10 +1,10 @@
-import {ElementWithXAttributes} from "alpinejs";
+import { ElementWithXAttributes } from "alpinejs";
 
-import {findClosestElement} from "../../../src/components/field/find-closest-element";
+import { findClosestElement } from "../../../src/components/field/find-closest-element";
 
 type XElement = ElementWithXAttributes<HTMLElement>;
 
-function buildTree(): {root: XElement; middle: XElement; leaf: XElement} {
+function buildTree(): { root: XElement; middle: XElement; leaf: XElement } {
 	const root = document.createElement("div") as XElement;
 	const middle = document.createElement("section") as XElement;
 	const leaf = document.createElement("input") as XElement;
@@ -13,7 +13,7 @@ function buildTree(): {root: XElement; middle: XElement; leaf: XElement} {
 	middle.appendChild(leaf);
 	document.body.appendChild(root);
 
-	return {root, middle, leaf};
+	return { root, middle, leaf };
 }
 
 beforeEach(() => {
@@ -21,7 +21,7 @@ beforeEach(() => {
 });
 
 test("the element itself matches before any ancestor", () => {
-	const {leaf} = buildTree();
+	const { leaf } = buildTree();
 
 	const found = findClosestElement(leaf, () => true);
 
@@ -29,25 +29,25 @@ test("the element itself matches before any ancestor", () => {
 });
 
 test("the walk stops at the nearest matching ancestor", () => {
-	const {middle, leaf} = buildTree();
+	const { middle, leaf } = buildTree();
 
-	const found = findClosestElement(leaf, element => element.tagName === "SECTION");
+	const found = findClosestElement(leaf, (element) => element.tagName === "SECTION");
 
 	expect(found).toBe(middle);
 });
 
 test("the walk reaches the top of the tree", () => {
-	const {root, leaf} = buildTree();
+	const { root, leaf } = buildTree();
 
-	const found = findClosestElement(leaf, element => element.tagName === "DIV");
+	const found = findClosestElement(leaf, (element) => element.tagName === "DIV");
 
 	expect(found).toBe(root);
 });
 
 test("nothing matching anywhere up the tree returns null", () => {
-	const {leaf} = buildTree();
+	const { leaf } = buildTree();
 
-	const found = findClosestElement(leaf, element => element.tagName === "TABLE");
+	const found = findClosestElement(leaf, (element) => element.tagName === "TABLE");
 
 	expect(found).toBeNull();
 });

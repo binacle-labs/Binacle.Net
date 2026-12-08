@@ -1,4 +1,4 @@
-import {initCodeWrap} from "../../../components/code-block/code-wrap";
+import { initCodeWrap } from "../../../components/code-block/code-wrap";
 
 const WORD = '<span class="code-block__word">';
 
@@ -33,7 +33,9 @@ describe("commands", () => {
 	test("each word is kept whole and the spaces stay", () => {
 		wrap("<div data-command><code>npm  run build</code></div>");
 
-		expect(code().innerHTML).toBe('<span class="command__word">npm</span>  <span class="command__word">run</span> <span class="command__word">build</span>');
+		expect(code().innerHTML).toBe(
+			'<span class="command__word">npm</span>  <span class="command__word">run</span> <span class="command__word">build</span>',
+		);
 	});
 });
 
@@ -118,7 +120,7 @@ describe("code block lines", () => {
 	});
 
 	test("the text stays as it was, so Copy gives the code back", () => {
-		const text = "{\n  \"a\": 1,\n    \"b\": [\n  ]\n}\n";
+		const text = '{\n  "a": 1,\n    "b": [\n  ]\n}\n';
 
 		wrap(block(text));
 
@@ -190,7 +192,13 @@ describe("words on a line", () => {
 
 describe("shell blocks", () => {
 	function shell(lang: string, attribute = ""): string {
-		return "<div data-code-block><span data-code-lang>" + lang + "</span><pre><code" + attribute + ">npm i</code></pre></div>";
+		return (
+			"<div data-code-block><span data-code-lang>" +
+			lang +
+			"</span><pre><code" +
+			attribute +
+			">npm i</code></pre></div>"
+		);
 	}
 
 	test.each(["bash", "cmd", "Bash", " CMD "])("%s wraps at every width", (lang) => {

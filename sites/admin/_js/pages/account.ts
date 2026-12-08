@@ -9,7 +9,7 @@ import {
 	SubscriptionStatus,
 	SubscriptionType,
 } from "@binacle/service-client";
-import {call, clientFor, goToLogin, loggedIn} from "../session";
+import { call, clientFor, goToLogin, loggedIn } from "../session";
 
 export const roles: AccountRole[] = ["Admin", "User", "Guest"];
 export const accountStatuses: AccountStatus[] = ["Active", "Inactive", "Suspended"];
@@ -35,8 +35,8 @@ export class AccountPage {
 	account: AccountGetResponse | null = null;
 	error = "";
 	notice = "";
-	form: AccountForm = {username: "", email: "", password: "", status: "", role: ""};
-	subscriptionForm: SubscriptionForm = {type: "", status: ""};
+	form: AccountForm = { username: "", email: "", password: "", status: "", role: "" };
+	subscriptionForm: SubscriptionForm = { type: "", status: "" };
 
 	readonly roles = roles;
 	readonly accountStatuses = accountStatuses;
@@ -70,8 +70,8 @@ export class AccountPage {
 			return;
 		}
 		this.account = outcome.data;
-		this.form = {username: "", email: "", password: "", status: "", role: ""};
-		this.subscriptionForm = {type: "", status: ""};
+		this.form = { username: "", email: "", password: "", status: "", role: "" };
+		this.subscriptionForm = { type: "", status: "" };
 	}
 
 	async submitPatch(): Promise<void> {
@@ -86,8 +86,7 @@ export class AccountPage {
 	}
 
 	async remove(): Promise<void> {
-		if (!window.confirm(`Delete account ${this.account?.username ?? this.id}?`))
-			return;
+		if (!window.confirm(`Delete account ${this.account?.username ?? this.id}?`)) return;
 		const outcome = await call(this.baseUrl, this.client.deleteAccount(this.id));
 		if (!outcome.ok) {
 			this.error = outcome.error;
@@ -101,7 +100,10 @@ export class AccountPage {
 			this.error = "Pick a subscription type.";
 			return;
 		}
-		await this.apply(this.client.createSubscription(this.id, {type: this.subscriptionForm.type}), "Subscription created.");
+		await this.apply(
+			this.client.createSubscription(this.id, { type: this.subscriptionForm.type }),
+			"Subscription created.",
+		);
 	}
 
 	async submitSubscriptionPatch(): Promise<void> {
@@ -113,8 +115,7 @@ export class AccountPage {
 	}
 
 	async removeSubscription(): Promise<void> {
-		if (!window.confirm("Delete this account's subscription?"))
-			return;
+		if (!window.confirm("Delete this account's subscription?")) return;
 		await this.apply(this.client.deleteSubscription(this.id), "Subscription deleted.");
 	}
 

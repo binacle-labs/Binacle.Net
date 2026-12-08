@@ -1,4 +1,4 @@
-import {initStickySidebar} from "../../../layout/sidebar/sticky-sidebar";
+import { initStickySidebar } from "../../../layout/sidebar/sticky-sidebar";
 
 function menu(): HTMLElement {
 	return document.querySelector<HTMLElement>("[data-sidebar-inner]") as HTMLElement;
@@ -6,7 +6,7 @@ function menu(): HTMLElement {
 
 function footerAt(top: number): void {
 	const footer = document.querySelector("[data-site-footer]") as Element;
-	jest.spyOn(footer, "getBoundingClientRect").mockReturnValue({top} as DOMRect);
+	jest.spyOn(footer, "getBoundingClientRect").mockReturnValue({ top } as DOMRect);
 }
 
 function below(): string {

@@ -1,8 +1,8 @@
-import {Coordinates, Dimensions, Layout} from "./models";
-import {createHeader} from "./utils";
-import {ProtocolEncoder} from "./protocol-encoder";
-import {resolveCodec} from "./resolve-codec";
-import {ViPaqSerializationOptions} from "./vipaq-serialization-options";
+import { Coordinates, Dimensions, Layout } from "./models";
+import { createHeader } from "./utils";
+import { ProtocolEncoder } from "./protocol-encoder";
+import { resolveCodec } from "./resolve-codec";
+import { ViPaqSerializationOptions } from "./vipaq-serialization-options";
 
 // Ports C#: ViPaqSerializer.Serialize. The choosing layer, and the only entry point a caller needs. It picks
 // the widths; the caller's options set layout and compression. The codec follows from the header.

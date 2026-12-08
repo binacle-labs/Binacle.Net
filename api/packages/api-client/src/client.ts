@@ -1,5 +1,5 @@
-import {ApiResponse, readApiResponse} from "./response";
-import {PackBinResponse, PackCompareResponse, PackCustomRequest, PackPresetRequest} from "./types";
+import { ApiResponse, readApiResponse } from "./response";
+import { PackBinResponse, PackCompareResponse, PackCustomRequest, PackPresetRequest } from "./types";
 
 // The routes this client covers. pack/smallest-bin and pack/best-bin take the same request and answer a
 // single PackBinResponse; they go here when something needs them.
@@ -41,7 +41,7 @@ export class BinacleClient {
 		const send = this.fetchOverride ?? globalThis.fetch;
 		const response = await send(`${this.baseUrl}${path}`, {
 			method: "POST",
-			headers: {"Content-Type": "application/json"},
+			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(body),
 		});
 

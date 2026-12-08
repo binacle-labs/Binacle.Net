@@ -1,12 +1,12 @@
-import {ApiFailure, hasValidationErrors} from "@binacle/api-client";
-import {ErrorViewModel} from "./error-view-model";
-import {getResponseStatusText} from "./get-response-status-text";
+import { ApiFailure, hasValidationErrors } from "@binacle/api-client";
+import { ErrorViewModel } from "./error-view-model";
+import { getResponseStatusText } from "./get-response-status-text";
 
 // What the dialog shows for a failed API call.
 export function errorFromFailure(failure: ApiFailure): ErrorViewModel {
 	const error: ErrorViewModel = {
 		title: `Error: ${getResponseStatusText(failure.status)}`,
-		errors: []
+		errors: [],
 	};
 
 	const problem = failure.problem;
@@ -14,9 +14,9 @@ export function errorFromFailure(failure: ApiFailure): ErrorViewModel {
 		// An empty body means the server sent no details, not that a body failed to parse - a
 		// response that fails to parse throws before it reaches this branch.
 		if (failure.status === 429) {
-			error.errors.push('You have been rate limited. Wait a moment, then try again.');
+			error.errors.push("You have been rate limited. Wait a moment, then try again.");
 		} else {
-			error.errors.push('The server did not send any further details about this error.');
+			error.errors.push("The server did not send any further details about this error.");
 		}
 		return error;
 	}

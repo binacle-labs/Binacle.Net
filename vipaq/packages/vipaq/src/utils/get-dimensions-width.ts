@@ -1,5 +1,5 @@
-import {Dimensions, Width} from "../models";
-import {Sizes} from "./sizes";
+import { Dimensions, Width } from "../models";
+import { Sizes } from "./sizes";
 
 // Ports C#: WidthHelper.GetDimensionsWidth. The narrowest width that holds all three dimensions. Dimensions
 // must be positive (a zero-sized box is not a box). A value above the 16-bit ceiling is rejected outright: no

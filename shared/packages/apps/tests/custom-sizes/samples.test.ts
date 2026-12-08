@@ -1,12 +1,12 @@
-import {Bin} from "../../src/custom-sizes/bin";
-import {Item} from "../../src/custom-sizes/item";
-import {nextSampleIndex, sampleAt, sampleCount} from "../../src/custom-sizes/samples";
-import {sampleData} from "../../src/custom-sizes/sample-data";
+import { Bin } from "../../src/custom-sizes/bin";
+import { Item } from "../../src/custom-sizes/item";
+import { nextSampleIndex, sampleAt, sampleCount } from "../../src/custom-sizes/samples";
+import { sampleData } from "../../src/custom-sizes/sample-data";
 
 // Enough rolls that a one-in-a-thousand break shows up, few enough that the file stays under a second.
 const rolls = 5000;
 
-const everyIndex = Array.from({length: sampleCount}, (_, index) => index);
+const everyIndex = Array.from({ length: sampleCount }, (_, index) => index);
 
 // The set is generated from shared/data/demo-samples, so a bad file there is a 422 on the demo page and
 // nothing else here would catch it.
@@ -18,48 +18,48 @@ describe("the sample set", () => {
 
 	// The demo opens on the first, so the order the generator writes has to be the order of the file names.
 	test("keeps the source file order", () => {
-		const names = sampleData.map(sample => sample.name);
+		const names = sampleData.map((sample) => sample.name);
 
 		expect(names).toEqual([...names].sort());
 		expect(names[0]).toBe("00-two-winners");
 	});
 
 	test("every sample has at least one bin", () => {
-		const samples = everyIndex.map(index => sampleAt(index));
+		const samples = everyIndex.map((index) => sampleAt(index));
 
-		const empty = samples.filter(sample => sample.bins.length < 1);
+		const empty = samples.filter((sample) => sample.bins.length < 1);
 
 		expect(empty).toEqual([]);
 	});
 
 	test("every sample has at least one item", () => {
-		const samples = everyIndex.map(index => sampleAt(index));
+		const samples = everyIndex.map((index) => sampleAt(index));
 
-		const empty = samples.filter(sample => sample.items.length < 1);
+		const empty = samples.filter((sample) => sample.items.length < 1);
 
 		expect(empty).toEqual([]);
 	});
 
 	test("every dimension is one the API accepts", () => {
-		const samples = everyIndex.map(index => sampleAt(index));
+		const samples = everyIndex.map((index) => sampleAt(index));
 
-		const boxes = samples.flatMap(sample => [...sample.bins, ...sample.items] as (Bin | Item)[]);
+		const boxes = samples.flatMap((sample) => [...sample.bins, ...sample.items] as (Bin | Item)[]);
 
-		expect(boxes.filter(box => box.hasErrors())).toEqual([]);
+		expect(boxes.filter((box) => box.hasErrors())).toEqual([]);
 	});
 
 	test("every quantity is a whole number of at least one", () => {
-		const samples = everyIndex.map(index => sampleAt(index));
+		const samples = everyIndex.map((index) => sampleAt(index));
 
-		const quantities = samples.flatMap(sample => sample.items.map(item => item.quantity));
+		const quantities = samples.flatMap((sample) => sample.items.map((item) => item.quantity));
 
-		expect(quantities.filter(quantity => !Number.isInteger(quantity) || quantity < 1)).toEqual([]);
+		expect(quantities.filter((quantity) => !Number.isInteger(quantity) || quantity < 1)).toEqual([]);
 	});
 
 	test("covers bin counts from one to five", () => {
-		const samples = everyIndex.map(index => sampleAt(index));
+		const samples = everyIndex.map((index) => sampleAt(index));
 
-		const binCounts = new Set(samples.map(sample => sample.bins.length));
+		const binCounts = new Set(samples.map((sample) => sample.bins.length));
 
 		expect([...binCounts].sort()).toEqual(expect.arrayContaining([1, 2, 3, 4, 5]));
 	});
@@ -70,8 +70,8 @@ describe("sampleAt", () => {
 		const first = sampleAt(0);
 		const second = sampleAt(0);
 
-		expect(second.bins.map(bin => bin.size)).toEqual(first.bins.map(bin => bin.size));
-		expect(second.items.map(item => item.size)).toEqual(first.items.map(item => item.size));
+		expect(second.bins.map((bin) => bin.size)).toEqual(first.bins.map((bin) => bin.size));
+		expect(second.items.map((item) => item.size)).toEqual(first.items.map((item) => item.size));
 	});
 
 	test("hands back a new Bin and Item every call", () => {
@@ -91,23 +91,23 @@ describe("sampleAt", () => {
 
 describe("nextSampleIndex", () => {
 	test("never returns the index it was given", () => {
-		const picks = everyIndex.flatMap(index =>
-			Array.from({length: rolls / sampleCount}, () => ({index, next: nextSampleIndex(index)}))
+		const picks = everyIndex.flatMap((index) =>
+			Array.from({ length: rolls / sampleCount }, () => ({ index, next: nextSampleIndex(index) })),
 		);
 
-		expect(picks.filter(pick => pick.next === pick.index)).toEqual([]);
+		expect(picks.filter((pick) => pick.next === pick.index)).toEqual([]);
 	});
 
 	test("stays inside the set", () => {
-		const picks = everyIndex.flatMap(index =>
-			Array.from({length: rolls / sampleCount}, () => nextSampleIndex(index))
+		const picks = everyIndex.flatMap((index) =>
+			Array.from({ length: rolls / sampleCount }, () => nextSampleIndex(index)),
 		);
 
-		expect(picks.filter(next => !Number.isInteger(next) || next < 0 || next >= sampleCount)).toEqual([]);
+		expect(picks.filter((next) => !Number.isInteger(next) || next < 0 || next >= sampleCount)).toEqual([]);
 	});
 
 	test("reaches every other sample", () => {
-		const picks = new Set(Array.from({length: rolls}, () => nextSampleIndex(0)));
+		const picks = new Set(Array.from({ length: rolls }, () => nextSampleIndex(0)));
 
 		expect([...picks].sort((a, b) => a - b)).toEqual(everyIndex.slice(1));
 	});

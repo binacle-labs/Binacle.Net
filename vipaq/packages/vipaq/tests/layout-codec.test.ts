@@ -2,11 +2,11 @@
 //
 // Drives both layout codecs through ProtocolEncoder and proves three things: each layout round-trips, the two
 // differ on the wire but agree on length, and an unknown layout code is rejected. All uncompressed.
-import {ProtocolEncoder} from "../src/protocol-encoder";
-import {noOpCodec} from "../src/compression";
-import {getLayoutDecoder, getLayoutEncoder} from "../src/layouts";
-import {Header, Layout, Version, Width} from "../src/models";
-import {bin, item} from "./support/builders";
+import { ProtocolEncoder } from "../src/protocol-encoder";
+import { noOpCodec } from "../src/compression";
+import { getLayoutDecoder, getLayoutEncoder } from "../src/layouts";
+import { Header, Layout, Version, Width } from "../src/models";
+import { bin, item } from "./support/builders";
 
 const theBin = bin(20, 20, 20);
 // Two items whose fields are all distinct, so row-major and columnar orderings produce different bytes.
@@ -18,9 +18,9 @@ function header(layout: Layout): Header {
 
 describe("layout codecs", () => {
 	test.each([
-		{name: "row-major", layout: Layout.RowMajor},
-		{name: "columnar", layout: Layout.Columnar},
-	])("$name round-trips", async ({layout}) => {
+		{ name: "row-major", layout: Layout.RowMajor },
+		{ name: "columnar", layout: Layout.Columnar },
+	])("$name round-trips", async ({ layout }) => {
 		const encoder = new ProtocolEncoder(noOpCodec);
 		const data = await encoder.encode(header(layout), theBin, items);
 		const decoded = await encoder.decode(header(layout), data.slice(Header.byteCount));

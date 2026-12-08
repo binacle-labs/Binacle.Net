@@ -3,9 +3,9 @@
 // one blob: Header :: Count :: Bin :: (Dims :: Coords per item). Consumed by vipaq-serializer.test.ts.
 // Not a *.test.ts file, so jest does not run it.
 
-import {readVectors} from "../support/vector-reader";
-import {parseBin, parseItems, parseBytes} from "../support/vector-parser";
-import {Coordinates, Dimensions} from "../../src/models";
+import { readVectors } from "../support/vector-reader";
+import { parseBin, parseItems, parseBytes } from "../support/vector-parser";
+import { Coordinates, Dimensions } from "../../src/models";
 
 type Item = Dimensions & Coordinates;
 
@@ -19,7 +19,7 @@ interface Vector {
 		Header: string[];
 		Count: string[];
 		Bin: string[];
-		Items: {Dims: string[]; Coords: string[]}[];
+		Items: { Dims: string[]; Coords: string[] }[];
 	};
 }
 

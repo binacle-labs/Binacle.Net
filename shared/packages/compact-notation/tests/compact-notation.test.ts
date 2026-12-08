@@ -20,7 +20,7 @@ describe("parse dimensions", () => {
 		["-5x3x2", -5, 3, 2], // '-' is free now, so negatives parse
 		["0x0x0", 0, 0, 0],
 	])("'%s' reads three values split on x", (compact, length, width, height) => {
-		expect(parseDimensions(compact as string)).toEqual({length, width, height});
+		expect(parseDimensions(compact as string)).toEqual({ length, width, height });
 	});
 
 	test.each(["10x20", "10x20x30x40", "(1,2,3)"])("rejects '%s'", (compact) => {
@@ -34,7 +34,7 @@ describe("parse coordinates", () => {
 		[" (1,2,3) ", 1, 2, 3],
 		["(-1,-2,-3)", -1, -2, -3],
 	])("'%s' reads three values inside parens", (compact, x, y, z) => {
-		expect(parseCoordinates(compact as string)).toEqual({x, y, z});
+		expect(parseCoordinates(compact as string)).toEqual({ x, y, z });
 	});
 
 	test.each(["1,2,3", "(1,2)", "10x20x30"])("rejects '%s'", (compact) => {
@@ -57,7 +57,7 @@ describe("parse quantity", () => {
 
 describe("parse item", () => {
 	test("reads dimensions and coordinates", () => {
-		expect(parseItem("10x20x30 (1,2,3)")).toEqual({length: 10, width: 20, height: 30, x: 1, y: 2, z: 3});
+		expect(parseItem("10x20x30 (1,2,3)")).toEqual({ length: 10, width: 20, height: 30, x: 1, y: 2, z: 3 });
 	});
 
 	test("rejects a quantity suffix", () => {
@@ -92,23 +92,25 @@ describe("parse items", () => {
 
 describe("format", () => {
 	test("formatDimensions writes LxWxH", () => {
-		expect(formatDimensions({length: 10, width: 20, height: 30})).toBe("10x20x30");
+		expect(formatDimensions({ length: 10, width: 20, height: 30 })).toBe("10x20x30");
 	});
 
 	test("formatCoordinates writes parens", () => {
-		expect(formatCoordinates({x: 1, y: 2, z: 3})).toBe("(1,2,3)");
+		expect(formatCoordinates({ x: 1, y: 2, z: 3 })).toBe("(1,2,3)");
 	});
 
 	test("a dimensions-only object writes one block", () => {
-		expect(format({length: 10, width: 20, height: 30})).toBe("10x20x30");
+		expect(format({ length: 10, width: 20, height: 30 })).toBe("10x20x30");
 	});
 
 	test("an item writes dimensions then coordinates", () => {
-		expect(format({length: 10, width: 20, height: 30, x: 1, y: 2, z: 3})).toBe("10x20x30 (1,2,3)");
+		expect(format({ length: 10, width: 20, height: 30, x: 1, y: 2, z: 3 })).toBe("10x20x30 (1,2,3)");
 	});
 
 	test("appends every block the object carries", () => {
-		expect(format({length: 10, width: 20, height: 30, x: 1, y: 2, z: 3, quantity: 5})).toBe("10x20x30 (1,2,3) [5]");
+		expect(format({ length: 10, width: 20, height: 30, x: 1, y: 2, z: 3, quantity: 5 })).toBe(
+			"10x20x30 (1,2,3) [5]",
+		);
 	});
 
 	test("rejects an object with no block", () => {

@@ -1,9 +1,9 @@
-import {Bin, Coordinates, Dimensions, Header, Item, Width} from "./models";
-import {getBodyLength, headerToBytes, Sizes, ViPaqFormatError} from "./utils";
-import {getLayoutDecoder, getLayoutEncoder} from "./layouts";
-import {CompressionCodec} from "./compression";
-import {ProtocolReader} from "./protocol-reader";
-import {ProtocolWriter} from "./protocol-writer";
+import { Bin, Coordinates, Dimensions, Header, Item, Width } from "./models";
+import { getBodyLength, headerToBytes, Sizes, ViPaqFormatError } from "./utils";
+import { getLayoutDecoder, getLayoutEncoder } from "./layouts";
+import { CompressionCodec } from "./compression";
+import { ProtocolReader } from "./protocol-reader";
+import { ProtocolWriter } from "./protocol-writer";
 
 // Ports C#: ProtocolEncoder. The blind layer (PROTOCOL.md §1, §3, §6, §7). Handed a header, it obeys it and
 // decides nothing; ViPaqSerializer chooses the header.
@@ -16,12 +16,18 @@ export class ProtocolEncoder {
 
 	// Produces a whole blob, obeying the header's compressed bit: the two header bytes, then the body (uint16
 	// count, bin dimensions, then the items in the header's layout).
-	async encode(header: Header, bin: Dimensions, items: (Dimensions & Coordinates)[]): Promise<Uint8Array<ArrayBuffer>> {
+	async encode(
+		header: Header,
+		bin: Dimensions,
+		items: (Dimensions & Coordinates)[],
+	): Promise<Uint8Array<ArrayBuffer>> {
 		if (items.length > Sizes.maxItemCount) {
 			throw new Error(`Items cannot be more than ${Sizes.maxItemCount}`);
 		}
-		if (items.length === 0 &&
-			(header.itemDimensionsWidth !== Width.Eight || header.itemCoordinatesWidth !== Width.Eight)) {
+		if (
+			items.length === 0 &&
+			(header.itemDimensionsWidth !== Width.Eight || header.itemCoordinatesWidth !== Width.Eight)
+		) {
 			throw new Error("With no items, the item widths must be Eight");
 		}
 
@@ -46,7 +52,7 @@ export class ProtocolEncoder {
 
 	// Reads a body (everything after the two header bytes) back under the given header. One length check covers
 	// both truncation and trailing bytes (PROTOCOL.md §7, steps 1 and 8), so every read below is in bounds.
-	async decode(header: Header, rest: Uint8Array<ArrayBuffer>): Promise<{bin: Bin; items: Item[]}> {
+	async decode(header: Header, rest: Uint8Array<ArrayBuffer>): Promise<{ bin: Bin; items: Item[] }> {
 		// The body has to be inflated first (§7, step 4): the item count lives inside it (§3).
 		const body = await this.codec.decompress(rest);
 
@@ -74,6 +80,6 @@ export class ProtocolEncoder {
 		}
 		getLayoutDecoder(header.layout)(reader, items, header);
 
-		return {bin, items};
+		return { bin, items };
 	}
 }

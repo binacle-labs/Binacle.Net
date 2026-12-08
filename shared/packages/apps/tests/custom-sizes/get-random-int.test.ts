@@ -1,4 +1,4 @@
-import {getRandomInt} from "../../src/custom-sizes/get-random-int";
+import { getRandomInt } from "../../src/custom-sizes/get-random-int";
 
 afterEach(() => {
 	jest.restoreAllMocks();
@@ -7,15 +7,15 @@ afterEach(() => {
 test("stays inside the range over many rolls", () => {
 	const rolls = 10000;
 
-	const values = Array.from({length: rolls}, () => getRandomInt(3, 7));
+	const values = Array.from({ length: rolls }, () => getRandomInt(3, 7));
 
-	expect(values.filter(value => !Number.isInteger(value) || value < 3 || value > 7)).toEqual([]);
+	expect(values.filter((value) => !Number.isInteger(value) || value < 3 || value > 7)).toEqual([]);
 });
 
 test("reaches both ends of the range", () => {
 	const rolls = 10000;
 
-	const values = Array.from({length: rolls}, () => getRandomInt(3, 7));
+	const values = Array.from({ length: rolls }, () => getRandomInt(3, 7));
 
 	expect(new Set(values)).toEqual(new Set([3, 4, 5, 6, 7]));
 });
@@ -23,7 +23,7 @@ test("reaches both ends of the range", () => {
 test("a single-value range always returns that value", () => {
 	const rolls = 100;
 
-	const values = Array.from({length: rolls}, () => getRandomInt(5, 5));
+	const values = Array.from({ length: rolls }, () => getRandomInt(5, 5));
 
 	expect(new Set(values)).toEqual(new Set([5]));
 });

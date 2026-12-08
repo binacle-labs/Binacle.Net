@@ -1,5 +1,5 @@
-import {ThemeSwitcherButtonElement} from "theme-switcher";
-import {initThemeButton} from "../../../components/theme-button/theme-button";
+import { ThemeSwitcherButtonElement } from "theme-switcher";
+import { initThemeButton } from "../../../components/theme-button/theme-button";
 
 describe("initThemeButton", () => {
 	it("defines the element with the settings the page states", () => {
@@ -9,6 +9,6 @@ describe("initThemeButton", () => {
 		initThemeButton();
 
 		expect(customElements.get("theme-switcher")).toBe(ThemeSwitcherButtonElement);
-		expect(configure).toHaveBeenCalledWith(expect.objectContaining({storageKey: "site-theme"}));
+		expect(configure).toHaveBeenCalledWith(expect.objectContaining({ storageKey: "site-theme" }));
 	});
 });

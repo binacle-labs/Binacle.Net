@@ -1,11 +1,9 @@
-import {Dictionary} from "../shared/dictionary";
+import { Dictionary } from "../shared/dictionary";
 
 export class ErrorCollection {
 	private fields: Dictionary<string[]> = {};
 
-	constructor() {
-
-	}
+	constructor() {}
 
 	push(fieldName: string, message: string) {
 		this.fields[fieldName] = this.fields[fieldName] || [];
@@ -34,5 +32,4 @@ export class ErrorCollection {
 		}
 		return false;
 	}
-
 }

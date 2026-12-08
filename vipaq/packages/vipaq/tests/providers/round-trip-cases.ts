@@ -2,9 +2,9 @@
 // produce, in header-notation text form.
 // Not a *.test.ts file, so jest does not run it.
 
-import {readVectors} from "../support/vector-reader";
-import {parseBin, parseItems, parseHeader} from "../support/vector-parser";
-import {Coordinates, Dimensions, Header} from "../../src/models";
+import { readVectors } from "../support/vector-reader";
+import { parseBin, parseItems, parseHeader } from "../support/vector-parser";
+import { Coordinates, Dimensions, Header } from "../../src/models";
 
 type Item = Dimensions & Coordinates;
 

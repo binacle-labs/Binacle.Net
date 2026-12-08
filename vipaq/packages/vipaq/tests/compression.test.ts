@@ -1,19 +1,19 @@
 // The compression codecs and the ProtocolEncoder compressed path, TS side only; the cross-language proof lives
 // in the interop tests. No golden bytes: compressed bytes are not compared (PROTOCOL.md §6.1).
-import {deflateCodec, gzipCodec, noOpCodec} from "../src/compression";
-import {ProtocolEncoder} from "../src/protocol-encoder";
-import {Header, Layout, Version, Width} from "../src/models";
-import {ViPaqFormatError} from "../src/utils";
-import {bin, item} from "./support/builders";
+import { deflateCodec, gzipCodec, noOpCodec } from "../src/compression";
+import { ProtocolEncoder } from "../src/protocol-encoder";
+import { Header, Layout, Version, Width } from "../src/models";
+import { ViPaqFormatError } from "../src/utils";
+import { bin, item } from "./support/builders";
 
 describe("compression codecs", () => {
 	describe.each([
-		{name: "no-op", codec: noOpCodec},
-		{name: "deflate", codec: deflateCodec},
-		{name: "gzip", codec: gzipCodec},
-	])("$name", ({codec}) => {
+		{ name: "no-op", codec: noOpCodec },
+		{ name: "deflate", codec: deflateCodec },
+		{ name: "gzip", codec: gzipCodec },
+	])("$name", ({ codec }) => {
 		test("round-trips a body back to the original bytes", async () => {
-			const body = Uint8Array.from({length: 300}, (_unused, index) => index % 7);
+			const body = Uint8Array.from({ length: 300 }, (_unused, index) => index % 7);
 			const back = await codec.decompress(await codec.compress(body));
 			expect(Array.from(back)).toEqual(Array.from(body));
 		});
@@ -31,9 +31,9 @@ describe("compression codecs", () => {
 	});
 
 	describe.each([
-		{name: "deflate", codec: deflateCodec},
-		{name: "gzip", codec: gzipCodec},
-	])("$name rejects garbage", ({codec}) => {
+		{ name: "deflate", codec: deflateCodec },
+		{ name: "gzip", codec: gzipCodec },
+	])("$name rejects garbage", ({ codec }) => {
 		test("throws ViPaqFormatError on bytes that are not its stream", async () => {
 			await expect(codec.decompress(new Uint8Array([0xff, 0xff, 0xff]))).rejects.toBeInstanceOf(ViPaqFormatError);
 		});
@@ -49,10 +49,10 @@ describe("ProtocolEncoder compressed path", () => {
 	}
 
 	test.each([
-		{name: "no-op", codec: noOpCodec},
-		{name: "deflate", codec: deflateCodec},
-		{name: "gzip", codec: gzipCodec},
-	])("$name round-trips through a compressed blob", async ({codec}) => {
+		{ name: "no-op", codec: noOpCodec },
+		{ name: "deflate", codec: deflateCodec },
+		{ name: "gzip", codec: gzipCodec },
+	])("$name round-trips through a compressed blob", async ({ codec }) => {
 		const encoder = new ProtocolEncoder(codec);
 		const blob = await encoder.encode(header(true), theBin, items);
 		const decoded = await encoder.decode(header(true), blob.slice(Header.byteCount));
@@ -64,7 +64,7 @@ describe("ProtocolEncoder compressed path", () => {
 	// Proves the compressed bit does something, not just that NoOp round-trips. Many identical items give
 	// deflate plenty to grip.
 	test("deflate makes a compressible blob smaller than the raw one", async () => {
-		const many = Array.from({length: 300}, () => item(1, 2, 3, 4, 5, 6));
+		const many = Array.from({ length: 300 }, () => item(1, 2, 3, 4, 5, 6));
 		const raw = await new ProtocolEncoder(noOpCodec).encode(header(false), theBin, many);
 		const deflated = await new ProtocolEncoder(deflateCodec).encode(header(true), theBin, many);
 		expect(deflated.length).toBeLessThan(raw.length);

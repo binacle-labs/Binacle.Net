@@ -8,9 +8,12 @@ const LONG_INLINE_CODE = 24;
 // A command breaks only between words: each word is kept whole.
 function wrapCommands(): void {
 	document.querySelectorAll("[data-command] code").forEach((code) => {
-		code.innerHTML = code.innerHTML.split(/(\s+)/).map((part) => {
-			return !part || /^\s+$/.test(part) ? part : '<span class="command__word">' + part + "</span>";
-		}).join("");
+		code.innerHTML = code.innerHTML
+			.split(/(\s+)/)
+			.map((part) => {
+				return !part || /^\s+$/.test(part) ? part : '<span class="command__word">' + part + "</span>";
+			})
+			.join("");
 	});
 }
 
@@ -50,9 +53,12 @@ function breakUnspacedStrings(): void {
 
 // Split after each comma and slash; a hyphenated part is kept whole like a word.
 function breakInsideWord(text: string): string {
-	return text.split(/(?<=[,/])(?=.)/).map((part) => {
-		return /-/.test(part) ? '<span class="code-block__word">' + part + "</span>" : part;
-	}).join("<wbr>");
+	return text
+		.split(/(?<=[,/])(?=.)/)
+		.map((part) => {
+			return /-/.test(part) ? '<span class="code-block__word">' + part + "</span>" : part;
+		})
+		.join("<wbr>");
 }
 
 // A wrapped line breaks only between words, never at a hyphen. A key stays with its value, and a closing
@@ -78,7 +84,7 @@ function wrapWords(html: string): string {
 			gaps[words.length] = gap;
 			continue;
 		}
-		word = word ?? {html: "", text: ""};
+		word = word ?? { html: "", text: "" };
 		if (/,$/.test(word.text) && !/^<\//.test(all)) {
 			word.html += "<wbr>";
 		}
@@ -113,13 +119,23 @@ function wrapLines(code: Element): void {
 	if (closed) {
 		lines.pop();
 	}
-	code.innerHTML = lines.map((line, index) => {
-		const indent = /^ */.exec(line)![0].length;
-		const end = index < lines.length - 1 || closed ? "\n" : "";
-		return '<span class="code-block__line" style="--indent:' + indent + 'ch">' +
-			'<span class="code-block__indent">' + line.slice(0, indent) + "</span>" +
-			(wrapWords(line.slice(indent)) || "&#8203;") + end + "</span>";
-	}).join("");
+	code.innerHTML = lines
+		.map((line, index) => {
+			const indent = /^ */.exec(line)![0].length;
+			const end = index < lines.length - 1 || closed ? "\n" : "";
+			return (
+				'<span class="code-block__line" style="--indent:' +
+				indent +
+				'ch">' +
+				'<span class="code-block__indent">' +
+				line.slice(0, indent) +
+				"</span>" +
+				(wrapWords(line.slice(indent)) || "&#8203;") +
+				end +
+				"</span>"
+			);
+		})
+		.join("");
 }
 
 // A command wraps at every width, so none of it is hidden past the edge.

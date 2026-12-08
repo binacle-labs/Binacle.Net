@@ -1,4 +1,4 @@
-import {ErrorCollection} from "../../src/custom-sizes/error-collection";
+import { ErrorCollection } from "../../src/custom-sizes/error-collection";
 
 describe("push and hasError", () => {
 	test("a field is found by the name it was pushed under", () => {

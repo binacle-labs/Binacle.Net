@@ -1,7 +1,7 @@
-import {readFileSync} from "fs";
-import {join} from "path";
+import { readFileSync } from "fs";
+import { join } from "path";
 
-import Ajv, {ValidateFunction} from "ajv";
+import Ajv, { ValidateFunction } from "ajv";
 
 import {
 	AccountCreateRequest,
@@ -30,23 +30,21 @@ const spec = JSON.parse(readFileSync(join(__dirname, "..", "spec", "service.json
 // strict: false, because an OpenAPI document carries keywords ajv's strict mode rejects. validateFormats:
 // false, because uuid, date-time and int32 are OpenAPI formats; the enums, the required lists and the types
 // are what this test is checking.
-const ajv = new Ajv({strict: false, validateFormats: false});
+const ajv = new Ajv({ strict: false, validateFormats: false });
 
 ajv.addSchema(spec, "service");
 
 function validatorFor(schema: string): ValidateFunction {
 	const validate = ajv.getSchema(`service#/components/schemas/${schema}`);
-	if (!validate)
-		throw new Error(`spec/service.json has no schema named '${schema}'.`);
+	if (!validate) throw new Error(`spec/service.json has no schema named '${schema}'.`);
 	return validate;
 }
 
 function mismatches(schema: string, fixture: unknown): string[] {
 	const validate = validatorFor(schema);
-	if (validate(fixture))
-		return [];
+	if (validate(fixture)) return [];
 
-	return (validate.errors ?? []).map(error => {
+	return (validate.errors ?? []).map((error) => {
 		const field = error.instancePath === "" ? schema : `${schema}${error.instancePath}`;
 		return `${field} ${error.message ?? "is invalid"}`;
 	});
@@ -101,13 +99,18 @@ const accountRow: AccountListItem = {
 
 describe("the auth types", () => {
 	test("the request matches TokenRequest", () => {
-		const request: TokenRequest = {username: "test_user", password: "testpassword"};
+		const request: TokenRequest = { username: "test_user", password: "testpassword" };
 
 		expect(mismatches("TokenRequest", request)).toEqual([]);
 	});
 
 	test("the response matches TokenResponse", () => {
-		const response: TokenResponse = {tokenType: "Bearer", accessToken: "eyJ.abc.def", expiresIn: 3600, refreshToken: null};
+		const response: TokenResponse = {
+			tokenType: "Bearer",
+			accessToken: "eyJ.abc.def",
+			expiresIn: 3600,
+			refreshToken: null,
+		};
 
 		expect(mismatches("TokenResponse", response)).toEqual([]);
 	});
@@ -115,7 +118,11 @@ describe("the auth types", () => {
 
 describe("the account types", () => {
 	test("matches AccountCreateRequest", () => {
-		const request: AccountCreateRequest = {username: "test_user", password: "testpassword", email: "user@domain.test"};
+		const request: AccountCreateRequest = {
+			username: "test_user",
+			password: "testpassword",
+			email: "user@domain.test",
+		};
 
 		expect(mismatches("AccountCreateRequest", request)).toEqual([]);
 	});
@@ -133,7 +140,7 @@ describe("the account types", () => {
 	});
 
 	test("matches AccountPatchRequest with one field", () => {
-		const request: AccountPatchRequest = {status: "Suspended"};
+		const request: AccountPatchRequest = { status: "Suspended" };
 
 		expect(mismatches("AccountPatchRequest", request)).toEqual([]);
 	});
@@ -143,13 +150,19 @@ describe("the account types", () => {
 	});
 
 	test("matches AccountGetResponse with no subscription and no hash", () => {
-		const bare: AccountGetResponse = {...account, subscription: null, passwordHash: null};
+		const bare: AccountGetResponse = { ...account, subscription: null, passwordHash: null };
 
 		expect(mismatches("AccountGetResponse", bare)).toEqual([]);
 	});
 
 	test("a page of rows matches PagedResponseOfAccountListItem", () => {
-		const page: PagedResponse<AccountListItem> = {total: 1, page: 1, pageSize: 50, totalPages: 1, items: [accountRow]};
+		const page: PagedResponse<AccountListItem> = {
+			total: 1,
+			page: 1,
+			pageSize: 50,
+			totalPages: 1,
+			items: [accountRow],
+		};
 
 		expect(mismatches("PagedResponseOfAccountListItem", page)).toEqual([]);
 	});
@@ -157,33 +170,31 @@ describe("the account types", () => {
 	test("every role the type allows is one the spec allows", () => {
 		const roles: AccountRole[] = ["Admin", "User", "Guest"];
 
-		for (const role of roles)
-			expect(mismatches("AccountRole", role)).toEqual([]);
+		for (const role of roles) expect(mismatches("AccountRole", role)).toEqual([]);
 	});
 
 	test("every status the type allows is one the spec allows", () => {
 		const statuses: AccountStatus[] = ["Active", "Inactive", "Suspended"];
 
-		for (const status of statuses)
-			expect(mismatches("AccountStatus", status)).toEqual([]);
+		for (const status of statuses) expect(mismatches("AccountStatus", status)).toEqual([]);
 	});
 });
 
 describe("the subscription types", () => {
 	test("matches SubscriptionCreateRequest", () => {
-		const request: SubscriptionCreateRequest = {type: "Demo"};
+		const request: SubscriptionCreateRequest = { type: "Demo" };
 
 		expect(mismatches("SubscriptionCreateRequest", request)).toEqual([]);
 	});
 
 	test("matches SubscriptionUpdateRequest", () => {
-		const request: SubscriptionUpdateRequest = {type: "Normal", status: "Inactive"};
+		const request: SubscriptionUpdateRequest = { type: "Normal", status: "Inactive" };
 
 		expect(mismatches("SubscriptionUpdateRequest", request)).toEqual([]);
 	});
 
 	test("matches SubscriptionPatchRequest with one field", () => {
-		const request: SubscriptionPatchRequest = {status: "Suspended"};
+		const request: SubscriptionPatchRequest = { status: "Suspended" };
 
 		expect(mismatches("SubscriptionPatchRequest", request)).toEqual([]);
 	});
@@ -193,7 +204,13 @@ describe("the subscription types", () => {
 	});
 
 	test("a page of rows matches PagedResponseOfSubscriptionGetResponse", () => {
-		const page: PagedResponse<SubscriptionGetResponse> = {total: 1, page: 1, pageSize: 50, totalPages: 1, items: [subscription]};
+		const page: PagedResponse<SubscriptionGetResponse> = {
+			total: 1,
+			page: 1,
+			pageSize: 50,
+			totalPages: 1,
+			items: [subscription],
+		};
 
 		expect(mismatches("PagedResponseOfSubscriptionGetResponse", page)).toEqual([]);
 	});
@@ -201,29 +218,31 @@ describe("the subscription types", () => {
 	test("every type the type allows is one the spec allows", () => {
 		const types: SubscriptionType[] = ["Normal", "Demo"];
 
-		for (const type of types)
-			expect(mismatches("SubscriptionType", type)).toEqual([]);
+		for (const type of types) expect(mismatches("SubscriptionType", type)).toEqual([]);
 	});
 
 	test("every status the type allows is one the spec allows", () => {
 		const statuses: SubscriptionStatus[] = ["Active", "Inactive", "Suspended"];
 
-		for (const status of statuses)
-			expect(mismatches("SubscriptionStatus", status)).toEqual([]);
+		for (const status of statuses) expect(mismatches("SubscriptionStatus", status)).toEqual([]);
 	});
 });
 
 describe("the check itself", () => {
 	test("names the field when one is missing", () => {
-		const {status, ...withoutStatus} = subscription;
+		const { status, ...withoutStatus } = subscription;
 
-		expect(mismatches("SubscriptionGetResponse", withoutStatus)).toEqual(["SubscriptionGetResponse must have required property 'status'"]);
+		expect(mismatches("SubscriptionGetResponse", withoutStatus)).toEqual([
+			"SubscriptionGetResponse must have required property 'status'",
+		]);
 	});
 
 	test("names the field when a value is not one the spec allows", () => {
-		const wrongStatus = {...subscription, status: "Paused"};
+		const wrongStatus = { ...subscription, status: "Paused" };
 
-		expect(mismatches("SubscriptionGetResponse", wrongStatus)).toEqual(["SubscriptionGetResponse/status must be equal to one of the allowed values"]);
+		expect(mismatches("SubscriptionGetResponse", wrongStatus)).toEqual([
+			"SubscriptionGetResponse/status must be equal to one of the allowed values",
+		]);
 	});
 
 	test("says so when the spec has no such schema", () => {

@@ -1,5 +1,5 @@
-import Alpine from 'alpinejs';
+import Alpine from "alpinejs";
 
-import {everydayItemsPlugin} from '@binacle/apps';
+import { everydayItemsPlugin } from "@binacle/apps";
 Alpine.plugin(everydayItemsPlugin);
 Alpine.start();

@@ -1,4 +1,4 @@
-import {initCopyButton} from "../../../components/copy-button/copy-button";
+import { initCopyButton } from "../../../components/copy-button/copy-button";
 
 const writeText = jest.fn();
 
@@ -7,7 +7,7 @@ function button(): HTMLButtonElement {
 }
 
 function giveClipboard(): void {
-	Object.defineProperty(navigator, "clipboard", {value: {writeText}, configurable: true});
+	Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
 }
 
 async function settle(): Promise<void> {
@@ -37,7 +37,8 @@ describe("what it copies", () => {
 	});
 
 	test("left empty, the code in the code block around it", () => {
-		document.body.innerHTML = '<div data-code-block><button data-copy hidden></button><pre><code>\nnpm i\n</code></pre></div>';
+		document.body.innerHTML =
+			"<div data-code-block><button data-copy hidden></button><pre><code>\nnpm i\n</code></pre></div>";
 		initCopyButton();
 
 		button().click();
@@ -46,7 +47,7 @@ describe("what it copies", () => {
 	});
 
 	test("left empty, the code in the command around it", () => {
-		document.body.innerHTML = '<div data-command><code>npm i</code><button data-copy hidden></button></div>';
+		document.body.innerHTML = "<div data-command><code>npm i</code><button data-copy hidden></button></div>";
 		initCopyButton();
 
 		button().click();
@@ -56,7 +57,7 @@ describe("what it copies", () => {
 });
 
 describe("whether it shows", () => {
-	const BLOCK = '<div data-code-block><button data-copy hidden></button><code>npm i</code></div>';
+	const BLOCK = "<div data-code-block><button data-copy hidden></button><code>npm i</code></div>";
 
 	test("with something to copy and a clipboard, it shows and has a title", () => {
 		document.body.innerHTML = BLOCK;
@@ -88,7 +89,7 @@ describe("whether it shows", () => {
 describe("the word on the button", () => {
 	beforeEach(() => {
 		jest.useFakeTimers();
-		document.body.innerHTML = '<div data-code-block><button data-copy hidden>Copy</button><code>npm i</code></div>';
+		document.body.innerHTML = "<div data-code-block><button data-copy hidden>Copy</button><code>npm i</code></div>";
 		initCopyButton();
 	});
 

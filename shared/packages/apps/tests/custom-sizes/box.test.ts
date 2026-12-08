@@ -1,4 +1,4 @@
-import {Box} from "../../src/custom-sizes/box";
+import { Box } from "../../src/custom-sizes/box";
 
 describe("size", () => {
 	test("joins the three sides with x", () => {
@@ -17,9 +17,9 @@ describe("getDimensions", () => {
 		const dimensions = box.getDimensions();
 
 		expect(dimensions).toEqual([
-			{field: "length", label: "Length", raw: "10", value: 10},
-			{field: "width", label: "Width", raw: 20, value: 20},
-			{field: "height", label: "Height", raw: 30, value: 30},
+			{ field: "length", label: "Length", raw: "10", value: 10 },
+			{ field: "width", label: "Width", raw: 20, value: 20 },
+			{ field: "height", label: "Height", raw: 30, value: 30 },
 		]);
 	});
 });

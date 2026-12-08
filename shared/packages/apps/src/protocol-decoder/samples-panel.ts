@@ -1,7 +1,7 @@
-import type {Alpine as AlpineType} from 'alpinejs';
+import type { Alpine as AlpineType } from "alpinejs";
 
-import {defineComponent} from "../shared/define-component";
-import type {SampleData} from "./sample-data";
+import { defineComponent } from "../shared/define-component";
+import type { SampleData } from "./sample-data";
 
 const COPIED_FOR_MS = 1500;
 
@@ -12,7 +12,7 @@ interface DecoderScope {
 }
 
 export function samplesPanelPlugin(Alpine: AlpineType) {
-	Alpine.data('samplesPanel', samplesPanel);
+	Alpine.data("samplesPanel", samplesPanel);
 }
 
 // The samples drawer. The component owns the strings; this opens the list, and copies or uses one.
@@ -45,9 +45,9 @@ export const samplesPanel = defineComponent(() => ({
 	// Grows with a long string, and goes back to its rows when the string is short. scrollHeight is a whole
 	// number, so setting it on a short string would round the box a pixel taller.
 	fitToText(textarea: HTMLTextAreaElement) {
-		textarea.style.height = '';
+		textarea.style.height = "";
 		if (textarea.scrollHeight > textarea.clientHeight) {
 			textarea.style.height = `${textarea.scrollHeight + textarea.offsetHeight - textarea.clientHeight}px`;
 		}
-	}
+	},
 }));

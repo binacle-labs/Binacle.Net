@@ -1,8 +1,8 @@
-import {Alpine as AlpineType} from 'alpinejs'
-import {loggerPlugin} from "../components/logger/logger";
-import {packViewPlugin} from "../components/pack-view";
-import {errorsDialogPlugin} from "../components/errors-dialog/errors-dialog";
-import {everydayItemsAppPlugin} from "./everyday-items";
+import { Alpine as AlpineType } from "alpinejs";
+import { loggerPlugin } from "../components/logger/logger";
+import { packViewPlugin } from "../components/pack-view";
+import { errorsDialogPlugin } from "../components/errors-dialog/errors-dialog";
+import { everydayItemsAppPlugin } from "./everyday-items";
 
 export function everydayItemsPlugin(Alpine: AlpineType) {
 	Alpine.plugin(loggerPlugin);

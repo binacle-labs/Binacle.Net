@@ -1,5 +1,5 @@
-import {Coordinates} from "./coordinates";
-import {Dimensions} from "./dimensions";
+import { Coordinates } from "./coordinates";
+import { Dimensions } from "./dimensions";
 
 export interface PackItem extends Dimensions, Coordinates {
 	itemType?: string;

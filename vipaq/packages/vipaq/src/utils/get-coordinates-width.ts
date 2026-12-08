@@ -1,5 +1,5 @@
-import {Coordinates, Dimensions, Width} from "../models";
-import {Sizes} from "./sizes";
+import { Coordinates, Dimensions, Width } from "../models";
+import { Sizes } from "./sizes";
 
 // Ports C#: WidthHelper.GetCoordinatesWidth. The narrowest width that holds all three coordinates. Coordinates
 // may be zero (an item at the origin), unlike dimensions. A value above the 16-bit ceiling is rejected. Names

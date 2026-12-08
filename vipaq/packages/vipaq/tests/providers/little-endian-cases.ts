@@ -2,8 +2,8 @@
 // writer tests run the same rows. One export per width.
 // Not a *.test.ts file, so jest does not run it.
 
-import {readVectors} from "../support/vector-reader";
-import {parseBytes} from "../support/vector-parser";
+import { readVectors } from "../support/vector-reader";
+import { parseBytes } from "../support/vector-parser";
 
 // Raw little-endian/<width>.json row.
 interface Vector {

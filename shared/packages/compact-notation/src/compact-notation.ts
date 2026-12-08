@@ -1,4 +1,4 @@
-import {Coordinates, CompactNotationKind, Dimensions, Item} from "./types";
+import { Coordinates, CompactNotationKind, Dimensions, Item } from "./types";
 
 // One text notation for geometry, mirroring the C# Binacle.CompactNotation. Three blocks, fixed order,
 // space-separated:
@@ -13,12 +13,12 @@ import {Coordinates, CompactNotationKind, Dimensions, Item} from "./types";
 
 export function parseDimensions(compact: string): Dimensions {
 	const [length, width, height] = parseThree(compact.trim(), "x");
-	return {length, width, height};
+	return { length, width, height };
 }
 
 export function parseCoordinates(compact: string): Coordinates {
 	const [x, y, z] = parseThree(stripParens(compact.trim()), ",");
-	return {x, y, z};
+	return { x, y, z };
 }
 
 export function parseQuantity(compact: string): number {
@@ -48,7 +48,7 @@ export function parseItems(compact: string | string[]): Item[] {
 
 	const item = parseItemGeometry(body);
 	const items: Item[] = [];
-	for (let index = 0; index < quantity; index++) items.push({...item});
+	for (let index = 0; index < quantity; index++) items.push({ ...item });
 	return items;
 }
 
@@ -75,7 +75,7 @@ export function formatQuantity(quantity: number): string {
 }
 
 // Appends every block the value carries, in order: dimensions, then coordinates, then quantity.
-export function format(value: Partial<Item> & {quantity?: number}): string {
+export function format(value: Partial<Item> & { quantity?: number }): string {
 	const blocks: string[] = [];
 
 	if (hasDimensions(value)) blocks.push(formatDimensions(value));
@@ -95,7 +95,7 @@ function parseItemGeometry(compact: string): Item {
 
 	const [length, width, height] = parseThree(body.slice(0, parenOpen).trim(), "x");
 	const [x, y, z] = parseThree(stripParens(body.slice(parenOpen).trim()), ",");
-	return {length, width, height, x, y, z};
+	return { length, width, height, x, y, z };
 }
 
 function stripParens(text: string): string {
@@ -115,8 +115,7 @@ function parseThree(compact: string, separator: string): [number, number, number
 function parseNumber(value: string): number {
 	const trimmed = value.trim();
 	const parsed = Number(trimmed);
-	if (trimmed === "" || !Number.isInteger(parsed))
-		throw new Error(`'${value}' is not an integer.`);
+	if (trimmed === "" || !Number.isInteger(parsed)) throw new Error(`'${value}' is not an integer.`);
 	return parsed;
 }
 

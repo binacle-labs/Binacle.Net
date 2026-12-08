@@ -1,7 +1,7 @@
-import {Dimensions} from "./dimensions";
-import {Coordinates} from "./coordinates";
+import { Dimensions } from "./dimensions";
+import { Coordinates } from "./coordinates";
 
-export class DeserializedResult{
+export class DeserializedResult {
 	public bin: Dimensions;
 	public items: (Dimensions & Coordinates)[];
 

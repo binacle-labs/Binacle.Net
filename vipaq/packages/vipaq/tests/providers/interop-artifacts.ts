@@ -4,9 +4,9 @@
 // Each producer has its own folder with one file per codec, all serializing the shared input.json. This reads
 // all of them, so TS decodes its own output and C#'s, in every codec. Each row joins to input.json by Name.
 
-import {readVectors} from "../support/vector-reader";
-import {parseBin, parseItems, parseHeader} from "../support/vector-parser";
-import {Coordinates, Dimensions, Header} from "../../src/models";
+import { readVectors } from "../support/vector-reader";
+import { parseBin, parseItems, parseHeader } from "../support/vector-parser";
+import { Coordinates, Dimensions, Header } from "../../src/models";
 
 type Item = Dimensions & Coordinates;
 
@@ -27,7 +27,7 @@ interface ArtifactVector {
 
 // ExpectedHeader lives on the input, so the header pin checks a declared value instead of one echoed back from
 // the generator's own output.
-type Input = {expectedHeader: Header; bin: Dimensions; items: Item[]};
+type Input = { expectedHeader: Header; bin: Dimensions; items: Item[] };
 
 export interface InteropArtifactCase {
 	label: string;
@@ -82,7 +82,8 @@ export function loadInteropArtifactCases(): InteropArtifactCase[] {
 		for (const codec of codecs) {
 			for (const vector of readVectors<ArtifactVector>(artifactFile(lang, codec))) {
 				const input = inputs.get(vector.Name);
-				if (!input) throw new Error(`artifact row '${vector.Producer}' references unknown input '${vector.Name}'.`);
+				if (!input)
+					throw new Error(`artifact row '${vector.Producer}' references unknown input '${vector.Name}'.`);
 				cases.push({
 					label: `${vector.Producer} ${codec} - ${vector.Name}`,
 					codec,

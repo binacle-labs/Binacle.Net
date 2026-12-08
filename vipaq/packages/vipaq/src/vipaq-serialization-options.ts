@@ -1,4 +1,4 @@
-import {Layout} from "./models";
+import { Layout } from "./models";
 
 // Ports C#: ViPaqSerializationOptions. The caller-facing knobs for serialize. Both are the encoder's choice
 // (PROTOCOL.md §4) and both are recorded in the header, so a decoder is never told any of this.

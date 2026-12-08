@@ -2,9 +2,9 @@
 // The `:Q` suffix expands the item-count scenario to 65536 items without listing them.
 // Not a *.test.ts file, so jest does not run it.
 
-import {readVectors} from "../support/vector-reader";
-import {parseBin, parseItems} from "../support/vector-parser";
-import {Coordinates, Dimensions} from "../../src/models";
+import { readVectors } from "../support/vector-reader";
+import { parseBin, parseItems } from "../support/vector-parser";
+import { Coordinates, Dimensions } from "../../src/models";
 
 type Item = Dimensions & Coordinates;
 
@@ -26,7 +26,7 @@ export interface Scenario {
 function load(file: string): Scenario[] {
 	const scenarios: Scenario[] = [];
 	for (const vector of readVectors<Vector>(file)) {
-		scenarios.push({name: vector.Name, bin: parseBin(vector.Bin), items: parseItems(vector.Items)});
+		scenarios.push({ name: vector.Name, bin: parseBin(vector.Bin), items: parseItems(vector.Items) });
 	}
 	return scenarios;
 }

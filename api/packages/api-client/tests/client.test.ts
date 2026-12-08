@@ -29,9 +29,9 @@ function mockFetch(response: Response) {
 
 function request(): PackCustomRequest {
 	return {
-		parameters: {algorithm: "Best"},
-		bins: [{id: "bin_1", length: 10, width: 10, height: 10}],
-		items: [{id: "box_1", quantity: 1, length: 2, width: 2, height: 2}],
+		parameters: { algorithm: "Best" },
+		bins: [{ id: "bin_1", length: 10, width: 10, height: 10 }],
+		items: [{ id: "box_1", quantity: 1, length: 2, width: 2, height: 2 }],
 	};
 }
 
@@ -39,9 +39,9 @@ const compareResponse: PackCompareResponse = {
 	results: [
 		{
 			status: "FullyPacked",
-			bin: {id: "bin_1", length: 10, width: 10, height: 10},
+			bin: { id: "bin_1", length: 10, width: 10, height: 10 },
 			algorithmUsed: "FFD",
-			packedItems: [{id: "box_1", length: 2, width: 2, height: 2, x: 0, y: 0, z: 0}],
+			packedItems: [{ id: "box_1", length: 2, width: 2, height: 2, x: 0, y: 0, z: 0 }],
 			unpackedItems: null,
 			packedItemsVolumePercentage: 100,
 			packedBinVolumePercentage: 0.8,
@@ -52,8 +52,7 @@ const compareResponse: PackCompareResponse = {
 
 // Narrows to the success half so a test can read `data` without a cast. Fails the test if it is a failure.
 function successOf<T>(response: ApiResponse<T>): T {
-	if (!response.ok)
-		throw new Error(`Expected a success, got ${response.status}.`);
+	if (!response.ok) throw new Error(`Expected a success, got ${response.status}.`);
 	return response.data;
 }
 
@@ -69,7 +68,7 @@ describe("the request", () => {
 	test("a baseUrl is put in front of the endpoint", async () => {
 		const fetchMock = mockFetch(stubResponse(200, JSON.stringify(compareResponse)));
 
-		await new BinacleClient({baseUrl: "https://api.example.com"}).packCompareBins(request());
+		await new BinacleClient({ baseUrl: "https://api.example.com" }).packCompareBins(request());
 
 		expect(fetchMock.mock.calls[0][0]).toBe(`https://api.example.com${packCompareBinsPath}`);
 	});
@@ -87,7 +86,7 @@ describe("the request", () => {
 
 		await new BinacleClient().packCompareBins(request());
 
-		expect(fetchMock.mock.calls[0][1].headers).toEqual({"Content-Type": "application/json"});
+		expect(fetchMock.mock.calls[0][1].headers).toEqual({ "Content-Type": "application/json" });
 	});
 
 	test("carries the request as JSON", async () => {
@@ -102,8 +101,9 @@ describe("the request", () => {
 		mockFetch(stubResponse(500, ""));
 		const ownFetch = jest.fn().mockResolvedValue(stubResponse(200, JSON.stringify(compareResponse)));
 
-		const response = await new BinacleClient({fetch: ownFetch as unknown as typeof fetch})
-			.packCompareBins(request());
+		const response = await new BinacleClient({ fetch: ownFetch as unknown as typeof fetch }).packCompareBins(
+			request(),
+		);
 
 		expect(ownFetch).toHaveBeenCalledTimes(1);
 		expect(response.ok).toBe(true);
@@ -113,15 +113,19 @@ describe("the request", () => {
 describe("the preset bin request", () => {
 	function presetRequest(): PackPresetRequest {
 		return {
-			parameters: {algorithm: "BFD"},
-			items: [{id: "box_1", quantity: 1, length: 2, width: 2, height: 2}],
+			parameters: { algorithm: "BFD" },
+			items: [{ id: "box_1", quantity: 1, length: 2, width: 2, height: 2 }],
 		};
 	}
 
 	test("names the preset and the bin in the path", async () => {
 		const fetchMock = mockFetch(stubResponse(200, JSON.stringify(compareResponse.results[0])));
 
-		await new BinacleClient({baseUrl: "https://api.example.com"}).packPresetBin("sample", "Large", presetRequest());
+		await new BinacleClient({ baseUrl: "https://api.example.com" }).packPresetBin(
+			"sample",
+			"Large",
+			presetRequest(),
+		);
 
 		expect(fetchMock.mock.calls[0][0]).toBe("https://api.example.com/api/v4/pack/bin/sample/Large");
 	});
@@ -182,8 +186,9 @@ describe("a 200", () => {
 	test("an empty body throws rather than answering a success with nothing in it", async () => {
 		mockFetch(stubResponse(200, ""));
 
-		await expect(new BinacleClient().packCompareBins(request()))
-			.rejects.toThrow("Binacle.Net answered 200 with an empty body.");
+		await expect(new BinacleClient().packCompareBins(request())).rejects.toThrow(
+			"Binacle.Net answered 200 with an empty body.",
+		);
 	});
 });
 
@@ -193,7 +198,7 @@ describe("a 4xx with a body", () => {
 		title: "Unprocessable Content",
 		status: 422,
 		detail: "The request is invalid.",
-		errors: {"bins[0].length": ["Length must be 1 or more."]},
+		errors: { "bins[0].length": ["Length must be 1 or more."] },
 	};
 
 	test("answers not ok", async () => {
@@ -230,7 +235,7 @@ describe("a 4xx with a body", () => {
 	});
 
 	test("a 400 with plain problem details carries no field errors", async () => {
-		mockFetch(stubResponse(400, JSON.stringify({title: "Bad Request", status: 400})));
+		mockFetch(stubResponse(400, JSON.stringify({ title: "Bad Request", status: 400 })));
 
 		const response = await new BinacleClient().packCompareBins(request());
 

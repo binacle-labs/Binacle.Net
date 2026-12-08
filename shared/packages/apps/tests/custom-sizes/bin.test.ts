@@ -1,5 +1,5 @@
-import {Bin} from "../../src/custom-sizes/bin";
-import {Box} from "../../src/custom-sizes/box";
+import { Bin } from "../../src/custom-sizes/bin";
+import { Box } from "../../src/custom-sizes/box";
 
 test("a bin is a box", () => {
 	const bin = new Bin(10, 20, 30);

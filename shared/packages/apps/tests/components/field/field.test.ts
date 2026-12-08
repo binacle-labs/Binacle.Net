@@ -1,6 +1,6 @@
-import type {Alpine as AlpineType, ElementWithXAttributes} from "alpinejs";
+import type { Alpine as AlpineType, ElementWithXAttributes } from "alpinejs";
 
-import {fieldPlugin} from "../../../src/components/field/field";
+import { fieldPlugin } from "../../../src/components/field/field";
 
 type XElement = ElementWithXAttributes<HTMLElement>;
 type NameFn = (fieldName: string, fieldIndex: number | null) => string;
@@ -15,17 +15,25 @@ function registerField(): Field {
 	const directives: Record<string, any> = {};
 	const magics: Record<string, any> = {};
 	const alpine = {
-		directive: (name: string, callback: any) => {directives[name] = callback;},
-		magic: (name: string, callback: any) => {magics[name] = callback;},
+		directive: (name: string, callback: any) => {
+			directives[name] = callback;
+		},
+		magic: (name: string, callback: any) => {
+			magics[name] = callback;
+		},
 	} as unknown as AlpineType;
 
 	fieldPlugin(alpine);
 
 	return {
 		applyPrefix: (el, prefix) =>
-			directives["field-prefix"](el, {value: "", modifiers: [], expression: prefix}, {evaluate: () => prefix}),
-		fieldId: el => magics["fieldId"](el, {Alpine: alpine}) as NameFn,
-		fieldName: el => magics["fieldName"](el, {Alpine: alpine}) as NameFn,
+			directives["field-prefix"](
+				el,
+				{ value: "", modifiers: [], expression: prefix },
+				{ evaluate: () => prefix },
+			),
+		fieldId: (el) => magics["fieldId"](el, { Alpine: alpine }) as NameFn,
+		fieldName: (el) => magics["fieldName"](el, { Alpine: alpine }) as NameFn,
 	};
 }
 
@@ -49,14 +57,14 @@ beforeEach(() => {
 
 // The whole naming table. Ids join with underscores, names use the bracket-and-dot form a model binder reads.
 const namingRules = [
-	{prefix: null, index: null, id: "length", name: "length"},
-	{prefix: null, index: 0, id: "length_0", name: "length[0]"},
-	{prefix: "bins", index: null, id: "bins_length", name: "bins.length"},
-	{prefix: "bins", index: 2, id: "bins_2_length", name: "bins[2].length"},
+	{ prefix: null, index: null, id: "length", name: "length" },
+	{ prefix: null, index: 0, id: "length_0", name: "length[0]" },
+	{ prefix: "bins", index: null, id: "bins_length", name: "bins.length" },
+	{ prefix: "bins", index: 2, id: "bins_2_length", name: "bins[2].length" },
 ];
 
 describe("the naming table", () => {
-	test.each(namingRules)("prefix $prefix index $index gives the id $id", ({prefix, index, id}) => {
+	test.each(namingRules)("prefix $prefix index $index gives the id $id", ({ prefix, index, id }) => {
 		const field = registerField();
 		const input = buildField(field, prefix);
 
@@ -65,7 +73,7 @@ describe("the naming table", () => {
 		expect(result).toBe(id);
 	});
 
-	test.each(namingRules)("prefix $prefix index $index gives the name $name", ({prefix, index, name}) => {
+	test.each(namingRules)("prefix $prefix index $index gives the name $name", ({ prefix, index, name }) => {
 		const field = registerField();
 		const input = buildField(field, prefix);
 

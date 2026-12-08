@@ -1,4 +1,4 @@
-import {PagedResponse, PageQuery} from "@binacle/service-client";
+import { PagedResponse, PageQuery } from "@binacle/service-client";
 
 // The state behind a paged table. The page owns the rows; this owns where in the list they came from.
 export class Paging {
@@ -9,7 +9,7 @@ export class Paging {
 	totalPages = 0;
 
 	query(): PageQuery {
-		return {page: this.page, pageSize: this.pageSize, allowDeleted: this.allowDeleted};
+		return { page: this.page, pageSize: this.pageSize, allowDeleted: this.allowDeleted };
 	}
 
 	take(response: PagedResponse<unknown>): void {

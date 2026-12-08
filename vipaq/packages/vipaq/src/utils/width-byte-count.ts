@@ -1,4 +1,4 @@
-import {Width} from "../models";
+import { Width } from "../models";
 
 // Ports C#: WidthHelper.ByteCount. Bytes on the wire for one value of a width. A reserved width never reaches
 // the wire, so asking for its byte count is a bug or a malformed blob - throw rather than guess.

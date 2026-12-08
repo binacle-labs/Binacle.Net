@@ -1,4 +1,4 @@
-import {Header, Layout, Version, Width} from "./models";
+import { Header, Layout, Version, Width } from "./models";
 
 // Ports C#: HeaderNotation. Text form of a Header, so a test vector can name the exact header its bytes were
 // produced under. Wire-specific, so it stays in the vipaq mirror; geometry notation lives in

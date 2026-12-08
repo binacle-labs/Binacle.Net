@@ -1,4 +1,4 @@
-import {getResponseStatusText} from "../../../src/components/errors-dialog/get-response-status-text";
+import { getResponseStatusText } from "../../../src/components/errors-dialog/get-response-status-text";
 
 test.each([
 	[400, "Bad Request"],

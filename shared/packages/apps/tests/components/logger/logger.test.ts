@@ -1,6 +1,6 @@
-import type {Alpine as AlpineType} from "alpinejs";
+import type { Alpine as AlpineType } from "alpinejs";
 
-import {Logger, loggerPlugin} from "../../../src/components/logger/logger";
+import { Logger, loggerPlugin } from "../../../src/components/logger/logger";
 
 function fakeConsole() {
 	return {
@@ -8,7 +8,7 @@ function fakeConsole() {
 		log: jest.fn(),
 		warn: jest.fn(),
 		error: jest.fn(),
-	} as unknown as Console & {info: jest.Mock; log: jest.Mock; warn: jest.Mock; error: jest.Mock};
+	} as unknown as Console & { info: jest.Mock; log: jest.Mock; warn: jest.Mock; error: jest.Mock };
 }
 
 describe("an enabled logger", () => {
@@ -16,9 +16,9 @@ describe("an enabled logger", () => {
 		const console = fakeConsole();
 		const logger = new Logger(true, console);
 
-		logger.info("[Binacle] hello", 1, {a: 2});
+		logger.info("[Binacle] hello", 1, { a: 2 });
 
-		expect(console.info).toHaveBeenCalledWith("[Binacle] hello", 1, {a: 2});
+		expect(console.info).toHaveBeenCalledWith("[Binacle] hello", 1, { a: 2 });
 	});
 
 	test("log reaches the console", () => {
@@ -90,7 +90,11 @@ describe("a disabled logger", () => {
 describe("the plugin", () => {
 	test("registers the logger magic", () => {
 		const magics: Record<string, unknown> = {};
-		const alpine = {magic: (name: string, callback: unknown) => {magics[name] = callback;}} as unknown as AlpineType;
+		const alpine = {
+			magic: (name: string, callback: unknown) => {
+				magics[name] = callback;
+			},
+		} as unknown as AlpineType;
 
 		loggerPlugin(alpine);
 
@@ -99,19 +103,27 @@ describe("the plugin", () => {
 
 	test("the magic hands back a logger", () => {
 		const magics: Record<string, (el: unknown, context: unknown) => unknown> = {};
-		const alpine = {magic: (name: string, callback: any) => {magics[name] = callback;}} as unknown as AlpineType;
+		const alpine = {
+			magic: (name: string, callback: any) => {
+				magics[name] = callback;
+			},
+		} as unknown as AlpineType;
 		loggerPlugin(alpine);
 
-		const logger = magics["logger"](document.createElement("div"), {Alpine: alpine});
+		const logger = magics["logger"](document.createElement("div"), { Alpine: alpine });
 
 		expect(logger).toBeInstanceOf(Logger);
 	});
 
 	test("the logger the magic hands back is enabled", () => {
 		const magics: Record<string, (el: unknown, context: unknown) => unknown> = {};
-		const alpine = {magic: (name: string, callback: any) => {magics[name] = callback;}} as unknown as AlpineType;
+		const alpine = {
+			magic: (name: string, callback: any) => {
+				magics[name] = callback;
+			},
+		} as unknown as AlpineType;
 		loggerPlugin(alpine);
-		const logger = magics["logger"](document.createElement("div"), {Alpine: alpine}) as Logger;
+		const logger = magics["logger"](document.createElement("div"), { Alpine: alpine }) as Logger;
 		const spy = jest.spyOn(globalThis.console, "info").mockImplementation(() => {});
 
 		logger.info("[Binacle] enabled");

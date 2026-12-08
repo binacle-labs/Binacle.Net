@@ -1,9 +1,9 @@
-import {Cookies} from "cookies";
+import { Cookies } from "cookies";
 
-import {initTheme} from "../src/theme-init";
-import {optionsFromDocument} from "../src/options";
-import {createStorage} from "../src/storage";
-import {mergeOptions} from "../src/options";
+import { initTheme } from "../src/theme-init";
+import { optionsFromDocument } from "../src/options";
+import { createStorage } from "../src/storage";
+import { mergeOptions } from "../src/options";
 
 function clearCookies(): void {
 	for (const cookie of document.cookie.split("; ")) {
@@ -23,7 +23,13 @@ beforeEach(() => {
 	clearCookies();
 	localStorage.clear();
 	const root = document.documentElement;
-	for (const name of ["data-theme", "data-default-theme", "data-theme-storage", "data-theme-key", "data-theme-domain"]) {
+	for (const name of [
+		"data-theme",
+		"data-default-theme",
+		"data-theme-storage",
+		"data-theme-key",
+		"data-theme-domain",
+	]) {
 		root.removeAttribute(name);
 	}
 });
@@ -210,13 +216,13 @@ describe("clearing the stored choice", () => {
 
 describe("merging settings over the defaults", () => {
 	test("a cookie domain on its own keeps the year-long expiry", () => {
-		const options = mergeOptions({cookie: {domain: ".binacle.net"}});
+		const options = mergeOptions({ cookie: { domain: ".binacle.net" } });
 
 		expect(options.cookie.expires).toBe(365);
 	});
 
 	test("and keeps the domain", () => {
-		const options = mergeOptions({cookie: {domain: ".binacle.net"}});
+		const options = mergeOptions({ cookie: { domain: ".binacle.net" } });
 
 		expect(options.cookie.domain).toBe(".binacle.net");
 	});

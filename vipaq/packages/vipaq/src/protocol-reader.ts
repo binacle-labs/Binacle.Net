@@ -1,4 +1,4 @@
-import {Width} from "./models";
+import { Width } from "./models";
 
 // Ports C#: ProtocolReader. Reads one value at a time, little-endian. Grouping is the caller's business.
 // Nothing is range-checked: a 16-bit value is always in [0, 65535].

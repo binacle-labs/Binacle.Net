@@ -1,6 +1,6 @@
-import {CompressionCodec} from "./compression-codec";
-import {runStream} from "./run-stream";
-import {ViPaqFormatError} from "../utils";
+import { CompressionCodec } from "./compression-codec";
+import { runStream } from "./run-stream";
+import { ViPaqFormatError } from "../utils";
 
 // Ports C#: GzipCodec. Gzip (RFC 1952) - the same DEFLATE stream as deflateCodec, wrapped in ~18 bytes of magic,
 // mtime, OS byte and a CRC trailer. That wrapper buys nothing here, so deflate is the pick; gzip is kept so it

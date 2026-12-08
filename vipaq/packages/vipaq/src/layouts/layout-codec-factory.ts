@@ -1,8 +1,8 @@
-import {Coordinates, Dimensions, Header, Item, Layout} from "../models";
-import {ProtocolReader} from "../protocol-reader";
-import {ProtocolWriter} from "../protocol-writer";
-import {readRowMajor, writeRowMajor} from "./row-major-codec";
-import {readColumnar, writeColumnar} from "./columnar-codec";
+import { Coordinates, Dimensions, Header, Item, Layout } from "../models";
+import { ProtocolReader } from "../protocol-reader";
+import { ProtocolWriter } from "../protocol-writer";
+import { readRowMajor, writeRowMajor } from "./row-major-codec";
+import { readColumnar, writeColumnar } from "./columnar-codec";
 
 // Ports C#: LayoutCodecFactory. Picks the write/read pair for a Layout bit, and rejects an unknown code so a
 // reserved layout is never silently ignored.

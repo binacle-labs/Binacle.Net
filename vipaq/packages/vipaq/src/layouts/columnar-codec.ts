@@ -1,6 +1,6 @@
-import {Coordinates, Dimensions, Header, Item} from "../models";
-import {ProtocolReader} from "../protocol-reader";
-import {ProtocolWriter} from "../protocol-writer";
+import { Coordinates, Dimensions, Header, Item } from "../models";
+import { ProtocolReader } from "../protocol-reader";
+import { ProtocolWriter } from "../protocol-writer";
 
 // Ports C#: ColumnarCodec. Each field for every item before the next field: six runs, each `count` values long
 // (PROTOCOL.md §3.2):
@@ -20,19 +20,19 @@ export function writeColumnar(writer: ProtocolWriter, items: (Dimensions & Coord
 	for (const item of items) {
 		writer.writeValue(item.width, dimensionsWidth);
 	}
-	
-	for (const item of items){
+
+	for (const item of items) {
 		writer.writeValue(item.height, dimensionsWidth);
 	}
-	
-	for (const item of items){
+
+	for (const item of items) {
 		writer.writeValue(item.x, coordinatesWidth);
 	}
-	
-	for (const item of items){
+
+	for (const item of items) {
 		writer.writeValue(item.y, coordinatesWidth);
 	}
-	
+
 	for (const item of items) {
 		writer.writeValue(item.z, coordinatesWidth);
 	}
@@ -45,24 +45,24 @@ export function readColumnar(reader: ProtocolReader, items: Item[], header: Head
 	for (const item of items) {
 		item.length = reader.readValue(dimensionsWidth);
 	}
-	
+
 	for (const item of items) {
 		item.width = reader.readValue(dimensionsWidth);
 	}
-	
+
 	for (const item of items) {
 		item.height = reader.readValue(dimensionsWidth);
 	}
-	
-	for (const item of items){
+
+	for (const item of items) {
 		item.x = reader.readValue(coordinatesWidth);
 	}
-	
+
 	for (const item of items) {
 		item.y = reader.readValue(coordinatesWidth);
 	}
-	
+
 	for (const item of items) {
 		item.z = reader.readValue(coordinatesWidth);
-	} 
+	}
 }

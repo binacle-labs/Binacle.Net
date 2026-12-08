@@ -1,4 +1,4 @@
-import {initDrawer} from "../../../components/drawer/drawer";
+import { initDrawer } from "../../../components/drawer/drawer";
 
 const PAGE = `
 <header data-site-header>
@@ -147,7 +147,7 @@ describe("opening", () => {
 
 	test("scrolls to the current page, leaving room above it", () => {
 		initDrawer();
-		Object.defineProperty(element('.drawer__pages [aria-current="page"]'), "offsetTop", {value: 500});
+		Object.defineProperty(element('.drawer__pages [aria-current="page"]'), "offsetTop", { value: 500 });
 
 		burger().click();
 
@@ -156,7 +156,7 @@ describe("opening", () => {
 
 	test("a current page near the top leaves the drawer at the top", () => {
 		initDrawer();
-		Object.defineProperty(element('.drawer__pages [aria-current="page"]'), "offsetTop", {value: 50});
+		Object.defineProperty(element('.drawer__pages [aria-current="page"]'), "offsetTop", { value: 50 });
 		panel().scrollTop = 200;
 
 		burger().click();
@@ -196,14 +196,14 @@ describe("closing", () => {
 	});
 
 	test("Escape closes it and gives focus back", () => {
-		document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"}));
+		document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
 
 		expectClosed();
 		expect(document.activeElement).toBe(burger());
 	});
 
 	test("another key leaves it open", () => {
-		document.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter"}));
+		document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
 
 		expect(panel().classList.contains("is-open")).toBe(true);
 	});

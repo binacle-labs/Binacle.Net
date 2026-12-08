@@ -1,7 +1,7 @@
-import type {Alpine as AlpineType} from "alpinejs";
+import type { Alpine as AlpineType } from "alpinejs";
 
-import {errorsDialog, errorsDialogPlugin} from "../../../src/components/errors-dialog/errors-dialog";
-import {ErrorViewModel} from "../../../src/components/errors-dialog/error-view-model";
+import { errorsDialog, errorsDialogPlugin } from "../../../src/components/errors-dialog/errors-dialog";
+import { ErrorViewModel } from "../../../src/components/errors-dialog/error-view-model";
 
 const defaultTitle = "Something went wrong";
 
@@ -21,13 +21,13 @@ function createMountedDialog() {
 		element.removeAttribute("open");
 		element.dispatchEvent(new Event("close"));
 	});
-	Object.assign(element, {showModal, close});
+	Object.assign(element, { showModal, close });
 
-	const dialog = errorsDialog(defaultTitle) as ReturnType<typeof errorsDialog> & {$root: HTMLElement};
+	const dialog = errorsDialog(defaultTitle) as ReturnType<typeof errorsDialog> & { $root: HTMLElement };
 	dialog.$root = root;
 	dialog.init();
 
-	return {dialog, element, showModal, close};
+	return { dialog, element, showModal, close };
 }
 
 describe("the starting state", () => {
@@ -85,7 +85,7 @@ describe("a string array", () => {
 describe("an error view model", () => {
 	test("its title replaces the default", () => {
 		const dialog = createDialog();
-		const error: ErrorViewModel = {title: "Error: Bad Request", errors: ["Bins is required"]};
+		const error: ErrorViewModel = { title: "Error: Bad Request", errors: ["Bins is required"] };
 
 		dialog.onErrorOccurred(error);
 
@@ -94,7 +94,7 @@ describe("an error view model", () => {
 
 	test("its errors become the error list", () => {
 		const dialog = createDialog();
-		const error: ErrorViewModel = {title: "Error: Bad Request", errors: ["Bins is required"]};
+		const error: ErrorViewModel = { title: "Error: Bad Request", errors: ["Bins is required"] };
 
 		dialog.onErrorOccurred(error);
 
@@ -103,7 +103,7 @@ describe("an error view model", () => {
 
 	test("an empty title leaves the default in place", () => {
 		const dialog = createDialog();
-		const error: ErrorViewModel = {title: "", errors: ["Bins is required"]};
+		const error: ErrorViewModel = { title: "", errors: ["Bins is required"] };
 
 		dialog.onErrorOccurred(error);
 
@@ -114,7 +114,7 @@ describe("an error view model", () => {
 		const dialog = createDialog();
 		dialog.onErrorOccurred(["stale"]);
 
-		dialog.onErrorOccurred({title: "Error", errors: []} as ErrorViewModel);
+		dialog.onErrorOccurred({ title: "Error", errors: [] } as ErrorViewModel);
 
 		expect(dialog.errors).toEqual([]);
 	});
@@ -123,7 +123,7 @@ describe("an error view model", () => {
 describe("closing", () => {
 	test("clears the errors", () => {
 		const dialog = createDialog();
-		dialog.onErrorOccurred({title: "Error: Bad Request", errors: ["Bins is required"]} as ErrorViewModel);
+		dialog.onErrorOccurred({ title: "Error: Bad Request", errors: ["Bins is required"] } as ErrorViewModel);
 
 		dialog.closeDialog();
 
@@ -132,7 +132,7 @@ describe("closing", () => {
 
 	test("puts the default title back", () => {
 		const dialog = createDialog();
-		dialog.onErrorOccurred({title: "Error: Bad Request", errors: ["Bins is required"]} as ErrorViewModel);
+		dialog.onErrorOccurred({ title: "Error: Bad Request", errors: ["Bins is required"] } as ErrorViewModel);
 
 		dialog.closeDialog();
 
@@ -143,17 +143,21 @@ describe("closing", () => {
 describe("the plugin", () => {
 	test("registers the factory under its x-data name", () => {
 		const registered: Record<string, unknown> = {};
-		const alpine = {data: (name: string, factory: unknown) => {registered[name] = factory;}} as unknown as AlpineType;
+		const alpine = {
+			data: (name: string, factory: unknown) => {
+				registered[name] = factory;
+			},
+		} as unknown as AlpineType;
 
 		errorsDialogPlugin(alpine);
 
-		expect(registered).toEqual({errorsDialog: errorsDialog});
+		expect(registered).toEqual({ errorsDialog: errorsDialog });
 	});
 });
 
 describe("opening it as a real dialog", () => {
 	test("an error opens it modally", () => {
-		const {dialog, showModal} = createMountedDialog();
+		const { dialog, showModal } = createMountedDialog();
 
 		dialog.onErrorOccurred(["first"]);
 
@@ -161,7 +165,7 @@ describe("opening it as a real dialog", () => {
 	});
 
 	test("a second error while it is open does not open it twice", () => {
-		const {dialog, showModal} = createMountedDialog();
+		const { dialog, showModal } = createMountedDialog();
 		dialog.onErrorOccurred(["first"]);
 
 		dialog.onErrorOccurred(["second"]);
@@ -170,7 +174,7 @@ describe("opening it as a real dialog", () => {
 	});
 
 	test("an empty error list leaves it shut", () => {
-		const {dialog, showModal} = createMountedDialog();
+		const { dialog, showModal } = createMountedDialog();
 
 		dialog.onErrorOccurred([]);
 
@@ -178,7 +182,7 @@ describe("opening it as a real dialog", () => {
 	});
 
 	test("closing it closes the element", () => {
-		const {dialog, close} = createMountedDialog();
+		const { dialog, close } = createMountedDialog();
 		dialog.onErrorOccurred(["first"]);
 
 		dialog.closeDialog();
@@ -188,7 +192,7 @@ describe("opening it as a real dialog", () => {
 
 	// Escape closes a native dialog without going through closeDialog, which would leave the errors set.
 	test("the element closing on its own clears the errors", () => {
-		const {dialog, element} = createMountedDialog();
+		const { dialog, element } = createMountedDialog();
 		dialog.onErrorOccurred(["first"]);
 
 		element.dispatchEvent(new Event("close"));
@@ -197,7 +201,7 @@ describe("opening it as a real dialog", () => {
 	});
 
 	test("closing with nothing open does not call close", () => {
-		const {dialog, close} = createMountedDialog();
+		const { dialog, close } = createMountedDialog();
 
 		dialog.closeDialog();
 

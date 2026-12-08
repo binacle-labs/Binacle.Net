@@ -1,8 +1,8 @@
-import {Cookies} from "cookies";
+import { Cookies } from "cookies";
 
-import {ThemeSwitcherButtonElement} from "../src/theme-switcher";
-import {DEFAULT_OPTIONS} from "../src/options";
-import {systemTheme} from "../src/theme";
+import { ThemeSwitcherButtonElement } from "../src/theme-switcher";
+import { DEFAULT_OPTIONS } from "../src/options";
+import { systemTheme } from "../src/theme";
 
 // jsdom gives us a real customElements registry, so connectedCallback fires on appendChild. The tag can
 // only be defined once per file - a second define throws.
@@ -44,7 +44,7 @@ function withSystemDark(dark: boolean): void {
 		matches: dark,
 		media: query,
 		addEventListener: () => undefined,
-		removeEventListener: () => undefined
+		removeEventListener: () => undefined,
 	})) as unknown as typeof window.matchMedia;
 }
 
@@ -54,7 +54,7 @@ beforeEach(() => {
 	document.body.innerHTML = "";
 	document.documentElement.removeAttribute("data-theme");
 	document.documentElement.removeAttribute("data-theme-storage");
-	ThemeSwitcherButtonElement.configure({...DEFAULT_OPTIONS, defaultTheme: "light"});
+	ThemeSwitcherButtonElement.configure({ ...DEFAULT_OPTIONS, defaultTheme: "light" });
 });
 
 describe("picking the theme on connect", () => {
@@ -71,7 +71,7 @@ describe("picking the theme on connect", () => {
 	});
 
 	test("no data-default-theme falls back to the configured default", () => {
-		ThemeSwitcherButtonElement.configure({...DEFAULT_OPTIONS, defaultTheme: "dark"});
+		ThemeSwitcherButtonElement.configure({ ...DEFAULT_OPTIONS, defaultTheme: "dark" });
 
 		document.body.appendChild(createSwitcher());
 
@@ -225,8 +225,8 @@ describe("clicking", () => {
 	});
 
 	test("going to auto calls clear on a host's own storage", () => {
-		const storage = {read: () => "dark" as const, write: jest.fn(), clear: jest.fn()};
-		ThemeSwitcherButtonElement.configure({storage});
+		const storage = { read: () => "dark" as const, write: jest.fn(), clear: jest.fn() };
+		ThemeSwitcherButtonElement.configure({ storage });
 		const element = createSwitcher();
 		document.body.appendChild(element);
 
@@ -314,8 +314,7 @@ describe("the control", () => {
 
 describe("elements marked with data-swap", () => {
 	test("a dark theme gets the data-darktheme value", () => {
-		document.body.innerHTML =
-			"<img data-swap=\"src\" data-darktheme=\"/dark.png\" data-lighttheme=\"/light.png\">";
+		document.body.innerHTML = '<img data-swap="src" data-darktheme="/dark.png" data-lighttheme="/light.png">';
 
 		document.body.appendChild(createSwitcher("dark"));
 
@@ -323,8 +322,7 @@ describe("elements marked with data-swap", () => {
 	});
 
 	test("a click moves them to the other theme", () => {
-		document.body.innerHTML =
-			"<img data-swap=\"src\" data-darktheme=\"/dark.png\" data-lighttheme=\"/light.png\">";
+		document.body.innerHTML = '<img data-swap="src" data-darktheme="/dark.png" data-lighttheme="/light.png">';
 		const element = createSwitcher("light");
 		document.body.appendChild(element);
 
@@ -335,8 +333,7 @@ describe("elements marked with data-swap", () => {
 
 	test("under auto they follow the machine", () => {
 		withSystemDark(true);
-		document.body.innerHTML =
-			"<img data-swap=\"src\" data-darktheme=\"/dark.png\" data-lighttheme=\"/light.png\">";
+		document.body.innerHTML = '<img data-swap="src" data-darktheme="/dark.png" data-lighttheme="/light.png">';
 
 		document.body.appendChild(createSwitcher("system"));
 
@@ -344,7 +341,7 @@ describe("elements marked with data-swap", () => {
 	});
 
 	test("a missing value skips the element rather than writing the string undefined", () => {
-		document.body.innerHTML = "<img data-swap=\"src\">";
+		document.body.innerHTML = '<img data-swap="src">';
 
 		document.body.appendChild(createSwitcher("dark"));
 

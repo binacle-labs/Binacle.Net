@@ -1,6 +1,6 @@
-import {Coordinates, Dimensions, Header, Item} from "../models";
-import {ProtocolReader} from "../protocol-reader";
-import {ProtocolWriter} from "../protocol-writer";
+import { Coordinates, Dimensions, Header, Item } from "../models";
+import { ProtocolReader } from "../protocol-reader";
+import { ProtocolWriter } from "../protocol-writer";
 
 // Ports C#: RowMajorCodec. Each item whole, then the next item (PROTOCOL.md §3.1):
 //

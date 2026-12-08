@@ -1,8 +1,8 @@
-import type {Alpine as AlpineType} from "alpinejs";
+import type { Alpine as AlpineType } from "alpinejs";
 
-import {everydayItemsPlugin} from "../src/everyday-items/plugin";
-import {customSizesPlugin} from "../src/custom-sizes/plugin";
-import {protocolDecoderPlugin} from "../src/protocol-decoder/plugin";
+import { everydayItemsPlugin } from "../src/everyday-items/plugin";
+import { customSizesPlugin } from "../src/custom-sizes/plugin";
+import { protocolDecoderPlugin } from "../src/protocol-decoder/plugin";
 
 // The aggregate plugins are the package's whole public surface - a host page imports one, calls
 // Alpine.plugin, and uses the x-data names in its markup. What is asserted here is that list, because the
@@ -20,12 +20,12 @@ function fakeAlpine() {
 		magic: (name: string) => magics.push(name),
 	};
 
-	return {alpine: alpine as unknown as AlpineType, data, directives, magics};
+	return { alpine: alpine as unknown as AlpineType, data, directives, magics };
 }
 
 describe("customSizesPlugin", () => {
 	test("registers the three components the packing page uses", () => {
-		const {alpine, data} = fakeAlpine();
+		const { alpine, data } = fakeAlpine();
 
 		customSizesPlugin(alpine);
 
@@ -33,7 +33,7 @@ describe("customSizesPlugin", () => {
 	});
 
 	test("registers the field naming helpers, which only the form needs", () => {
-		const {alpine, directives, magics} = fakeAlpine();
+		const { alpine, directives, magics } = fakeAlpine();
 
 		customSizesPlugin(alpine);
 
@@ -42,7 +42,7 @@ describe("customSizesPlugin", () => {
 	});
 
 	test("does not register the decoder", () => {
-		const {alpine, data} = fakeAlpine();
+		const { alpine, data } = fakeAlpine();
 
 		customSizesPlugin(alpine);
 
@@ -52,7 +52,7 @@ describe("customSizesPlugin", () => {
 
 describe("protocolDecoderPlugin", () => {
 	test("registers the four components the vipaq page uses", () => {
-		const {alpine, data} = fakeAlpine();
+		const { alpine, data } = fakeAlpine();
 
 		protocolDecoderPlugin(alpine);
 
@@ -61,7 +61,7 @@ describe("protocolDecoderPlugin", () => {
 
 	// The decoder page has no form, so it carries none of the field machinery.
 	test("registers no field helpers", () => {
-		const {alpine, directives, magics} = fakeAlpine();
+		const { alpine, directives, magics } = fakeAlpine();
 
 		protocolDecoderPlugin(alpine);
 
@@ -70,7 +70,7 @@ describe("protocolDecoderPlugin", () => {
 	});
 
 	test("does not register the packing form", () => {
-		const {alpine, data} = fakeAlpine();
+		const { alpine, data } = fakeAlpine();
 
 		protocolDecoderPlugin(alpine);
 
@@ -96,7 +96,7 @@ describe("both plugins", () => {
 
 describe("everydayItemsPlugin", () => {
 	test("registers the three components the items page uses", () => {
-		const {alpine, data} = fakeAlpine();
+		const { alpine, data } = fakeAlpine();
 
 		everydayItemsPlugin(alpine);
 
@@ -105,7 +105,7 @@ describe("everydayItemsPlugin", () => {
 
 	// Its form has no typed fields, so it carries none of the field machinery.
 	test("registers no field helpers", () => {
-		const {alpine, directives, magics} = fakeAlpine();
+		const { alpine, directives, magics } = fakeAlpine();
 
 		everydayItemsPlugin(alpine);
 

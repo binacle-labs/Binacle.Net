@@ -1,7 +1,7 @@
-import {Coordinates, Dimensions, Header, Layout, Version, Width} from "../models";
-import {Sizes} from "./sizes";
-import {getDimensionsWidth} from "./get-dimensions-width";
-import {getCoordinatesWidth} from "./get-coordinates-width";
+import { Coordinates, Dimensions, Header, Layout, Version, Width } from "../models";
+import { Sizes } from "./sizes";
+import { getDimensionsWidth } from "./get-dimensions-width";
+import { getCoordinatesWidth } from "./get-coordinates-width";
 
 // Ports C#: Header.Create. Narrowest widths that hold each section (PROTOCOL.md §4), uncompressed and
 // row-major. The three sections are sized independently because they disagree: a big bin can hold small items

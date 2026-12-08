@@ -1,8 +1,8 @@
-import {initScrollFocus} from "../../utilities/scroll-focus";
+import { initScrollFocus } from "../../utilities/scroll-focus";
 
 function size(box: HTMLElement, scroll: number, client: number): void {
-	Object.defineProperty(box, "scrollWidth", {configurable: true, value: scroll});
-	Object.defineProperty(box, "clientWidth", {configurable: true, value: client});
+	Object.defineProperty(box, "scrollWidth", { configurable: true, value: scroll });
+	Object.defineProperty(box, "clientWidth", { configurable: true, value: client });
 }
 
 function box(selector: string): HTMLElement {

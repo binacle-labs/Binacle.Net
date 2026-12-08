@@ -1,4 +1,4 @@
-import {initTabs} from "../../../components/tabs/tabs";
+import { initTabs } from "../../../components/tabs/tabs";
 
 function tabs(): HTMLElement[] {
 	return Array.from(document.querySelectorAll<HTMLElement>('[role="tab"]'));
@@ -54,7 +54,7 @@ test("a click leaves another set of tabs alone", () => {
 });
 
 function press(tab: HTMLElement, key: string): KeyboardEvent {
-	const event = new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true});
+	const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
 	tab.dispatchEvent(event);
 	return event;
 }

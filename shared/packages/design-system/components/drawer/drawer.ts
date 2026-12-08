@@ -1,13 +1,17 @@
-const BURGER = '<button type="button" class="site-header__burger" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer" data-drawer-open="site-drawer"><span class="site-header__burger-icon" aria-hidden="true"></span></button>';
-const DRAWER_HEAD = '<div class="drawer__head"><span class="label">Menu</span><button type="button" class="drawer__close" aria-label="Close" data-drawer-close><span class="drawer__close-icon" aria-hidden="true"></span></button></div>';
+const BURGER =
+	'<button type="button" class="site-header__burger" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer" data-drawer-open="site-drawer"><span class="site-header__burger-icon" aria-hidden="true"></span></button>';
+const DRAWER_HEAD =
+	'<div class="drawer__head"><span class="label">Menu</span><button type="button" class="drawer__close" aria-label="Close" data-drawer-close><span class="drawer__close-icon" aria-hidden="true"></span></button></div>';
 
 // The copies take the drawer's class in place of the header's.
 function copyLinks(nav: Element, selector: string, className: string): string {
-	return Array.from(nav.querySelectorAll(selector)).map((link) => {
-		const copy = link.cloneNode(true) as Element;
-		copy.className = className;
-		return copy.outerHTML;
-	}).join("");
+	return Array.from(nav.querySelectorAll(selector))
+		.map((link) => {
+			const copy = link.cloneNode(true) as Element;
+			copy.className = className;
+			return copy.outerHTML;
+		})
+		.join("");
 }
 
 // A site that writes its own drawer has its button in the header already.
@@ -18,11 +22,18 @@ function buildSiteDrawer(header: Element): void {
 		return;
 	}
 	shell.insertAdjacentHTML("afterbegin", BURGER);
-	header.insertAdjacentHTML("afterend",
-		'<div class="drawer" id="site-drawer" data-drawer="drawer"><div class="drawer__inner">' + DRAWER_HEAD +
-		'<nav class="drawer__pages" aria-label="Main">' + copyLinks(nav, "a:not([data-other-site])", "drawer__page-link") + "</nav>" +
-		'<nav class="drawer__sites" aria-label="Sites">' + copyLinks(nav, "a[data-other-site]", "drawer__site-link") + "</nav></div></div>" +
-		'<div class="drawer-backdrop" data-drawer-close></div>');
+	header.insertAdjacentHTML(
+		"afterend",
+		'<div class="drawer" id="site-drawer" data-drawer="drawer"><div class="drawer__inner">' +
+			DRAWER_HEAD +
+			'<nav class="drawer__pages" aria-label="Main">' +
+			copyLinks(nav, "a:not([data-other-site])", "drawer__page-link") +
+			"</nav>" +
+			'<nav class="drawer__sites" aria-label="Sites">' +
+			copyLinks(nav, "a[data-other-site]", "drawer__site-link") +
+			"</nav></div></div>" +
+			'<div class="drawer-backdrop" data-drawer-close></div>',
+	);
 }
 
 function isShown(element: Element): boolean {
@@ -55,7 +66,12 @@ export function initDrawer(): void {
 		while (element.parentElement && element !== document.body) {
 			const parent: HTMLElement = element.parentElement;
 			for (const sibling of Array.from(parent.children) as HTMLElement[]) {
-				if (sibling === element || sibling.inert || sibling.hasAttribute("data-drawer-close") || sibling.tagName === "SCRIPT") {
+				if (
+					sibling === element ||
+					sibling.inert ||
+					sibling.hasAttribute("data-drawer-close") ||
+					sibling.tagName === "SCRIPT"
+				) {
 					continue;
 				}
 				sibling.inert = true;
@@ -82,7 +98,7 @@ export function initDrawer(): void {
 		stillTheRest(panel);
 		const current = panel.querySelector<HTMLElement>('[aria-current="page"]');
 		panel.scrollTop = current ? Math.max(0, current.offsetTop - 120) : 0;
-		panel.querySelector<HTMLElement>("[data-drawer-close]")?.focus({preventScroll: true});
+		panel.querySelector<HTMLElement>("[data-drawer-close]")?.focus({ preventScroll: true });
 	}
 
 	function closeAll(refocus: boolean): void {

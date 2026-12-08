@@ -1,5 +1,5 @@
-import {Vector3} from "three";
-import {Dimensions} from "./dimensions";
+import { Vector3 } from "three";
+import { Dimensions } from "./dimensions";
 
 export const START_DIRECTION = new Vector3(1, 0.9, 1.25).normalize();
 
@@ -18,7 +18,7 @@ export function lensFor(aspect: number): number {
 // Fits the eight corners, not a bounding sphere, so a long or flat bin fills the view. It holds all the way round
 // at the starting height, so turning the bin never cuts it.
 export function fitDistance(bin: Dimensions, fov: number, aspect: number): number {
-	const tanVertical = Math.tan(fov * Math.PI / 360);
+	const tanVertical = Math.tan((fov * Math.PI) / 360);
 	const tanHorizontal = tanVertical * aspect;
 	const elevation = Math.asin(START_DIRECTION.y);
 	const azimuth = Math.atan2(START_DIRECTION.x, START_DIRECTION.z);
@@ -34,11 +34,11 @@ export function fitDistance(bin: Dimensions, fov: number, aspect: number): numbe
 
 	let distance = 0;
 	for (let step = 0; step < TURN_STEPS; step++) {
-		const turn = azimuth + step * 2 * Math.PI / TURN_STEPS;
+		const turn = azimuth + (step * 2 * Math.PI) / TURN_STEPS;
 		const back = new Vector3(
 			Math.cos(elevation) * Math.sin(turn),
 			Math.sin(elevation),
-			Math.cos(elevation) * Math.cos(turn)
+			Math.cos(elevation) * Math.cos(turn),
 		);
 		const right = UP.clone().cross(back).normalize();
 		const up = back.clone().cross(right);
@@ -47,7 +47,7 @@ export function fitDistance(bin: Dimensions, fov: number, aspect: number): numbe
 			distance = Math.max(
 				distance,
 				depth + Math.abs(corner.dot(right)) / tanHorizontal,
-				depth + Math.abs(corner.dot(up)) / tanVertical
+				depth + Math.abs(corner.dot(up)) / tanVertical,
 			);
 		}
 	}

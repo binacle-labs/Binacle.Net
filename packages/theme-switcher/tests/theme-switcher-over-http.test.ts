@@ -2,10 +2,10 @@
  * @jest-environment jsdom
  * @jest-environment-options {"url": "http://localhost/"}
  */
-import {Cookies} from "cookies";
+import { Cookies } from "cookies";
 
-import {ThemeSwitcherButtonElement} from "../src/theme-switcher";
-import {DEFAULT_OPTIONS} from "../src/options";
+import { ThemeSwitcherButtonElement } from "../src/theme-switcher";
+import { DEFAULT_OPTIONS } from "../src/options";
 
 // Its own file because the origin is set per file, and the rest of the suite runs on https. The API image is
 // commonly served over plain http on a LAN, and a secure cookie is dropped there - so without the protocol
@@ -40,7 +40,7 @@ beforeEach(() => {
 	clearCookies();
 	document.body.innerHTML = "";
 	document.documentElement.removeAttribute("data-theme");
-	ThemeSwitcherButtonElement.configure({...DEFAULT_OPTIONS, defaultTheme: "light"});
+	ThemeSwitcherButtonElement.configure({ ...DEFAULT_OPTIONS, defaultTheme: "light" });
 });
 
 test("the origin really is insecure, or the rest of this file proves nothing", () => {

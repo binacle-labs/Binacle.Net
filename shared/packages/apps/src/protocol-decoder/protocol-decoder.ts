@@ -1,11 +1,11 @@
-import type { Alpine as AlpineType } from 'alpinejs';
+import type { Alpine as AlpineType } from "alpinejs";
 
-import {defineComponent} from "../shared/define-component";
-import {ViPaqSerializer} from "@binacle/vipaq";
-import {DecodedPackingResult} from "./decoded-packing-result";
-import {sampleData, SampleData} from "./sample-data";
+import { defineComponent } from "../shared/define-component";
+import { ViPaqSerializer } from "@binacle/vipaq";
+import { DecodedPackingResult } from "./decoded-packing-result";
+import { sampleData, SampleData } from "./sample-data";
 
-const SAVED_RESULTS_KEY = 'ProtocolDecoderSavedResults';
+const SAVED_RESULTS_KEY = "ProtocolDecoderSavedResults";
 
 // Bump when the ViPaq wire changes. "2" is the rebuilt wire (PROTOCOL.md). Anything without a matching
 // version, the old bare array of tokens included, cannot be decoded and is discarded on load.
@@ -17,31 +17,31 @@ interface SavedResults {
 }
 
 export function protocolDecoderAppPlugin(Alpine: AlpineType) {
-	Alpine.data('protocolDecoderApp', protocolDecoderApp);
+	Alpine.data("protocolDecoderApp", protocolDecoderApp);
 }
 
 export const protocolDecoderApp = defineComponent(() => ({
 	model: {
-		result: null as string | null
+		result: null as string | null,
 	},
 	results: [] as DecodedPackingResult[],
 	selectedResult: null as DecodedPackingResult | null,
 	samples: sampleData as SampleData[],
 	// What went wrong with the string in the box. It reads beside the box, not in a dialog.
-	status: '',
-	init(){
-		this.loadSavedResults().forEach(encodedResult => {
-			const data = Uint8Array.from(atob(encodedResult), x => x.charCodeAt(0));
+	status: "",
+	init() {
+		this.loadSavedResults().forEach((encodedResult) => {
+			const data = Uint8Array.from(atob(encodedResult), (x) => x.charCodeAt(0));
 			ViPaqSerializer.deserialize(data)
-				.then(result => {
+				.then((result) => {
 					const decodedResult = new DecodedPackingResult(encodedResult, result.bin, result.items);
 					this.results.push(decodedResult);
 					if (this.results.length === 1) {
 						this.selectResult(decodedResult);
 					}
 				})
-				.catch(error => {
-					this.$dispatch('error-occurred', ['Your saved results could not be read.', error]);
+				.catch((error) => {
+					this.$dispatch("error-occurred", ["Your saved results could not be read.", error]);
 				});
 		});
 	},
@@ -62,36 +62,38 @@ export const protocolDecoderApp = defineComponent(() => ({
 			// not valid JSON, fall through and treat as stale
 		}
 
-		this.$dispatch('error-occurred', ['Your saved results were cleared: the packing token format changed and the old saved tokens can no longer be decoded.']);
+		this.$dispatch("error-occurred", [
+			"Your saved results were cleared: the packing token format changed and the old saved tokens can no longer be decoded.",
+		]);
 		localStorage.removeItem(SAVED_RESULTS_KEY);
 		return [];
 	},
 	// Persists the current tokens under the current schema version.
-	saveResults(){
+	saveResults() {
 		const payload: SavedResults = {
 			version: CURRENT_SCHEMA_VERSION,
-			results: this.results.map(r => r.encodedResult)
+			results: this.results.map((r) => r.encodedResult),
 		};
 		localStorage.setItem(SAVED_RESULTS_KEY, JSON.stringify(payload));
 	},
-	addResult(){
-		this.status = '';
+	addResult() {
+		this.status = "";
 		if (!this.model.result) {
-			this.status = 'Paste a ViPaq string first.';
+			this.status = "Paste a ViPaq string first.";
 			return;
 		}
 
-		const found = this.results.find(x => x.encodedResult === this.model.result);
-		if(found){
-			this.status = 'This string is already in the list.';
+		const found = this.results.find((x) => x.encodedResult === this.model.result);
+		if (found) {
+			this.status = "This string is already in the list.";
 			return;
 		}
 
 		try {
-			const data = Uint8Array.from(atob(this.model.result), x => x.charCodeAt(0));
+			const data = Uint8Array.from(atob(this.model.result), (x) => x.charCodeAt(0));
 
 			ViPaqSerializer.deserialize(data)
-				.then(result => {
+				.then((result) => {
 					const decodedResult = new DecodedPackingResult(this.model.result!, result.bin, result.items);
 
 					this.$logger.info("[Binacle] ViPaq data", result);
@@ -100,45 +102,43 @@ export const protocolDecoderApp = defineComponent(() => ({
 					this.model.result = null;
 					this.saveResults();
 				})
-				.catch(error => this.failToDecode(error));
+				.catch((error) => this.failToDecode(error));
 		} catch (error) {
 			this.failToDecode(error);
 		}
-
 	},
 	failToDecode(error: unknown) {
 		this.$logger.error("[Binacle] Error deserializing ViPaq data", error);
-		this.status = 'This is not a ViPaq string, or part of it is missing.';
+		this.status = "This is not a ViPaq string, or part of it is missing.";
 	},
 	isSelected(result: DecodedPackingResult): boolean {
 		return this.selectedResult === result;
 	},
-	selectResult(result: DecodedPackingResult | null){
+	selectResult(result: DecodedPackingResult | null) {
 		this.selectedResult = result;
-		this.$dispatch('update-scene', async () => {
+		this.$dispatch("update-scene", async () => {
 			return result;
 		});
 	},
-	deleteResult(result: DecodedPackingResult){
+	deleteResult(result: DecodedPackingResult) {
 		const isSelected = this.isSelected(result);
 		const index = this.results.indexOf(result);
-		if(index !== -1){
+		if (index !== -1) {
 			this.results.splice(index, 1);
 			this.saveResults();
-			if(isSelected) {
+			if (isSelected) {
 				this.selectResult(this.results.length > 0 ? this.results[0] : null);
 			}
 		}
 	},
-	resultBinSizeText(result: DecodedPackingResult){
+	resultBinSizeText(result: DecodedPackingResult) {
 		return `${result.bin.length} x ${result.bin.width} x ${result.bin.height}`;
 	},
-	resultItemCountText(result: DecodedPackingResult){
-		return result.items.length === 1 ? '1 item' : `${result.items.length} items`;
+	resultItemCountText(result: DecodedPackingResult) {
+		return result.items.length === 1 ? "1 item" : `${result.items.length} items`;
 	},
 	// Two decimals, as on Custom Sizes.
-	resultBinFillText(result: DecodedPackingResult){
+	resultBinFillText(result: DecodedPackingResult) {
 		return `${result.packedBinVolumeShare().toFixed(2)}% full`;
-	}
-
+	},
 }));

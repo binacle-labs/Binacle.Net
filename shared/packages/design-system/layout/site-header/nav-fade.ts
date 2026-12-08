@@ -14,7 +14,7 @@ export function initNavFade(): void {
 				nav.removeAttribute("data-more");
 			}
 		}
-		nav.addEventListener("scroll", mark, {passive: true});
+		nav.addEventListener("scroll", mark, { passive: true });
 		window.addEventListener("resize", mark);
 		// A late font changes how wide the links are.
 		if (document.fonts) {

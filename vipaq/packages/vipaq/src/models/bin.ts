@@ -1,4 +1,4 @@
-import {Dimensions} from "./dimensions";
+import { Dimensions } from "./dimensions";
 
 export class Bin implements Dimensions {
 	public length!: number;

@@ -1,5 +1,4 @@
-import {ErrorCollection} from "./error-collection";
-
+import { ErrorCollection } from "./error-collection";
 
 // Null is a field not filled in yet: a row added by hand starts blank.
 export class Box {
@@ -41,9 +40,9 @@ export class Box {
 	// `field` is the property the input binds to; `label` starts the message.
 	getDimensions() {
 		return [
-			{field: 'length', label: 'Length', raw: this.length as unknown, value: Number(this.length)},
-			{field: 'width', label: 'Width', raw: this.width as unknown, value: Number(this.width)},
-			{field: 'height', label: 'Height', raw: this.height as unknown, value: Number(this.height)},
+			{ field: "length", label: "Length", raw: this.length as unknown, value: Number(this.length) },
+			{ field: "width", label: "Width", raw: this.width as unknown, value: Number(this.width) },
+			{ field: "height", label: "Height", raw: this.height as unknown, value: Number(this.height) },
 		];
 	}
 
@@ -52,7 +51,7 @@ export class Box {
 
 		const dimensions = this.getDimensions();
 
-		dimensions.forEach(({field, label, raw, value}) => {
+		dimensions.forEach(({ field, label, raw, value }) => {
 			// Number("") and Number(null) are 0, so a blank field would read as out of range.
 			if (raw === null || raw === undefined || String(raw).trim() === "") {
 				errors.push(field, `Enter the ${field}`);

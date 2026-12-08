@@ -95,6 +95,21 @@ reportgenerator's, and what it reads and drops is in `.netconfig` at the repo ro
 
 ---
 
+## 🧹 Lint
+`lint.just`, loaded as the `lint` module. Prettier formats and ESLint checks the TypeScript and JavaScript.
+
+```bash
+just lint ts                     # report only, changes nothing
+just lint ts-fix                 # format, then apply ESLint's own fixes
+```
+
+The settings are the tools' own files at the repo root - `.prettierrc.json`, `.prettierignore` and
+`eslint.config.mjs` - so an editor with either plugin formats the same way. Prettier takes tabs from
+`.editorconfig`. Both skip what `.gitignore` skips, the vendored `assets/lib/`, and the generated sample data,
+which `just regen check` would otherwise see as changed. Nothing in CI calls them.
+
+---
+
 ## 📑 OpenAPI and the agent indexes
 Two small modules, `openapi.just` and `agents.just`. The agent one is a door onto
 `agents/generate-index.py`, which reads `agents/indexes.toml` - **[`agents/README.md`](agents/README.md) has

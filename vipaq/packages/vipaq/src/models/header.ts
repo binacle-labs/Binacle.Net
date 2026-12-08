@@ -1,6 +1,6 @@
-import {Layout} from "./layout";
-import {Version} from "./version";
-import {Width} from "./width";
+import { Layout } from "./layout";
+import { Version } from "./version";
+import { Width } from "./width";
 
 // Ports C#: Header (the record struct's data). The two header bytes (PROTOCOL.md §2), also the encoder's
 // directive:

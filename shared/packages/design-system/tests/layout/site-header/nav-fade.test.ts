@@ -1,4 +1,4 @@
-import {initNavFade} from "../../../layout/site-header/nav-fade";
+import { initNavFade } from "../../../layout/site-header/nav-fade";
 
 function nav(): HTMLElement {
 	return document.querySelector<HTMLElement>("[data-site-nav]") as HTMLElement;
@@ -6,8 +6,8 @@ function nav(): HTMLElement {
 
 function measure(scrollLeft: number, clientWidth: number, scrollWidth: number): void {
 	nav().scrollLeft = scrollLeft;
-	Object.defineProperty(nav(), "clientWidth", {value: clientWidth, configurable: true});
-	Object.defineProperty(nav(), "scrollWidth", {value: scrollWidth, configurable: true});
+	Object.defineProperty(nav(), "clientWidth", { value: clientWidth, configurable: true });
+	Object.defineProperty(nav(), "scrollWidth", { value: scrollWidth, configurable: true });
 }
 
 function more(): string | null {
@@ -91,7 +91,7 @@ describe("fonts", () => {
 
 	test("the mark is read again once they load", async () => {
 		const ready = Promise.resolve();
-		Object.defineProperty(document, "fonts", {value: {ready}, configurable: true});
+		Object.defineProperty(document, "fonts", { value: { ready }, configurable: true });
 		measure(0, 100, 100);
 		initNavFade();
 		measure(0, 100, 300);

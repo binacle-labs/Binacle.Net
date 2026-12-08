@@ -1,10 +1,10 @@
 import Alpine from "alpinejs";
 
-import {AccountPage} from "./pages/account";
-import {AccountsPage} from "./pages/accounts";
-import {LoginPage} from "./pages/login";
-import {SubscriptionsPage} from "./pages/subscriptions";
-import {goToLogin, loggedIn} from "./session";
+import { AccountPage } from "./pages/account";
+import { AccountsPage } from "./pages/accounts";
+import { LoginPage } from "./pages/login";
+import { SubscriptionsPage } from "./pages/subscriptions";
+import { goToLogin, loggedIn } from "./session";
 
 // The nav on every page.
 Alpine.data("shell", () => ({

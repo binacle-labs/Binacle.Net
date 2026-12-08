@@ -1,4 +1,4 @@
-import {initLightbox} from "../../../components/lightbox/lightbox";
+import { initLightbox } from "../../../components/lightbox/lightbox";
 
 const showModal = jest.fn();
 const close = jest.fn();
@@ -18,7 +18,7 @@ beforeEach(() => {
 			<p></p>
 		</dialog>`;
 	// jsdom has the element but not these two.
-	Object.assign(element("#box"), {showModal, close});
+	Object.assign(element("#box"), { showModal, close });
 	initLightbox();
 });
 

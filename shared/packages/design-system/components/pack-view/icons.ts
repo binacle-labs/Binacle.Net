@@ -8,5 +8,5 @@ export const ICONS = {
 	play: icon("M5 3l8 5-8 5z"),
 	stop: icon("M4.5 4.5h7v7h-7z"),
 	next: icon("M6 3l5 5-5 5"),
-	last: icon("M12 3v10M4 3l6 5-6 5")
+	last: icon("M12 3v10M4 3l6 5-6 5"),
 };

@@ -4,7 +4,7 @@
 // Not a *.test.ts file, so jest does not run it.
 
 export function toHex(bytes: Uint8Array | number[]): string {
-	return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join(" ");
+	return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(" ");
 }
 
 export function expectBytes(actual: Uint8Array | number[], expected: number[]): void {

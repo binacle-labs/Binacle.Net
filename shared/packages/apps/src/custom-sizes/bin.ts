@@ -1,4 +1,3 @@
-import {Box} from "./box";
+import { Box } from "./box";
 
-export class Bin extends Box {
-}
+export class Bin extends Box {}

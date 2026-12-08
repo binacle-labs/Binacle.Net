@@ -1,7 +1,7 @@
 ---
-description: Answered no - linting is one decision for the whole repository, not a per-language one. TypeScript has nothing, Ruby has a config nobody runs, C# has SonarCloud but no in-build linter. Every language gets the same treatment or none does.
-state: deferred
-waits-on: "a decision to lint every language in this repository to the same standard - TypeScript alone is not the question"
+description: Linting is one decision for the whole repository, not a per-language one. TypeScript now keeps Prettier and typescript-eslint settings in the repository; Sass, Ruby and C# are still to be answered the same way.
+state: ready
+waits-on: "Sass, Ruby and C# - where their linter settings live"
 horizon: undecided
 paths:
   - "packages/**"
@@ -16,6 +16,12 @@ paths:
 
 # Linting is a whole-repository decision
 
+**TypeScript: the settings stay in the repository.** Prettier and typescript-eslint `recommended`, their config
+at the root, the packages as dev dependencies, `just lint ts` to report. **Decided (the maintainer,
+2026-12-09):** "keep". Lines up to 120 characters, as the comments are written. **Decided (the maintainer,
+2026-12-09):** "120". Prettier takes its tabs from `.editorconfig`, so the indentation conflict below does not
+happen. **Suggested (agent, 2026-12-09):** Sass and Ruby the same way.
+
 **Answered no on 2026-08-27, and the reason is the shape, not the tool.** The maintainer's words: *"then no
 we don't do. There is no linter for C#, there is for Ruby, but no - not yet, all need same treatment."* Before the session logs, so the quote cannot be checked.
 
@@ -25,8 +31,8 @@ every language here to the same standard.** Then the material below is the TypeS
 
 ## Where each language actually stands - checked 2026-08-27
 
-- **TypeScript and JavaScript: nothing.** No eslint, no prettier, no biome anywhere. Style is whatever the
-  last person typed, held only by `.editorconfig` and `strict` in six copies of `tsconfig.json`.
+- **TypeScript and JavaScript: nothing** until 2026-12-09, when Prettier and typescript-eslint came in
+  (`tooling/lint.just`). Before that, style was held only by `.editorconfig` and `strict` in the tsconfigs.
 - **Ruby: a config, never run.** `ruby/.rubocop.yml` covers every gem and writes down the style it enforces.
   rubocop is in `ruby/Gemfile`, and nothing calls it - no `just` recipe and no pipeline step. **41 offences
   over 110 files, measured 2026-08-31, 31 of them autocorrectable.** It lands red before it lands green, and
@@ -69,7 +75,7 @@ would look like, so that reviving it does not start from a blank page.
       linted. One language settled and two not is the state this file exists to refuse.
 - [ ] The indentation conflict is settled in `.editorconfig`, not left for an editor to lose.
       `grep -n 'indent_style' .editorconfig` agrees with whatever tool config lands beside it.
-- [ ] A `just` recipe runs each linter, and `just check` lists them.
-      `just check` shows them, and each exits non-zero on a seeded violation.
+- [ ] A `just` recipe runs each linter, and `just lint` lists them.
+      `just lint` shows them, and each exits non-zero on a seeded violation. TypeScript: `just lint ts`.
 - [ ] Whether they gate a pull request is answered in the workflow, not only here.
       `grep -rn 'lint' .github/workflows/` - either a step names it, or nothing does on purpose.

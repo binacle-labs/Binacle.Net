@@ -1,7 +1,7 @@
-import {createPackView} from "@binacle/design-system";
-import type {Dimensions, PackItem, PackView, ShowOptions} from "@binacle/design-system";
-import type {Alpine as AlpineType} from "alpinejs";
-import {defineComponent} from "../../shared/define-component";
+import { createPackView } from "@binacle/design-system";
+import type { Dimensions, PackItem, PackView, ShowOptions } from "@binacle/design-system";
+import type { Alpine as AlpineType } from "alpinejs";
+import { defineComponent } from "../../shared/define-component";
 
 // The width below which the view stacks above the form, from the design system.
 const STACKED = "(width < 800px)";
@@ -27,7 +27,7 @@ export const packViewComponent = defineComponent(() => {
 	function reveal() {
 		if (matchMedia(STACKED).matches) {
 			const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-			figure.scrollIntoView({behavior: still ? "auto" : "smooth", block: "start"});
+			figure.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
 		}
 	}
 
@@ -38,7 +38,7 @@ export const packViewComponent = defineComponent(() => {
 		} else if (!scene.items) {
 			view.preview(scene.bin);
 		} else {
-			view.show(scene.bin, scene.items, {note: scene.note});
+			view.show(scene.bin, scene.items, { note: scene.note });
 		}
 		if (scene?.reveal) {
 			reveal();
@@ -69,6 +69,6 @@ export const packViewComponent = defineComponent(() => {
 		init() {
 			figure = this.$el;
 			view = createPackView(figure);
-		}
+		},
 	};
 });

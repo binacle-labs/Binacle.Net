@@ -1,9 +1,9 @@
-export {Bin} from "./bin";
-export {Coordinates} from "./coordinates";
-export {DeserializedResult} from "./deserialized-result";
-export {Dimensions} from "./dimensions";
-export {Header} from "./header";
-export {Item} from "./item";
-export {Layout} from "./layout";
-export {Version} from "./version";
-export {Width} from "./width";
+export { Bin } from "./bin";
+export { Coordinates } from "./coordinates";
+export { DeserializedResult } from "./deserialized-result";
+export { Dimensions } from "./dimensions";
+export { Header } from "./header";
+export { Item } from "./item";
+export { Layout } from "./layout";
+export { Version } from "./version";
+export { Width } from "./width";

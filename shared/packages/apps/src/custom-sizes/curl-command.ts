@@ -1,23 +1,25 @@
-import type {SentRequest} from "./custom-sizes";
+import type { SentRequest } from "./custom-sizes";
 
 function escape(text: string): string {
-	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 }
 
 // A command breaks only between words, and the closing \ stays with the word before it. A word wider than the
 // box, like a long address, breaks only after a slash.
 function words(text: string): string {
-	const list = text.split(' ');
-	if (list[list.length - 1] === '\\') {
-		list.splice(-2, 2, list[list.length - 2] + ' \\');
+	const list = text.split(" ");
+	if (list[list.length - 1] === "\\") {
+		list.splice(-2, 2, list[list.length - 2] + " \\");
 	}
-	return list.map(word => '<span class="code-block__word">' + escape(word).replace(/\/(?=.)/g, '/<wbr>') + '</span>').join(' ');
+	return list
+		.map((word) => '<span class="code-block__word">' + escape(word).replace(/\/(?=.)/g, "/<wbr>") + "</span>")
+		.join(" ");
 }
 
 // JSON in weight only, as on the docs: keys and numbers heavier, punctuation muted.
 function weigh(text: string): string {
 	const tokens = /("(?:[^"\\]|\\.)*")(\s*:)?|(-?\d+(?:\.\d+)?)(?![\w.])|([{}\[\],])/g;
-	let out = '';
+	let out = "";
 	let last = 0;
 	let match;
 	while ((match = tokens.exec(text))) {
@@ -43,12 +45,14 @@ export function curlCommand(request: SentRequest, origin: string): string {
 	const lines = [
 		`curl -X ${request.method} ${origin}${request.path} \\`,
 		`  -H 'Content-Type: application/json' \\`,
-		...`  -d '${body}'`.split('\n')
+		...`  -d '${body}'`.split("\n"),
 	];
-	return lines.map((line, index) => {
-		const indent = line.match(/^ */)![0].length;
-		const text = index < 2 ? words(line.slice(indent)) : weigh(line.slice(indent));
-		const end = index < lines.length - 1 ? '\n' : '';
-		return `<span class="code-block__line" style="--indent:${indent}ch"><span class="code-block__indent">${' '.repeat(indent)}</span>${text}${end}</span>`;
-	}).join('');
+	return lines
+		.map((line, index) => {
+			const indent = line.match(/^ */)![0].length;
+			const text = index < 2 ? words(line.slice(indent)) : weigh(line.slice(indent));
+			const end = index < lines.length - 1 ? "\n" : "";
+			return `<span class="code-block__line" style="--indent:${indent}ch"><span class="code-block__indent">${" ".repeat(indent)}</span>${text}${end}</span>`;
+		})
+		.join("");
 }

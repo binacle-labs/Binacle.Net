@@ -1,4 +1,4 @@
-import {ApiResponse, readApiResponse, readEmptyResponse} from "./response";
+import { ApiResponse, readApiResponse, readEmptyResponse } from "./response";
 import {
 	AccountCreateRequest,
 	AccountGetResponse,
@@ -117,12 +117,10 @@ export class ServiceClient {
 		const fetcher = this.fetchOverride ?? globalThis.fetch;
 		const headers: Record<string, string> = {};
 
-		if (body !== undefined)
-			headers["Content-Type"] = "application/json";
+		if (body !== undefined) headers["Content-Type"] = "application/json";
 
 		const token = authorised ? this.readToken() : null;
-		if (token)
-			headers["Authorization"] = `Bearer ${token}`;
+		if (token) headers["Authorization"] = `Bearer ${token}`;
 
 		return fetcher(`${this.baseUrl}${path}`, {
 			method,
@@ -141,12 +139,9 @@ export class ServiceClient {
 function withQuery(path: string, query: PageQuery): string {
 	const parameters = new URLSearchParams();
 
-	if (query.page !== undefined)
-		parameters.set("page", String(query.page));
-	if (query.pageSize !== undefined)
-		parameters.set("pageSize", String(query.pageSize));
-	if (query.allowDeleted !== undefined)
-		parameters.set("allowDeleted", String(query.allowDeleted));
+	if (query.page !== undefined) parameters.set("page", String(query.page));
+	if (query.pageSize !== undefined) parameters.set("pageSize", String(query.pageSize));
+	if (query.allowDeleted !== undefined) parameters.set("allowDeleted", String(query.allowDeleted));
 
 	const text = parameters.toString();
 	return text.length === 0 ? path : `${path}?${text}`;

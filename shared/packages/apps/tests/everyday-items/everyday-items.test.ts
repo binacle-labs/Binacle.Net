@@ -1,9 +1,9 @@
-import type {PackBinResponse} from "@binacle/api-client";
+import type { PackBinResponse } from "@binacle/api-client";
 
-import {Logger} from "../../src/components/logger/logger";
-import type {PackScene} from "../../src/components/pack-view/pack-view-component";
-import {boxAsked, everydayItemsApp, sizeText} from "../../src/everyday-items/everyday-items";
-import {BOXES, ITEM_TYPES} from "../../src/everyday-items/item-types";
+import { Logger } from "../../src/components/logger/logger";
+import type { PackScene } from "../../src/components/pack-view/pack-view-component";
+import { boxAsked, everydayItemsApp, sizeText } from "../../src/everyday-items/everyday-items";
+import { BOXES, ITEM_TYPES } from "../../src/everyday-items/item-types";
 
 interface Dispatched {
 	name: string;
@@ -37,15 +37,19 @@ function deepWatched<T extends object>(target: T, onChange: () => void): T {
 function createApp() {
 	const dispatched: Dispatched[] = [];
 	const ticks: (() => void)[] = [];
-	const logger = {info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn()};
-	const app = everydayItemsApp({baseUrl: "https://api.example.com"}) as EverydayItems;
-	app.$dispatch = (name: string, detail?: any) => {dispatched.push({name, detail});};
-	app.$nextTick = (callback: () => void) => {ticks.push(callback);};
+	const logger = { info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn() };
+	const app = everydayItemsApp({ baseUrl: "https://api.example.com" }) as EverydayItems;
+	app.$dispatch = (name: string, detail?: any) => {
+		dispatched.push({ name, detail });
+	};
+	app.$nextTick = (callback: () => void) => {
+		ticks.push(callback);
+	};
 	app.$logger = logger as unknown as Logger;
 	app.$watch = (key: string, callback: () => void) => {
 		(app as any)[key] = deepWatched((app as any)[key], callback);
 	};
-	return {app, dispatched, ticks, logger};
+	return { app, dispatched, ticks, logger };
 }
 
 function stubResponse(status: number, body?: unknown): Response {
@@ -65,11 +69,11 @@ function mockFetch(response: Response) {
 function packed(overrides: Partial<PackBinResponse> = {}): PackBinResponse {
 	return {
 		status: "FullyPacked",
-		bin: {id: "Large", length: 62, width: 45, height: 36},
+		bin: { id: "Large", length: 62, width: 45, height: 36 },
 		algorithmUsed: "BFD",
 		packedItems: [
-			{id: "kettle", length: 24, width: 20, height: 28, x: 0, y: 0, z: 0},
-			{id: "phone", length: 17, width: 9, height: 5, x: 24, y: 0, z: 0},
+			{ id: "kettle", length: 24, width: 20, height: 28, x: 0, y: 0, z: 0 },
+			{ id: "phone", length: 17, width: 9, height: 5, x: 24, y: 0, z: 0 },
 		],
 		unpackedItems: null,
 		packedItemsVolumePercentage: 100,
@@ -80,7 +84,7 @@ function packed(overrides: Partial<PackBinResponse> = {}): PackBinResponse {
 }
 
 function lastScene(dispatched: Dispatched[]): Promise<PackScene | null> {
-	const scenes = dispatched.filter(x => x.name === "update-scene");
+	const scenes = dispatched.filter((x) => x.name === "update-scene");
 	return (scenes[scenes.length - 1].detail as SceneThunk)();
 }
 
@@ -104,7 +108,7 @@ describe("the box asked for in the link", () => {
 
 	test("init opens on the box in the link", () => {
 		window.history.replaceState(null, "", "/items/?box=Medium");
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
@@ -112,7 +116,7 @@ describe("the box asked for in the link", () => {
 	});
 
 	test("init opens on the large box without one", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
@@ -123,11 +127,11 @@ describe("the box asked for in the link", () => {
 describe("opening the page", () => {
 	test("packs once the view is listening", async () => {
 		const fetchMock = mockFetch(stubResponse(200, packed()));
-		const {app, ticks} = createApp();
+		const { app, ticks } = createApp();
 
 		app.init();
 		expect(fetchMock).not.toHaveBeenCalled();
-		ticks.forEach(tick => tick());
+		ticks.forEach((tick) => tick());
 		await app.packScene(false);
 
 		expect(fetchMock).toHaveBeenCalled();
@@ -135,7 +139,7 @@ describe("opening the page", () => {
 
 	test("does not take the page to the view", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 
 		await app.pack(false);
 
@@ -145,7 +149,7 @@ describe("opening the page", () => {
 
 describe("the steppers", () => {
 	test("add and take away one", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const mug = ITEM_TYPES[4];
 
 		app.changeCount(mug, 1);
@@ -155,7 +159,7 @@ describe("the steppers", () => {
 	});
 
 	test("stop at nought and at nine", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const kettle = ITEM_TYPES[0];
 
 		app.changeCount(kettle, -1);
@@ -171,7 +175,7 @@ describe("the steppers", () => {
 	});
 
 	test("clear all leaves nothing", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.clearAll();
 
@@ -182,7 +186,7 @@ describe("the steppers", () => {
 describe("the request", () => {
 	test("goes to the large box of the sample preset", async () => {
 		const fetchMock = mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
+		const { app } = createApp();
 
 		await app.onSubmit();
 
@@ -191,23 +195,23 @@ describe("the request", () => {
 
 	test("asks for Best Fit Decreasing, with each item type once by its id", async () => {
 		const fetchMock = mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
-		only(app, {kettle: 2, phone: 1});
+		const { app } = createApp();
+		only(app, { kettle: 2, phone: 1 });
 
 		await app.onSubmit();
 
 		expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
-			parameters: {algorithm: "BFD"},
+			parameters: { algorithm: "BFD" },
 			items: [
-				{id: "kettle", quantity: 2, length: 24, width: 20, height: 28},
-				{id: "phone", quantity: 1, length: 17, width: 9, height: 5},
+				{ id: "kettle", quantity: 2, length: 24, width: 20, height: 28 },
+				{ id: "phone", quantity: 1, length: 17, width: 9, height: 5 },
 			],
 		});
 	});
 
 	test("with nothing in it is not sent, and the status says why", async () => {
 		const fetchMock = mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
+		const { app } = createApp();
 		app.clearAll();
 
 		await app.onSubmit();
@@ -219,7 +223,7 @@ describe("the request", () => {
 
 	test("says Packing while it is out", () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
+		const { app } = createApp();
 
 		void app.onSubmit();
 
@@ -229,7 +233,7 @@ describe("the request", () => {
 
 	test("a second press while it is out sends nothing", async () => {
 		const fetchMock = mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
+		const { app } = createApp();
 
 		const first = app.onSubmit();
 		await app.onSubmit();
@@ -242,22 +246,22 @@ describe("the request", () => {
 describe("the answer", () => {
 	test("draws the items by item type, each with its colour", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 
 		await app.onSubmit();
 		const scene = await lastScene(dispatched);
 
-		expect(scene?.bin).toEqual({id: "Large", length: 62, width: 45, height: 36});
-		expect(scene?.items?.map(item => item.itemType)).toEqual(["kettle", "phone"]);
-		expect(scene?.items?.map(item => item.name)).toEqual(["Boxed kettle", "Phone box"]);
-		expect(scene?.items?.map(item => item.category)).toEqual([1, 6]);
+		expect(scene?.bin).toEqual({ id: "Large", length: 62, width: 45, height: 36 });
+		expect(scene?.items?.map((item) => item.itemType)).toEqual(["kettle", "phone"]);
+		expect(scene?.items?.map((item) => item.name)).toEqual(["Boxed kettle", "Phone box"]);
+		expect(scene?.items?.map((item) => item.category)).toEqual([1, 6]);
 		expect(scene?.items?.[0]).not.toHaveProperty("id");
 		expect(scene?.reveal).toBe(true);
 	});
 
 	test("when everything fits, says so", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
+		const { app } = createApp();
 
 		await app.onSubmit();
 
@@ -265,12 +269,17 @@ describe("the answer", () => {
 	});
 
 	test("when some do not fit, counts them", async () => {
-		mockFetch(stubResponse(200, packed({
-			status: "PartiallyPacked",
-			unpackedItems: [{id: "kettle", quantity: 1}],
-		})));
-		const {app} = createApp();
-		only(app, {kettle: 2, phone: 1});
+		mockFetch(
+			stubResponse(
+				200,
+				packed({
+					status: "PartiallyPacked",
+					unpackedItems: [{ id: "kettle", quantity: 1 }],
+				}),
+			),
+		);
+		const { app } = createApp();
+		only(app, { kettle: 2, phone: 1 });
 
 		await app.onSubmit();
 
@@ -282,18 +291,18 @@ describe("the answer", () => {
 
 	test("lists only the item types asked for", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
-		only(app, {kettle: 2, phone: 1});
+		const { app } = createApp();
+		only(app, { kettle: 2, phone: 1 });
 
 		await app.onSubmit();
 
-		expect(app.resultItemTypes().map(itemType => itemType.id)).toEqual(["kettle", "phone"]);
+		expect(app.resultItemTypes().map((itemType) => itemType.id)).toEqual(["kettle", "phone"]);
 	});
 
 	test("the summary row reads the box, its size, the count and the fill", async () => {
 		const result = packed();
 		mockFetch(stubResponse(200, result));
-		const {app} = createApp();
+		const { app } = createApp();
 
 		await app.onSubmit();
 
@@ -305,23 +314,23 @@ describe("the answer", () => {
 
 	test("an edit while it is out drops it, and the view keeps the box", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		app.init();
 
 		const submit = app.onSubmit();
 		app.model.box = "Small";
 		await submit;
-		const scene = await (dispatched.filter(x => x.name === "update-scene")[0].detail as SceneThunk)();
+		const scene = await (dispatched.filter((x) => x.name === "update-scene")[0].detail as SceneThunk)();
 
 		expect(app.result).toBeNull();
-		expect(scene).toEqual({bin: {length: 62, width: 45, height: 8}});
+		expect(scene).toEqual({ bin: { length: 62, width: 45, height: 8 } });
 	});
 });
 
 describe("an edit", () => {
 	test("drops the answer and shows the box alone", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		app.init();
 		await app.onSubmit();
 
@@ -329,18 +338,18 @@ describe("an edit", () => {
 
 		expect(app.result).toBeNull();
 		expect(app.status).toBe("");
-		expect(await lastScene(dispatched)).toEqual({bin: {length: 62, width: 45, height: 17}});
+		expect(await lastScene(dispatched)).toEqual({ bin: { length: 62, width: 45, height: 17 } });
 	});
 });
 
 describe("a failure", () => {
 	test("opens the errors dialog with the API's words", async () => {
 		mockFetch(stubResponse(429));
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 
 		await app.onSubmit();
 
-		const error = dispatched.find(x => x.name === "error-occurred")!.detail;
+		const error = dispatched.find((x) => x.name === "error-occurred")!.detail;
 		expect(error.title).toBe("Error: Too Many Requests");
 		expect(app.status).toBe("");
 		expect(app.submitting).toBe(false);
@@ -348,31 +357,34 @@ describe("a failure", () => {
 
 	test("that throws is logged and shown", async () => {
 		globalThis.fetch = jest.fn().mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
-		const {app, dispatched, logger} = createApp();
+		const { app, dispatched, logger } = createApp();
 
 		await app.onSubmit();
 
 		expect(logger.error).toHaveBeenCalled();
-		expect(dispatched.find(x => x.name === "error-occurred")!.detail.errors).toEqual(["offline"]);
+		expect(dispatched.find((x) => x.name === "error-occurred")!.detail.errors).toEqual(["offline"]);
 	});
 });
 
 describe("pressing an item type in the answer", () => {
 	test("shows that item type alone, and a second press shows them all", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		await app.onSubmit();
 
 		app.toggleItemType(ITEM_TYPES[0]);
 		expect(app.isLit(ITEM_TYPES[0])).toBe(true);
 		app.toggleItemType(ITEM_TYPES[0]);
 
-		expect(dispatched.filter(x => x.name === "highlight-item-type").map(x => x.detail)).toEqual(["kettle", null]);
+		expect(dispatched.filter((x) => x.name === "highlight-item-type").map((x) => x.detail)).toEqual([
+			"kettle",
+			null,
+		]);
 	});
 
 	test("a new answer starts with none pressed", async () => {
 		mockFetch(stubResponse(200, packed()));
-		const {app} = createApp();
+		const { app } = createApp();
 		await app.onSubmit();
 		app.toggleItemType(ITEM_TYPES[0]);
 
@@ -388,7 +400,7 @@ describe("the words", () => {
 	});
 
 	test("an item's size carries its unit", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.itemTypeSizeText(ITEM_TYPES[0])).toBe("24 x 20 x 28 cm");
 	});

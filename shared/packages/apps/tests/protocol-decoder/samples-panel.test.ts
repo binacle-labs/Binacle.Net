@@ -1,6 +1,6 @@
-import {samplesPanel} from "../../src/protocol-decoder/samples-panel";
+import { samplesPanel } from "../../src/protocol-decoder/samples-panel";
 
-const sample = {name: "Five boxes", encoded: "AAAF"};
+const sample = { name: "Five boxes", encoded: "AAAF" };
 
 interface Dialog {
 	showModal: jest.Mock;
@@ -9,15 +9,15 @@ interface Dialog {
 
 // The component nests in the decoder's scope, so the parent's members arrive through `this`.
 function createPanel() {
-	const dialog: Dialog = {showModal: jest.fn(), close: jest.fn()};
-	const parent = {model: {result: null as string | null}, addResult: jest.fn()};
-	const panel = Object.assign(samplesPanel(), parent, {$refs: {panel: dialog}});
+	const dialog: Dialog = { showModal: jest.fn(), close: jest.fn() };
+	const parent = { model: { result: null as string | null }, addResult: jest.fn() };
+	const panel = Object.assign(samplesPanel(), parent, { $refs: { panel: dialog } });
 
-	return {panel, dialog, parent};
+	return { panel, dialog, parent };
 }
 
 function setClipboard(value: unknown) {
-	Object.defineProperty(navigator, "clipboard", {value, configurable: true});
+	Object.defineProperty(navigator, "clipboard", { value, configurable: true });
 }
 
 afterEach(() => {
@@ -31,7 +31,7 @@ describe("samplesPanel", () => {
 	});
 
 	test("show opens the dialog as a modal", () => {
-		const {panel, dialog} = createPanel();
+		const { panel, dialog } = createPanel();
 
 		panel.show();
 
@@ -39,7 +39,7 @@ describe("samplesPanel", () => {
 	});
 
 	test("hide closes the dialog", () => {
-		const {panel, dialog} = createPanel();
+		const { panel, dialog } = createPanel();
 
 		panel.hide();
 
@@ -56,7 +56,7 @@ describe("samplesPanel", () => {
 
 describe("canCopy", () => {
 	test("is true when the clipboard API exists", () => {
-		setClipboard({writeText: jest.fn()});
+		setClipboard({ writeText: jest.fn() });
 
 		expect(createPanel().panel.canCopy()).toBe(true);
 	});
@@ -72,8 +72,8 @@ describe("copy", () => {
 	test("writes the encoded string, marks the sample as copied, and clears it after 1500 ms", async () => {
 		jest.useFakeTimers();
 		const writeText = jest.fn().mockResolvedValue(undefined);
-		setClipboard({writeText});
-		const {panel} = createPanel();
+		setClipboard({ writeText });
+		const { panel } = createPanel();
 
 		await panel.copy(sample);
 
@@ -90,7 +90,7 @@ describe("copy", () => {
 
 describe("use", () => {
 	test("sets the parent's result, closes the drawer and adds the result, in that order", () => {
-		const {panel, dialog, parent} = createPanel();
+		const { panel, dialog, parent } = createPanel();
 		const order: string[] = [];
 		dialog.close.mockImplementation(() => order.push("close"));
 		parent.addResult.mockImplementation(() => order.push(`add:${parent.model.result}`));
@@ -104,7 +104,12 @@ describe("use", () => {
 
 describe("fitToText", () => {
 	function textarea(scrollHeight: number, clientHeight: number, offsetHeight: number) {
-		return {style: {height: "99px"}, scrollHeight, clientHeight, offsetHeight} as unknown as HTMLTextAreaElement;
+		return {
+			style: { height: "99px" },
+			scrollHeight,
+			clientHeight,
+			offsetHeight,
+		} as unknown as HTMLTextAreaElement;
 	}
 
 	test("leaves a short box on its rows", () => {

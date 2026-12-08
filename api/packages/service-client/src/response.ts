@@ -1,4 +1,4 @@
-import {HttpValidationProblemDetails, ProblemDetails} from "./types";
+import { HttpValidationProblemDetails, ProblemDetails } from "./types";
 
 // What the API answers with on a 4xx or 5xx. 422 carries the field errors, everything else does not.
 export type ApiProblem = ProblemDetails | HttpValidationProblemDetails;
@@ -35,14 +35,13 @@ export async function readApiResponse<T>(response: Response): Promise<ApiRespons
 		return {
 			ok: false,
 			status: response.status,
-			problem: text.length === 0 ? null : JSON.parse(text) as ApiProblem,
+			problem: text.length === 0 ? null : (JSON.parse(text) as ApiProblem),
 		};
 	}
 
-	if (text.length === 0)
-		throw new Error(`Binacle.Net answered ${response.status} with an empty body.`);
+	if (text.length === 0) throw new Error(`Binacle.Net answered ${response.status} with an empty body.`);
 
-	return {ok: true, status: response.status, data: JSON.parse(text) as T};
+	return { ok: true, status: response.status, data: JSON.parse(text) as T };
 }
 
 // The create, update, patch and delete routes answer 201 or 204 with no body, so here no body on a success
@@ -54,9 +53,9 @@ export async function readEmptyResponse(response: Response): Promise<ApiResponse
 		return {
 			ok: false,
 			status: response.status,
-			problem: text.length === 0 ? null : JSON.parse(text) as ApiProblem,
+			problem: text.length === 0 ? null : (JSON.parse(text) as ApiProblem),
 		};
 	}
 
-	return {ok: true, status: response.status, data: undefined};
+	return { ok: true, status: response.status, data: undefined };
 }

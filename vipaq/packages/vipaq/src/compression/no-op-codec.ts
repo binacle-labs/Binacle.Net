@@ -1,4 +1,4 @@
-import {CompressionCodec} from "./compression-codec";
+import { CompressionCodec } from "./compression-codec";
 
 // Ports C#: NoOpCodec. Hands the bytes straight back (a copy, so callers can't alias the source). Not a wire
 // codec: Compressed = 1 must carry a real compressed stream (PROTOCOL.md §6). It makes ProtocolEncoder testable

@@ -26,7 +26,13 @@
     "sites/admin"
   ],
   "devDependencies": {
+    "@eslint/compat": "^2.1.1",
+    "@eslint/js": "^10.0.1",
     "concurrently": "^10.0.6",
-    "gulp": "^5.0.1"
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "gulp": "^5.0.1",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0"
   }
 }

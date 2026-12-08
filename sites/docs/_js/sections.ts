@@ -15,7 +15,7 @@ function initPastTitle(): void {
 	const past = (): void => {
 		header.classList.toggle("site-header--past", title.getBoundingClientRect().bottom < header.offsetHeight);
 	};
-	window.addEventListener("scroll", past, {passive: true});
+	window.addEventListener("scroll", past, { passive: true });
 	window.addEventListener("resize", past);
 	past();
 }
@@ -31,7 +31,9 @@ export function initSections(): void {
 		return;
 	}
 
-	const groups = Array.from(document.querySelectorAll("nav")).map((nav) => Array.from(nav.querySelectorAll("[data-section-link]"))).filter((links) => links.length);
+	const groups = Array.from(document.querySelectorAll("nav"))
+		.map((nav) => Array.from(nav.querySelectorAll("[data-section-link]")))
+		.filter((links) => links.length);
 	const boxRows = Array.from(box.querySelectorAll<HTMLElement>("li"));
 	const toggle = button.querySelector("button") as HTMLButtonElement;
 	const list = button.querySelector("ol") as HTMLElement;
@@ -99,15 +101,17 @@ export function initSections(): void {
 		}
 	};
 
-	groups.forEach((links) => links.forEach((link, index) => {
-		link.addEventListener("click", () => {
-			window.setTimeout(() => {
-				picked = index;
-				mark();
-			}, 50);
-		});
-	}));
-	window.addEventListener("scroll", mark, {passive: true});
+	groups.forEach((links) =>
+		links.forEach((link, index) => {
+			link.addEventListener("click", () => {
+				window.setTimeout(() => {
+					picked = index;
+					mark();
+				}, 50);
+			});
+		}),
+	);
+	window.addEventListener("scroll", mark, { passive: true });
 	window.addEventListener("resize", mark);
 	mark();
 }

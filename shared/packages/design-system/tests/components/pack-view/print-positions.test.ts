@@ -1,5 +1,5 @@
-import {largestPair, pathSegments, printPositions} from "../../../components/pack-view/print-positions";
-import {PRINTS} from "../../../components/pack-view/prints";
+import { largestPair, pathSegments, printPositions } from "../../../components/pack-view/print-positions";
+import { PRINTS } from "../../../components/pack-view/prints";
 
 function points(positions: number[]): number[][] {
 	const all: number[][] = [];
@@ -11,14 +11,22 @@ function points(positions: number[]): number[][] {
 
 describe("pathSegments", () => {
 	test("a line is one segment", () => {
-		expect(pathSegments("M1 2 L3 4")).toEqual([[[1, 2], [3, 4]]]);
+		expect(pathSegments("M1 2 L3 4")).toEqual([
+			[
+				[1, 2],
+				[3, 4],
+			],
+		]);
 	});
 
 	test("Z closes back to the start", () => {
 		const segments = pathSegments("M0 0 L2 0 L2 2 Z");
 
 		expect(segments).toHaveLength(3);
-		expect(segments[2]).toEqual([[2, 2], [0, 0]]);
+		expect(segments[2]).toEqual([
+			[2, 2],
+			[0, 0],
+		]);
 	});
 
 	test("a curve is flattened and ends on its end point", () => {
@@ -43,7 +51,9 @@ describe("pathSegments", () => {
 
 describe("largestPair", () => {
 	const face = (width: number, height: number) =>
-		({center: [0, 0, 0], right: [1, 0, 0], up: [0, 1, 0], normal: [0, 0, 1], width, height} as Parameters<typeof largestPair>[0][number]);
+		({ center: [0, 0, 0], right: [1, 0, 0], up: [0, 1, 0], normal: [0, 0, 1], width, height }) as Parameters<
+			typeof largestPair
+		>[0][number];
 
 	test("picks the opposite pair with the largest area", () => {
 		const faces = [face(1, 1), face(1, 1), face(5, 5), face(5, 5), face(2, 2), face(2, 2)];
@@ -71,7 +81,7 @@ describe("printPositions", () => {
 		const positions = printPositions("kettle", 20, 2, 10)!;
 		const heights = points(positions).map(([, y]) => Math.abs(y));
 
-		expect(heights.every(height => Math.abs(height - 1.02) < 1e-9)).toBe(true);
+		expect(heights.every((height) => Math.abs(height - 1.02) < 1e-9)).toBe(true);
 	});
 
 	test("stays inside the face", () => {

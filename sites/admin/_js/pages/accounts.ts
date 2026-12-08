@@ -1,13 +1,13 @@
-import {AccountListItem, ServiceClient} from "@binacle/service-client";
-import {Paging} from "../paging";
-import {call, clientFor, goToLogin, loggedIn} from "../session";
+import { AccountListItem, ServiceClient } from "@binacle/service-client";
+import { Paging } from "../paging";
+import { call, clientFor, goToLogin, loggedIn } from "../session";
 
 export class AccountsPage {
 	rows: AccountListItem[] = [];
 	paging = new Paging();
 	error = "";
 	notice = "";
-	create = {username: "", email: "", password: ""};
+	create = { username: "", email: "", password: "" };
 
 	private readonly client: ServiceClient;
 
@@ -48,7 +48,7 @@ export class AccountsPage {
 			return;
 		}
 		this.notice = `Created ${this.create.username}.`;
-		this.create = {username: "", email: "", password: ""};
+		this.create = { username: "", email: "", password: "" };
 		await this.load();
 	}
 

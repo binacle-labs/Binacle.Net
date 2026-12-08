@@ -1,5 +1,5 @@
-describe('Sanity Tests', () => {
-	test('Tests Work', () => {
+describe("Sanity Tests", () => {
+	test("Tests Work", () => {
 		expect(true).toBe(true);
 	});
 });

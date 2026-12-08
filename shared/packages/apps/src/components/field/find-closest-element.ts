@@ -2,7 +2,7 @@ import { ElementWithXAttributes } from "alpinejs";
 
 export function findClosestElement(
 	el: ElementWithXAttributes<HTMLElement>,
-	callback: (el: ElementWithXAttributes<HTMLElement>) => boolean
+	callback: (el: ElementWithXAttributes<HTMLElement>) => boolean,
 ): ElementWithXAttributes<HTMLElement> | null {
 	if (!el) {
 		return null;

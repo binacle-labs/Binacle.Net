@@ -18,7 +18,7 @@ export async function runStream(
 	const chunks: Uint8Array[] = [];
 	let total = 0;
 	for (;;) {
-		const {done, value} = await reader.read();
+		const { done, value } = await reader.read();
 		if (done) {
 			break;
 		}

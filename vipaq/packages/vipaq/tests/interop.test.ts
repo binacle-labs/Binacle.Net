@@ -6,11 +6,11 @@
 //
 // Compressed bytes are never compared across languages (PROTOCOL.md §6.1): decode-to-input is the whole
 // contract.
-import {ProtocolEncoder} from "../src/protocol-encoder";
-import {CompressionCodec, deflateCodec, gzipCodec, noOpCodec} from "../src/compression";
-import {Header} from "../src/models";
-import {headerFromBytes} from "../src/utils";
-import {ArtifactCodec, loadInteropArtifactCases} from "./providers/interop-artifacts";
+import { ProtocolEncoder } from "../src/protocol-encoder";
+import { CompressionCodec, deflateCodec, gzipCodec, noOpCodec } from "../src/compression";
+import { Header } from "../src/models";
+import { headerFromBytes } from "../src/utils";
+import { ArtifactCodec, loadInteropArtifactCases } from "./providers/interop-artifacts";
 
 const codecFor: Record<ArtifactCodec, CompressionCodec> = {
 	raw: noOpCodec,
@@ -19,7 +19,7 @@ const codecFor: Record<ArtifactCodec, CompressionCodec> = {
 };
 
 describe("interop artifacts deserialize to their input, in every codec, from both producers", () => {
-	test.each(loadInteropArtifactCases())("$label", async ({codec, bytes, expectedHeader, bin, items}) => {
+	test.each(loadInteropArtifactCases())("$label", async ({ codec, bytes, expectedHeader, bin, items }) => {
 		const blob = new Uint8Array(bytes);
 
 		// The two header bytes confirm the blob claims the right compression flag, layout and widths.

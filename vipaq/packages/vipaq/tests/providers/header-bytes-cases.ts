@@ -3,9 +3,9 @@
 // not a round-trip.
 // Not a *.test.ts file, so jest does not run it.
 
-import {readVectors} from "../support/vector-reader";
-import {parseHeader, parseBytes} from "../support/vector-parser";
-import {Header} from "../../src/models";
+import { readVectors } from "../support/vector-reader";
+import { parseHeader, parseBytes } from "../support/vector-parser";
+import { Header } from "../../src/models";
 
 // Raw header-bytes.json row: the header notation and the two header bytes it packs to.
 interface Vector {

@@ -1,4 +1,4 @@
-import {Width} from "../../../src/models";
+import { Width } from "../../../src/models";
 
 const widthWords: Record<string, Width> = {
 	Eight: Width.Eight,

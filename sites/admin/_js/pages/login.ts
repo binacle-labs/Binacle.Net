@@ -1,4 +1,4 @@
-import {call, clientFor, saveToken} from "../session";
+import { call, clientFor, saveToken } from "../session";
 
 export class LoginPage {
 	username = "";
@@ -13,7 +13,10 @@ export class LoginPage {
 		this.error = "";
 
 		const client = clientFor(this.baseUrl);
-		const outcome = await call(this.baseUrl, client.requestToken({username: this.username, password: this.password}));
+		const outcome = await call(
+			this.baseUrl,
+			client.requestToken({ username: this.username, password: this.password }),
+		);
 
 		this.busy = false;
 		if (!outcome.ok) {

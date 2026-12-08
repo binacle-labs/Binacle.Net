@@ -1,9 +1,9 @@
-import type {Alpine as AlpineType} from 'alpinejs';
-import {defineComponent} from "../../shared/define-component";
-import {ErrorViewModel} from "./error-view-model";
+import type { Alpine as AlpineType } from "alpinejs";
+import { defineComponent } from "../../shared/define-component";
+import { ErrorViewModel } from "./error-view-model";
 
 export function errorsDialogPlugin(Alpine: AlpineType) {
-	Alpine.data('errorsDialog', errorsDialog);
+	Alpine.data("errorsDialog", errorsDialog);
 }
 
 export const errorsDialog = defineComponent((default_title: string) => ({
@@ -12,10 +12,10 @@ export const errorsDialog = defineComponent((default_title: string) => ({
 	title: default_title,
 	init() {
 		// Escape and the backdrop close a native dialog without going through closeDialog.
-		this.dialogElement()?.addEventListener('close', () => this.closeDialog());
+		this.dialogElement()?.addEventListener("close", () => this.closeDialog());
 	},
 	dialogElement(): HTMLDialogElement | null {
-		return this.$root?.querySelector('dialog') ?? null;
+		return this.$root?.querySelector("dialog") ?? null;
 	},
 	hasErrors() {
 		return this.errors.length > 0;
@@ -44,8 +44,8 @@ export const errorsDialog = defineComponent((default_title: string) => ({
 		}
 		const dialog = this.dialogElement();
 		// showModal is what takes focus, traps Tab and makes Escape close it. The class binding only styles it.
-		if (dialog && !dialog.open && typeof dialog.showModal === 'function') {
+		if (dialog && !dialog.open && typeof dialog.showModal === "function") {
 			dialog.showModal();
 		}
-	}
+	},
 }));

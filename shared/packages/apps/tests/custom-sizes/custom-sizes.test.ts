@@ -1,4 +1,4 @@
-import type {Alpine as AlpineType} from "alpinejs";
+import type { Alpine as AlpineType } from "alpinejs";
 
 import {
 	ApiFailure,
@@ -6,16 +6,16 @@ import {
 	BinPackResultStatus,
 	PackBinResponse,
 	PackCompareResponse,
-	PackCustomRequest
+	PackCustomRequest,
 } from "@binacle/api-client";
 
-import {Logger} from "../../src/components/logger/logger";
-import type {PackScene} from "../../src/components/pack-view/pack-view-component";
-import {customSizesApp, customSizesAppPlugin, CustomSizesOptions} from "../../src/custom-sizes/custom-sizes";
-import {sampleData} from "../../src/custom-sizes/sample-data";
-import {sampleAt} from "../../src/custom-sizes/samples";
-import {Bin} from "../../src/custom-sizes/bin";
-import {Item} from "../../src/custom-sizes/item";
+import { Logger } from "../../src/components/logger/logger";
+import type { PackScene } from "../../src/components/pack-view/pack-view-component";
+import { customSizesApp, customSizesAppPlugin, CustomSizesOptions } from "../../src/custom-sizes/custom-sizes";
+import { sampleData } from "../../src/custom-sizes/sample-data";
+import { sampleAt } from "../../src/custom-sizes/samples";
+import { Bin } from "../../src/custom-sizes/bin";
+import { Item } from "../../src/custom-sizes/item";
 
 const packEndpoint = "/api/v4/pack/compare-bins";
 
@@ -63,18 +63,22 @@ function deepWatched<T extends object>(target: T, onChange: () => void, seen: We
 
 function createApp(options: CustomSizesOptions = {}) {
 	const dispatched: Dispatched[] = [];
-	const logger = {info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn()};
+	const logger = { info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn() };
 	const ticks: (() => void)[] = [];
 	const app = customSizesApp(options) as CustomSizes;
-	app.$dispatch = (name: string, detail?: any) => {dispatched.push({name, detail});};
-	app.$nextTick = (callback: () => void) => {ticks.push(callback);};
+	app.$dispatch = (name: string, detail?: any) => {
+		dispatched.push({ name, detail });
+	};
+	app.$nextTick = (callback: () => void) => {
+		ticks.push(callback);
+	};
 	app.$logger = logger as unknown as Logger;
 	app.$watch = (key: string, callback: () => void) => {
 		const seen = new WeakMap<object, any>();
 		(app as any)[key] = deepWatched((app as any)[key], callback, seen);
 	};
 
-	return {app, dispatched, logger, ticks};
+	return { app, dispatched, logger, ticks };
 }
 
 // The client reads the body with text() and parses it itself, so the stub carries the raw text. No body at
@@ -89,7 +93,7 @@ function stubResponse(status: number, body?: unknown): Response {
 
 // What the client hands handleErrorResponse. `problem` is null when the response carried no body.
 function failedResponse(status: number, problem: ApiProblem | null): ApiFailure {
-	return {ok: false, status, problem};
+	return { ok: false, status, problem };
 }
 
 function mockFetch(response: Response) {
@@ -109,7 +113,7 @@ function mockFailingFetch(reason: unknown) {
 function packedData(overrides: Partial<PackBinResponse> = {}): PackBinResponse {
 	return {
 		status: "FullyPacked",
-		bin: {id: "10x10x10", length: 10, width: 10, height: 10},
+		bin: { id: "10x10x10", length: 10, width: 10, height: 10 },
 		algorithmUsed: "FFD",
 		packedItems: [],
 		unpackedItems: null,
@@ -121,17 +125,17 @@ function packedData(overrides: Partial<PackBinResponse> = {}): PackBinResponse {
 }
 
 function packingResponse(results: PackBinResponse[] | null): PackCompareResponse {
-	return {results: results as PackBinResponse[]};
+	return { results: results as PackBinResponse[] };
 }
 
 // Runs the request the way the visualizer would.
 function sceneThunk(dispatched: Dispatched[]): SceneThunk {
-	return dispatched.find(x => x.name === "update-scene")!.detail as SceneThunk;
+	return dispatched.find((x) => x.name === "update-scene")!.detail as SceneThunk;
 }
 
 describe("init", () => {
 	test("seeds bins", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
@@ -139,7 +143,7 @@ describe("init", () => {
 	});
 
 	test("seeds items", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
@@ -147,7 +151,7 @@ describe("init", () => {
 	});
 
 	test("opens on Best", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
@@ -155,7 +159,7 @@ describe("init", () => {
 	});
 
 	test("the seeded model is submittable", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
@@ -163,14 +167,16 @@ describe("init", () => {
 	});
 
 	test("the seeded items fit the seeded bin", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		app.init();
 
 		const volume = (b: Bin) => Number(b.length) * Number(b.width) * Number(b.height);
-		const bin = app.model.bins.reduce((largest, b) => volume(b) > volume(largest) ? b : largest);
+		const bin = app.model.bins.reduce((largest, b) => (volume(b) > volume(largest) ? b : largest));
 		const fits = (i: Item) =>
-			Number(i.length) <= Number(bin.length) && Number(i.width) <= Number(bin.width) && Number(i.height) <= Number(bin.height);
+			Number(i.length) <= Number(bin.length) &&
+			Number(i.width) <= Number(bin.width) &&
+			Number(i.height) <= Number(bin.height);
 		expect(app.model.items.every(fits)).toBe(true);
 	});
 
@@ -182,8 +188,8 @@ describe("init", () => {
 		second.init();
 
 		expect(first.sampleIndex).toBe(0);
-		expect(second.model.bins.map(bin => bin.size)).toEqual(first.model.bins.map(bin => bin.size));
-		expect(second.model.items.map(item => item.size)).toEqual(first.model.items.map(item => item.size));
+		expect(second.model.bins.map((bin) => bin.size)).toEqual(first.model.bins.map((bin) => bin.size));
+		expect(second.model.items.map((item) => item.size)).toEqual(first.model.items.map((item) => item.size));
 	});
 
 	test("editing the seeded model leaves the set alone", () => {
@@ -200,23 +206,23 @@ describe("init", () => {
 
 describe("the algorithm dropdown", () => {
 	test("offers every algorithm the api takes", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.algorithms.map(x => x.value)).toEqual(["Best", "FFD", "BFD", "WFD"]);
+		expect(app.algorithms.map((x) => x.value)).toEqual(["Best", "FFD", "BFD", "WFD"]);
 	});
 
 	// The page opens on it and the dropdown reads top down, so the default is the first entry.
 	test("Best is first", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.algorithms[0].value).toBe("Best");
 	});
 
 	// Best Fit Decreasing sits in the same list, so this entry must not read as a second one.
 	test("Best does not read as a second Best Fit", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		const best = app.algorithms.find(x => x.value === "Best")!;
+		const best = app.algorithms.find((x) => x.value === "Best")!;
 
 		expect(best.text).toBe("Best - keeps whichever packs the most");
 		expect(best.text).not.toMatch(/Best Fit/);
@@ -224,15 +230,15 @@ describe("the algorithm dropdown", () => {
 
 	// A visitor reads these, so they stay plain ASCII.
 	test("every entry is plain ASCII", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		app.algorithms.forEach(entry => expect(entry.text).toMatch(/^[\x20-\x7e]+$/));
+		app.algorithms.forEach((entry) => expect(entry.text).toMatch(/^[\x20-\x7e]+$/));
 	});
 });
 
 describe("isValid", () => {
 	test("a good model is valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -242,7 +248,7 @@ describe("isValid", () => {
 	});
 
 	test("a bin with a dimension below the floor is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(0, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -252,7 +258,7 @@ describe("isValid", () => {
 	});
 
 	test("a bin with a dimension above the ceiling is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 65536, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -262,7 +268,7 @@ describe("isValid", () => {
 	});
 
 	test("an item with a dimension that is not a number is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(Number.NaN, 2, 2, 1)];
 
@@ -272,7 +278,7 @@ describe("isValid", () => {
 	});
 
 	test("an item with a fractional dimension is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2.5, 2, 2, 1)];
 
@@ -283,7 +289,7 @@ describe("isValid", () => {
 
 	// Both lists are checked with `every`, which is true on an empty list.
 	test("an emptied model is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 
@@ -293,7 +299,7 @@ describe("isValid", () => {
 	});
 
 	test("no bins is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -303,7 +309,7 @@ describe("isValid", () => {
 	});
 
 	test("no items is not valid", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [];
 
@@ -315,7 +321,7 @@ describe("isValid", () => {
 
 describe("the empty-list messages", () => {
 	test("a full model has none", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -325,7 +331,7 @@ describe("the empty-list messages", () => {
 	});
 
 	test("an emptied model names both lists", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 
@@ -335,7 +341,7 @@ describe("the empty-list messages", () => {
 	});
 
 	test("submitting an emptied model shows them on the form", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 
@@ -345,7 +351,7 @@ describe("the empty-list messages", () => {
 	});
 
 	test("submitting an emptied model sends nothing", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 
@@ -355,7 +361,7 @@ describe("the empty-list messages", () => {
 	});
 
 	test("a later good submit clears them", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 		app.onSubmit();
@@ -370,7 +376,7 @@ describe("the empty-list messages", () => {
 
 describe("the submit guard", () => {
 	test("an invalid model sends nothing", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		app.model.bins = [new Bin(0, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -380,7 +386,7 @@ describe("the submit guard", () => {
 	});
 
 	test("an invalid model is logged", () => {
-		const {app, logger} = createApp();
+		const { app, logger } = createApp();
 		app.model.bins = [new Bin(0, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -392,19 +398,19 @@ describe("the submit guard", () => {
 
 describe("pressing the submit button", () => {
 	test("nothing is in flight before it is pressed", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.submitting).toBe(false);
 	});
 
 	test("the button reads Get results when nothing is in flight", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.submitButtonText()).toBe("Get results");
 	});
 
 	test("a valid submit marks the request as in flight straight away", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -414,7 +420,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("the button reads Working while the request is in flight", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -424,7 +430,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("the status line says so while the request is in flight", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -434,7 +440,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("an invalid submit is not in flight", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(0, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -444,7 +450,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("an invalid submit leaves the status line empty", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 
@@ -454,7 +460,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("results end the flight", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
@@ -465,7 +471,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("results say how many came back on the status line", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10), new Bin(20, 20, 20)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(200, packingResponse([packedData(), packedData()])));
@@ -476,7 +482,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("a single result says so in the singular", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
@@ -487,7 +493,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("an empty body says so on the status line", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(200, packingResponse(null)));
@@ -498,7 +504,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("a failed request ends the flight", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFailingFetch(new Error("offline"));
@@ -509,7 +515,7 @@ describe("pressing the submit button", () => {
 	});
 
 	test("the button is pressable again after a failed request", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFailingFetch(new Error("offline"));
@@ -522,7 +528,7 @@ describe("pressing the submit button", () => {
 	// packingVisualizer's own x-data is what normally runs this thunk. A host that embeds the component
 	// without a visualizer dispatches update-scene into nothing, and the button still has to come back.
 	test("submitting clears the flight even when nothing is listening for update-scene", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
@@ -530,13 +536,13 @@ describe("pressing the submit button", () => {
 		await app.onSubmit();
 
 		expect(app.submitting).toBe(false);
-		expect(dispatched.some(x => x.name === "update-scene")).toBe(true);
+		expect(dispatched.some((x) => x.name === "update-scene")).toBe(true);
 	});
 });
 
 describe("adding a bin", () => {
 	test("adds an empty bin", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(31, 32, 33)];
 
 		app.addBin["@click"].call(app);
@@ -546,7 +552,7 @@ describe("adding a bin", () => {
 	});
 
 	test("an empty bin does not replace the bin on view", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(31, 32, 33)];
 
 		app.addBin["@click"].call(app);
@@ -555,7 +561,7 @@ describe("adding a bin", () => {
 	});
 
 	test("an empty bin stops the submit", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(31, 32, 33)];
 		app.model.items = [new Item(1, 1, 1, 1)];
 
@@ -567,16 +573,16 @@ describe("adding a bin", () => {
 
 describe("editing the lists", () => {
 	test("removing a bin drops the one at that index", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10), new Bin(20, 20, 20), new Bin(30, 30, 30)];
 
 		app.removeBin(1);
 
-		expect(app.model.bins.map(b => b.size)).toEqual(["10x10x10", "30x30x30"]);
+		expect(app.model.bins.map((b) => b.size)).toEqual(["10x10x10", "30x30x30"]);
 	});
 
 	test("clearing the bins empties the list", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 
 		app.clearAllBins["@click"].call(app);
@@ -585,16 +591,16 @@ describe("editing the lists", () => {
 	});
 
 	test("removing an item drops the one at that index", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.items = [new Item(1, 1, 1, 1), new Item(2, 2, 2, 1)];
 
 		app.removeItem(0);
 
-		expect(app.model.items.map(i => i.size)).toEqual(["2x2x2"]);
+		expect(app.model.items.map((i) => i.size)).toEqual(["2x2x2"]);
 	});
 
 	test("clearing the items empties the list", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.items = [new Item(1, 1, 1, 1)];
 
 		app.clearAllItems["@click"].call(app);
@@ -603,7 +609,7 @@ describe("editing the lists", () => {
 	});
 
 	test("a new item is empty, with a quantity of one", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(40, 40, 40)];
 
 		app.addItem["@click"].call(app);
@@ -615,7 +621,7 @@ describe("editing the lists", () => {
 
 describe("randomize", () => {
 	test("replaces the bins", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		const before = app.model.bins;
 
@@ -625,7 +631,7 @@ describe("randomize", () => {
 	});
 
 	test("replaces the items in the same call", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		const before = app.model.items;
 
@@ -635,18 +641,18 @@ describe("randomize", () => {
 	});
 
 	test("the new bins and items are the ones the picked sample carries", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 
 		app.randomize["@click"].call(app);
 
 		const picked = sampleAt(app.sampleIndex);
-		expect(app.model.bins.map(bin => bin.size)).toEqual(picked.bins.map(bin => bin.size));
-		expect(app.model.items.map(item => item.size)).toEqual(picked.items.map(item => item.size));
+		expect(app.model.bins.map((bin) => bin.size)).toEqual(picked.bins.map((bin) => bin.size));
+		expect(app.model.items.map((item) => item.size)).toEqual(picked.items.map((item) => item.size));
 	});
 
 	test("the new bins and items are fresh objects", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 
 		app.randomize["@click"].call(app);
@@ -659,30 +665,30 @@ describe("randomize", () => {
 	});
 
 	test("never lands on the sample already on screen", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 
-		const repeats = Array.from({length: 500}, () => {
+		const repeats = Array.from({ length: 500 }, () => {
 			const before = app.sampleIndex;
 			app.randomize["@click"].call(app);
-			return {before, after: app.sampleIndex};
-		}).filter(step => step.before === step.after);
+			return { before, after: app.sampleIndex };
+		}).filter((step) => step.before === step.after);
 
 		expect(repeats).toEqual([]);
 	});
 
 	test("the bins and items on screen change with it", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
-		const before = app.model.bins.map(bin => bin.size).join();
+		const before = app.model.bins.map((bin) => bin.size).join();
 
 		app.randomize["@click"].call(app);
 
-		expect(app.model.bins.map(bin => bin.size).join()).not.toBe(before);
+		expect(app.model.bins.map((bin) => bin.size).join()).not.toBe(before);
 	});
 
 	test("the picked set is submittable", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 
 		app.randomize["@click"].call(app);
@@ -691,7 +697,7 @@ describe("randomize", () => {
 	});
 
 	test("clears the status line, so it cannot outlive the result it described", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		app.submitStatus = "No results.";
 
@@ -703,7 +709,7 @@ describe("randomize", () => {
 
 describe("the status line goes stale", () => {
 	function submittedApp() {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		app.submitStatus = "No results.";
 		return app;
@@ -760,7 +766,7 @@ describe("the status line goes stale", () => {
 
 describe("the request", () => {
 	test("goes to the pack endpoint", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -771,7 +777,7 @@ describe("the request", () => {
 	});
 
 	test("a second press while one is in flight sends nothing", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -784,7 +790,7 @@ describe("the request", () => {
 	});
 
 	test("a baseUrl is put in front of the endpoint", async () => {
-		const {app} = createApp({baseUrl: "https://api.example.com"});
+		const { app } = createApp({ baseUrl: "https://api.example.com" });
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -795,7 +801,7 @@ describe("the request", () => {
 	});
 
 	test("is a POST", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -806,18 +812,18 @@ describe("the request", () => {
 	});
 
 	test("declares a JSON body", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
 
 		await app.onSubmit();
 
-		expect(fetchMock.mock.calls[0][1].headers).toEqual({"Content-Type": "application/json"});
+		expect(fetchMock.mock.calls[0][1].headers).toEqual({ "Content-Type": "application/json" });
 	});
 
 	test("carries the chosen algorithm", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		app.model.algorithm = "BFD";
@@ -825,11 +831,11 @@ describe("the request", () => {
 
 		await app.onSubmit();
 
-		expect(JSON.parse(fetchMock.mock.calls[0][1].body).parameters).toEqual({algorithm: "BFD"});
+		expect(JSON.parse(fetchMock.mock.calls[0][1].body).parameters).toEqual({ algorithm: "BFD" });
 	});
 
 	test("maps the bin view models to plain api bins", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 20, 30), new Bin(40, 50, 60)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -837,13 +843,13 @@ describe("the request", () => {
 		await app.onSubmit();
 
 		expect(JSON.parse(fetchMock.mock.calls[0][1].body).bins).toEqual([
-			{id: "bin-1", length: 10, width: 20, height: 30},
-			{id: "bin-2", length: 40, width: 50, height: 60},
+			{ id: "bin-1", length: 10, width: 20, height: 30 },
+			{ id: "bin-2", length: 40, width: 50, height: 60 },
 		]);
 	});
 
 	test("two rows of the same size get ids of their own", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10), new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1), new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -851,41 +857,50 @@ describe("the request", () => {
 		await app.onSubmit();
 
 		const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-		expect(body.bins.map((bin: {id: string}) => bin.id)).toEqual(["bin-1", "bin-2"]);
-		expect(body.items.map((item: {id: string}) => item.id)).toEqual(["item-1", "item-2"]);
+		expect(body.bins.map((bin: { id: string }) => bin.id)).toEqual(["bin-1", "bin-2"]);
+		expect(body.items.map((item: { id: string }) => item.id)).toEqual(["item-1", "item-2"]);
 	});
 
 	// x-model without the .number modifier stores the input's string, and the API declares these as int.
 	test("sends bin dimensions as numbers even when the model holds strings", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const bin = new Bin(10, 20, 30);
-		Object.assign(bin, {length: "10", width: "20", height: "30"});
+		Object.assign(bin, { length: "10", width: "20", height: "30" });
 		app.model.bins = [bin];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
 
 		await app.onSubmit();
 
-		expect(JSON.parse(fetchMock.mock.calls[0][1].body).bins[0])
-			.toEqual({id: "bin-1", length: 10, width: 20, height: 30});
+		expect(JSON.parse(fetchMock.mock.calls[0][1].body).bins[0]).toEqual({
+			id: "bin-1",
+			length: 10,
+			width: 20,
+			height: 30,
+		});
 	});
 
 	test("sends item dimensions and quantity as numbers even when the model holds strings", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const item = new Item(2, 3, 4, 5);
-		Object.assign(item, {length: "2", width: "3", height: "4", quantity: "5"});
+		Object.assign(item, { length: "2", width: "3", height: "4", quantity: "5" });
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [item];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
 
 		await app.onSubmit();
 
-		expect(JSON.parse(fetchMock.mock.calls[0][1].body).items[0])
-			.toEqual({id: "item-1", length: 2, width: 3, height: 4, quantity: 5});
+		expect(JSON.parse(fetchMock.mock.calls[0][1].body).items[0]).toEqual({
+			id: "item-1",
+			length: 2,
+			width: 3,
+			height: 4,
+			quantity: 5,
+		});
 	});
 
 	test("maps the item view models to plain api items, quantity included", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 3, 4, 5)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -893,20 +908,20 @@ describe("the request", () => {
 		await app.onSubmit();
 
 		expect(JSON.parse(fetchMock.mock.calls[0][1].body).items).toEqual([
-			{id: "item-1", length: 2, width: 3, height: 4, quantity: 5},
+			{ id: "item-1", length: 2, width: 3, height: 4, quantity: 5 },
 		]);
 	});
 });
 
 describe("the request a host can show", () => {
 	test("nothing has been sent before a submit", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.lastRequest).toBeNull();
 	});
 
 	test("an invalid submit sends nothing and shows nothing", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [];
 		app.model.items = [];
 
@@ -916,7 +931,7 @@ describe("the request a host can show", () => {
 	});
 
 	test("a submit exposes the method, the path and the body that went over the wire", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 3, 4, 5)];
 		const fetchMock = mockFetch(stubResponse(200, packingResponse([])));
@@ -931,7 +946,7 @@ describe("the request a host can show", () => {
 	});
 
 	test("the path is relative even when a baseUrl is set", async () => {
-		const {app} = createApp({baseUrl: "https://api.example.com"});
+		const { app } = createApp({ baseUrl: "https://api.example.com" });
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(200, packingResponse([])));
@@ -942,23 +957,23 @@ describe("the request a host can show", () => {
 	});
 
 	test("a failed request still shows what was sent", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 		mockFetch(stubResponse(500));
 
 		await app.onSubmit();
 
-		expect(app.lastRequest?.body.bins).toEqual([{id: "bin-1", length: 10, width: 10, height: 10}]);
+		expect(app.lastRequest?.body.bins).toEqual([{ id: "bin-1", length: 10, width: 10, height: 10 }]);
 	});
 });
 
 describe("an error response", () => {
 	test("a 422 field-errors bag becomes one line per field error", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(422, {
 			title: "Validation failed",
-			errors: {Bins: ["Bins is required", "Bins must not be empty"], Items: ["Items is required"]},
+			errors: { Bins: ["Bins is required", "Bins must not be empty"], Items: ["Items is required"] },
 		});
 
 		app.handleErrorResponse(response);
@@ -971,10 +986,10 @@ describe("an error response", () => {
 	});
 
 	test("a 422 takes its title from the body", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(422, {
 			title: "Validation failed",
-			errors: {Bins: ["Bins is required"]},
+			errors: { Bins: ["Bins is required"] },
 		});
 
 		app.handleErrorResponse(response);
@@ -983,11 +998,11 @@ describe("an error response", () => {
 	});
 
 	test("a 422 puts the detail ahead of the field errors", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(422, {
 			title: "Validation failed",
 			detail: "One or more fields are invalid",
-			errors: {Bins: ["Bins is required"]},
+			errors: { Bins: ["Bins is required"] },
 		});
 
 		app.handleErrorResponse(response);
@@ -996,19 +1011,19 @@ describe("an error response", () => {
 	});
 
 	test("a plain problem response shows its detail", () => {
-		const {app, dispatched} = createApp();
-		const response = failedResponse(400, {title: "Bad Request", detail: "Algorithm is unknown"});
+		const { app, dispatched } = createApp();
+		const response = failedResponse(400, { title: "Bad Request", detail: "Algorithm is unknown" });
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail).toEqual({title: "Bad Request", errors: ["Algorithm is unknown"]});
+		expect(dispatched[0].detail).toEqual({ title: "Bad Request", errors: ["Algorithm is unknown"] });
 	});
 
 	test("a field-errors bag on a status other than 422 is ignored", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(400, {
 			title: "Bad Request",
-			errors: {Bins: ["Bins is required"]},
+			errors: { Bins: ["Bins is required"] },
 		});
 
 		app.handleErrorResponse(response);
@@ -1017,16 +1032,16 @@ describe("an error response", () => {
 	});
 
 	test("a body with neither title nor detail falls back to the status text", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(503, {});
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail).toEqual({title: "Error: Service Unavailable", errors: []});
+		expect(dispatched[0].detail).toEqual({ title: "Error: Service Unavailable", errors: [] });
 	});
 
 	test("an empty body falls back to the status text", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(404, null);
 
 		app.handleErrorResponse(response);
@@ -1035,7 +1050,7 @@ describe("an error response", () => {
 	});
 
 	test("an empty body on a non-429 status says the server gave no details", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(500, null);
 
 		app.handleErrorResponse(response);
@@ -1044,7 +1059,7 @@ describe("an error response", () => {
 	});
 
 	test("an empty body on a non-429 status still names the status", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(500, null);
 
 		app.handleErrorResponse(response);
@@ -1053,7 +1068,7 @@ describe("an error response", () => {
 	});
 
 	test("a 429 with no body says the caller is rate limited", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(429, null);
 
 		app.handleErrorResponse(response);
@@ -1062,7 +1077,7 @@ describe("an error response", () => {
 	});
 
 	test("a missing status text is looked up from the status", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(429, null);
 
 		app.handleErrorResponse(response);
@@ -1071,7 +1086,7 @@ describe("an error response", () => {
 	});
 
 	test("an unknown status with no status text still gets a title", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		const response = failedResponse(418, null);
 
 		app.handleErrorResponse(response);
@@ -1081,10 +1096,10 @@ describe("an error response", () => {
 });
 
 describe("getResults", () => {
-	const request: PackCustomRequest = {parameters: {algorithm: "FFD"}, bins: [], items: []};
+	const request: PackCustomRequest = { parameters: { algorithm: "FFD" }, bins: [], items: [] };
 
 	test("a 200 hands back the parsed body", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const body = packingResponse([packedData()]);
 		mockFetch(stubResponse(200, body));
 
@@ -1094,8 +1109,8 @@ describe("getResults", () => {
 	});
 
 	test("a non-200 hands back nothing", async () => {
-		const {app} = createApp();
-		mockFetch(stubResponse(400, {title: "Bad Request"}));
+		const { app } = createApp();
+		mockFetch(stubResponse(400, { title: "Bad Request" }));
 
 		const result = await app.getResults(request);
 
@@ -1103,19 +1118,21 @@ describe("getResults", () => {
 	});
 
 	test("a non-200 surfaces the error", async () => {
-		const {app, dispatched} = createApp();
-		mockFetch(stubResponse(400, {title: "Bad Request", detail: "Algorithm is unknown"}));
+		const { app, dispatched } = createApp();
+		mockFetch(stubResponse(400, { title: "Bad Request", detail: "Algorithm is unknown" }));
 
 		await app.getResults(request);
 
-		expect(dispatched).toEqual([{
-			name: "error-occurred",
-			detail: {title: "Bad Request", errors: ["Algorithm is unknown"]},
-		}]);
+		expect(dispatched).toEqual([
+			{
+				name: "error-occurred",
+				detail: { title: "Bad Request", errors: ["Algorithm is unknown"] },
+			},
+		]);
 	});
 
 	test("fetch throwing hands back nothing", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		mockFailingFetch(new TypeError("Failed to fetch"));
 
 		const result = await app.getResults(request);
@@ -1124,19 +1141,21 @@ describe("getResults", () => {
 	});
 
 	test("fetch throwing surfaces the message", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		mockFailingFetch(new TypeError("Failed to fetch"));
 
 		await app.getResults(request);
 
-		expect(dispatched).toEqual([{
-			name: "error-occurred",
-			detail: {title: "Could not get packing results", errors: ["Failed to fetch"]},
-		}]);
+		expect(dispatched).toEqual([
+			{
+				name: "error-occurred",
+				detail: { title: "Could not get packing results", errors: ["Failed to fetch"] },
+			},
+		]);
 	});
 
 	test("fetch throwing is logged", async () => {
-		const {app, logger} = createApp();
+		const { app, logger } = createApp();
 		const reason = new TypeError("Failed to fetch");
 		mockFailingFetch(reason);
 
@@ -1146,7 +1165,7 @@ describe("getResults", () => {
 	});
 
 	test("a rejection that is not an error is stringified", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		mockFailingFetch("the network went away");
 
 		await app.getResults(request);
@@ -1162,10 +1181,10 @@ describe("the scene the results feed", () => {
 	}
 
 	test("the first result with a bin is selected", async () => {
-		const {app} = createApp();
-		const packed = packedData({status: "PartiallyPacked"});
+		const { app } = createApp();
+		const packed = packedData({ status: "PartiallyPacked" });
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({bin: null as any}), packed])));
+		mockFetch(stubResponse(200, packingResponse([packedData({ bin: null as any }), packed])));
 
 		await app.onSubmit();
 
@@ -1173,8 +1192,8 @@ describe("the scene the results feed", () => {
 	});
 
 	test("every result is kept for the list", async () => {
-		const {app} = createApp();
-		const data = [packedData({status: "FullyPacked"}), packedData({status: "PartiallyPacked"})];
+		const { app } = createApp();
+		const data = [packedData({ status: "FullyPacked" }), packedData({ status: "PartiallyPacked" })];
 		arrangeValidModel(app);
 		mockFetch(stubResponse(200, packingResponse(data)));
 
@@ -1184,26 +1203,26 @@ describe("the scene the results feed", () => {
 	});
 
 	test("the scene gets the selected bin and its packed items", async () => {
-		const {app, dispatched} = createApp();
-		const item = {length: 2, width: 2, height: 2, x: 0, y: 0, z: 0};
+		const { app, dispatched } = createApp();
+		const item = { length: 2, width: 2, height: 2, x: 0, y: 0, z: 0 };
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({packedItems: [{id: "item-1", ...item}]})])));
+		mockFetch(stubResponse(200, packingResponse([packedData({ packedItems: [{ id: "item-1", ...item }] })])));
 
 		await app.onSubmit();
 		const scene = await sceneThunk(dispatched)();
 
 		expect(scene).toEqual({
-			bin: {id: "10x10x10", length: 10, width: 10, height: 10},
-			items: [{id: "item-1", ...item}],
+			bin: { id: "10x10x10", length: 10, width: 10, height: 10 },
+			items: [{ id: "item-1", ...item }],
 			note: "",
-			reveal: true
+			reveal: true,
 		});
 	});
 
 	test("a result with nothing in it says why under the view", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({status: "NotPacked", packedItems: []})])));
+		mockFetch(stubResponse(200, packingResponse([packedData({ status: "NotPacked", packedItems: [] })])));
 
 		await app.onSubmit();
 		const scene = await sceneThunk(dispatched)();
@@ -1212,9 +1231,9 @@ describe("the scene the results feed", () => {
 	});
 
 	test("a result with no packed items gives the scene an empty list", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({packedItems: null})])));
+		mockFetch(stubResponse(200, packingResponse([packedData({ packedItems: null })])));
 
 		await app.onSubmit();
 		const scene = await sceneThunk(dispatched)();
@@ -1223,9 +1242,9 @@ describe("the scene the results feed", () => {
 	});
 
 	test("no result with a bin leaves nothing selected", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({bin: null as any})])));
+		mockFetch(stubResponse(200, packingResponse([packedData({ bin: null as any })])));
 
 		await app.onSubmit();
 
@@ -1233,7 +1252,7 @@ describe("the scene the results feed", () => {
 	});
 
 	test("a body with no data clears the results", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.results = [packedData()];
 		arrangeValidModel(app);
 		mockFetch(stubResponse(200, packingResponse(null)));
@@ -1244,39 +1263,39 @@ describe("the scene the results feed", () => {
 	});
 
 	test("a body with no data leaves the bin drawn alone", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		arrangeValidModel(app);
 		mockFetch(stubResponse(200, packingResponse(null)));
 
 		await app.onSubmit();
 		const scene = await sceneThunk(dispatched)();
 
-		expect(scene).toEqual({bin: {length: 10, width: 10, height: 10}});
+		expect(scene).toEqual({ bin: { length: 10, width: 10, height: 10 } });
 	});
 
 	test("a failed request leaves the bin drawn alone", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		arrangeValidModel(app);
 		mockFailingFetch(new TypeError("Failed to fetch"));
 
 		await app.onSubmit();
 		const scene = await sceneThunk(dispatched)();
 
-		expect(scene).toEqual({bin: {length: 10, width: 10, height: 10}});
+		expect(scene).toEqual({ bin: { length: 10, width: 10, height: 10 } });
 	});
 
 	test("the scene goes out before the answer is in, so the loader shows", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		arrangeValidModel(app);
 		globalThis.fetch = jest.fn(() => new Promise(() => undefined)) as unknown as typeof fetch;
 
 		void app.onSubmit();
 
-		expect(dispatched.map(x => x.name)).toEqual(["update-scene"]);
+		expect(dispatched.map((x) => x.name)).toEqual(["update-scene"]);
 	});
 
 	test("a failed request clears the selection", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.selectedResult = packedData();
 		arrangeValidModel(app);
 		mockFailingFetch(new TypeError("Failed to fetch"));
@@ -1289,7 +1308,7 @@ describe("the scene the results feed", () => {
 
 describe("picking a result from the list", () => {
 	test("marks it as selected", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const result = packedData();
 
 		app.selectResult(result);
@@ -1298,7 +1317,7 @@ describe("picking a result from the list", () => {
 	});
 
 	test("another result is not selected", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		const chosen = packedData();
 		app.selectResult(chosen);
 
@@ -1308,20 +1327,20 @@ describe("picking a result from the list", () => {
 	});
 
 	test("hands the scene that result's bin and items", async () => {
-		const {app, dispatched} = createApp();
-		const item = {length: 2, width: 2, height: 2, x: 1, y: 2, z: 3};
-		const result = packedData({packedItems: [{id: "item-1", ...item}]});
+		const { app, dispatched } = createApp();
+		const item = { length: 2, width: 2, height: 2, x: 1, y: 2, z: 3 };
+		const result = packedData({ packedItems: [{ id: "item-1", ...item }] });
 
 		app.selectResult(result);
 
 		const scene = await sceneThunk(dispatched)();
-		expect(scene).toEqual({bin: result.bin, items: result.packedItems, note: ""});
+		expect(scene).toEqual({ bin: result.bin, items: result.packedItems, note: "" });
 	});
 });
 
 describe("the bin alone, before an answer", () => {
 	function scenes(dispatched: Dispatched[]) {
-		return dispatched.filter(x => x.name === "update-scene");
+		return dispatched.filter((x) => x.name === "update-scene");
 	}
 
 	function answered(app: CustomSizes) {
@@ -1330,7 +1349,7 @@ describe("the bin alone, before an answer", () => {
 	}
 
 	test("waits a tick to go out, or the view is not listening yet", () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 
 		app.init();
 
@@ -1338,36 +1357,36 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("the page opens on the first bin", async () => {
-		const {app, dispatched, ticks} = createApp();
+		const { app, dispatched, ticks } = createApp();
 		app.init();
 
-		ticks.forEach(tick => tick());
+		ticks.forEach((tick) => tick());
 		const scene = await sceneThunk(dispatched)();
 
 		const bin = app.model.bins[0];
-		expect(scene).toEqual({bin: {length: bin.length, width: bin.width, height: bin.height}});
+		expect(scene).toEqual({ bin: { length: bin.length, width: bin.width, height: bin.height } });
 	});
 
 	test("a bin with an error is passed over", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(0, 10, 10), new Bin(5, 6, 7)];
 
 		const scene = app.binScene();
 
-		expect(scene).toEqual({bin: {length: 5, width: 6, height: 7}});
+		expect(scene).toEqual({ bin: { length: 5, width: 6, height: 7 } });
 	});
 
 	test("the sides are numbers even when the model holds strings", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin("5" as any, "6" as any, "7" as any)];
 
 		const scene = app.binScene();
 
-		expect(scene).toEqual({bin: {length: 5, width: 6, height: 7}});
+		expect(scene).toEqual({ bin: { length: 5, width: 6, height: 7 } });
 	});
 
 	test("with no good bin the scene has none, which clears the view", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(0, 0, 0)];
 
 		const scene = app.binScene();
@@ -1376,9 +1395,9 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("editing the bin draws it again", async () => {
-		const {app, dispatched, ticks} = createApp();
+		const { app, dispatched, ticks } = createApp();
 		app.init();
-		ticks.forEach(tick => tick());
+		ticks.forEach((tick) => tick());
 
 		app.model.bins[0].length = 77;
 
@@ -1388,9 +1407,9 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("editing an item leaves the view alone, or the camera would reset", () => {
-		const {app, dispatched, ticks} = createApp();
+		const { app, dispatched, ticks } = createApp();
 		app.init();
-		ticks.forEach(tick => tick());
+		ticks.forEach((tick) => tick());
 		const before = scenes(dispatched).length;
 
 		app.model.items[0].length = 3;
@@ -1399,7 +1418,7 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("any edit drops the answer", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		await answered(app);
 
@@ -1410,9 +1429,9 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("an edit that drops an answer goes back to the bin alone", async () => {
-		const {app, dispatched, ticks} = createApp();
+		const { app, dispatched, ticks } = createApp();
 		app.init();
-		ticks.forEach(tick => tick());
+		ticks.forEach((tick) => tick());
 		await answered(app);
 		const before = scenes(dispatched).length;
 
@@ -1422,7 +1441,7 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("an answer to a form that changed while it was out is thrown away", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
 
@@ -1435,7 +1454,7 @@ describe("the bin alone, before an answer", () => {
 	});
 
 	test("an edit while an answer is out takes the view back from the loader", async () => {
-		const {app, dispatched} = createApp();
+		const { app, dispatched } = createApp();
 		app.init();
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
 
@@ -1450,19 +1469,19 @@ describe("the bin alone, before an answer", () => {
 
 describe("showing what is wrong in a row", () => {
 	test("a row being typed in keeps quiet", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.showsErrors(false)).toBe(false);
 	});
 
 	test("a row that has been left speaks", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.showsErrors(true)).toBe(true);
 	});
 
 	test("a failed submit makes every row speak", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(0, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -1472,7 +1491,7 @@ describe("showing what is wrong in a row", () => {
 	});
 
 	test("a failed submit on a bad field says to fix the marked fields", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(0, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 
@@ -1482,7 +1501,7 @@ describe("showing what is wrong in a row", () => {
 	});
 
 	test("a fresh sample quietens the rows", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.submitFailed = true;
 
 		app.showSample(1);
@@ -1491,7 +1510,7 @@ describe("showing what is wrong in a row", () => {
 	});
 
 	test("an edit clears the message", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		app.formErrors = ["Add at least one bin."];
 
@@ -1503,7 +1522,7 @@ describe("showing what is wrong in a row", () => {
 
 describe("the words on a result row", () => {
 	test("the size is the bin's sides", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
 		expect(app.resultBinSizeText(packedData())).toBe("10 x 10 x 10");
 	});
@@ -1511,30 +1530,30 @@ describe("the words on a result row", () => {
 	test.each([
 		[0, "0 items"],
 		[1, "1 item"],
-		[2, "2 items"]
+		[2, "2 items"],
 	])("%i packed reads as %s", (count, text) => {
-		const {app} = createApp();
-		const box = {id: "a", length: 1, width: 1, height: 1, x: 0, y: 0, z: 0};
+		const { app } = createApp();
+		const box = { id: "a", length: 1, width: 1, height: 1, x: 0, y: 0, z: 0 };
 
-		expect(app.resultItemCountText(packedData({packedItems: Array(count).fill(box)}))).toBe(text);
+		expect(app.resultItemCountText(packedData({ packedItems: Array(count).fill(box) }))).toBe(text);
 	});
 
 	test("no packed items list counts as none", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.resultItemCountText(packedData({packedItems: null}))).toBe("0 items");
+		expect(app.resultItemCountText(packedData({ packedItems: null }))).toBe("0 items");
 	});
 
 	test("the fill keeps two decimals", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.resultBinFillText(packedData({packedBinVolumePercentage: 65}))).toBe("65.00% full");
+		expect(app.resultBinFillText(packedData({ packedBinVolumePercentage: 65 }))).toBe("65.00% full");
 	});
 
 	test("the items volume keeps two decimals", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		const text = app.resultItemsFillText(packedData({packedItemsVolumePercentage: 69.33}));
+		const text = app.resultItemsFillText(packedData({ packedItemsVolumePercentage: 69.33 }));
 
 		expect(text).toBe("Packed items volume 69.33%");
 	});
@@ -1542,39 +1561,39 @@ describe("the words on a result row", () => {
 	test.each([
 		["PartiallyPacked", true],
 		["FullyPacked", false],
-		["NotPacked", false]
+		["NotPacked", false],
 	])("%s showing the items volume is %s", (status, shows) => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.showsItemsFill(packedData({status: status as BinPackResultStatus}))).toBe(shows);
+		expect(app.showsItemsFill(packedData({ status: status as BinPackResultStatus }))).toBe(shows);
 	});
 
 	test("the winner is named as the dropdown names it", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.resultAlgorithmName(packedData({algorithmUsed: "BFD"}))).toBe("Best Fit Decreasing");
+		expect(app.resultAlgorithmName(packedData({ algorithmUsed: "BFD" }))).toBe("Best Fit Decreasing");
 	});
 
 	test("a winner the page does not know prints as its code", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.resultAlgorithmName(packedData({algorithmUsed: "XYZ"}))).toBe("XYZ");
+		expect(app.resultAlgorithmName(packedData({ algorithmUsed: "XYZ" }))).toBe("XYZ");
 	});
 
 	test("an item left out reads as the size that was sent", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(20, 3, 2, 4)];
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
 		await app.onSubmit();
 
-		expect(app.unpackedItemSizeText({id: "item-1", quantity: 4})).toBe("20 x 3 x 2");
+		expect(app.unpackedItemSizeText({ id: "item-1", quantity: 4 })).toBe("20 x 3 x 2");
 	});
 
 	test("an item nobody sent falls back to its id", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 
-		expect(app.unpackedItemSizeText({id: "unknown", quantity: 1})).toBe("unknown");
+		expect(app.unpackedItemSizeText({ id: "unknown", quantity: 1 })).toBe("unknown");
 	});
 });
 
@@ -1586,8 +1605,8 @@ describe("result labels", () => {
 		["PartiallyPacked", "Partially packed"],
 		["FullyPacked", "Fully packed"],
 	])("%s reads as %s", (status, expected) => {
-		const {app} = createApp();
-		const result = packedData({status: status as BinPackResultStatus});
+		const { app } = createApp();
+		const result = packedData({ status: status as BinPackResultStatus });
 
 		const text = app.resultStatusText(result);
 
@@ -1595,8 +1614,8 @@ describe("result labels", () => {
 	});
 
 	test("a status the page does not know still reads as English", () => {
-		const {app} = createApp();
-		const result = packedData({status: "SomethingNew" as BinPackResultStatus});
+		const { app } = createApp();
+		const result = packedData({ status: "SomethingNew" as BinPackResultStatus });
 
 		const text = app.resultStatusText(result);
 
@@ -1605,10 +1624,10 @@ describe("result labels", () => {
 
 	// One table behind both, so a new algorithm cannot reach the dropdown and miss the result row.
 	test("the winner reads as the dropdown wrote it", () => {
-		const {app} = createApp();
-		const ffd = app.algorithms.find(x => x.value === "FFD")!;
+		const { app } = createApp();
+		const ffd = app.algorithms.find((x) => x.value === "FFD")!;
 
-		const text = app.resultAlgorithmName(packedData({algorithmUsed: "FFD"}));
+		const text = app.resultAlgorithmName(packedData({ algorithmUsed: "FFD" }));
 
 		expect(text).toBe(ffd.text);
 	});
@@ -1616,21 +1635,21 @@ describe("result labels", () => {
 
 describe("naming the algorithm that won", () => {
 	test("a run of one heuristic keeps it off the row", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.resultsAlgorithm = "FFD";
 
 		expect(app.showsAlgorithmUsed()).toBe(false);
 	});
 
 	test("a Best run puts it on the row", () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.resultsAlgorithm = "Best";
 
 		expect(app.showsAlgorithmUsed()).toBe(true);
 	});
 
 	test("results carry the algorithm they were asked for", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		app.model.algorithm = "Best";
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
@@ -1641,7 +1660,7 @@ describe("naming the algorithm that won", () => {
 	});
 
 	test("changing the dropdown after a run drops the answer", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		app.model.algorithm = "Best";
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
@@ -1653,7 +1672,7 @@ describe("naming the algorithm that won", () => {
 	});
 
 	test("a run with no results names nothing", async () => {
-		const {app} = createApp();
+		const { app } = createApp();
 		app.init();
 		app.model.algorithm = "Best";
 		mockFetch(stubResponse(200, packingResponse(null)));
@@ -1666,54 +1685,61 @@ describe("naming the algorithm that won", () => {
 
 describe("the items a result could not fit", () => {
 	test("a fully packed result has none", () => {
-		const {app} = createApp();
-		const result = packedData({unpackedItems: null});
+		const { app } = createApp();
+		const result = packedData({ unpackedItems: null });
 
 		expect(app.hasUnpackedItems(result)).toBe(false);
 	});
 
 	test("an empty list counts as none", () => {
-		const {app} = createApp();
-		const result = packedData({unpackedItems: []});
+		const { app } = createApp();
+		const result = packedData({ unpackedItems: [] });
 
 		expect(app.hasUnpackedItems(result)).toBe(false);
 	});
 
 	test("a partial result has some", () => {
-		const {app} = createApp();
-		const result = packedData({status: "PartiallyPacked", unpackedItems: [{id: "20x20x20-3", quantity: 2}]});
+		const { app } = createApp();
+		const result = packedData({ status: "PartiallyPacked", unpackedItems: [{ id: "20x20x20-3", quantity: 2 }] });
 
 		expect(app.hasUnpackedItems(result)).toBe(true);
 	});
 
 	test("a missing list reads as an empty one", () => {
-		const {app} = createApp();
-		const result = packedData({unpackedItems: null});
+		const { app } = createApp();
+		const result = packedData({ unpackedItems: null });
 
 		expect(app.unpackedItemsOf(result)).toEqual([]);
 	});
 
 	test("the heading counts the quantities, not the lines", () => {
-		const {app} = createApp();
-		const result = packedData({unpackedItems: [{id: "a", quantity: 2}, {id: "b", quantity: 3}]});
+		const { app } = createApp();
+		const result = packedData({
+			unpackedItems: [
+				{ id: "a", quantity: 2 },
+				{ id: "b", quantity: 3 },
+			],
+		});
 
 		expect(app.unpackedItemsTitle(result)).toBe("Could not fit 5 items");
 	});
 
 	test("one left out reads as one item", () => {
-		const {app} = createApp();
-		const result = packedData({unpackedItems: [{id: "a", quantity: 1}]});
+		const { app } = createApp();
+		const result = packedData({ unpackedItems: [{ id: "a", quantity: 1 }] });
 
 		expect(app.unpackedItemsTitle(result)).toBe("Could not fit 1 item");
 	});
 
 	// A visitor reads these, so they stay plain ASCII and carry no field name from the contract.
 	test("the heading and the lines are plain ASCII with no contract name in them", () => {
-		const {app} = createApp();
-		const result = packedData({status: "PartiallyPacked", unpackedItems: [{id: "20x20x20-3", quantity: 2}]});
+		const { app } = createApp();
+		const result = packedData({ status: "PartiallyPacked", unpackedItems: [{ id: "20x20x20-3", quantity: 2 }] });
 
-		const text = [app.unpackedItemsTitle(result), ...app.unpackedItemsOf(result).map(x => app.unpackedItemSizeText(x))]
-			.join(" ");
+		const text = [
+			app.unpackedItemsTitle(result),
+			...app.unpackedItemsOf(result).map((x) => app.unpackedItemSizeText(x)),
+		].join(" ");
 
 		expect(text).toMatch(/^[\x20-\x7e]+$/);
 		expect(text).not.toMatch(/unpacked/i);
@@ -1721,32 +1747,36 @@ describe("the items a result could not fit", () => {
 
 	// 02-packs-nowhere is the sample that exists to show a partial pack - the volume fits, the geometry does not.
 	test("the partial-pack sample names what was left out", async () => {
-		const {app} = createApp();
-		const sample = sampleData.find(x => x.name === "02-packs-nowhere")!;
+		const { app } = createApp();
+		const sample = sampleData.find((x) => x.name === "02-packs-nowhere")!;
 		app.model.bins = [new Bin(...sample.bins[0])];
 		app.model.items = [new Item(...sample.items[0])];
-		const result = packedData({status: "PartiallyPacked", unpackedItems: [{id: "item-1", quantity: 2}]});
+		const result = packedData({ status: "PartiallyPacked", unpackedItems: [{ id: "item-1", quantity: 2 }] });
 		mockFetch(stubResponse(200, packingResponse([result])));
 		await app.onSubmit();
 
 		expect(app.unpackedItemsTitle(result)).toBe("Could not fit 2 items");
-		expect(app.unpackedItemsOf(result).map(x => app.unpackedItemSizeText(x))).toEqual(["20 x 20 x 20"]);
+		expect(app.unpackedItemsOf(result).map((x) => app.unpackedItemSizeText(x))).toEqual(["20 x 20 x 20"]);
 	});
 
 	test("the partial-pack sample is still in the set", () => {
-		const sample = sampleData.find(x => x.name === "02-packs-nowhere");
+		const sample = sampleData.find((x) => x.name === "02-packs-nowhere");
 
-		expect(sample).toEqual({name: "02-packs-nowhere", bins: [[30, 30, 30]], items: [[20, 20, 20, 3]]});
+		expect(sample).toEqual({ name: "02-packs-nowhere", bins: [[30, 30, 30]], items: [[20, 20, 20, 3]] });
 	});
 });
 
 describe("the plugin", () => {
 	test("registers the factory under its x-data name", () => {
 		const registered: Record<string, unknown> = {};
-		const alpine = {data: (name: string, factory: unknown) => {registered[name] = factory;}} as unknown as AlpineType;
+		const alpine = {
+			data: (name: string, factory: unknown) => {
+				registered[name] = factory;
+			},
+		} as unknown as AlpineType;
 
 		customSizesAppPlugin(alpine);
 
-		expect(registered).toEqual({customSizesApp: customSizesApp});
+		expect(registered).toEqual({ customSizesApp: customSizesApp });
 	});
 });

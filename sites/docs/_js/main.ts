@@ -9,7 +9,7 @@ import {
 	initTabs,
 	initThemeButton,
 } from "@binacle/design-system";
-import {initSections} from "./sections";
+import { initSections } from "./sections";
 
 initThemeButton();
 

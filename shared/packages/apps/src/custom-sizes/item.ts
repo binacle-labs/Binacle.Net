@@ -1,4 +1,4 @@
-import {Box} from "./box";
+import { Box } from "./box";
 
 export class Item extends Box {
 	public quantity: number;
@@ -9,9 +9,12 @@ export class Item extends Box {
 
 	getDimensions() {
 		const dimensions = super.getDimensions();
-		dimensions.push({field: 'quantity', label: 'Quantity', raw: this.quantity as unknown, value: Number(this.quantity)});
+		dimensions.push({
+			field: "quantity",
+			label: "Quantity",
+			raw: this.quantity as unknown,
+			value: Number(this.quantity),
+		});
 		return dimensions;
 	}
-
 }
-

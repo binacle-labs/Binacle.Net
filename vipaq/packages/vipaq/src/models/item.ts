@@ -1,7 +1,7 @@
-import {Coordinates} from "./coordinates";
-import {Dimensions} from "./dimensions";
+import { Coordinates } from "./coordinates";
+import { Dimensions } from "./dimensions";
 
-export class Item implements Dimensions, Coordinates{
+export class Item implements Dimensions, Coordinates {
 	public length!: number;
 	public width!: number;
 	public height!: number;
@@ -9,4 +9,3 @@ export class Item implements Dimensions, Coordinates{
 	public y!: number;
 	public z!: number;
 }
-

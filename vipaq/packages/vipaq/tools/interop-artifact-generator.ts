@@ -1,11 +1,11 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import {parseDimensions as parseBin, parseItems} from "@binacle/compact-notation";
-import {ProtocolEncoder} from "../src/protocol-encoder";
-import {CompressionCodec, deflateCodec, gzipCodec, noOpCodec} from "../src/compression";
-import {parseHeader} from "../src/header-notation";
-import {Header} from "../src/models";
-import {Artifact} from "./artifact";
+import { parseDimensions as parseBin, parseItems } from "@binacle/compact-notation";
+import { ProtocolEncoder } from "../src/protocol-encoder";
+import { CompressionCodec, deflateCodec, gzipCodec, noOpCodec } from "../src/compression";
+import { parseHeader } from "../src/header-notation";
+import { Header } from "../src/models";
+import { Artifact } from "./artifact";
 
 // Ports C#: InteropArtifactGenerator. Encodes each shared interop input with the TS ViPaq library and writes
 // the base64 to interop/ts, one file per codec. Mirrors the C# generator off the same input.
@@ -27,9 +27,9 @@ interface Mode {
 }
 
 const modes: Mode[] = [
-	{suffix: "raw", compressed: false, codec: noOpCodec},
-	{suffix: "deflate", compressed: true, codec: deflateCodec},
-	{suffix: "gzip", compressed: true, codec: gzipCodec},
+	{ suffix: "raw", compressed: false, codec: noOpCodec },
+	{ suffix: "deflate", compressed: true, codec: deflateCodec },
+	{ suffix: "gzip", compressed: true, codec: gzipCodec },
 ];
 
 export async function generateInteropArtifact(): Promise<void> {
@@ -38,7 +38,7 @@ export async function generateInteropArtifact(): Promise<void> {
 
 	// The TS producer only ever writes its own folder, so there is no language stem anywhere.
 	const outputDir = path.join(interopDir, "ts");
-	fs.mkdirSync(outputDir, {recursive: true});
+	fs.mkdirSync(outputDir, { recursive: true });
 
 	for (const mode of modes) {
 		const encoder = new ProtocolEncoder(mode.codec);
@@ -50,7 +50,14 @@ export async function generateInteropArtifact(): Promise<void> {
 			// The header comes from the scenario; a compressed mode reuses it with the compressed bit set.
 			const parsed = parseHeader(input.ExpectedHeader);
 			const header = mode.compressed
-				? new Header(parsed.version, true, parsed.layout, parsed.binDimensionsWidth, parsed.itemDimensionsWidth, parsed.itemCoordinatesWidth)
+				? new Header(
+						parsed.version,
+						true,
+						parsed.layout,
+						parsed.binDimensionsWidth,
+						parsed.itemDimensionsWidth,
+						parsed.itemCoordinatesWidth,
+					)
 				: parsed;
 
 			const bytes = await encoder.encode(header, bin, items);

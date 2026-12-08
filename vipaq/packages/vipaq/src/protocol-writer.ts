@@ -1,5 +1,5 @@
-import {Width} from "./models";
-import {Sizes} from "./utils";
+import { Width } from "./models";
+import { Sizes } from "./utils";
 
 // Ports C#: ProtocolWriter. Writes one value at a time, little-endian. Grouping values into triples, and the
 // order they go in, is the caller's business.

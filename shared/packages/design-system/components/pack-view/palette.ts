@@ -1,4 +1,4 @@
-import {CATEGORIES, faceColors, printColor, RAMP_STEPS} from "./colors";
+import { CATEGORIES, faceColors, printColor, RAMP_STEPS } from "./colors";
 
 export interface Palette {
 	ground: string;
@@ -11,7 +11,7 @@ export interface Palette {
 }
 
 function steps(count: number, read: (step: number) => string[]): string[][] {
-	return Array.from({length: count}, (_, index) => read(index + 1));
+	return Array.from({ length: count }, (_, index) => read(index + 1));
 }
 
 // The tokens differ per theme, so this runs again whenever the theme changes.
@@ -23,9 +23,9 @@ export function readPalette(element: Element): Palette {
 		ground,
 		binLine: token("--bin-line"),
 		itemLine: token("--item-line") || ground,
-		ramp: steps(RAMP_STEPS, step => faceColors(token(`--item-${step}`))),
+		ramp: steps(RAMP_STEPS, (step) => faceColors(token(`--item-${step}`))),
 		rest: faceColors(token("--item-rest")),
-		categories: steps(CATEGORIES, step => faceColors(token(`--category-${step}`))),
-		prints: Array.from({length: CATEGORIES}, (_, index) => printColor(token(`--category-${index + 1}`)))
+		categories: steps(CATEGORIES, (step) => faceColors(token(`--category-${step}`))),
+		prints: Array.from({ length: CATEGORIES }, (_, index) => printColor(token(`--category-${index + 1}`))),
 	};
 }

@@ -8,7 +8,7 @@ import {
 	parseOklch,
 	printColor,
 	RAMP_STEPS,
-	rampStep
+	rampStep,
 } from "../../../components/pack-view/colors";
 
 const root = path.join(__dirname, "../../..");
@@ -23,10 +23,10 @@ function sassNumber(source: string, name: string): number {
 }
 
 function tokenNumbers(source: string, prefix: string): number[] {
-	return [...source.matchAll(new RegExp(`--${prefix}-(\\d+):`, "g"))].map(match => Number(match[1]));
+	return [...source.matchAll(new RegExp(`--${prefix}-(\\d+):`, "g"))].map((match) => Number(match[1]));
 }
 
-const oneTo = (count: number) => Array.from({length: count}, (_, index) => index + 1);
+const oneTo = (count: number) => Array.from({ length: count }, (_, index) => index + 1);
 
 describe("parseOklch", () => {
 	test("reads the three numbers of a token", () => {
@@ -45,7 +45,7 @@ describe("oklchToHex", () => {
 		[0, 0, 0, "#000000"],
 		[0.5999, 0, 0, "#808080"],
 		[0.62796, 0.25768, 29.234, "#ff0000"],
-		[0.45201, 0.31321, 264.052, "#0000ff"]
+		[0.45201, 0.31321, 264.052, "#0000ff"],
 	])("oklch(%d %d %d) is %s", (l, c, h, hex) => {
 		expect(oklchToHex(l, c, h)).toBe(hex);
 	});
@@ -95,7 +95,7 @@ describe("rampStep", () => {
 	});
 
 	test("spreads the steps evenly", () => {
-		const steps = Array.from({length: 11}, (_, index) => rampStep(index, 11));
+		const steps = Array.from({ length: 11 }, (_, index) => rampStep(index, 11));
 
 		expect(steps).toEqual([0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
 	});

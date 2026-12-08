@@ -1,6 +1,6 @@
-import {CompressionCodec} from "./compression-codec";
-import {runStream} from "./run-stream";
-import {ViPaqFormatError} from "../utils";
+import { CompressionCodec } from "./compression-codec";
+import { runStream } from "./run-stream";
+import { ViPaqFormatError } from "../utils";
 
 // Ports C#: DeflateCodec. Raw DEFLATE (RFC 1951), the same stream C#'s DeflateStream writes. The '-raw' variant
 // is required: plain 'deflate' adds a zlib header (RFC 1950) that C# does not produce, so it would not interop.

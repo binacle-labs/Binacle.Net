@@ -7,9 +7,12 @@ export function initStickySidebar(): void {
 			return;
 		}
 		const fit = (): void => {
-			menu.style.setProperty("--below", Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) + "px");
+			menu.style.setProperty(
+				"--below",
+				Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) + "px",
+			);
 		};
-		window.addEventListener("scroll", fit, {passive: true});
+		window.addEventListener("scroll", fit, { passive: true });
 		window.addEventListener("resize", fit);
 		fit();
 	});

@@ -1,7 +1,7 @@
-import {readFileSync} from "fs";
-import {join} from "path";
+import { readFileSync } from "fs";
+import { join } from "path";
 
-import Ajv, {ValidateFunction} from "ajv";
+import Ajv, { ValidateFunction } from "ajv";
 
 import {
 	HttpValidationProblemDetails,
@@ -20,49 +20,47 @@ const spec = JSON.parse(readFileSync(join(__dirname, "..", "spec", "v4.json"), "
 // strict: false, because an OpenAPI document carries keywords ajv's strict mode rejects - `openapi`, `paths`
 // and `example` among them. validateFormats: false, because int32 and double are OpenAPI formats, not ones
 // ajv knows; the enums, the required lists and the types are what this test is checking.
-const ajv = new Ajv({strict: false, validateFormats: false});
+const ajv = new Ajv({ strict: false, validateFormats: false });
 
 // The whole document goes in under one name, so a $ref inside components/schemas resolves against it.
 ajv.addSchema(spec, "v4");
 
 function validatorFor(schema: string): ValidateFunction {
 	const validate = ajv.getSchema(`v4#/components/schemas/${schema}`);
-	if (!validate)
-		throw new Error(`spec/v4.json has no schema named '${schema}'.`);
+	if (!validate) throw new Error(`spec/v4.json has no schema named '${schema}'.`);
 	return validate;
 }
 
 // Returns one line per mismatch, each naming the field. A bare "invalid" tells the next person nothing.
 function mismatches(schema: string, fixture: unknown): string[] {
 	const validate = validatorFor(schema);
-	if (validate(fixture))
-		return [];
+	if (validate(fixture)) return [];
 
-	return (validate.errors ?? []).map(error => {
+	return (validate.errors ?? []).map((error) => {
 		const field = error.instancePath === "" ? schema : `${schema}${error.instancePath}`;
 		return `${field} ${error.message ?? "is invalid"}`;
 	});
 }
 
 const request: PackCustomRequest = {
-	parameters: {algorithm: "Best", includeViPaqData: true},
+	parameters: { algorithm: "Best", includeViPaqData: true },
 	bins: [
-		{id: "custom_bin_1", length: 10, width: 40, height: 60},
-		{id: "custom_bin_2", length: 20, width: 40, height: 60},
+		{ id: "custom_bin_1", length: 10, width: 40, height: 60 },
+		{ id: "custom_bin_2", length: 20, width: 40, height: 60 },
 	],
 	items: [
-		{id: "box_1", quantity: 2, length: 2, width: 5, height: 10},
-		{id: "box_2", quantity: 1, length: 12, width: 15, height: 10},
+		{ id: "box_1", quantity: 2, length: 2, width: 5, height: 10 },
+		{ id: "box_2", quantity: 1, length: 12, width: 15, height: 10 },
 	],
 };
 
 const packedBin: PackBinResponse = {
 	status: "FullyPacked",
-	bin: {id: "custom_bin_2", length: 20, width: 40, height: 60},
+	bin: { id: "custom_bin_2", length: 20, width: 40, height: 60 },
 	algorithmUsed: "FFD",
 	packedItems: [
-		{id: "box_1", length: 2, width: 5, height: 10, x: 0, y: 0, z: 0},
-		{id: "box_1", length: 2, width: 5, height: 10, x: 2, y: 0, z: 0},
+		{ id: "box_1", length: 2, width: 5, height: 10, x: 0, y: 0, z: 0 },
+		{ id: "box_1", length: 2, width: 5, height: 10, x: 2, y: 0, z: 0 },
 	],
 	unpackedItems: null,
 	packedItemsVolumePercentage: 100,
@@ -72,10 +70,10 @@ const packedBin: PackBinResponse = {
 
 const partiallyPackedBin: PackBinResponse = {
 	status: "PartiallyPacked",
-	bin: {id: "custom_bin_1", length: 10, width: 40, height: 60},
+	bin: { id: "custom_bin_1", length: 10, width: 40, height: 60 },
 	algorithmUsed: "BFD",
-	packedItems: [{id: "box_1", length: 2, width: 5, height: 10, x: 0, y: 0, z: 0}],
-	unpackedItems: [{id: "box_2", quantity: 1}],
+	packedItems: [{ id: "box_1", length: 2, width: 5, height: 10, x: 0, y: 0, z: 0 }],
+	unpackedItems: [{ id: "box_2", quantity: 1 }],
 	packedItemsVolumePercentage: 5.2,
 	packedBinVolumePercentage: 0.4,
 	viPaqData: null,
@@ -101,9 +99,9 @@ describe("the request type", () => {
 
 	test("matches with the optional parameters left out", () => {
 		const minimal: PackCustomRequest = {
-			parameters: {algorithm: "FFD"},
-			bins: [{id: "bin", length: 10, width: 10, height: 10}],
-			items: [{id: "box", quantity: 1, length: 2, width: 2, height: 2}],
+			parameters: { algorithm: "FFD" },
+			bins: [{ id: "bin", length: 10, width: 10, height: 10 }],
+			items: [{ id: "box", quantity: 1, length: 2, width: 2, height: 2 }],
 		};
 
 		expect(mismatches("PackCustomCompareRequest", minimal)).toEqual([]);
@@ -112,15 +110,14 @@ describe("the request type", () => {
 	test("every algorithm the type allows is one the spec allows", () => {
 		const algorithms: PackCustomRequest["parameters"]["algorithm"][] = ["FFD", "WFD", "BFD", "Best"];
 
-		for (const algorithm of algorithms)
-			expect(mismatches("OperationParameters", {algorithm})).toEqual([]);
+		for (const algorithm of algorithms) expect(mismatches("OperationParameters", { algorithm })).toEqual([]);
 	});
 });
 
 describe("the preset request type", () => {
 	const presetRequest: PackPresetRequest = {
-		parameters: {algorithm: "BFD"},
-		items: [{id: "box_1", quantity: 2, length: 2, width: 5, height: 10}],
+		parameters: { algorithm: "BFD" },
+		items: [{ id: "box_1", quantity: 2, length: 2, width: 5, height: 10 }],
 	};
 
 	test("matches PackPresetBinRequest", () => {
@@ -129,9 +126,11 @@ describe("the preset request type", () => {
 
 	// The four preset pack routes share one request shape.
 	test.each(["PackPresetCompareRequest", "PackPresetSmallestBinRequest", "PackPresetBestBinRequest"])(
-		"matches %s, which shares the shape", schema => {
+		"matches %s, which shares the shape",
+		(schema) => {
 			expect(mismatches(schema, presetRequest)).toEqual([]);
-		});
+		},
+	);
 });
 
 describe("the response type", () => {
@@ -150,8 +149,7 @@ describe("the response type", () => {
 	test("every status the type allows is one the spec allows", () => {
 		const statuses: PackBinResponse["status"][] = ["Unknown", "FullyPacked", "PartiallyPacked", "NotPacked"];
 
-		for (const status of statuses)
-			expect(mismatches("BinPackResultStatus", status)).toEqual([]);
+		for (const status of statuses) expect(mismatches("BinPackResultStatus", status)).toEqual([]);
 	});
 });
 
@@ -175,7 +173,7 @@ describe("the error types", () => {
 			status: 422,
 			detail: "The request is invalid.",
 			instance: "/api/v4/pack/compare-bins",
-			errors: {"bins[0].length": ["Length must be 1 or more."]},
+			errors: { "bins[0].length": ["Length must be 1 or more."] },
 		};
 
 		expect(mismatches("HttpValidationProblemDetails", problem)).toEqual([]);
@@ -184,15 +182,19 @@ describe("the error types", () => {
 
 describe("the check itself", () => {
 	test("names the field when one is missing", () => {
-		const {status, ...withoutStatus} = packedBin;
+		const { status, ...withoutStatus } = packedBin;
 
-		expect(mismatches("PackBinResponse", withoutStatus)).toEqual(["PackBinResponse must have required property 'status'"]);
+		expect(mismatches("PackBinResponse", withoutStatus)).toEqual([
+			"PackBinResponse must have required property 'status'",
+		]);
 	});
 
 	test("names the field when a value is not one the spec allows", () => {
-		const wrongStatus = {...packedBin, status: "AlmostPacked"};
+		const wrongStatus = { ...packedBin, status: "AlmostPacked" };
 
-		expect(mismatches("PackBinResponse", wrongStatus)).toEqual(["PackBinResponse/status must be equal to one of the allowed values"]);
+		expect(mismatches("PackBinResponse", wrongStatus)).toEqual([
+			"PackBinResponse/status must be equal to one of the allowed values",
+		]);
 	});
 
 	test("says so when the spec has no such schema", () => {

@@ -1,4 +1,4 @@
-import {Item} from "../../src/custom-sizes/item";
+import { Item } from "../../src/custom-sizes/item";
 
 describe("getDimensions", () => {
 	test("adds quantity as a fourth dimension", () => {
@@ -7,10 +7,10 @@ describe("getDimensions", () => {
 		const dimensions = item.getDimensions();
 
 		expect(dimensions).toEqual([
-			{field: "length", label: "Length", raw: 10, value: 10},
-			{field: "width", label: "Width", raw: 20, value: 20},
-			{field: "height", label: "Height", raw: 30, value: 30},
-			{field: "quantity", label: "Quantity", raw: 4, value: 4},
+			{ field: "length", label: "Length", raw: 10, value: 10 },
+			{ field: "width", label: "Width", raw: 20, value: 20 },
+			{ field: "height", label: "Height", raw: 30, value: 30 },
+			{ field: "quantity", label: "Quantity", raw: 4, value: 4 },
 		]);
 	});
 });
