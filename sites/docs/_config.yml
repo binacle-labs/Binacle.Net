@@ -4,7 +4,7 @@
 title                   : "Binacle.Net Docs"
 
 # The link-preview image every page falls back to. A page overrides it with og_image.
-og_image                : /media/logo/binacle-logo-512x512a.png
+og_image                : /media/social/binacle-link-card-1200x630.png
 description             : >-
   Binacle.Net answers which box an order goes in, in milliseconds. Docs for the free and open source 3D bin
   packing API you host yourself.
@@ -234,6 +234,8 @@ sitemaps:
 ################################################################
 page_meta:
   title_separator: " - "
+  # A wide card shown as summary is cropped to a square.
+  twitter_card: summary_large_image
 
 ################################################################
 # jekyll-breadcrumb-trail

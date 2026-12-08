@@ -9,7 +9,7 @@ logos. Edit the originals here; the copies in the sites are overwritten on every
 |---|---|
 | `*.png`, `*.ico` | Favicons, the apple touch icon and the android chrome icons. Served from the site root, so the names matter |
 | `lib/` | Vendored third-party front-end libraries, checked in rather than installed |
-| `media/` | Logos and marks - `logo/` (ours: the PNG sizes and the small SVG; the main mark is in [`shared/packages/design-system/mark`](../shared/packages/design-system/mark)), `github/` and `docker/` (theirs) |
+| `media/` | Logos and marks - `logo/` (ours: the PNG sizes and the small SVG; the main mark is in [`shared/packages/design-system/mark`](../shared/packages/design-system/mark)), `github/` and `docker/` (theirs). `social/` holds the 1200x630 card a chat app shows when a site link is pasted, the sites' `og_image` |
 | `assets.proj` | A no-build project so these files show up in the solution. It compiles nothing |
 
 ## 📦 The vendored libraries

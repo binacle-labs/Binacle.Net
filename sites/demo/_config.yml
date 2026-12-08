@@ -20,7 +20,7 @@ logo:
   alt                  : "Binacle.Net Logo"
 
 # The link-preview image every page falls back to. A page overrides it with og_image.
-og_image                : /media/logo/binacle-logo-512x512a.png
+og_image                : /media/social/binacle-link-card-1200x630.png
 
 default_theme: "system"
 theme_storage: "cookie"
@@ -195,6 +195,8 @@ sitemaps:
 ################################################################
 page_meta:
   title_separator: " - "
+  # A wide card shown as summary is cropped to a square.
+  twitter_card: summary_large_image
 
 ################################################################
 # jekyll-structured-data

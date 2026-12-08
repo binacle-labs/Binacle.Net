@@ -10,9 +10,8 @@ description             : >-
   Binacle.Net answers which box an order goes in, in milliseconds. A free and open source 3D bin packing API
   you host yourself, in one Docker command.
 
-# The link-preview image every page falls back to. Square today, so twitter_card stays `summary`.
-# Both change together the day a 1200x630 image exists.
-og_image                : /media/logo/binacle-logo-512x512a.png
+# The link-preview image every page falls back to. A page overrides it with og_image.
+og_image                : /media/social/binacle-link-card-1200x630.png
 
 author:
   name                  : "Chris Mavrommatis"
@@ -203,6 +202,8 @@ sitemaps:
 ################################################################
 page_meta:
   title_separator: " - "
+  # A wide card shown as summary is cropped to a square.
+  twitter_card: summary_large_image
 
 ################################################################
 # jekyll-structured-data
