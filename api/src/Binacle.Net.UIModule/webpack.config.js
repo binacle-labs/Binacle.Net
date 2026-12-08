@@ -23,12 +23,7 @@ module.exports = (env) => {
 			rules: [
 				{
 					test: /\.ts$/,
-					// The package's commonjs would load three twice: our require takes its commonjs build, and its
-					// own add-ons import the module one.
-					use: {
-						loader: 'ts-loader',
-						options: {compilerOptions: {module: 'esnext', moduleResolution: 'node'}},
-					},
+					use: 'ts-loader',
 					exclude: /node_modules/,
 				},
 			],

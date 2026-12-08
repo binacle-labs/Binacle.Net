@@ -1,8 +1,8 @@
 ---
 id: shared/apps
 description: shared/packages/apps (@binacle/apps) - the Alpine.js apps behind Everyday Items, Custom Sizes and the ViPaq decoder. The names the hosts write by hand, the events, the call seam, and what each host build must set.
-verified: 2026-11-08
-check: The x-data, directive and magic names in the table match what the three plugin.ts files register and tests/plugins.test.ts asserts; the same names appear in sites/demo/pages, sites/demo/_includes and the UI module's Pages; the event names match the listeners in sites/demo/_includes/pack-view.html, errors-dialog.html and the module's _PackView.cshtml and _ErrorsDialog.cshtml; both host webpack configs still override ts-loader's module and still name the binacle-net-ui chunk; jest.config.js still maps the three ESM-only add-ons to tests/stubs/
+verified: 2026-12-08
+check: The x-data, directive and magic names in the table match what the three plugin.ts files register and tests/plugins.test.ts asserts; the same names appear in sites/demo/pages, sites/demo/_includes and the UI module's Pages; the event names match the listeners in sites/demo/_includes/pack-view.html, errors-dialog.html and the module's _PackView.cshtml and _ErrorsDialog.cshtml; both host webpack configs still name the binacle-net-ui chunk; jest.config.js still maps the three ESM-only add-ons to tests/stubs/
 also_update:
   - api/modules/ui
   - sites/demo
@@ -72,11 +72,6 @@ out: the method, the path - relative, from the client's `packCompareBinsPath` - 
 `src/customSizes/sampleData.ts` is generated and says so on its first line.
 
 ## What each host build must set
-
-**Both hosts override ts-loader's `module` to `esnext`.** Their entries are `.js`, so ts-loader takes the
-first `tsconfig.json` it meets above a `.ts` file - this package's, which emits commonjs. Commonjs cannot be
-tree-shaken, and it loads three twice: once as its commonjs build, once as the module build its add-ons
-import. Both configs say so beside the rule.
 
 **The bundle keeps the package's old name, `binacle-net-ui.js`.** It is a URL: the demo's `_data/includes.yml`,
 the module's `_AppletScripts.cshtml` and the smoke tests ask for it. Its chunk rule takes this package,

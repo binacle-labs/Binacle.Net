@@ -10,7 +10,10 @@
       "default": "./index.ts"
     },
     "./theme-init": "./components/theme-button/themeInit.ts",
-    "./*": "./*"
+    "./*": {
+      "sass": "./*",
+      "default": "./*.ts"
+    }
   },
   "license": "AGPL-3.0-only",
   "private": true,

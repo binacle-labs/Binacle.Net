@@ -1,8 +1,8 @@
 ---
 id: packages
 description: The TypeScript npm workspaces - where each package lives and what decides it, how they are named, the skeleton each one has, and the two generic ones under packages/, cookies and theme-switcher, in full.
-verified: 2026-11-25
-check: The package table matches the workspaces globs in the root package.json and each package.json name; packages/ holds only cookies and theme-switcher; theme-switcher's only importer is the design system; the head bundle reaches it through @binacle/design-system/theme-init; the jsdom and https notes match each jest.config.js; the test aliases match tooling/tests.just; every package has the skeleton below, and index.ts holds only exports; the sideEffects flag is on every package.json but apps; the design system's exports map has the three names below; the root jest.config.js collects src, components and layout
+verified: 2026-12-08
+check: The package table matches the workspaces globs in the root package.json and each package.json name; packages/ holds only cookies and theme-switcher; theme-switcher's only importer is the design system; the head bundle reaches it through @binacle/design-system/theme-init; the jsdom and https notes match each jest.config.js; the test aliases match tooling/tests.just; every package has the skeleton below, and index.ts holds only exports; the sideEffects flag is on every package.json but apps; the design system's exports map has the three names below, `./*` adding .ts under default; every tsconfig.json extends the root tsconfig.base.json, and only apps and vipaq add a ts-node block; the root jest.config.js collects src, components and layout
 also_update:
   - shared/apps
   - api/api-client
@@ -81,7 +81,9 @@ Every package has the same skeleton:
 - `index.ts` - the public surface, at the package root and never `src/index.ts`. It re-exports and holds no code.
 - `src/` - the code, one file per part. The design system keeps its code in its Sass groups instead.
 - `tests/` - mirrors the code, jest on jsdom.
-- `tsconfig.json` and `jest.config.js`.
+- `tsconfig.json`, which extends the root `tsconfig.base.json`, and `jest.config.js`. A package that runs a
+  `tools/` script through ts-node adds a `ts-node` block that sets CommonJS: ts-node runs plain Node, which does
+  not take the ES modules the base emits.
 
 A package may add a folder of its own: `spec/` for a client's OpenAPI document, `tools/` for a generator. File
 names are camelCase, as every TypeScript file here is. A folder that is a BEM block is kebab-case, because the
@@ -91,8 +93,8 @@ block's Sass name is.
 
 The `exports` field of `@binacle/design-system` has three names. `.` is `index.scss` under the `sass` condition
 and `index.ts` under `default`, so one name serves both. `./theme-init` is the pre-paint script. `./*` is any
-part by its path, so `pkg:@binacle/design-system/components/drawer` and a TypeScript import both resolve without
-a line per part. A site compiles its Sass with `--pkg-importer=node` and reads the markup through the package's
+part by its path, with `.ts` added outside Sass, so `pkg:@binacle/design-system/components/drawer` and a
+TypeScript import both resolve without a line per part. A site compiles its Sass with `--pkg-importer=node` and reads the markup through the package's
 Jekyll theme gem, `$shared/design-system`.
 
 ## Moving or renaming a package
@@ -104,6 +106,7 @@ A package's path or name is written in more places than its own folder:
 - the root `jest.config.js` projects, the recipe in `tooling/tests.just`, and the steps in
   `.github/workflows/shared-image-tests.yml` and `shared-site-tests.yml`;
 - `tooling/regen.just`, `tooling/openapi.just`, `gulpfile.js` and `NOTICE`;
+- the `extends` path in its own `tsconfig.json`;
 - each host's webpack chunk rules, and each site's `Gemfile` and `_config.yml` `theme:`;
 - the READMEs that list packages. A gem also sits in `ruby/Gemfile` or `sites/ruby/Gemfile`, the gem test
   runner, `sonar-analysis.yml` and the rbproj.
@@ -131,8 +134,7 @@ system**, which defines the element in `initThemeButton` and gives the head scri
 shape is decided by the bundler.** The pre-paint script reaches `readStored` alone, and webpack drops the
 write side and the `cookies` package with it. Route reading through `createStorage` and both come back.
 
-**Two things let webpack drop them.** The host tsconfigs emit ES modules, and ts-loader compiles the package
-with the host's config, not the package's own commonjs one. And `theme-switcher`, `cookies` and the design
+**Two things let webpack drop them.** Every tsconfig emits ES modules, from the root `tsconfig.base.json`. And `theme-switcher`, `cookies` and the design
 system all declare `sideEffects: false`. The design system's `theme-init` path re-exports `initTheme` alone,
 so the head bundle never reads the design system's index, which pulls in three.js.
 
