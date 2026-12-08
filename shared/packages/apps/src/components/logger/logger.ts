@@ -2,27 +2,27 @@ import { Alpine as AlpineType } from "alpinejs";
 
 export class Logger {
 	private readonly enabled: boolean;
-	private readonly logger: any;
+	private readonly logger: Console;
 	constructor(enabled: boolean, console: Console = globalThis.console) {
 		this.enabled = enabled;
 		this.logger = console;
 	}
-	info(...args: any[]) {
+	info(...args: unknown[]) {
 		if (this.enabled) {
 			this.logger.info(...args);
 		}
 	}
-	log(...args: any[]) {
+	log(...args: unknown[]) {
 		if (this.enabled) {
 			this.logger.log(...args);
 		}
 	}
-	warn(...args: any[]) {
+	warn(...args: unknown[]) {
 		if (this.enabled) {
 			this.logger.warn(...args);
 		}
 	}
-	error(...args: any[]) {
+	error(...args: unknown[]) {
 		if (this.enabled) {
 			this.logger.error(...args);
 		}
@@ -30,7 +30,7 @@ export class Logger {
 }
 
 export function loggerPlugin(Alpine: AlpineType) {
-	Alpine.magic("logger", function (el, { Alpine }) {
+	Alpine.magic("logger", function () {
 		return new Logger(true);
 	});
 }

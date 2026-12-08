@@ -11,6 +11,21 @@ export default defineConfig(
 	js.configs.recommended,
 	tseslint.configs.recommended,
 	{
+		// A leading underscore, or a field taken out beside ...rest, marks a name unused on purpose.
+		rules: {
+			"@typescript-eslint/no-unused-vars": [
+				"error",
+				{
+					argsIgnorePattern: "^_",
+					varsIgnorePattern: "^_",
+					caughtErrorsIgnorePattern: "^_",
+					destructuredArrayIgnorePattern: "^_",
+					ignoreRestSiblings: true,
+				},
+			],
+		},
+	},
+	{
 		// The jest, webpack and gulp configs are CommonJS run by Node.
 		files: ["**/*.js"],
 		languageOptions: { sourceType: "commonjs", globals: globals.node },

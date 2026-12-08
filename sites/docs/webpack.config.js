@@ -3,7 +3,7 @@ const dest = "js";
 
 // No splitChunks, as on www. The page loads main.js alone, and a vendors chunk it never loads stops main.js
 // from running.
-module.exports = (env, argv) => {
+module.exports = (env) => {
 	const buildType = env.build || "dist"; // 'dist' or 'watch'
 	const production = buildType === "dist";
 	console.log(`Environment Build: ${buildType}`);

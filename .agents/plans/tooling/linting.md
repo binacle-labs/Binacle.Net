@@ -20,7 +20,9 @@ paths:
 at the root, the packages as dev dependencies, `just lint ts` to report. **Decided (the maintainer,
 2026-12-09):** "keep". Lines up to 120 characters, as the comments are written. **Decided (the maintainer,
 2026-12-09):** "120". Prettier takes its tabs from `.editorconfig`, so the indentation conflict below does not
-happen. **Suggested (agent, 2026-12-09):** Sass and Ruby the same way.
+happen. A name may go unused on purpose if it starts with `_` or sits beside `...rest`, typescript-eslint's
+documented setting. **Decided (the maintainer, 2026-12-09):** "underscore". **Suggested (agent, 2026-12-09):** Sass
+and Ruby the same way.
 
 **Answered no on 2026-08-27, and the reason is the shape, not the tool.** The maintainer's words: *"then no
 we don't do. There is no linter for C#, there is for Ruby, but no - not yet, all need same treatment."* Before the session logs, so the quote cannot be checked.

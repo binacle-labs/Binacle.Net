@@ -4,7 +4,7 @@ const dest = "js";
 // Bundled files only: the head script is not this config's to check.
 const tsLoader = { loader: "ts-loader", options: { onlyCompileBundledFiles: true } };
 
-module.exports = (env, argv) => {
+module.exports = (env) => {
 	const buildType = env.build || "dist"; // 'dist' or 'watch'
 	const production = buildType === "dist";
 	console.log(`Environment Build: ${buildType}`);

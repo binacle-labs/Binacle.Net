@@ -241,7 +241,7 @@ export const customSizesApp = defineComponent((options: CustomSizesOptions = {})
 	},
 	async packScene(request: PackCustomRequest): Promise<PackScene> {
 		const version = this.formVersion;
-		let response: PackCompareResponse | null = null;
+		let response: PackCompareResponse | null;
 		try {
 			this.$logger.log("[Binacle] Packing request sent", request);
 			response = await this.getResults(request);

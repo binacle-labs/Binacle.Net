@@ -16,7 +16,7 @@ export const deflateCodec: CompressionCodec = {
 	async decompress(compressed: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
 		try {
 			return await runStream(compressed, new DecompressionStream("deflate-raw"));
-		} catch (error) {
+		} catch {
 			throw new ViPaqFormatError("The compressed body is not a valid DEFLATE stream");
 		}
 	},

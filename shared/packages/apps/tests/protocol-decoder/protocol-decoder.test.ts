@@ -9,18 +9,18 @@ const savedResultsKey = "ProtocolDecoderSavedResults";
 
 interface Dispatched {
 	name: string;
-	detail: any;
+	detail: unknown;
 }
 
 type Decoder = ReturnType<typeof protocolDecoderApp> & {
-	$dispatch: (event: string, detail?: any) => void;
+	$dispatch: (event: string, detail?: unknown) => void;
 	$logger: Logger;
 };
 
 function createDecoder() {
 	const dispatched: Dispatched[] = [];
 	const decoder = protocolDecoderApp() as Decoder;
-	decoder.$dispatch = (name: string, detail?: any) => {
+	decoder.$dispatch = (name: string, detail?: unknown) => {
 		dispatched.push({ name, detail });
 	};
 	decoder.$logger = new Logger(false);
@@ -359,7 +359,7 @@ describe("a token round-tripping through localStorage", () => {
 		decoder.init();
 		await settle();
 
-		expect(dispatched[0].detail[0]).toBe("Your saved results could not be read.");
+		expect((dispatched[0].detail as string[])[0]).toBe("Your saved results could not be read.");
 	});
 });
 
@@ -437,7 +437,7 @@ describe("selecting a result", () => {
 		decoder.selectResult(result);
 
 		expect(dispatched[0].name).toBe("update-scene");
-		await expect(dispatched[0].detail()).resolves.toBe(result);
+		await expect((dispatched[0].detail as () => Promise<unknown>)()).resolves.toBe(result);
 	});
 
 	test("a result that is not selected reports false", () => {

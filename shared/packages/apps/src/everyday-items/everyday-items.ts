@@ -135,7 +135,7 @@ export const everydayItemsApp = defineComponent((options: EverydayItemsOptions =
 	},
 	async packScene(reveal: boolean): Promise<PackScene> {
 		const version = this.formVersion;
-		let result: PackBinResponse | null = null;
+		let result: PackBinResponse | null;
 		try {
 			result = await this.getResult(this.box(), this.request());
 		} finally {

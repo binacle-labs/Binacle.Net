@@ -1,5 +1,6 @@
 import type { PackBinResponse } from "@binacle/api-client";
 
+import type { ErrorViewModel } from "../../src/components/errors-dialog/error-view-model";
 import { Logger } from "../../src/components/logger/logger";
 import type { PackScene } from "../../src/components/pack-view/pack-view-component";
 import { boxAsked, everydayItemsApp, sizeText } from "../../src/everyday-items/everyday-items";
@@ -7,13 +8,13 @@ import { BOXES, ITEM_TYPES } from "../../src/everyday-items/item-types";
 
 interface Dispatched {
 	name: string;
-	detail: any;
+	detail: unknown;
 }
 
 type SceneThunk = () => Promise<PackScene | null>;
 
 type EverydayItems = ReturnType<typeof everydayItemsApp> & {
-	$dispatch: (event: string, detail?: any) => void;
+	$dispatch: (event: string, detail?: unknown) => void;
 	$logger: Logger;
 	$watch: (key: string, callback: () => void) => void;
 	$nextTick: (callback: () => void) => void;
@@ -39,7 +40,7 @@ function createApp() {
 	const ticks: (() => void)[] = [];
 	const logger = { info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn() };
 	const app = everydayItemsApp({ baseUrl: "https://api.example.com" }) as EverydayItems;
-	app.$dispatch = (name: string, detail?: any) => {
+	app.$dispatch = (name: string, detail?: unknown) => {
 		dispatched.push({ name, detail });
 	};
 	app.$nextTick = (callback: () => void) => {
@@ -47,7 +48,8 @@ function createApp() {
 	};
 	app.$logger = logger as unknown as Logger;
 	app.$watch = (key: string, callback: () => void) => {
-		(app as any)[key] = deepWatched((app as any)[key], callback);
+		const watched = app as unknown as Record<string, object>;
+		watched[key] = deepWatched(watched[key], callback);
 	};
 	return { app, dispatched, ticks, logger };
 }
@@ -349,7 +351,7 @@ describe("a failure", () => {
 
 		await app.onSubmit();
 
-		const error = dispatched.find((x) => x.name === "error-occurred")!.detail;
+		const error = dispatched.find((x) => x.name === "error-occurred")!.detail as ErrorViewModel;
 		expect(error.title).toBe("Error: Too Many Requests");
 		expect(app.status).toBe("");
 		expect(app.submitting).toBe(false);
@@ -362,7 +364,9 @@ describe("a failure", () => {
 		await app.onSubmit();
 
 		expect(logger.error).toHaveBeenCalled();
-		expect(dispatched.find((x) => x.name === "error-occurred")!.detail.errors).toEqual(["offline"]);
+		expect((dispatched.find((x) => x.name === "error-occurred")!.detail as ErrorViewModel).errors).toEqual([
+			"offline",
+		]);
 	});
 });
 

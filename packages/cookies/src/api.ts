@@ -55,7 +55,7 @@ export class Cookies {
 			stringifiedAttributes += "=" + (attributeValue as string).split(";")[0];
 		}
 
-		return (document.cookie = name + "=" + converter.write(value, name) + stringifiedAttributes);
+		return (document.cookie = name + "=" + converter.write(value) + stringifiedAttributes);
 	}
 
 	static get(): Record<string, string>;
@@ -76,7 +76,7 @@ export class Cookies {
 
 			try {
 				const found = decodeURIComponent(parts[0]);
-				if (!(found in jar)) jar[found] = converter.read(value, found);
+				if (!(found in jar)) jar[found] = converter.read(value);
 				if (name === found) {
 					break;
 				}

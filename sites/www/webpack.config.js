@@ -3,7 +3,7 @@ const dest = "js";
 
 // No splitChunks and no vendors group, unlike demo. One workspace dependency, the design system,
 // is not worth a vendors chunk.
-module.exports = (env, argv) => {
+module.exports = (env) => {
 	const buildType = env.build || "dist"; // 'dist' or 'watch'
 	const production = buildType === "dist";
 	console.log(`Environment Build: ${buildType}`);

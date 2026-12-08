@@ -4,6 +4,12 @@ import { fieldPlugin } from "../../../src/components/field/field";
 
 type XElement = ElementWithXAttributes<HTMLElement>;
 type NameFn = (fieldName: string, fieldIndex: number | null) => string;
+type PrefixDirective = (
+	el: HTMLElement,
+	directive: { value: string; modifiers: string[]; expression: string },
+	utilities: { evaluate: () => string },
+) => void;
+type FieldMagic = (el: HTMLElement, options: { Alpine: AlpineType }) => unknown;
 
 interface Field {
 	applyPrefix: (el: HTMLElement, prefix: string) => void;
@@ -12,13 +18,13 @@ interface Field {
 }
 
 function registerField(): Field {
-	const directives: Record<string, any> = {};
-	const magics: Record<string, any> = {};
+	const directives: Record<string, PrefixDirective> = {};
+	const magics: Record<string, FieldMagic> = {};
 	const alpine = {
-		directive: (name: string, callback: any) => {
+		directive: (name: string, callback: PrefixDirective) => {
 			directives[name] = callback;
 		},
-		magic: (name: string, callback: any) => {
+		magic: (name: string, callback: FieldMagic) => {
 			magics[name] = callback;
 		},
 	} as unknown as AlpineType;

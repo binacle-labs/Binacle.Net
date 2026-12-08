@@ -13,7 +13,7 @@ export const gzipCodec: CompressionCodec = {
 	async decompress(compressed: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
 		try {
 			return await runStream(compressed, new DecompressionStream("gzip"));
-		} catch (error) {
+		} catch {
 			throw new ViPaqFormatError("The compressed body is not a valid gzip stream");
 		}
 	},

@@ -104,7 +104,7 @@ describe("the plugin", () => {
 	test("the magic hands back a logger", () => {
 		const magics: Record<string, (el: unknown, context: unknown) => unknown> = {};
 		const alpine = {
-			magic: (name: string, callback: any) => {
+			magic: (name: string, callback: (el: unknown, context: unknown) => unknown) => {
 				magics[name] = callback;
 			},
 		} as unknown as AlpineType;
@@ -118,7 +118,7 @@ describe("the plugin", () => {
 	test("the logger the magic hands back is enabled", () => {
 		const magics: Record<string, (el: unknown, context: unknown) => unknown> = {};
 		const alpine = {
-			magic: (name: string, callback: any) => {
+			magic: (name: string, callback: (el: unknown, context: unknown) => unknown) => {
 				magics[name] = callback;
 			},
 		} as unknown as AlpineType;

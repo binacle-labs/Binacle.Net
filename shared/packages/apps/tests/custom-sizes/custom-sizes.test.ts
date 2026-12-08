@@ -9,6 +9,7 @@ import {
 	PackCustomRequest,
 } from "@binacle/api-client";
 
+import type { ErrorViewModel } from "../../src/components/errors-dialog/error-view-model";
 import { Logger } from "../../src/components/logger/logger";
 import type { PackScene } from "../../src/components/pack-view/pack-view-component";
 import { customSizesApp, customSizesAppPlugin, CustomSizesOptions } from "../../src/custom-sizes/custom-sizes";
@@ -21,13 +22,13 @@ const packEndpoint = "/api/v4/pack/compare-bins";
 
 interface Dispatched {
 	name: string;
-	detail: any;
+	detail: unknown;
 }
 
 type SceneThunk = () => Promise<PackScene | null>;
 
 type CustomSizes = ReturnType<typeof customSizesApp> & {
-	$dispatch: (event: string, detail?: any) => void;
+	$dispatch: (event: string, detail?: unknown) => void;
 	$logger: Logger;
 	$watch: (key: string, callback: () => void) => void;
 	$nextTick: (callback: () => void) => void;
@@ -36,10 +37,10 @@ type CustomSizes = ReturnType<typeof customSizesApp> & {
 // Alpine hands the component a reactive proxy, so $watch sees writes anywhere under the watched value. The
 // harness has plain objects, so it wraps the watched one to get the same reach.
 // One proxy per target, or an identity check on a re-read would fail.
-function deepWatched<T extends object>(target: T, onChange: () => void, seen: WeakMap<object, any>): T {
+function deepWatched<T extends object>(target: T, onChange: () => void, seen: WeakMap<object, object>): T {
 	const cached = seen.get(target);
 	if (cached) {
-		return cached;
+		return cached as T;
 	}
 	const proxy = new Proxy(target, {
 		get(obj, key) {
@@ -66,7 +67,7 @@ function createApp(options: CustomSizesOptions = {}) {
 	const logger = { info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn() };
 	const ticks: (() => void)[] = [];
 	const app = customSizesApp(options) as CustomSizes;
-	app.$dispatch = (name: string, detail?: any) => {
+	app.$dispatch = (name: string, detail?: unknown) => {
 		dispatched.push({ name, detail });
 	};
 	app.$nextTick = (callback: () => void) => {
@@ -74,8 +75,9 @@ function createApp(options: CustomSizesOptions = {}) {
 	};
 	app.$logger = logger as unknown as Logger;
 	app.$watch = (key: string, callback: () => void) => {
-		const seen = new WeakMap<object, any>();
-		(app as any)[key] = deepWatched((app as any)[key], callback, seen);
+		const seen = new WeakMap<object, object>();
+		const watched = app as unknown as Record<string, object>;
+		watched[key] = deepWatched(watched[key], callback, seen);
 	};
 
 	return { app, dispatched, logger, ticks };
@@ -126,6 +128,10 @@ function packedData(overrides: Partial<PackBinResponse> = {}): PackBinResponse {
 
 function packingResponse(results: PackBinResponse[] | null): PackCompareResponse {
 	return { results: results as PackBinResponse[] };
+}
+
+function errorShown(dispatched: Dispatched[]): ErrorViewModel {
+	return dispatched[0].detail as ErrorViewModel;
 }
 
 // Runs the request the way the visualizer would.
@@ -978,7 +984,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.errors).toEqual([
+		expect(errorShown(dispatched).errors).toEqual([
 			"Bins: Bins is required",
 			"Bins: Bins must not be empty",
 			"Items: Items is required",
@@ -994,7 +1000,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.title).toBe("Validation failed");
+		expect(errorShown(dispatched).title).toBe("Validation failed");
 	});
 
 	test("a 422 puts the detail ahead of the field errors", () => {
@@ -1007,7 +1013,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.errors).toEqual(["One or more fields are invalid", "Bins: Bins is required"]);
+		expect(errorShown(dispatched).errors).toEqual(["One or more fields are invalid", "Bins: Bins is required"]);
 	});
 
 	test("a plain problem response shows its detail", () => {
@@ -1028,7 +1034,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.errors).toEqual([]);
+		expect(errorShown(dispatched).errors).toEqual([]);
 	});
 
 	test("a body with neither title nor detail falls back to the status text", () => {
@@ -1046,7 +1052,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.title).toBe("Error: Not Found");
+		expect(errorShown(dispatched).title).toBe("Error: Not Found");
 	});
 
 	test("an empty body on a non-429 status says the server gave no details", () => {
@@ -1055,7 +1061,9 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.errors).toEqual(["The server did not send any further details about this error."]);
+		expect(errorShown(dispatched).errors).toEqual([
+			"The server did not send any further details about this error.",
+		]);
 	});
 
 	test("an empty body on a non-429 status still names the status", () => {
@@ -1064,7 +1072,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.title).toBe("Error: Internal Server Error");
+		expect(errorShown(dispatched).title).toBe("Error: Internal Server Error");
 	});
 
 	test("a 429 with no body says the caller is rate limited", () => {
@@ -1073,7 +1081,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.errors).toEqual(["You have been rate limited. Wait a moment, then try again."]);
+		expect(errorShown(dispatched).errors).toEqual(["You have been rate limited. Wait a moment, then try again."]);
 	});
 
 	test("a missing status text is looked up from the status", () => {
@@ -1082,7 +1090,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.title).toBe("Error: Too Many Requests");
+		expect(errorShown(dispatched).title).toBe("Error: Too Many Requests");
 	});
 
 	test("an unknown status with no status text still gets a title", () => {
@@ -1091,7 +1099,7 @@ describe("an error response", () => {
 
 		app.handleErrorResponse(response);
 
-		expect(dispatched[0].detail.title).toBe("Error: Error");
+		expect(errorShown(dispatched).title).toBe("Error: Error");
 	});
 });
 
@@ -1170,7 +1178,7 @@ describe("getResults", () => {
 
 		await app.getResults(request);
 
-		expect(dispatched[0].detail.errors).toEqual(["the network went away"]);
+		expect(errorShown(dispatched).errors).toEqual(["the network went away"]);
 	});
 });
 
@@ -1184,7 +1192,12 @@ describe("the scene the results feed", () => {
 		const { app } = createApp();
 		const packed = packedData({ status: "PartiallyPacked" });
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({ bin: null as any }), packed])));
+		mockFetch(
+			stubResponse(
+				200,
+				packingResponse([packedData({ bin: null as unknown as PackBinResponse["bin"] }), packed]),
+			),
+		);
 
 		await app.onSubmit();
 
@@ -1244,7 +1257,7 @@ describe("the scene the results feed", () => {
 	test("no result with a bin leaves nothing selected", async () => {
 		const { app } = createApp();
 		arrangeValidModel(app);
-		mockFetch(stubResponse(200, packingResponse([packedData({ bin: null as any })])));
+		mockFetch(stubResponse(200, packingResponse([packedData({ bin: null as unknown as PackBinResponse["bin"] })])));
 
 		await app.onSubmit();
 
@@ -1378,7 +1391,7 @@ describe("the bin alone, before an answer", () => {
 
 	test("the sides are numbers even when the model holds strings", () => {
 		const { app } = createApp();
-		app.model.bins = [new Bin("5" as any, "6" as any, "7" as any)];
+		app.model.bins = [new Bin("5" as unknown as number, "6" as unknown as number, "7" as unknown as number)];
 
 		const scene = app.binScene();
 
@@ -1402,8 +1415,8 @@ describe("the bin alone, before an answer", () => {
 		app.model.bins[0].length = 77;
 
 		const sent = scenes(dispatched);
-		const scene = await sent[sent.length - 1].detail();
-		expect(scene.bin.length).toBe(77);
+		const scene = await (sent[sent.length - 1].detail as SceneThunk)();
+		expect(scene?.bin?.length).toBe(77);
 	});
 
 	test("editing an item leaves the view alone, or the camera would reset", () => {
