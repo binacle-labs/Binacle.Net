@@ -1,6 +1,6 @@
 import {Cookies} from "cookies";
 
-import ThemeSwitcherButtonElement from "../src/theme-switcher";
+import {ThemeSwitcherButtonElement} from "../src/theme-switcher";
 import {DEFAULT_OPTIONS} from "../src/options";
 import {systemTheme} from "../src/theme";
 

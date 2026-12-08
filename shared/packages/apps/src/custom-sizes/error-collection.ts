@@ -1,6 +1,6 @@
-import Dictionary from "../shared/dictionary";
+import {Dictionary} from "../shared/dictionary";
 
-export default class ErrorCollection {
+export class ErrorCollection {
 	private fields: Dictionary<string[]> = {};
 
 	constructor() {

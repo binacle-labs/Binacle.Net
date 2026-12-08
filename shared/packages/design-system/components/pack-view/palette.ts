@@ -1,6 +1,6 @@
 import {CATEGORIES, faceColors, printColor, RAMP_STEPS} from "./colors";
 
-export default interface Palette {
+export interface Palette {
 	ground: string;
 	binLine: string;
 	itemLine: string;

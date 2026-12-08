@@ -1,6 +1,6 @@
 import type {Alpine as AlpineType} from 'alpinejs';
 import {defineComponent} from "../../shared/define-component";
-import Error from "./error";
+import {ErrorViewModel} from "./error-view-model";
 
 export function errorsDialogPlugin(Alpine: AlpineType) {
 	Alpine.data('errorsDialog', errorsDialog);
@@ -28,11 +28,11 @@ export const errorsDialog = defineComponent((default_title: string) => ({
 			dialog.close();
 		}
 	},
-	onErrorOccurred(data: string[] | Error) {
+	onErrorOccurred(data: string[] | ErrorViewModel) {
 		if (Array.isArray(data)) {
 			this.errors = data;
 		}
-		const error = data as Error;
+		const error = data as ErrorViewModel;
 		if (error.title) {
 			this.title = error.title;
 		}

@@ -3,7 +3,7 @@ import {Coordinates, Dimensions, ViPaqSerializer} from "@binacle/vipaq";
 
 import {Logger} from "../../src/components/logger/logger";
 import {protocolDecoderApp, protocolDecoderAppPlugin} from "../../src/protocol-decoder/protocol-decoder";
-import DecodedPackingResult from "../../src/protocol-decoder/decoded-packing-result";
+import {DecodedPackingResult} from "../../src/protocol-decoder/decoded-packing-result";
 
 const savedResultsKey = "ProtocolDecoderSavedResults";
 

@@ -1,3 +1,3 @@
-export default interface Dictionary<T> {
+export interface Dictionary<T> {
 	[Key: string]: T;
 }

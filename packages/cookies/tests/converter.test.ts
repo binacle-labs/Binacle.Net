@@ -1,4 +1,4 @@
-import converter from "../src/converter";
+import {converter} from "../src/converter";
 
 // The two regexes are upstream js-cookie's. They decide which characters survive a round trip literally
 // and which come back percent-encoded, so the character sets are pinned here rather than described.

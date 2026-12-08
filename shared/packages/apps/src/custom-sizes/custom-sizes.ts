@@ -1,8 +1,8 @@
 import type { Alpine as AlpineType } from 'alpinejs';
 import {defineComponent} from "../shared/define-component";
 import {nextSampleIndex, sampleAt} from "./samples";
-import Bin from "./bin";
-import Item from "./item";
+import {Bin} from "./bin";
+import {Item} from "./item";
 import {errorFromFailure} from "../components/errors-dialog/error-from-failure";
 import type {PackScene} from "../components/pack-view/pack-view-component";
 import {

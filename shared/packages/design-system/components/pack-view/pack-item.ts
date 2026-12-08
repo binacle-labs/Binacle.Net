@@ -1,7 +1,7 @@
-import Coordinates from "./coordinates";
-import Dimensions from "./dimensions";
+import {Coordinates} from "./coordinates";
+import {Dimensions} from "./dimensions";
 
-export default interface PackItem extends Dimensions, Coordinates {
+export interface PackItem extends Dimensions, Coordinates {
 	itemType?: string;
 	name?: string;
 	category?: number;

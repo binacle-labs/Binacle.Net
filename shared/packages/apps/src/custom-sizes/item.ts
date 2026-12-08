@@ -1,6 +1,6 @@
-import Box from "./box";
+import {Box} from "./box";
 
-export default class Item extends Box {
+export class Item extends Box {
 	public quantity: number;
 	constructor(length: number | null, width: number | null, height: number | null, quantity: number) {
 		super(length, width, height);

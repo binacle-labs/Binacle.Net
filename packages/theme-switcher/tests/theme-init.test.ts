@@ -1,6 +1,6 @@
 import {Cookies} from "cookies";
 
-import initTheme from "../src/theme-init";
+import {initTheme} from "../src/theme-init";
 import {optionsFromDocument} from "../src/options";
 import {createStorage} from "../src/storage";
 import {mergeOptions} from "../src/options";

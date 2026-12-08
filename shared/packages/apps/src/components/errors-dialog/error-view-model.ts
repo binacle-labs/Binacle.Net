@@ -1,4 +1,4 @@
-export default interface Error {
+export interface ErrorViewModel {
 	title: string;
 	errors: string[];
 }

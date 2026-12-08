@@ -1,5 +1,5 @@
-import Bin from "../../src/custom-sizes/bin";
-import Item from "../../src/custom-sizes/item";
+import {Bin} from "../../src/custom-sizes/bin";
+import {Item} from "../../src/custom-sizes/item";
 import {nextSampleIndex, sampleAt, sampleCount} from "../../src/custom-sizes/samples";
 import {sampleData} from "../../src/custom-sizes/sample-data";
 

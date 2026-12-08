@@ -4,7 +4,7 @@
 // ViPaqSerializer is the choosing layer: by default it writes raw, row-major, narrowest. These cover its own
 // job - exact bytes for the default, the width it chooses, a round trip, the opt-in options and the guards. The
 // forced wider/mode variants live in round-trip.test.ts.
-import ViPaqSerializer from "../src/vipaq-serializer";
+import {ViPaqSerializer} from "../src/vipaq-serializer";
 import {Dimensions, Layout, Version, Width} from "../src/models";
 import {headerFromBytes} from "../src/utils";
 import {Item, anItem, bin, item} from "./support/builders";

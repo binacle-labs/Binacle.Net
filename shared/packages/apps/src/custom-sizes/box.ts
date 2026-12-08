@@ -1,8 +1,8 @@
-import ErrorCollection from "./error-collection";
+import {ErrorCollection} from "./error-collection";
 
 
 // Null is a field not filled in yet: a row added by hand starts blank.
-export default class Box {
+export class Box {
 	static minAllowedDimension = 1;
 	static maxAllowedDimension = 65535;
 

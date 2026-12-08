@@ -4,7 +4,7 @@
  */
 import {Cookies} from "cookies";
 
-import ThemeSwitcherButtonElement from "../src/theme-switcher";
+import {ThemeSwitcherButtonElement} from "../src/theme-switcher";
 import {DEFAULT_OPTIONS} from "../src/options";
 
 // Its own file because the origin is set per file, and the rest of the suite runs on https. The API image is

@@ -1,5 +1,5 @@
-import Bin from "./bin";
-import Item from "./item";
+import {Bin} from "./bin";
+import {Item} from "./item";
 import {getRandomInt} from "./get-random-int";
 import {sampleData} from "./sample-data";
 

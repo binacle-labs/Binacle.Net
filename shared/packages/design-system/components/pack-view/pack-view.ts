@@ -3,12 +3,12 @@ import {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";
 import {LineMaterial} from "three/examples/jsm/lines/LineMaterial.js";
 import {LineSegments2} from "three/examples/jsm/lines/LineSegments2.js";
 import {LineSegmentsGeometry} from "three/examples/jsm/lines/LineSegmentsGeometry.js";
-import Dimensions from "./dimensions";
+import {Dimensions} from "./dimensions";
 import {fitDistance, lensFor, START_DIRECTION} from "./camera-fit";
 import {isInColor, rampStep} from "./colors";
 import {ICONS} from "./icons";
-import PackItem from "./pack-item";
-import Palette, {readPalette} from "./palette";
+import {PackItem} from "./pack-item";
+import {Palette, readPalette} from "./palette";
 import {printPositions} from "./print-positions";
 import {scenePosition} from "./scene-position";
 

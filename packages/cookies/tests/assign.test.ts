@@ -1,4 +1,4 @@
-import assign from "../src/assign";
+import {assign} from "../src/assign";
 
 describe("assign", () => {
 	test("a later source wins", () => {

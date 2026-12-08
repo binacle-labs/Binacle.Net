@@ -4,7 +4,7 @@ import {applyMode, currentMode, currentTheme, isTheme, nextMode, startingMode} f
 import type {DefaultTheme, Theme, ThemeMode} from "./theme";
 import {createStorage} from "./storage";
 
-export default class ThemeSwitcherButtonElement extends HTMLElement {
+export class ThemeSwitcherButtonElement extends HTMLElement {
 	private static options: ThemeSwitcherOptions = DEFAULT_OPTIONS;
 
 	private storage: ThemeStorage | null = null;

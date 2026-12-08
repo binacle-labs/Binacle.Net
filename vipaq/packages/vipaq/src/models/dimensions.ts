@@ -1,4 +1,4 @@
-export default interface Dimensions {
+export interface Dimensions {
 	length: number;
 	width: number;
 	height: number;

@@ -1,5 +1,5 @@
-import assign from './assign'
-import converter from './converter'
+import {assign} from './assign'
+import {converter} from './converter'
 
 export interface CookieAttributes {
 	path?: string
@@ -11,7 +11,7 @@ export interface CookieAttributes {
 	[attribute: string]: string | number | boolean | Date | undefined
 }
 
-export default class Cookies {
+export class Cookies {
 	static __defaultAttributes: CookieAttributes = {
 		path: '/',
 		expires: 90,

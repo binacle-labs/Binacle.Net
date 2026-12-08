@@ -1,6 +1,6 @@
 // ports C#: EncodeInvalidTests
 // (bin, items) inputs the serializer must reject end-to-end. serialize is async, so use rejects.toThrow().
-import ViPaqSerializer from "../src/vipaq-serializer";
+import {ViPaqSerializer} from "../src/vipaq-serializer";
 import {encodeInvalidCases} from "./providers/encode-invalid";
 
 describe("serialize rejects invalid input", () => {

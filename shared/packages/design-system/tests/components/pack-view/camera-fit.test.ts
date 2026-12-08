@@ -1,6 +1,6 @@
 import {PerspectiveCamera, Vector3} from "three";
 import {fitDistance, lensFor, START_DIRECTION} from "../../../components/pack-view/camera-fit";
-import Dimensions from "../../../components/pack-view/dimensions";
+import {Dimensions} from "../../../components/pack-view/dimensions";
 
 function corners(bin: Dimensions): Vector3[] {
 	const all: Vector3[] = [];

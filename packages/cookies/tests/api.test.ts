@@ -1,4 +1,4 @@
-import Cookies from "../src/api";
+import {Cookies} from "../src/api";
 
 // jsdom keeps a real cookie jar, so these are round trips through document.cookie rather than a stub.
 // The jar is per test file and does not reset itself; clearCookies below is what keeps tests independent.

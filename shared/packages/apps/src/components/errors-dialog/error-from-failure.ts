@@ -1,5 +1,5 @@
 import {ApiFailure, hasValidationErrors} from "@binacle/api-client";
-import ErrorViewModel from "./error";
+import {ErrorViewModel} from "./error-view-model";
 import {getResponseStatusText} from "./get-response-status-text";
 
 // What the dialog shows for a failed API call.

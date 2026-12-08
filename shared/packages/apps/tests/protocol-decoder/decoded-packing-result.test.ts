@@ -1,4 +1,4 @@
-import DecodedPackingResult from "../../src/protocol-decoder/decoded-packing-result";
+import {DecodedPackingResult} from "../../src/protocol-decoder/decoded-packing-result";
 
 function newResult(bin: {length: number; width: number; height: number}, items: number[][]) {
 	return new DecodedPackingResult(

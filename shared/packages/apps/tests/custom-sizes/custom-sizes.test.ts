@@ -14,8 +14,8 @@ import type {PackScene} from "../../src/components/pack-view/pack-view-component
 import {customSizesApp, customSizesAppPlugin, CustomSizesOptions} from "../../src/custom-sizes/custom-sizes";
 import {sampleData} from "../../src/custom-sizes/sample-data";
 import {sampleAt} from "../../src/custom-sizes/samples";
-import Bin from "../../src/custom-sizes/bin";
-import Item from "../../src/custom-sizes/item";
+import {Bin} from "../../src/custom-sizes/bin";
+import {Item} from "../../src/custom-sizes/item";
 
 const packEndpoint = "/api/v4/pack/compare-bins";
 

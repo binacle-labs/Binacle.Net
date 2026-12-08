@@ -1,7 +1,7 @@
 import type {Alpine as AlpineType} from "alpinejs";
 
 import {errorsDialog, errorsDialogPlugin} from "../../../src/components/errors-dialog/errors-dialog";
-import ErrorViewModel from "../../../src/components/errors-dialog/error";
+import {ErrorViewModel} from "../../../src/components/errors-dialog/error-view-model";
 
 const defaultTitle = "Something went wrong";
 

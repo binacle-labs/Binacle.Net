@@ -12,7 +12,7 @@ import {Width} from "./width";
 // Data only. Behaviour lives in the utils that build it (createHeader), pack it (headerToBytes), read it back
 // (headerFromBytes) and name it (headerNotation). `compressed` and `layout` come from
 // ViPaqSerializationOptions; the encoder obeys whatever they are set to.
-export default class Header {
+export class Header {
 	// Always two bytes, never compressed.
 	public static readonly byteCount = 2;
 

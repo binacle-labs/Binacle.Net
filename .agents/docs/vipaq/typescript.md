@@ -18,8 +18,8 @@ Any change to the C# wire must be replicated here. The normative format is `vipa
 
 ## Public API
 
-`ViPaqSerializer` is the default export of `src/vipaq-serializer.ts` and a **named** export of the package root
-`index.ts`. It exposes two **async** static methods:
+`ViPaqSerializer` is a named export of `src/vipaq-serializer.ts`, re-exported from the package root `index.ts`.
+It exposes two **async** static methods:
 
 ```ts
 ViPaqSerializer.serialize(

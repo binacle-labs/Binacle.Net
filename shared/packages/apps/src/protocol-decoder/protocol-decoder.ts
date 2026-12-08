@@ -2,7 +2,7 @@ import type { Alpine as AlpineType } from 'alpinejs';
 
 import {defineComponent} from "../shared/define-component";
 import {ViPaqSerializer} from "@binacle/vipaq";
-import DecodedPackingResult from "./decoded-packing-result";
+import {DecodedPackingResult} from "./decoded-packing-result";
 import {sampleData, SampleData} from "./sample-data";
 
 const SAVED_RESULTS_KEY = 'ProtocolDecoderSavedResults';

@@ -1,5 +1,5 @@
 import {Vector3} from "three";
-import Dimensions from "./dimensions";
+import {Dimensions} from "./dimensions";
 
 export const START_DIRECTION = new Vector3(1, 0.9, 1.25).normalize();
 
