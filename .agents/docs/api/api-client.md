@@ -28,7 +28,7 @@ only; `$packages` says where it is used.
 | Export | What it is |
 |---|---|
 | `BinacleClient` | The client. `new BinacleClient({baseUrl, fetch})`, both optional |
-| `packCompareBins(request)` | `POST {baseUrl}/api/v4/pack/compare-bins`. The packing demo's call |
+| `packCompareBins(request)` | `POST {baseUrl}/api/v4/pack/compare-bins`. The call Custom Sizes makes |
 | `packPresetBin(preset, bin, request)` | `POST {baseUrl}/api/v4/pack/bin/{preset}/{bin}`, both names URI-encoded. *Everyday Items*' call |
 | `packCompareBinsPath`, `packPresetBinPath(preset, bin)` | The route strings, for anything that needs to name them |
 | `ApiResponse<T>`, `ApiSuccess<T>`, `ApiFailure`, `ApiProblem` | The result union |

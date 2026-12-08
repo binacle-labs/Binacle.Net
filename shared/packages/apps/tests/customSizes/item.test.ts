@@ -1,4 +1,4 @@
-import Item from "../../src/packingDemo/item";
+import Item from "../../src/customSizes/item";
 
 describe("getDimensions", () => {
 	test("adds quantity as a fourth dimension", () => {

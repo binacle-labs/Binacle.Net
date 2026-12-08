@@ -1,4 +1,4 @@
-import type {SentRequest} from "./packingDemo";
+import type {SentRequest} from "./customSizes";
 
 function escape(text: string): string {
 	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');

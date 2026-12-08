@@ -49,7 +49,7 @@ listing that asks for one status silently misses the other:
 |---|---|---|---|
 | Accepted | `csharpsquid:S6418` | `ServiceModule/v0/Contracts/Auth/TokenResponse.cs` | 35 |
 | Accepted | `csharpsquid:S2068` | `ServiceModule/v0/Contracts/Admin/AccountGetResponse.cs` | 94 |
-| Accepted | `typescript:S2245` | `shared/packages/apps/src/packingDemo/getRandomInt.ts` | 4 |
+| Accepted | `typescript:S2245` | `shared/packages/apps/src/customSizes/getRandomInt.ts` | 4 |
 | Accepted | `Web:S6850` | `UIModule/Pages/Shared/_ErrorsDialog.cshtml` | 4 |
 | Accepted | `csharpsquid:S125` | `vipaq/src/Binacle.ViPaq/ViPaqBase64Extensions.cs` | 6 |
 | False positive | `Web:UnsupportedTagsInHtml5Check` | `UIModule/Pages/Shared/_Navbar.cshtml` | 1 |

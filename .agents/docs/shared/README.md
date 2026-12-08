@@ -62,7 +62,7 @@ for now - the maintainer, 2026-09-23, asked whether to keep two or merge: "for n
 undoed it".
 
 **Demo-samples is a regression baseline, not an independent check.** Its `Result` was written by running the
-packer, so `PackingDemoSamplesTests` proves the algorithms still land where they did, not that they are
+packer, so `CustomSizesSamplesTests` proves the algorithms still land where they did, not that they are
 right. A new file under `shared/data/demo-samples/` is embedded on its own but is not read until its key is
 added to `DemoSamples.DataProvider.Keys`. `just regen demo-samples` also writes the set into the demo's samples
 in `shared/packages/apps` (`$shared/apps`). ViPaq reads the *packed* form, from `vipaq/data/packed/demo-samples/`

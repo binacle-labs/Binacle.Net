@@ -1,7 +1,7 @@
-import Bin from "../../src/packingDemo/bin";
-import Item from "../../src/packingDemo/item";
-import {nextSampleIndex, sampleAt, sampleCount} from "../../src/packingDemo/samples";
-import {sampleData} from "../../src/packingDemo/sampleData";
+import Bin from "../../src/customSizes/bin";
+import Item from "../../src/customSizes/item";
+import {nextSampleIndex, sampleAt, sampleCount} from "../../src/customSizes/samples";
+import {sampleData} from "../../src/customSizes/sampleData";
 
 // Enough rolls that a one-in-a-thousand break shows up, few enough that the file stays under a second.
 const rolls = 5000;

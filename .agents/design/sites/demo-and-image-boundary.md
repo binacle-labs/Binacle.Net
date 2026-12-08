@@ -26,7 +26,7 @@ twice.**
 
 ## The rule that keeps it holding
 
-**Pass data in, do not fork.** `PackingDemoOptions` is the seam. A difference between the two hosts arrives as
+**Pass data in, do not fork.** `CustomSizesOptions` is the seam. A difference between the two hosts arrives as
 a value handed to the same component, **never as a second copy of it.**
 
 ## The test for any new idea
@@ -62,7 +62,7 @@ middle is shared.
 **Sessions, storage and a backend are the first thing one host could have that the other structurally cannot.**
 The image ships as one container with no state behind it.
 
-**`PackingDemoOptions` is the seam, and anything of that kind has to arrive through it as data.** One more
+**`CustomSizesOptions` is the seam, and anything of that kind has to arrive through it as data.** One more
 value handed to the same component; the image passes nothing and behaves exactly as it does today.
 **A second copy of the packing form with that behaviour baked into it is the failure**, and it is the one that
 will look like the easy option on the day.

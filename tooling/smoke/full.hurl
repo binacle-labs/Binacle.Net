@@ -41,7 +41,7 @@ HTTP 200
 GET http://localhost:8080/_content/Binacle.Net.UIModule/js/main.js
 HTTP 200
 
-GET http://localhost:8080/_content/Binacle.Net.UIModule/js/packing_demo.js
+GET http://localhost:8080/_content/Binacle.Net.UIModule/js/custom_sizes.js
 HTTP 200
 
 GET http://localhost:8080/_content/Binacle.Net.UIModule/js/protocol_decoder.js

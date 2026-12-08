@@ -32,7 +32,7 @@ module.exports = (env, argv) => {
 		entry: {
 			main: './_js/main.js',
 			everyday_items: './_js/everyday_items.js',
-			packing_demo: './_js/packing_demo.js',
+			custom_sizes: './_js/custom_sizes.js',
 			protocol_decoder: './_js/protocol_decoder.js'
 		},
 		output: {

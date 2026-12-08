@@ -99,7 +99,7 @@ this.Fixture.AssertResult(testScenario, result);
 ```
 
 Test classes: `FittingBischoffSuiteTests`, `FittingCustomProblemsTests`, `PackingBischoffSuiteTests`,
-`PackingCustomProblemsTests`, `PackingDemoSamplesTests` (each a `[Theory]` × `[MemberData]` over every version), plus `CreationTests`,
+`PackingCustomProblemsTests`, `CustomSizesSamplesTests` (each a `[Theory]` × `[MemberData]` over every version), plus `CreationTests`,
 `SanityTests`, `ResultSelectionTests`, `BinProcessingCancellationTests`.
 
 `ResultSelectionTestingFixture`:

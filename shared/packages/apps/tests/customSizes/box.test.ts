@@ -1,4 +1,4 @@
-import Box from "../../src/packingDemo/box";
+import Box from "../../src/customSizes/box";
 
 describe("size", () => {
 	test("joins the three sides with x", () => {

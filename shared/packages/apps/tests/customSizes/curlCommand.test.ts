@@ -1,5 +1,5 @@
-import {curlCommand} from "../../src/packingDemo/curlCommand";
-import type {SentRequest} from "../../src/packingDemo/packingDemo";
+import {curlCommand} from "../../src/customSizes/curlCommand";
+import type {SentRequest} from "../../src/customSizes/customSizes";
 
 const origin = "https://binacle.test";
 

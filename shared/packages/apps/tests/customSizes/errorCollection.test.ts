@@ -1,4 +1,4 @@
-import ErrorCollection from "../../src/packingDemo/errorCollection";
+import ErrorCollection from "../../src/customSizes/errorCollection";
 
 describe("push and hasError", () => {
 	test("a field is found by the name it was pushed under", () => {

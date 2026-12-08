@@ -7,7 +7,7 @@ module.exports = (env) => {
 		mode: production ? 'production' : 'development',
 		entry: {
 			main: './_js/main.js',
-			packing_demo: './_js/packing_demo.js',
+			custom_sizes: './_js/custom_sizes.js',
 			protocol_decoder: './_js/protocol_decoder.js'
 		},
 		output: {

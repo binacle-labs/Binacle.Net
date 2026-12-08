@@ -1,4 +1,4 @@
-import {getRandomInt} from "../../src/packingDemo/getRandomInt";
+import {getRandomInt} from "../../src/customSizes/getRandomInt";
 
 afterEach(() => {
 	jest.restoreAllMocks();

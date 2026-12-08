@@ -8,7 +8,7 @@ It exports three Alpine plugins and nothing else:
 
 ```ts
 import {everydayItemsPlugin} from '@binacle/apps';
-import {packingDemoPlugin} from '@binacle/apps';
+import {customSizesPlugin} from '@binacle/apps';
 import {protocolDecoderPlugin} from '@binacle/apps';
 ```
 
@@ -22,11 +22,11 @@ one app together with the components it needs; each app keeps its own, as `plugi
 
 | Folder | What it is |
 |---|---|
-| `src/everydayItems/`, `src/packingDemo/`, `src/protocolDecoder/` | One folder per app. Each owns its plugin, its own component, the models its page binds to, and anything only it uses |
+| `src/everydayItems/`, `src/customSizes/`, `src/protocolDecoder/` | One folder per app. Each owns its plugin, its own component, the models its page binds to, and anything only it uses |
 | `src/components/` | The reusable components - `packView`, the 3D view's wrapper, then `errorsDialog`, `field`, `logger`. Each folder is self-contained |
 | `src/shared/` | The few things every layer needs - `defineComponent` and `dictionary` |
 | `src/types/` | Ambient declarations for Alpine and the globals the pages set |
-| `tools/` | The sample-set generator. `just regen demo-samples` reads `shared/data/demo-samples` and writes `src/packingDemo/sampleData.ts`, which is generated - edit the data, not the file |
+| `tools/` | The sample-set generator. `just regen demo-samples` reads `shared/data/demo-samples` and writes `src/customSizes/sampleData.ts`, which is generated - edit the data, not the file |
 
 **An app talks to the 3D view through its wrapper**, `src/components/packView/`, never to the view itself. It
 dispatches `update-scene` with a function that returns a promise of a scene:
@@ -52,8 +52,8 @@ webpack pass of each.
 
 | Host | Entries |
 |---|---|
-| [`sites/demo`](../../../sites/demo) | `_js/everyday_items.js`, `_js/packing_demo.js`, `_js/protocol_decoder.js` |
-| [the API's UI module](../../../api/src/Binacle.Net.UIModule) | `_js/packing_demo.js`, `_js/protocol_decoder.js` |
+| [`sites/demo`](../../../sites/demo) | `_js/everyday_items.js`, `_js/custom_sizes.js`, `_js/protocol_decoder.js` |
+| [the API's UI module](../../../api/src/Binacle.Net.UIModule) | `_js/custom_sizes.js`, `_js/protocol_decoder.js` |
 
 `just serve demo` watches the site; `just serve api U` watches the module. **A change here lands on both, and
 neither can be updated without the other** - so widen a signature first, move each host, then narrow.

@@ -11,11 +11,11 @@ import {
 
 import {Logger} from "../../src/components/logger/logger";
 import type {PackScene} from "../../src/components/packView/packViewComponent";
-import {packingDemoApp, packingDemoAppPlugin, PackingDemoOptions} from "../../src/packingDemo/packingDemo";
-import {sampleData} from "../../src/packingDemo/sampleData";
-import {sampleAt} from "../../src/packingDemo/samples";
-import Bin from "../../src/packingDemo/bin";
-import Item from "../../src/packingDemo/item";
+import {customSizesApp, customSizesAppPlugin, CustomSizesOptions} from "../../src/customSizes/customSizes";
+import {sampleData} from "../../src/customSizes/sampleData";
+import {sampleAt} from "../../src/customSizes/samples";
+import Bin from "../../src/customSizes/bin";
+import Item from "../../src/customSizes/item";
 
 const packEndpoint = "/api/v4/pack/compare-bins";
 
@@ -26,7 +26,7 @@ interface Dispatched {
 
 type SceneThunk = () => Promise<PackScene | null>;
 
-type PackingDemo = ReturnType<typeof packingDemoApp> & {
+type CustomSizes = ReturnType<typeof customSizesApp> & {
 	$dispatch: (event: string, detail?: any) => void;
 	$logger: Logger;
 	$watch: (key: string, callback: () => void) => void;
@@ -61,11 +61,11 @@ function deepWatched<T extends object>(target: T, onChange: () => void, seen: We
 	return proxy;
 }
 
-function createApp(options: PackingDemoOptions = {}) {
+function createApp(options: CustomSizesOptions = {}) {
 	const dispatched: Dispatched[] = [];
 	const logger = {info: jest.fn(), log: jest.fn(), warn: jest.fn(), error: jest.fn()};
 	const ticks: (() => void)[] = [];
-	const app = packingDemoApp(options) as PackingDemo;
+	const app = customSizesApp(options) as CustomSizes;
 	app.$dispatch = (name: string, detail?: any) => {dispatched.push({name, detail});};
 	app.$nextTick = (callback: () => void) => {ticks.push(callback);};
 	app.$logger = logger as unknown as Logger;
@@ -1156,7 +1156,7 @@ describe("getResults", () => {
 });
 
 describe("the scene the results feed", () => {
-	function arrangeValidModel(app: PackingDemo) {
+	function arrangeValidModel(app: CustomSizes) {
 		app.model.bins = [new Bin(10, 10, 10)];
 		app.model.items = [new Item(2, 2, 2, 1)];
 	}
@@ -1324,7 +1324,7 @@ describe("the bin alone, before an answer", () => {
 		return dispatched.filter(x => x.name === "update-scene");
 	}
 
-	function answered(app: PackingDemo) {
+	function answered(app: CustomSizes) {
 		mockFetch(stubResponse(200, packingResponse([packedData()])));
 		return app.onSubmit();
 	}
@@ -1745,8 +1745,8 @@ describe("the plugin", () => {
 		const registered: Record<string, unknown> = {};
 		const alpine = {data: (name: string, factory: unknown) => {registered[name] = factory;}} as unknown as AlpineType;
 
-		packingDemoAppPlugin(alpine);
+		customSizesAppPlugin(alpine);
 
-		expect(registered).toEqual({packing_demo_app: packingDemoApp});
+		expect(registered).toEqual({custom_sizes_app: customSizesApp});
 	});
 });

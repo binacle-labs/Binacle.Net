@@ -21,7 +21,7 @@ The maintainer, 2026-09-29: "D5 yes its used as a testing ground".
 
 **One caller ships in the image. Until 2026-09-10 there were two.**
 
-**The packing demo calls `/api/v4/pack/compare-bins`** through `@binacle/api-client`, which
+**Custom Sizes calls `/api/v4/pack/compare-bins`** through `@binacle/api-client`, which
 `@binacle/apps` imports and both hosts bundle - so the shipped `/packing` page is a v4 consumer, where until
 2026-09-09 it called v3.
 

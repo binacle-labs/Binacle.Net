@@ -65,7 +65,7 @@ check: all
         ':(glob)vipaq/test-vectors/header/**/*.json'
         ':(glob)vipaq/test-vectors/interop/cs/**/*.json'
         ':(glob)vipaq/test-vectors/interop/ts/**/*.json'
-        'shared/packages/apps/src/packingDemo/sampleData.ts'
+        'shared/packages/apps/src/customSizes/sampleData.ts'
     )
 
     changed="$(git status --porcelain -- "${generated[@]}")"

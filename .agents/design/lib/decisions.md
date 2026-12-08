@@ -214,7 +214,7 @@ settled this shape with its own `vipaq/data/packed`.
 
 **`shared/data/demo-samples/` was added under the same rule.** The demo component generates its sample set
 from it and the ViPaq packed-data generator packs it. Until 2026-09-20 `Binacle.Data` embedded it with no key
-set, so nothing read the embed; it now has `DemoSamples.DataProvider`, is in `All`, and `PackingDemoSamplesTests`
+set, so nothing read the embed; it now has `DemoSamples.DataProvider`, is in `All`, and `CustomSizesSamplesTests`
 runs every version of every algorithm over it. Its `Result` came from the packer, so that class is a
 regression baseline, not an independent check.
 

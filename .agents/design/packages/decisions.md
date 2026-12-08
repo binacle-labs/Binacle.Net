@@ -2,7 +2,7 @@
 id: packages/decisions
 description: Packages decisions ledger - why the v4 client is hand-written rather than generated, why the 3D view owns its own internals instead of sharing a utils folder, and why the request fold is the UI module's and the component only hands over the request. Also why a package sits with its slice, why theme-switcher and cookies stay generic, what @binacle/apps holds, and the levels that decide where code goes.
 verified: 2026-11-10
-check: P1 against api/packages/api-client - no generator in its devDependencies, spec/v4.json present and byte-identical to the docs site's copy of the current version, tests/contract.test.ts still validating fixtures against it with ajv, and src/client.ts still the only routes the apps call; against tooling/openapi.just, where check-all-copies must diff that copy and sync-all-copies must write it, and against .github/workflows, where only shared-image-tests.yml runs check-all-copies and nothing runs sync-all-copies. P2 against shared/packages/apps/src - no utils/ or core/ folder - and shared/packages/design-system/index.ts, which exports createPackView and the 3D view's types and nothing else from components/pack-view/; no file under shared/packages/apps/src imports a path inside it. P3 against shared/packages/apps/src/packingDemo/packingDemo.ts, which sets lastRequest with a relative path and formats nothing, against api/src/Binacle.Net.UIModule/_js/packing_demo.js, which registers request_fold and passes window.location.origin to curlCommand, against src/packingDemo/curlCommand.ts, which reads no window, and against Pages/Packing.cshtml, which puts the fold under the results. P4 against shared/packages/apps/src/protocolDecoder/sampleData.ts, five entries, tests/protocolDecoder/sampleData.test.ts, which reads vipaq/data/packed/demo-samples, holds each entry to its packed bin and checks each fills three quarters of it, and the Samples drawer in sites/demo/pages/vipaq.html and the UI module's Pages/Vipaq.cshtml; P5 against the folder of every package.json - packages/ holds only cookies and theme-switcher, ruby/ only jekyll-* gems, and the root workspaces list names every package folder; P6 against git grep -niE 'binacle|__' packages/theme-switcher/src, which finds nothing, and cookies being its own folder; P7 against shared/packages/apps/src, which holds app folders, components, shared and types and nothing else; P8 against the level table in the packages doc and the imports of each package; P9 against shared/packages/apps/package.json, which has no sideEffects, and against the errors dialog importing @binacle/api-client; P10 against api/packages/api-client/src/response.ts and api/packages/service-client/src/response.ts, two files, and no package that holds both
+check: P1 against api/packages/api-client - no generator in its devDependencies, spec/v4.json present and byte-identical to the docs site's copy of the current version, tests/contract.test.ts still validating fixtures against it with ajv, and src/client.ts still the only routes the apps call; against tooling/openapi.just, where check-all-copies must diff that copy and sync-all-copies must write it, and against .github/workflows, where only shared-image-tests.yml runs check-all-copies and nothing runs sync-all-copies. P2 against shared/packages/apps/src - no utils/ or core/ folder - and shared/packages/design-system/index.ts, which exports createPackView and the 3D view's types and nothing else from components/pack-view/; no file under shared/packages/apps/src imports a path inside it. P3 against shared/packages/apps/src/customSizes/customSizes.ts, which sets lastRequest with a relative path and formats nothing, against api/src/Binacle.Net.UIModule/_js/custom_sizes.js, which registers request_fold and passes window.location.origin to curlCommand, against src/customSizes/curlCommand.ts, which reads no window, and against Pages/Packing.cshtml, which puts the fold under the results. P4 against shared/packages/apps/src/protocolDecoder/sampleData.ts, five entries, tests/protocolDecoder/sampleData.test.ts, which reads vipaq/data/packed/demo-samples, holds each entry to its packed bin and checks each fills three quarters of it, and the Samples drawer in sites/demo/pages/vipaq.html and the UI module's Pages/Vipaq.cshtml; P5 against the folder of every package.json - packages/ holds only cookies and theme-switcher, ruby/ only jekyll-* gems, and the root workspaces list names every package folder; P6 against git grep -niE 'binacle|__' packages/theme-switcher/src, which finds nothing, and cookies being its own folder; P7 against shared/packages/apps/src, which holds app folders, components, shared and types and nothing else; P8 against the level table in the packages doc and the imports of each package; P9 against shared/packages/apps/package.json, which has no sideEffects, and against the errors dialog importing @binacle/api-client; P10 against api/packages/api-client/src/response.ts and api/packages/service-client/src/response.ts, two files, and no package that holds both
 paths:
   - "packages/**"
   - "shared/packages/**"
@@ -60,8 +60,8 @@ the package should not reach into the documentation site to find one.
 ### P3 - the request fold is the UI module's, and the component only hands over the request
 
 **Decided (the maintainer, 2026-09-14):** "we will only do it for UiModule". The packing page inside the
-image shows the call it just made; the demo site does not. `packing_demo_app` exposes `lastRequest` - method,
-path, body - and formats nothing. `_js/packing_demo.js`, the module's own entry, registers a second Alpine
+image shows the call it just made; the demo site does not. `custom_sizes_app` exposes `lastRequest` - method,
+path, body - and formats nothing. `_js/custom_sizes.js`, the module's own entry, registers a second Alpine
 component, `request_fold`, that the page nests under the demo's scope. It gives the host to `curlCommand`, the
 package's formatter, which only this host calls. The package reads `lastRequest` itself in one place: the API answers an unfit item by id only, so its size comes from
 what was sent.
@@ -91,7 +91,7 @@ the fold.
 
 **Why the formatter is in the package and the fold is not.** The package's jest does not reach the module's
 `_js/`. The formatter started there as a few lines checked by eye, and grew: it wraps the command word by word and
-weights the JSON. So it is `src/packingDemo/curlCommand.ts`, a function of the request and the origin, with a test.
+weights the JSON. So it is `src/customSizes/curlCommand.ts`, a function of the request and the origin, with a test.
 It reads no `window`, and a host that does not call it does not bundle it.
 
 **What would change this.** The demo site wanting the fold after all - then it registers the same small component
@@ -166,8 +166,9 @@ MIT, and the AGPL design system may use them.
 package". Asked about the `apps/src/apps/` stutter: "ok drop". The package's name already says what it holds, and
 `components/` stays apart from `shared/`, so a reusable Alpine component and a helper do not mix.
 
-**The app folders keep their names** (agent, 2026-11-08). `packingDemo` is the page called *Custom Sizes*; renaming
-the folder changes no URL and no `x-data` name, so it is not worth it on its own.
+**An app folder is named after its page.** The page *Custom Sizes* is `customSizes` in code - the folder, its
+plugin, its `x-data` name and both hosts' script entries. Its address stays `/packing`. The maintainer,
+2026-12-08, asked for one name on screen and in code: "full".
 
 ## Pending
 

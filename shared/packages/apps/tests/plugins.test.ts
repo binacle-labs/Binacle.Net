@@ -1,7 +1,7 @@
 import type {Alpine as AlpineType} from "alpinejs";
 
 import {everydayItemsPlugin} from "../src/everydayItems/plugin";
-import {packingDemoPlugin} from "../src/packingDemo/plugin";
+import {customSizesPlugin} from "../src/customSizes/plugin";
 import {protocolDecoderPlugin} from "../src/protocolDecoder/plugin";
 
 // The aggregate plugins are the package's whole public surface - a host page imports one, calls
@@ -23,19 +23,19 @@ function fakeAlpine() {
 	return {alpine: alpine as unknown as AlpineType, data, directives, magics};
 }
 
-describe("packingDemoPlugin", () => {
+describe("customSizesPlugin", () => {
 	test("registers the three components the packing page uses", () => {
 		const {alpine, data} = fakeAlpine();
 
-		packingDemoPlugin(alpine);
+		customSizesPlugin(alpine);
 
-		expect(data.sort()).toEqual(["errors_dialog", "pack_view", "packing_demo_app"]);
+		expect(data.sort()).toEqual(["custom_sizes_app", "errors_dialog", "pack_view"]);
 	});
 
 	test("registers the field naming helpers, which only the form needs", () => {
 		const {alpine, directives, magics} = fakeAlpine();
 
-		packingDemoPlugin(alpine);
+		customSizesPlugin(alpine);
 
 		expect(directives).toEqual(["field-prefix"]);
 		expect(magics.sort()).toEqual(["fieldId", "fieldName", "logger"]);
@@ -44,7 +44,7 @@ describe("packingDemoPlugin", () => {
 	test("does not register the decoder", () => {
 		const {alpine, data} = fakeAlpine();
 
-		packingDemoPlugin(alpine);
+		customSizesPlugin(alpine);
 
 		expect(data).not.toContain("protocol_decoder_app");
 	});
@@ -74,7 +74,7 @@ describe("protocolDecoderPlugin", () => {
 
 		protocolDecoderPlugin(alpine);
 
-		expect(data).not.toContain("packing_demo_app");
+		expect(data).not.toContain("custom_sizes_app");
 	});
 });
 
@@ -84,7 +84,7 @@ describe("both plugins", () => {
 		const demo = fakeAlpine();
 		const decoder = fakeAlpine();
 
-		packingDemoPlugin(demo.alpine);
+		customSizesPlugin(demo.alpine);
 		protocolDecoderPlugin(decoder.alpine);
 
 		expect(demo.data).toContain("pack_view");

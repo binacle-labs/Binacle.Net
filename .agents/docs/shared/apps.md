@@ -1,6 +1,6 @@
 ---
 id: shared/apps
-description: shared/packages/apps (@binacle/apps) - the Alpine.js apps behind Everyday Items, the packing demo and the ViPaq decoder. The names the hosts write by hand, the events, the call seam, and what each host build must set.
+description: shared/packages/apps (@binacle/apps) - the Alpine.js apps behind Everyday Items, Custom Sizes and the ViPaq decoder. The names the hosts write by hand, the events, the call seam, and what each host build must set.
 verified: 2026-11-08
 check: The x-data, directive and magic names in the table match what the three plugin.ts files register and tests/plugins.test.ts asserts; the same names appear in sites/demo/pages, sites/demo/_includes and the UI module's Pages; the event names match the listeners in sites/demo/_includes/pack-view.html, errors-dialog.html and the module's _PackView.cshtml and _ErrorsDialog.cshtml; both host webpack configs still override ts-loader's module and still name the binacle-net-ui chunk; jest.config.js still maps the three ESM-only add-ons to tests/stubs/
 also_update:
@@ -24,11 +24,11 @@ a rename here breaks a page and no TypeScript check sees it.
 | Name | Kind | Registered by | Mounted in |
 |---|---|---|---|
 | `everyday_items_app` | `x-data`, takes `({baseUrl})` | `everydayItemsPlugin` | `sites/demo/pages/items.html` |
-| `packing_demo_app` | `x-data`, takes `({baseUrl})` | `packingDemoPlugin` | `sites/demo/pages/packing.html`, the module's `Packing.cshtml` |
+| `custom_sizes_app` | `x-data`, takes `({baseUrl})` | `customSizesPlugin` | `sites/demo/pages/packing.html`, the module's `Packing.cshtml` |
 | `protocol_decoder_app` | `x-data` | `protocolDecoderPlugin` | `sites/demo/pages/vipaq.html`, the module's `Vipaq.cshtml` |
 | `pack_view` | `x-data`, the 3D view's wrapper | all three | `sites/demo/_includes/pack-view.html`, the module's `_PackView.cshtml` |
 | `errors_dialog` | `x-data`, takes the default title | all three | `sites/demo/_includes/errors-dialog.html`, the module's `_ErrorsDialog.cshtml` |
-| `x-field-prefix`, `$fieldId`, `$fieldName` | directive and magics | `packingDemoPlugin` | the packing form's fields |
+| `x-field-prefix`, `$fieldId`, `$fieldName` | directive and magics | `customSizesPlugin` | the packing form's fields |
 | `$logger` | magic | all three | inside the components |
 
 `tests/plugins.test.ts` pins what each plugin registers. `PageContentTests` in the module's integration tests
@@ -58,18 +58,18 @@ over a later edit.
 written here.
 
 - *Everyday Items* calls `packPresetBin` on the `sample` preset, with the box's name and `BFD`.
-- The packing demo calls `packCompareBins`. Each bin and item gets its id from its place, `bin-1`, `item-1`,
+- Custom Sizes calls `packCompareBins`. Each bin and item gets its id from its place, `bin-1`, `item-1`,
   because the API rejects a repeated id and two rows may share a size.
 - The decoder calls nothing. It decodes in the browser through `@binacle/vipaq`.
 
-**`lastRequest` is the seam for a host that prints the call.** The packing demo sets it as the request goes
+**`lastRequest` is the seam for a host that prints the call.** Custom Sizes sets it as the request goes
 out: the method, the path - relative, from the client's `packCompareBinsPath` - and the body. The module's
-`_js/packing_demo.js` turns it into a curl command with the page's own origin. `demo` does not print it.
+`_js/custom_sizes.js` turns it into a curl command with the page's own origin. `demo` does not print it.
 
 ## The sample set
 
 **Randomize steps to the next hand-picked sample; it never rolls new sizes.** The page opens on sample zero.
-`src/packingDemo/sampleData.ts` is generated and says so on its first line.
+`src/customSizes/sampleData.ts` is generated and says so on its first line.
 
 ## What each host build must set
 
@@ -97,7 +97,7 @@ Alpine.
 
 ## Adding a component
 
-- The factory is camelCase (`packingDemoApp`), the `x-data` name snake_case (`packing_demo_app`), joined by
+- The factory is camelCase (`customSizesApp`), the `x-data` name snake_case (`custom_sizes_app`), joined by
   `Alpine.data` in a `*Plugin` function. Wrap the factory in `defineComponent` for its types.
 - A reusable one goes in `src/components/<name>/`; one only an app uses stays in that app's folder.
 - Add its plugin to each app's `plugin.ts` that needs it, and its name to `tests/plugins.test.ts`.

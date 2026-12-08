@@ -1,7 +1,7 @@
 import Alpine from 'alpinejs';
 
-import {curlCommand, packingDemoPlugin} from '@binacle/apps';
-Alpine.plugin(packingDemoPlugin);
+import {curlCommand, customSizesPlugin} from '@binacle/apps';
+Alpine.plugin(customSizesPlugin);
 
 // The request behind the results. The component hands over method, path and body; the host is this page's
 // origin, because the module always calls the API it is served from.

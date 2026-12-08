@@ -136,7 +136,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 	resultItemCountText(result: DecodedPackingResult){
 		return result.items.length === 1 ? '1 item' : `${result.items.length} items`;
 	},
-	// Two decimals, as on the packing demo.
+	// Two decimals, as on Custom Sizes.
 	resultBinFillText(result: DecodedPackingResult){
 		return `${result.packedBinVolumeShare().toFixed(2)}% full`;
 	}

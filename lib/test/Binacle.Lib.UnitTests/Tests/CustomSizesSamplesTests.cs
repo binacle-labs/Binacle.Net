@@ -7,10 +7,10 @@ using DemoSamples = Binacle.Data.DemoSamples.DataProvider;
 namespace Binacle.Lib.UnitTests;
 
 [Trait("Scenario Tests", "Actual calculation for the algorithms.")]
-public class PackingDemoSamplesTests : IClassFixture<CommonTestingFixture>
+public class CustomSizesSamplesTests : IClassFixture<CommonTestingFixture>
 {
 	private CommonTestingFixture Fixture { get; }
-	public PackingDemoSamplesTests(CommonTestingFixture fixture)
+	public CustomSizesSamplesTests(CommonTestingFixture fixture)
 	{
 		this.Fixture = fixture;
 	}

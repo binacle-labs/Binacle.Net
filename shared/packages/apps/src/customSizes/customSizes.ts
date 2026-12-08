@@ -40,16 +40,16 @@ const algorithmTexts: Record<string, string> = {
 	WFD: 'Worst Fit Decreasing',
 };
 
-export function packingDemoAppPlugin(Alpine: AlpineType) {
-	Alpine.data('packing_demo_app', packingDemoApp);
+export function customSizesAppPlugin(Alpine: AlpineType) {
+	Alpine.data('custom_sizes_app', customSizesApp);
 }
 
-export interface PackingDemoOptions {
+export interface CustomSizesOptions {
 	// Empty means fetch relative, from whatever host is serving the page.
 	baseUrl?: string;
 }
 
-export const packingDemoApp = defineComponent((options: PackingDemoOptions = {}) => ({
+export const customSizesApp = defineComponent((options: CustomSizesOptions = {}) => ({
 	model: {
 		bins: [] as Bin[],
 		items: [] as Item[],
