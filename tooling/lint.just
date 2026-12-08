@@ -2,6 +2,8 @@
 #
 #   just lint ts         Prettier and ESLint over the TypeScript and JavaScript, report only
 #   just lint ts-fix     apply what both can fix on their own
+#   just lint scss       Prettier and Stylelint over the stylesheets, report only
+#   just lint scss-fix   apply what both can fix on their own
 #
 # Nothing in CI calls these yet.
 
@@ -12,6 +14,9 @@ set working-directory := '..'
 set no-exit-message := true
 
 ts_files := "**/*.{ts,mts,cts,js,mjs,cjs}"
+css_files := "**/*.{scss,css}"
+# Stylelint does not read .gitignore, and the built CSS is gitignored.
+scss_files := "**/*.scss"
 
 # List the recipes
 default:
@@ -30,3 +35,17 @@ ts:
 ts-fix:
     npx prettier --write --log-level warn "{{ ts_files }}"
     npx eslint --fix .
+
+# Prettier and Stylelint over the stylesheets; changes nothing
+scss:
+    #!/usr/bin/env bash
+    set -uo pipefail
+    status=0
+    npx prettier --check --log-level warn "{{ css_files }}" || status=1
+    npx stylelint "{{ scss_files }}" || status=1
+    exit $status
+
+# Format with Prettier, then apply Stylelint's own fixes
+scss-fix:
+    npx prettier --write --log-level warn "{{ css_files }}"
+    npx stylelint --fix "{{ scss_files }}"

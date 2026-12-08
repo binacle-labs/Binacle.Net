@@ -1,7 +1,7 @@
 ---
-description: Linting is one decision for the whole repository, not a per-language one. TypeScript now keeps Prettier and typescript-eslint settings in the repository; Sass, Ruby and C# are still to be answered the same way.
+description: Linting is one decision for the whole repository, not a per-language one. TypeScript and Sass now keep their Prettier, typescript-eslint and Stylelint settings in the repository; Ruby and C# are still to be answered the same way.
 state: ready
-waits-on: "Sass, Ruby and C# - where their linter settings live"
+waits-on: "Ruby and C# - where their linter settings live"
 horizon: undecided
 paths:
   - "packages/**"
@@ -24,6 +24,15 @@ happen. A name may go unused on purpose if it starts with `_` or sits beside `..
 documented setting. **Decided (the maintainer, 2026-12-09):** "underscore". **Suggested (agent, 2026-12-09):** Sass
 and Ruby the same way.
 
+**Sass: set up the same way, as the agent suggested; he has not answered for Sass itself.** Stylelint with
+`stylelint-config-standard-scss`. **Decided (the maintainer, 2026-12-02):** "standard". Prettier formats the
+`.scss` and `.css` with two spaces from `.editorconfig`. **Decided (the maintainer, 2026-12-02):** "prettier".
+`sites/admin/css/admin.css` is left out of Stylelint by name; Prettier still formats it. **Decided (the
+maintainer, 2026-12-02):** "skip". The class pattern accepts BEM and `scss/selector-no-union-class-name` refuses
+`&__x`. **Decided (the maintainer, 2026-12-02):** "full". The five hand-written vendor prefixes are allowed by name,
+since nothing in the build adds them. **Suggested (agent, 2026-12-09)**, from his "backwards support in general" of
+2026-12-02. `just lint scss` reports.
+
 **Answered no on 2026-08-27, and the reason is the shape, not the tool.** The maintainer's words: *"then no
 we don't do. There is no linter for C#, there is for Ruby, but no - not yet, all need same treatment."* Before the session logs, so the quote cannot be checked.
 
@@ -35,6 +44,8 @@ every language here to the same standard.** Then the material below is the TypeS
 
 - **TypeScript and JavaScript: nothing** until 2026-12-09, when Prettier and typescript-eslint came in
   (`tooling/lint.just`). Before that, style was held only by `.editorconfig` and `strict` in the tsconfigs.
+- **Sass: nothing** until 2026-12-09, when Prettier and Stylelint came in (`tooling/lint.just`). The first run
+  found no class name off BEM and no `&__x`; every finding was notation or blank lines, all fixable by the tool.
 - **Ruby: a config, never run.** `ruby/.rubocop.yml` covers every gem and writes down the style it enforces.
   rubocop is in `ruby/Gemfile`, and nothing calls it - no `just` recipe and no pipeline step. **41 offences
   over 110 files, measured 2026-08-31, 31 of them autocorrectable.** It lands red before it lands green, and
@@ -78,6 +89,7 @@ would look like, so that reviving it does not start from a blank page.
 - [ ] The indentation conflict is settled in `.editorconfig`, not left for an editor to lose.
       `grep -n 'indent_style' .editorconfig` agrees with whatever tool config lands beside it.
 - [ ] A `just` recipe runs each linter, and `just lint` lists them.
-      `just lint` shows them, and each exits non-zero on a seeded violation. TypeScript: `just lint ts`.
+      `just lint` shows them, and each exits non-zero on a seeded violation. TypeScript: `just lint ts`. Sass:
+      `just lint scss`.
 - [ ] Whether they gate a pull request is answered in the workflow, not only here.
       `grep -rn 'lint' .github/workflows/` - either a step names it, or nothing does on purpose.

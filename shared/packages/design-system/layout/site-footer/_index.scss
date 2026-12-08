@@ -3,6 +3,7 @@
 // The footer is the deep ground, so only a deep band above it keeps the line.
 .site-footer {
   @include grounds.deep;
+
   border-top: 1px solid transparent;
 }
 

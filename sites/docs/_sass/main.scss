@@ -1,6 +1,7 @@
-@use "pkg:@binacle/design-system/base/tokens" with ($font-path: "/fonts/");
+@use "pkg:@binacle/design-system/base/tokens" with (
+  $font-path: "/fonts/"
+);
 @use "pkg:@binacle/design-system/base/elements";
-
 @use "pkg:@binacle/design-system/layout/container";
 @use "pkg:@binacle/design-system/layout/site-header";
 @use "pkg:@binacle/design-system/layout/site-footer";
@@ -10,7 +11,6 @@
 @use "pkg:@binacle/design-system/layout/split";
 @use "pkg:@binacle/design-system/layout/sidebar";
 @use "pkg:@binacle/design-system/layout/outline";
-
 @use "pkg:@binacle/design-system/components/actions";
 @use "pkg:@binacle/design-system/components/bit-diagram";
 @use "pkg:@binacle/design-system/components/breadcrumbs";
@@ -45,7 +45,6 @@
 @use "pkg:@binacle/design-system/components/tabs";
 @use "pkg:@binacle/design-system/components/theme-button";
 @use "pkg:@binacle/design-system/components/verdict";
-
 @use "swagger";
 
 // Last: a type style shares its element with a block and has to win.

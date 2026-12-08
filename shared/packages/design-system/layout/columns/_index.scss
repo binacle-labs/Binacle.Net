@@ -9,6 +9,7 @@
 
 .columns {
   @include lines.strong;
+
   display: grid;
 
   // One row however many columns: a fourth narrows the others instead of wrapping alone. The outer columns

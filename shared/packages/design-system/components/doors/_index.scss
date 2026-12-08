@@ -36,8 +36,7 @@
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  column-gap: var(--col-gap);
-  row-gap: 4px;
+  gap: 4px var(--col-gap);
   align-items: start;
 
   @media (width < tiers.$tablet) {

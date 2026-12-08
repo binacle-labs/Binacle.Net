@@ -1,6 +1,7 @@
-@use "pkg:@binacle/design-system/base/tokens" with ($font-path: "/_content/Binacle.Net.UIModule/fonts/");
+@use "pkg:@binacle/design-system/base/tokens" with (
+  $font-path: "/_content/Binacle.Net.UIModule/fonts/"
+);
 @use "pkg:@binacle/design-system/base/elements";
-
 @use "pkg:@binacle/design-system/layout/container";
 @use "pkg:@binacle/design-system/layout/site-header";
 @use "pkg:@binacle/design-system/layout/site-footer";
@@ -8,7 +9,6 @@
 @use "pkg:@binacle/design-system/layout/hero";
 @use "pkg:@binacle/design-system/layout/split";
 @use "pkg:@binacle/design-system/layout/workbench";
-
 @use "pkg:@binacle/design-system/components/actions";
 @use "pkg:@binacle/design-system/components/box-card";
 @use "pkg:@binacle/design-system/components/box-cards";

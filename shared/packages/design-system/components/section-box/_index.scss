@@ -22,7 +22,9 @@
   &.section-box--gone {
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
   }
 }
 

@@ -154,6 +154,7 @@
 // A tinted block in a docs page, from the page column's left edge to the window's right.
 .doc__band {
   --rule: var(--tint-rule);
+
   margin: calc(var(--step) * 3) -16px 0;
   padding: calc(var(--step) * 2) 16px;
   background: var(--tint);

@@ -4,6 +4,7 @@
 
 .table {
   @include lines.strong;
+
   display: block;
   width: 100%;
   border-collapse: collapse;

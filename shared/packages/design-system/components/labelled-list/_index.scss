@@ -36,6 +36,7 @@
 // On a home page the same key sits beside the tool's text, each step on its own line.
 .labelled-list--lined {
   @include lines.strong;
+
   gap: 0;
 }
 

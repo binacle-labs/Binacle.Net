@@ -19,7 +19,9 @@
   &.section-button--gone {
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
   }
 }
 
@@ -59,8 +61,8 @@ html:has(.section-button) {
     width: 6px;
     height: 6px;
     margin-top: 3px;
-    border-top: 1.5px solid currentColor;
-    border-left: 1.5px solid currentColor;
+    border-top: 1.5px solid currentcolor;
+    border-left: 1.5px solid currentcolor;
     transform: rotate(45deg);
   }
 

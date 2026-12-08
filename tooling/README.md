@@ -96,17 +96,28 @@ reportgenerator's, and what it reads and drops is in `.netconfig` at the repo ro
 ---
 
 ## 🧹 Lint
-`lint.just`, loaded as the `lint` module. Prettier formats and ESLint checks the TypeScript and JavaScript.
+`lint.just`, loaded as the `lint` module. Prettier formats everything below. ESLint checks the TypeScript and
+JavaScript; Stylelint checks the Sass.
 
 ```bash
 just lint ts                     # report only, changes nothing
 just lint ts-fix                 # format, then apply ESLint's own fixes
+just lint scss                   # report only, changes nothing
+just lint scss-fix               # format, then apply Stylelint's own fixes
 ```
 
-The settings are the tools' own files at the repo root - `.prettierrc.json`, `.prettierignore` and
-`eslint.config.mjs` - so an editor with either plugin formats the same way. Prettier takes tabs from
-`.editorconfig`. Both skip what `.gitignore` skips, the vendored `assets/lib/`, and the generated sample data,
-which `just regen check` would otherwise see as changed. Nothing in CI calls them.
+The settings are the tools' own files at the repo root - `.prettierrc.json`, `.prettierignore`,
+`eslint.config.mjs` and `stylelint.config.mjs` - so an editor with the plugins formats and checks the same way.
+Prettier takes tabs, or two spaces for stylesheets, from `.editorconfig`. Prettier and ESLint skip what
+`.gitignore` skips, the vendored `assets/lib/`, and the generated sample data, which `just regen check` would
+otherwise see as changed.
+
+Stylelint does not read `.gitignore`, so the recipe gives it only `.scss`; the built CSS is never matched.
+`sites/admin/css/admin.css` is plain CSS that Prettier formats and Stylelint leaves alone. Class names are BEM,
+written in full - `.drawer__head`, never `&__head` - and the config fails anything else. No build step adds
+vendor prefixes, so the few that older browsers need are written by hand and the config allows them.
+
+Nothing in CI calls these.
 
 ---
 

@@ -28,7 +28,7 @@ $font-path: "fonts/" !default;
   --ink: #221d18;
   --muted: #57534b;
   --rule: #cdc7ba;
-  --accent: #ee8800;
+  --accent: #e80;
   --on-accent: #221d18;
   --error: #af2c2e;
   --info: #1666aa;
@@ -48,29 +48,30 @@ $font-path: "fonts/" !default;
   --deep-rule: #b7b1a2;
 
   // One colour per item, by placement order, first placed lightest. Shades of the mark's blue.
-  --item-1: oklch(0.88 0.08 247.2);
-  --item-2: oklch(0.798 0.08 247.2);
-  --item-3: oklch(0.715 0.08 247.2);
-  --item-4: oklch(0.633 0.08 247.2);
-  --item-5: oklch(0.55 0.08 247.2);
-  --item-6: oklch(0.468 0.08 247.2);
+  --item-1: oklch(88% 0.08 247.2deg);
+  --item-2: oklch(79.8% 0.08 247.2deg);
+  --item-3: oklch(71.5% 0.08 247.2deg);
+  --item-4: oklch(63.3% 0.08 247.2deg);
+  --item-5: oklch(55% 0.08 247.2deg);
+  --item-6: oklch(46.8% 0.08 247.2deg);
+
   // Items placed before the latest one, during playback.
-  --item-rest: oklch(0.86 0.012 247.2);
+  --item-rest: oklch(86% 0.012 247.2deg);
+
   // Colours that tell things apart, as the demo's item types.
   // Lightness is spread so they stay apart for red-green colour blindness.
-  --category-1: oklch(0.62 0.095 250);
-  --category-2: oklch(0.56 0.11 32);
-  --category-3: oklch(0.82 0.10 90);
-  --category-4: oklch(0.68 0.09 142);
-  --category-5: oklch(0.74 0.07 198);
-  --category-6: oklch(0.50 0.085 345);
+  --category-1: oklch(62% 0.095 250deg);
+  --category-2: oklch(56% 0.11 32deg);
+  --category-3: oklch(82% 0.1 90deg);
+  --category-4: oklch(68% 0.09 142deg);
+  --category-5: oklch(74% 0.07 198deg);
+  --category-6: oklch(50% 0.085 345deg);
+
   // The line round each item in the 3D view.
   --item-line: #8c857a;
   --bin-line: var(--muted);
-
   --font-text: "Familjen Grotesk", system-ui, sans-serif;
   --font-mono: "Martian Mono", ui-monospace, monospace;
-
   --size-display-1: 68px;
   --size-display-2: 54px;
   --size-h2: 32px;
@@ -79,21 +80,18 @@ $font-path: "fonts/" !default;
   --size-ui: 14.5px;
   --size-label: 10.5px;
   --size-code: 10.5px;
-
   --measure-prose: 68ch;
   --measure-marketing: 50ch;
-
   --page-max: 1240px;
   --gutter: 30px;
   --label-col: 190px;
+
   // Docs only.
   --sidebar: 250px;
   --outline: 200px;
   --col-gap: 40px;
-
   --step: 13px;
   --band-pad: calc(var(--step) * 4);
-
   --hit: 44px;
 }
 
@@ -117,23 +115,25 @@ $font-path: "fonts/" !default;
   --ground-ink: #efece4;
   --ground-muted: #a9a296;
   --ground-rule: #4b453c;
+
   // Darker than paper, so the footer and the dark band read as a change.
   --deep: #100f0d;
   --deep-rule: #4b453c;
-  --item-1: oklch(0.93 0.08 247.2);
-  --item-2: oklch(0.868 0.08 247.2);
-  --item-3: oklch(0.806 0.08 247.2);
-  --item-4: oklch(0.744 0.08 247.2);
-  --item-5: oklch(0.682 0.08 247.2);
-  --item-6: oklch(0.62 0.08 247.2);
-  --item-rest: oklch(0.36 0.008 80);
-  --category-1: oklch(0.70 0.085 247);
-  --category-2: oklch(0.58 0.10 42);
-  --category-3: oklch(0.66 0.10 85);
-  --category-4: oklch(0.74 0.08 140);
-  --category-5: oklch(0.78 0.075 200);
-  --category-6: oklch(0.62 0.08 350);
+  --item-1: oklch(93% 0.08 247.2deg);
+  --item-2: oklch(86.8% 0.08 247.2deg);
+  --item-3: oklch(80.6% 0.08 247.2deg);
+  --item-4: oklch(74.4% 0.08 247.2deg);
+  --item-5: oklch(68.2% 0.08 247.2deg);
+  --item-6: oklch(62% 0.08 247.2deg);
+  --item-rest: oklch(36% 0.008 80deg);
+  --category-1: oklch(70% 0.085 247deg);
+  --category-2: oklch(58% 0.1 42deg);
+  --category-3: oklch(66% 0.1 85deg);
+  --category-4: oklch(74% 0.08 140deg);
+  --category-5: oklch(78% 0.075 200deg);
+  --category-6: oklch(62% 0.08 350deg);
   --item-line: #5a5349;
+
   // The 3D view's bin: between muted and ink, since muted alone is too weak on the dark tint.
   --bin-line: #ccc7bd;
 }

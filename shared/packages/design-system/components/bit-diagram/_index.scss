@@ -11,8 +11,10 @@
 
 .bit-diagram__field {
   --pad: 10px;
+
   grid-column: span var(--span, 1);
   display: grid;
+
   // auto, not minmax(0, 1fr): the cell has to report its field name's width, or the name spills over.
   grid-template-columns: auto;
   align-content: start;

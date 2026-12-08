@@ -18,8 +18,9 @@
     content: "";
     width: 16px;
     height: 16px;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='5.6' y='5.6' width='8' height='8'/%3E%3Cpath d='M10.4 3.6V2.4H2.4v8h1.2'/%3E%3C/svg%3E") center / 16px no-repeat;
+    background: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='5.6' y='5.6' width='8' height='8'/%3E%3Cpath d='M10.4 3.6V2.4H2.4v8h1.2'/%3E%3C/svg%3E")
+      center / 16px no-repeat;
   }
 
   &.is-copied::before {

@@ -4,6 +4,7 @@
 // The strong line sits in its own pixel of padding, so a picked first row cannot paint over it.
 .result-list {
   @include lines.strong;
+
   list-style: none;
   padding: 1px 0 0;
 }

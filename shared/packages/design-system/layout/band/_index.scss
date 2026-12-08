@@ -28,6 +28,7 @@ main {
 
 .band--tint {
   --rule: var(--tint-rule);
+
   background: var(--tint);
 }
 
@@ -105,7 +106,8 @@ main {
   display: none;
 }
 
-.band--numbered.band--number-in-row :is(.band__body > .band__heading:first-child, .band__body > .prose:first-child > .band__heading:first-child)::before {
+.band--numbered.band--number-in-row
+  :is(.band__body > .band__heading:first-child, .band__body > .prose:first-child > .band__heading:first-child)::before {
   content: counter(step, decimal-leading-zero);
   margin-right: 0.4em;
   font-family: var(--font-mono);
@@ -153,8 +155,7 @@ main {
     .band__body > .prose:first-child {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: var(--col-gap);
-      row-gap: 0;
+      gap: 0 var(--col-gap);
       align-items: start;
       max-width: none;
     }
@@ -193,8 +194,7 @@ main {
     .band__body.band__body--code-left {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--col-gap);
-      row-gap: var(--step);
+      gap: var(--step) var(--col-gap);
       align-content: start;
       align-items: start;
     }
@@ -233,13 +233,17 @@ main {
     }
 
     .band__body.prose:has(> :not(:where(.band__heading)) ~ :not(:where(.band__heading))) > .band__heading,
-    .band__body > .prose:first-child:has(> :not(:where(.band__heading)) ~ :not(:where(.band__heading))) > .band__heading {
+    .band__body
+      > .prose:first-child:has(> :not(:where(.band__heading)) ~ :not(:where(.band__heading)))
+      > .band__heading {
       column-span: all;
       margin-bottom: var(--step);
     }
 
     .band__body.prose:has(> :not(:where(.band__heading)) ~ :not(:where(.band__heading))) > :not(:where(.band__heading)),
-    .band__body > .prose:first-child:has(> :not(:where(.band__heading)) ~ :not(:where(.band__heading))) > :not(:where(.band__heading)) {
+    .band__body
+      > .prose:first-child:has(> :not(:where(.band__heading)) ~ :not(:where(.band__heading)))
+      > :not(:where(.band__heading)) {
       break-inside: avoid;
     }
   }

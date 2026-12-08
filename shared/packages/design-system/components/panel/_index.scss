@@ -4,6 +4,7 @@
 .panel {
   position: fixed;
   inset: 0 0 0 auto;
+
   // A phone keeps a strip of page beside the panel, to tap.
   width: min(480px, calc(100% - var(--hit)));
   height: 100%;
@@ -12,6 +13,7 @@
   margin: 0;
   padding: 0;
   border: 0;
+
   // An ink edge turns near white in dark.
   border-left: 1px solid var(--rule);
   background: var(--paper);
@@ -25,7 +27,7 @@
   }
 
   &::backdrop {
-    background: rgb(0 0 0 / 0.45);
+    background: rgb(0 0 0 / 45%);
   }
 }
 
