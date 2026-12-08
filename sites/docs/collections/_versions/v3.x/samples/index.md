@@ -26,6 +26,17 @@ The [Docker]({% vlink /samples/docker/index.md %}) page explains the choice betw
 
 ---
 
+## 💻 Requirements
+
+| | CPU | Memory |
+|---|---|---|
+| Minimum | 1 | 1 GiB |
+| Recommended | 2 | 2 GiB |
+
+The memory is for the whole machine, with Docker on it. Binacle.Net itself uses a small part of it.
+
+Self-hosted, the machine is the whole cost. There is no per-call fee.
+
 ## 📖 Change the presets first
 
 **`Presets.json` is your bin set.** Every sample ships an example one. Replacing it with your own boxes,

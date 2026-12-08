@@ -13,7 +13,8 @@ description: >-
 Binacle.Net is one image you run on your own machine. It turns on only what you ask for: the API is always there, and
 everything else is a module with its own files and switches.
 
-Your customers' dimensions never leave your network, and there is no per-call fee.
+Your customers' dimensions never leave your network, and there is no per-call fee. The docs list
+[the machine it needs](https://docs.binacle.net/samples/#-requirements).
 {: .muted }
 
 {% include picture.html name="host" %}

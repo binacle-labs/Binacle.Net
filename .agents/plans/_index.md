@@ -108,7 +108,7 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   horizon: undecided
   paths: ["lib/src/Binacle.Lib/Algorithms/**", "lib/src/Binacle.Lib/AlgorithmFactory.cs"]
 - file: lib/pgo-two-speeds.md
-  description: "Some bench processes run slow from start to end because of tiered PGO, and one process per case hides it; a code fix was tried and did not hold"
+  description: "Some bench processes run slow from start to end because of tiered PGO, and one process per case hides it; a code fix was tried and did not hold. On one core the image starts at a third of its speed and catches up once tiering is done"
   state: idea
   waits-on: "nobody - it is an idea"
   horizon: undecided
