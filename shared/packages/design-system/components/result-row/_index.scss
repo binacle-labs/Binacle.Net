@@ -1,5 +1,6 @@
 // One bin of a result. The picked row carries a 2px marker in the ramp's colour. Its fill is a dimension: a rule
 // track, an ink line as long as the figure, and the figure.
+@use "../../abstracts/units";
 
 .result-row {
   display: grid;
@@ -33,7 +34,7 @@
 
   .mono {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: units.rem(12px);
     font-weight: 400;
   }
 }

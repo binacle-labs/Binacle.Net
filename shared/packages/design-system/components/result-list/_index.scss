@@ -1,5 +1,6 @@
 // The list of result rows, one per bin.
 @use "../../abstracts/lines";
+@use "../../abstracts/units";
 
 // The strong line sits in its own pixel of padding, so a picked first row cannot paint over it.
 .result-list {
@@ -43,7 +44,7 @@
   list-style: none;
   padding: 4px 0 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: units.rem(12px);
 }
 
 .result-list__empty {

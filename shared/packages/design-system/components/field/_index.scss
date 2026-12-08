@@ -1,4 +1,5 @@
 // A label over a 1px box. Focus turns the box from rule to ink. Numbers are set in the mono.
+@use "../../abstracts/units";
 
 .field {
   display: flex;
@@ -26,7 +27,7 @@
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: units.rem(13px);
   font-variant-numeric: tabular-nums;
 
   &:focus {

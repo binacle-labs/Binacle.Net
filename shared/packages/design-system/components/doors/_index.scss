@@ -34,13 +34,13 @@
 // Each link carries a small copy of its page's drawing, beside the words.
 .doors--pictured .doors__link {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
+  grid-template-columns: 176px minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   gap: 4px var(--col-gap);
   align-items: start;
 
   @media (width < tiers.$tablet) {
-    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
   }
 }
 

@@ -1,6 +1,7 @@
 // A docs page: the title, the breadcrumbs, then a flat body the way markdown renders it - headings, prose and
 // blocks one after another. Text holds the measure; code, tables and drawings may take the column.
 @use "../../abstracts/tiers";
+@use "../../abstracts/units";
 
 .doc {
   min-width: 0;
@@ -30,10 +31,10 @@
 }
 
 .doc__title {
-  font-size: 40px;
+  font-size: units.rem(40px);
 
   @media (width >= tiers.$desktop) {
-    font-size: 46px;
+    font-size: units.rem(46px);
   }
 }
 
@@ -62,14 +63,14 @@
 // Body text a step down from the prose size, on docs only.
 .doc__body {
   margin-top: calc(var(--step) * 2);
-  font-size: 15.5px;
+  font-size: units.rem(15.5px);
 
   > * + * {
     margin-top: var(--step);
   }
 
   > .lede {
-    font-size: 19px;
+    font-size: units.rem(19px);
     line-height: 1.55;
   }
 }
@@ -89,7 +90,7 @@
 
 .doc__heading--3 {
   margin-top: calc(var(--step) * 2.5);
-  font-size: 22px;
+  font-size: units.rem(22px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -130,7 +131,7 @@
 .doc__heading--2:has(> a) {
   margin-top: calc(var(--step) * 1.5);
   padding-top: calc(var(--step) * 1.25);
-  font-size: 22px;
+  font-size: units.rem(22px);
   line-height: 1.2;
   letter-spacing: -0.015em;
 

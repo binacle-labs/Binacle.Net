@@ -1,6 +1,7 @@
 // The live 3D view. It sits on the tint, one step from paper, in both themes; its strip and buttons take the
 // page's ink, muted and rule.
 @use "../../abstracts/tiers";
+@use "../../abstracts/units";
 
 .pack-view {
   --ground: var(--tint);
@@ -86,7 +87,7 @@
 
 // The item's size and place, a step smaller than its name. Not fainter than muted: that fails contrast on the tint.
 .pack-view__placed {
-  font-size: 9.5px;
+  font-size: units.rem(9.5px);
   color: var(--ground-muted);
 }
 

@@ -184,10 +184,10 @@
 // lines are a darker step of it.
 .drawing.drawing--painted {
   --ground: var(--paper);
-  --body: light-dark(oklch(82% 0.012 75deg), oklch(50% 0.012 75deg));
-  --door: light-dark(oklch(89% 0.008 75deg), oklch(57% 0.012 75deg));
-  --line: light-dark(oklch(38% 0.015 75deg), oklch(22% 0.01 75deg));
-  --dim: light-dark(var(--line), oklch(90% 0.01 75deg));
+  --body: var(--drawing-steel-body);
+  --door: var(--drawing-steel-door);
+  --line: var(--drawing-steel-line);
+  --dim: var(--drawing-steel-dim, var(--line));
 
   background: transparent;
   padding: 0;
@@ -232,7 +232,7 @@
   }
 
   .drawing__bin-shape--screen {
-    fill: oklch(30% 0.035 245deg);
+    fill: var(--drawing-screen);
   }
 
   .drawing__hollow-shape {
@@ -274,9 +274,9 @@
 // Cartons are kraft, not steel. Their label is the door's colour, paper. A faded carton is the one not picked.
 .drawing.drawing--painted:has(.drawing__art--cartons),
 .drawing.drawing--painted .drawing__art--packed {
-  --body: light-dark(oklch(80% 0.06 72deg), oklch(56% 0.055 68deg));
-  --door: light-dark(oklch(97% 0.006 80deg), oklch(80% 0.01 80deg));
-  --line: light-dark(oklch(40% 0.045 60deg), oklch(24% 0.03 60deg));
+  --body: var(--drawing-kraft-body);
+  --door: var(--drawing-kraft-door);
+  --line: var(--drawing-kraft-line);
 
   .drawing__bin-shape--flap {
     fill: oklch(from var(--body) calc(l - 0.04) c h);
@@ -338,7 +338,7 @@
   margin: 0 0 var(--step);
 
   .drawing__art {
-    max-height: 18rem;
+    max-height: 288px;
   }
 }
 
@@ -353,10 +353,10 @@
 
 // A card's small copy of a drawing: its shapes, not its small parts.
 .drawing__art--thumb {
-  height: 5.5rem;
+  height: 88px;
 
   @media (width < tiers.$tablet) {
-    height: 4rem;
+    height: 64px;
   }
 }
 

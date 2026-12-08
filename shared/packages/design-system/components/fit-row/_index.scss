@@ -1,5 +1,6 @@
 // Each bin of a fit response, front on and to scale, with its verdict under it.
 @use "../../abstracts/tiers";
+@use "../../abstracts/units";
 
 .fit-row {
   min-width: 0;
@@ -22,7 +23,7 @@
 
   // On a phone a column is narrower than NotAllItemsFit at label size.
   @media (width < tiers.$tablet) {
-    font-size: 9px;
+    font-size: units.rem(9px);
   }
 }
 
@@ -34,7 +35,7 @@
 
 .fit-row__number {
   display: block;
-  font-size: min(13px, 5cqi);
+  font-size: min(units.rem(13px), 5cqi);
 }
 
 .fit-row__verdict--fits {
@@ -69,7 +70,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 11px;
+    font-size: units.rem(11px);
 
     .fit-row__verdict {
       padding-right: 0;

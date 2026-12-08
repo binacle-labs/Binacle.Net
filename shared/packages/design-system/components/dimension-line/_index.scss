@@ -1,11 +1,12 @@
 // A measurement: a line with an end tick each side and the number in the gap. Only ever around a true number.
+@use "../../abstracts/units";
 
 .dimension-line {
   display: flex;
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: units.rem(10px);
   line-height: 1;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -25,7 +26,7 @@
 }
 
 .dimension-line--small {
-  font-size: 9px;
+  font-size: units.rem(9px);
 }
 
 .dimension-line .dimension-line__tick {

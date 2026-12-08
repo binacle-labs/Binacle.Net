@@ -3,6 +3,7 @@
 // every shape stacks the same way.
 @use "../../abstracts/tiers";
 @use "../../abstracts/grounds";
+@use "../../abstracts/units";
 
 // The bands of a page count from here.
 main {
@@ -165,7 +166,7 @@ main {
     .band__body > .prose:first-child > .band__heading {
       grid-column: 1;
       grid-row: 1 / span 8;
-      font-size: 44px;
+      font-size: units.rem(44px);
     }
 
     // :where keeps the heading's class out of the weight, so these stay below code-left.

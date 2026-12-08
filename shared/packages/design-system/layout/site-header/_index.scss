@@ -2,6 +2,7 @@
 // Below 800 www and demo fold the nav into a drawer behind a burger. On docs, below 1000 the drawer holds the
 // pages, and below 1200 the header stays at the top and names the page past its title.
 @use "../../abstracts/tiers";
+@use "../../abstracts/units";
 
 .site-header {
   border-bottom: 1px solid var(--rule);
@@ -89,7 +90,7 @@
   gap: 10px;
   padding: 4px 0;
   font-weight: 700;
-  font-size: 17px;
+  font-size: units.rem(17px);
   letter-spacing: -0.025em;
   text-decoration: none;
 }

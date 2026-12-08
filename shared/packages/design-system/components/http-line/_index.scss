@@ -1,4 +1,5 @@
 // The method and path of a call, or the status of its answer.
+@use "../../abstracts/units";
 
 .http-line {
   display: flex;
@@ -10,7 +11,7 @@
 }
 
 .http-line--small {
-  font-size: 12px;
+  font-size: units.rem(12px);
 }
 
 // An outline, not a fill: a solid ink block was the loudest thing on the page.

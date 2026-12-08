@@ -1,6 +1,7 @@
 // Below 640 a table stops being a table: each row becomes label and value. Docs tables do not: see the last rule.
 @use "../../abstracts/tiers";
 @use "../../abstracts/lines";
+@use "../../abstracts/units";
 
 .table {
   @include lines.strong;
@@ -119,7 +120,7 @@
 
   .mono {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: units.rem(12px);
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }

@@ -1,5 +1,6 @@
 // A panel that slides over the page from the right. No shadow: the edge and the dimmed page do the work.
 @use "../../abstracts/overlays";
+@use "../../abstracts/units";
 
 .panel {
   position: fixed;
@@ -27,7 +28,7 @@
   }
 
   &::backdrop {
-    background: rgb(0 0 0 / 45%);
+    background: color-mix(in srgb, var(--scrim) 45%, transparent);
   }
 }
 
@@ -37,7 +38,7 @@
 
 // A panel's text runs a step smaller than the page's.
 .panel__title {
-  font-size: 24px;
+  font-size: units.rem(24px);
 }
 
 .panel__body {

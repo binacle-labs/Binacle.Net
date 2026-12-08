@@ -1,5 +1,6 @@
 // The reset and the bare elements. Mobile first.
 @use "../abstracts/tiers";
+@use "../abstracts/units";
 
 *,
 *::before,
@@ -53,7 +54,7 @@ h2 {
 }
 
 h1 {
-  font-size: 40px;
+  font-size: units.rem(40px);
   line-height: 1;
   letter-spacing: -0.03em;
 

@@ -1,5 +1,6 @@
 // The outline of a docs page, from its own headings. It shows from 1200, in the page's third column.
 @use "../../abstracts/tiers";
+@use "../../abstracts/units";
 
 .outline {
   display: none;
@@ -23,7 +24,7 @@
   padding: 4px 0 4px 10px;
   overflow-wrap: anywhere;
   border-left: 1px solid var(--rule);
-  font-size: 13px;
+  font-size: units.rem(13px);
   line-height: 1.4;
   color: var(--muted);
   text-decoration: none;

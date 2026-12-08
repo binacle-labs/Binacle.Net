@@ -1,4 +1,5 @@
 // A count with a minus and a plus beside it.
+@use "../../abstracts/units";
 
 .stepper {
   display: flex;
@@ -13,7 +14,7 @@
   background: transparent;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: units.rem(16px);
   cursor: pointer;
 
   &:hover:not(:disabled) {

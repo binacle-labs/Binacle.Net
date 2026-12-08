@@ -2,6 +2,7 @@
 // that it is a drawer.
 @use "../../abstracts/tiers";
 @use "../../abstracts/overlays";
+@use "../../abstracts/units";
 
 .sidebar {
   @media (width >= tiers.$wide) {
@@ -64,7 +65,7 @@
   margin-left: -12px;
   padding: 4px 10px;
   border-left: 2px solid transparent;
-  font-size: 13px;
+  font-size: units.rem(13px);
   line-height: 1.35;
   color: var(--muted);
   text-decoration: none;
@@ -148,5 +149,5 @@
 .sidebar__nav .sidebar__icon {
   flex: none;
   width: 1.6em;
-  font-size: 13px;
+  font-size: units.rem(13px);
 }

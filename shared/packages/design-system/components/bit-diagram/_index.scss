@@ -2,6 +2,7 @@
 // hold its field name and its size, so the bits are close to even, not exact. A row wider than the column
 // scrolls sideways, so on a phone the fields of one byte still sit side by side.
 @use "../../abstracts/tiers";
+@use "../../abstracts/units";
 
 .bit-diagram {
   display: grid;
@@ -34,10 +35,10 @@
   }
 
   .muted {
-    font-size: 13px;
+    font-size: units.rem(13px);
 
     @media (width < tiers.$tablet) {
-      font-size: 12px;
+      font-size: units.rem(12px);
     }
   }
 }
