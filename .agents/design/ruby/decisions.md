@@ -64,9 +64,9 @@ and a gem shaped around this repository.
 Where nothing exists to copy, say so rather than inventing quietly: excluding a path *segment* from a
 breadcrumb had no precedent anywhere, so `exclude` was chosen by analogy with Jekyll's own `exclude:`.
 
-**Cost, paid once:** `jekyll-webmanifest` defaults `name` to `site.title` and not to `display_title`, because
-`display_title` is this project's word. `sites/demo` therefore repeats its name in a config block. That is
-the right trade — a shared gem carrying one site's vocabulary is the thing this whole split exists to avoid.
+**The cost:** a site whose value differs from the gem's default repeats it in the gem's config block, the way
+`jekyll-webmanifest` takes `name` from `site.title` unless `webmanifest.name` says otherwise. That is the right
+trade — a shared gem carrying one site's vocabulary is the thing this whole split exists to avoid.
 
 ### R4 — the prefix says whether the gem is portable
 

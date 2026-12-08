@@ -1,6 +1,6 @@
 # Full
 
-**Everything switched on at once** - the interactive docs, the web UI demo, accounts and auth, health checks,
+**Everything switched on at once** - Swagger UI and Scalar UI, the web UI, accounts and auth, health checks,
 packing logs and the `/_debug` endpoint. It exists so you can see what every part of Binacle.Net does without
 assembling a configuration first.
 
@@ -12,6 +12,19 @@ on here because seeing it is the point. It must not be reachable by anyone you d
 
 For a real deployment use [prod](../prod), or [service](../service) if you need accounts.
 
+## 📂 Make the data folder
+
+The database, the logs and the packing logs are written to a `data` folder beside the files. Docker does not
+make it for you, and the container does not run as root, so on Linux give the folder to the user it runs as,
+`1654`:
+
+```bash
+mkdir -p data
+sudo chown -R 1654:1654 data
+```
+
+Without it the container stops on start with `unable to open database file`.
+
 ## 🚀 Run it
 
 ```bash
@@ -20,7 +33,7 @@ docker compose up -d
 
 | What | Where |
 |---|---|
-| Packing demo (web UI) | http://localhost:8080/ |
+| Web UI | http://localhost:8080/ |
 | Swagger UI | http://localhost:8080/swagger/ |
 | Scalar UI | http://localhost:8080/scalar/ |
 | Health | http://localhost:8080/_health |

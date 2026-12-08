@@ -1,11 +1,21 @@
 # Minimal
 
 **The smallest thing that answers.** The API on port 8080 with your own bin set, and nothing else switched on:
-no interactive docs, no web UI, no health checks, no accounts.
+no Swagger UI or Scalar UI, no web UI, no health checks, no accounts.
 
 Take it when you want the API with nothing in front of it. [quickstart](../quickstart) is the same thing with
-the docs and the packing demo on; [prod](../prod) is the one to run for real, with health checks and packing
-logs.
+Swagger UI, Scalar UI and the web UI on; [prod](../prod) is the one to run for real, with health checks and
+packing logs.
+
+## 📂 Make the data folder
+
+The logs are written to a `data` folder beside the files. Docker does not make it for you, and the container
+does not run as root, so on Linux give the folder to the user it runs as, `1654`:
+
+```bash
+mkdir -p data
+sudo chown -R 1654:1654 data
+```
 
 ## 🚀 Run it
 
@@ -43,20 +53,6 @@ replace them the answers describe someone else's packaging. Edit the file, then 
 docker compose down
 docker compose up -d
 ```
-
-## 📂 The `./data` folder
-
-Logs are written to `/app/data`, which is bind-mounted to `./data`. The image runs as a non-root user, uid
-1654, and docker does not change the owner of a bind mount, so create the folder and hand it over before the
-first run:
-
-```bash
-mkdir -p ./data
-sudo chown -R 1654:1654 ./data
-```
-
-`sudo chmod -R 777 ./data` also works and is what older copies of this sample said. It gives every user on the
-host full access to the folder; the chown above is the narrow version of the same fix.
 
 ## ✅ Tested on every release
 

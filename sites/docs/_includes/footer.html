@@ -2,7 +2,9 @@
   <div class="container">
     <p class="site-footer__line label">
       <span>{{ site.data.footer.copyright | expand_year }}</span>
-      <a class="site-footer__link" href="{{ site.data.footer.license.url }}">{{ site.data.footer.license.title }}</a>
+      {%- for license in site.data.footer.licenses %}
+      <span>{{ license.covers }} <a class="site-footer__link" href="{{ license.url }}">{{ license.title }}</a></span>
+      {%- endfor %}
     </p>
     <p class="site-footer__line label">
       {%- for link in site.data.header.nav %}

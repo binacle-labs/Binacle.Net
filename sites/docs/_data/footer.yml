@@ -1,5 +1,9 @@
-copyright: "(c) 2023-{now} Chris Mavrommatis / Binacle.Net"
+copyright: "(c) 2023-{now} Chris Mavrommatis"
 
-license:
-  title: "CC BY 4.0"
-  url: "https://creativecommons.org/licenses/by/4.0/"
+licenses:
+  - covers: "Code"
+    title: "AGPL-3.0"
+    url: "https://github.com/binacle-labs/Binacle.Net/blob/main/LICENSE.AGPL-3.0"
+  - covers: "Content"
+    title: "CC BY 4.0"
+    url: "https://creativecommons.org/licenses/by/4.0/"

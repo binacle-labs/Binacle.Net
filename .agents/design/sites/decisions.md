@@ -1,8 +1,8 @@
 ---
 id: sites/decisions
 description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, and why an old line is restyled but never reworded. What a review would otherwise re-litigate.
-verified: 2026-11-05
-check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against display_title in sites/demo/_config.yml and its use in _includes/header.html; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc
+verified: 2026-12-08
+check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc
 paths:
   - "sites/demo/**"
   - "sites/docs/**"
@@ -192,14 +192,14 @@ wiring is what takes the time — swapping the file later is one line per site.
 same characters, so a reader with several open can tell none of them apart. The distinguishing words have to
 lead. A page may override the whole string with `seo_title` when the composed one would stutter.
 
-### S3 — the demo host calls itself Binacle.Net Demo, and `site.title` stays the brand
+### S3 — the demo host calls itself Binacle.Net Demo, everywhere
 
-`sites/demo/_config.yml` carries both: `title` is `Binacle.Net`, `display_title` is `Binacle.Net Demo`. The
-header bar uses `display_title`; the `<title>` suffix and `og:site_name` use `title`.
+`title` in `sites/demo/_config.yml` is `Binacle.Net Demo`, so it is the `<title>` suffix and `og:site_name`:
+`Custom Sizes - Binacle.Net Demo`, the way `docs` ends in `Binacle.Net Docs`. The header bar's `wordmark` in
+`_data/header.yml` says the same.
 
-**Two different jobs.** A visitor needs to know which host they are on, because the demo and the marketing site
-otherwise wear the same name and the nav's exit link off the demo is meaningless. A `<title>` suffix needs the
-brand — `Packing Demo - Binacle.Net Demo` stutters, and the page half already says Demo where it matters.
+**A visitor needs to know which host they are on.** Without it the demo and the marketing site wear the same
+name, and the nav's `Binacle.Net` link off the demo reads as a link to the page they are already on.
 
 ### S4 — the demo site has no collections at all
 

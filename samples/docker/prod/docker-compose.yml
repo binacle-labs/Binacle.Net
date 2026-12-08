@@ -54,7 +54,7 @@ services:
       # database, and every surface you do not enable is one you do not have to defend. In particular /_debug
       # echoes the caller's whole request back, including their Authorization header: never enable it here.
       #
-      # If you want the interactive docs on an internal deployment, add SWAGGER_UI=True and SCALAR_UI=True.
+      # If you want Swagger UI and Scalar UI on an internal deployment, add SWAGGER_UI=True and SCALAR_UI=True.
       # If you need accounts, JWT auth and rate limiting, you want the `service` sample instead.
 
 # OpenTelemetry, and somewhere to send it. Uncomment this service and the OpenTelemetry mount above, then point

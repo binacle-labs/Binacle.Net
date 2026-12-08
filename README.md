@@ -1,7 +1,9 @@
+<img src="assets/media/logo/binacle-logo-256x256a.png" alt="" width="96">
+
 # Binacle.Net
 
 **An order is ready to ship and something has to decide which box it goes in.** Binacle.Net answers that in
-milliseconds: give it your box sizes and a list of items and it returns the smallest box that holds them, and
+milliseconds: give it your box sizes and a list of items and it tells you which of them hold the items, and
 where every item sits.
 
 It is a free and open source 3D bin packing API that you host yourself. Nothing about your customers' orders
@@ -9,6 +11,11 @@ leaves your network.
 
 Built for checkout: your customer picks a locker or a box, and Binacle.Net says whether the order fits before
 they pay.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/media/packed-box-dark.png">
+  <img src=".github/media/packed-box-light.png" alt="Sixteen everyday items packed in one box, drawn in 3D" width="440">
+</picture>
 
 ## 🚀 Quick Start
 One command:
@@ -26,7 +33,7 @@ Images from `3.0.0` onward are signed and carry a bill of materials -
 ### 🌐 Access the Interface
 The three flags in that command turn on three optional pages:
 
-- <http://localhost:8080/> - the packing demo
+- <http://localhost:8080/> - the web UI
 - <http://localhost:8080/swagger/> - Swagger UI
 - <http://localhost:8080/scalar/> - Scalar, an alternative to Swagger
 

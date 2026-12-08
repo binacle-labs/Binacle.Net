@@ -58,6 +58,20 @@ instead of letting the customer pick one that fails later.
 [Choosing your bin set](https://docs.binacle.net/configuration/core/presets/#-choosing-your-bin-set), in the docs,
 has the two ways to pick one.
 
+## Wiring it into checkout
+{: .band--tint data-label="Step by step" }
+
+The check sits between your carrier's API and the page where the customer picks a locker. In order:
+
+1. Run the image where your checkout can reach it. The command is [at the bottom of this page](#run).
+2. Ask your carrier which lockers are near the customer and which compartments are free in each. That call is
+   yours to make; Binacle.Net does not talk to the carrier.
+3. Keep the length, width and height of every product in your backend, so the sizes are there at checkout
+   without anyone measuring.
+4. When the locker options come up, send the free compartments and the items in the cart. Offer a locker only if
+   one of its compartments fits. Otherwise offer a courier.
+5. Store the answer. When you book with your carrier, book the compartment size that fit.
+
 ## Compartment sizes come from your carrier
 {: .band--compact data-label="A limit" }
 

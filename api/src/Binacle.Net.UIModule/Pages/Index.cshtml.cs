@@ -21,6 +21,9 @@ internal class IndexModel : PageModel
 	public Applet Vipaq => this.AppletFor("/Vipaq");
 	public Applet Instance => this.AppletFor("/Instance");
 
+	// The same words www puts over its last row of tiles.
+	public string NextHeading => "Where to go next";
+
 	public string Version => Metadata.Version;
 
 	// The same list This Instance shows, so the two pages cannot disagree.

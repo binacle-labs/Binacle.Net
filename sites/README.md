@@ -8,7 +8,7 @@ built with webpack and TypeScript beside them.
 | Directory | What it is |
 |---|---|
 | [`docs/`](docs) | The documentation site - versioned API reference and guides |
-| [`demo/`](demo) | The demo site - the packing demo, the ViPaq decoder, and the pages around them |
+| [`demo/`](demo) | The demo site - Custom Sizes, the ViPaq Decoder, and the pages around them |
 | [`www/`](www) | The marketing site - what Binacle.Net does, and who it is for |
 | [`admin/`](admin) | **Experimental, local only - not published.** A page to manage a local ServiceModule's accounts. No build recipe, no assets copy, no workflow names it |
 | [`ruby/`](ruby) | Not a site: the Jekyll gems only these sites read - the docs' version scheme and markup, and the `robots.txt` body |
