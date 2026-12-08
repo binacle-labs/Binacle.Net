@@ -10,8 +10,8 @@ can use it. The theme is set as `data-theme` on `<html>`; with no attribute, the
 
 | Folder or file | What it is |
 |---|---|
-| `src/themeSwitcher.ts` | `ThemeSwitcherButtonElement`, the button. Each press goes auto, light, dark |
-| `src/themeInit.ts` | `initTheme`, the pre-paint script. It reads the stored theme and sets it |
+| `src/theme-switcher.ts` | `ThemeSwitcherButtonElement`, the button. Each press goes auto, light, dark |
+| `src/theme-init.ts` | `initTheme`, the pre-paint script. It reads the stored theme and sets it |
 | `src/options.ts` | The options, their defaults, and `optionsFromDocument`, which reads them from `<html>` |
 | `src/storage.ts` | Where the choice is kept: a cookie, through [`cookies`](../cookies), `localStorage`, or nowhere |
 | `src/theme.ts` | The theme names, and the theme the system asks for |

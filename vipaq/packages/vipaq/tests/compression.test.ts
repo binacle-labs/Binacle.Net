@@ -1,7 +1,7 @@
 // The compression codecs and the ProtocolEncoder compressed path, TS side only; the cross-language proof lives
 // in the interop tests. No golden bytes: compressed bytes are not compared (PROTOCOL.md §6.1).
 import {deflateCodec, gzipCodec, noOpCodec} from "../src/compression";
-import {ProtocolEncoder} from "../src/ProtocolEncoder";
+import {ProtocolEncoder} from "../src/protocol-encoder";
 import {Header, Layout, Version, Width} from "../src/models";
 import {ViPaqFormatError} from "../src/utils";
 import {bin, item} from "./support/builders";

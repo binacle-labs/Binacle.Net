@@ -1,8 +1,8 @@
 import type {Alpine as AlpineType} from "alpinejs";
 
-import {everydayItemsPlugin} from "../src/everydayItems/plugin";
-import {customSizesPlugin} from "../src/customSizes/plugin";
-import {protocolDecoderPlugin} from "../src/protocolDecoder/plugin";
+import {everydayItemsPlugin} from "../src/everyday-items/plugin";
+import {customSizesPlugin} from "../src/custom-sizes/plugin";
+import {protocolDecoderPlugin} from "../src/protocol-decoder/plugin";
 
 // The aggregate plugins are the package's whole public surface - a host page imports one, calls
 // Alpine.plugin, and uses the x-data names in its markup. What is asserted here is that list, because the
@@ -29,7 +29,7 @@ describe("customSizesPlugin", () => {
 
 		customSizesPlugin(alpine);
 
-		expect(data.sort()).toEqual(["custom_sizes_app", "errors_dialog", "pack_view"]);
+		expect(data.sort()).toEqual(["customSizesApp", "errorsDialog", "packView"]);
 	});
 
 	test("registers the field naming helpers, which only the form needs", () => {
@@ -46,7 +46,7 @@ describe("customSizesPlugin", () => {
 
 		customSizesPlugin(alpine);
 
-		expect(data).not.toContain("protocol_decoder_app");
+		expect(data).not.toContain("protocolDecoderApp");
 	});
 });
 
@@ -56,7 +56,7 @@ describe("protocolDecoderPlugin", () => {
 
 		protocolDecoderPlugin(alpine);
 
-		expect(data.sort()).toEqual(["errors_dialog", "pack_view", "protocol_decoder_app", "samples_panel"]);
+		expect(data.sort()).toEqual(["errorsDialog", "packView", "protocolDecoderApp", "samplesPanel"]);
 	});
 
 	// The decoder page has no form, so it carries none of the field machinery.
@@ -74,7 +74,7 @@ describe("protocolDecoderPlugin", () => {
 
 		protocolDecoderPlugin(alpine);
 
-		expect(data).not.toContain("custom_sizes_app");
+		expect(data).not.toContain("customSizesApp");
 	});
 });
 
@@ -87,10 +87,10 @@ describe("both plugins", () => {
 		customSizesPlugin(demo.alpine);
 		protocolDecoderPlugin(decoder.alpine);
 
-		expect(demo.data).toContain("pack_view");
-		expect(decoder.data).toContain("pack_view");
-		expect(demo.data).toContain("errors_dialog");
-		expect(decoder.data).toContain("errors_dialog");
+		expect(demo.data).toContain("packView");
+		expect(decoder.data).toContain("packView");
+		expect(demo.data).toContain("errorsDialog");
+		expect(decoder.data).toContain("errorsDialog");
 	});
 });
 
@@ -100,7 +100,7 @@ describe("everydayItemsPlugin", () => {
 
 		everydayItemsPlugin(alpine);
 
-		expect(data.sort()).toEqual(["errors_dialog", "everyday_items_app", "pack_view"]);
+		expect(data.sort()).toEqual(["errorsDialog", "everydayItemsApp", "packView"]);
 	});
 
 	// Its form has no typed fields, so it carries none of the field machinery.

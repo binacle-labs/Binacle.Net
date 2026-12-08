@@ -9,7 +9,7 @@
       "sass": "./index.scss",
       "default": "./index.ts"
     },
-    "./theme-init": "./components/theme-button/themeInit.ts",
+    "./theme-init": "./components/theme-button/theme-init.ts",
     "./*": {
       "sass": "./*",
       "default": "./*.ts"

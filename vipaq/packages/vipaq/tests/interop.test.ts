@@ -6,11 +6,11 @@
 //
 // Compressed bytes are never compared across languages (PROTOCOL.md §6.1): decode-to-input is the whole
 // contract.
-import {ProtocolEncoder} from "../src/ProtocolEncoder";
+import {ProtocolEncoder} from "../src/protocol-encoder";
 import {CompressionCodec, deflateCodec, gzipCodec, noOpCodec} from "../src/compression";
 import {Header} from "../src/models";
 import {headerFromBytes} from "../src/utils";
-import {ArtifactCodec, loadInteropArtifactCases} from "./providers/InteropArtifacts";
+import {ArtifactCodec, loadInteropArtifactCases} from "./providers/interop-artifacts";
 
 const codecFor: Record<ArtifactCodec, CompressionCodec> = {
 	raw: noOpCodec,

@@ -185,7 +185,7 @@ The tier names live in the Sass and nowhere in the markup: no `.mobile-only`, no
 under any name. The markup stays plain and the stylesheet responds.
 
 A docs table stays a table on a phone: it is reference, read across a row. `components/table/` says so. Code
-in it breaks only at its name parts - the `<wbr>` that `codeWrap.ts` adds after `.`, `_` and `=` - never inside
+in it breaks only at its name parts - the `<wbr>` that `code-wrap.ts` adds after `.`, `_` and `=` - never inside
 a word, so a column is never squeezed to one letter. A table that still cannot fit scrolls in its own
 `doc__table-scroll` box; the page never scrolls sideways.
 
@@ -206,8 +206,8 @@ its root. A second copy of the SVG would drift from the first.
 
 A component's look, behaviour and shared markup used to be three copies kept in step by hand, with the script
 building markup out of the Sass class names. A block's folder now holds `_index.scss` and its `.ts`, and its markup
-is in `_includes/components/`. A script sits with the block it works on: `navFade.ts` in `layout/site-header/`,
-`stickySidebar.ts` in `layout/sidebar/`, and `codeWrap.ts` in `components/code-block/` though it also wraps the
+is in `_includes/components/`. A script sits with the block it works on: `nav-fade.ts` in `layout/site-header/`,
+`sticky-sidebar.ts` in `layout/sidebar/`, and `code-wrap.ts` in `components/code-block/` though it also wraps the
 `command` words. The groups stay DS2's.
 
 ### DS22 - the shared markup is a Jekyll theme gem, and the UI module writes it again

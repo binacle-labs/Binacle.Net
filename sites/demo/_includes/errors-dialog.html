@@ -1,4 +1,4 @@
-<div x-data="errors_dialog('Something went wrong')" @error-occurred.window="onErrorOccurred($event.detail)">
+<div x-data="errorsDialog('Something went wrong')" @error-occurred.window="onErrorOccurred($event.detail)">
   <dialog class="modal" aria-labelledby="errors-title" @click.self="closeDialog()">
     <div class="modal__head">
       <h2 class="modal__title" id="errors-title" x-text="title"></h2>

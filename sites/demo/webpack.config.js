@@ -1,13 +1,8 @@
 const path = require('path');
 const dest = 'js';
 
-// The entries are .js, so ts-loader takes the commonjs tsconfig of the first package it meets. Commonjs cannot be
-// tree-shaken, and it loads three twice: our require takes its commonjs build, and its add-ons import the module one.
 // Bundled files only: the head script is not this config's to check.
-const tsLoader = {
-	loader: 'ts-loader',
-	options: {onlyCompileBundledFiles: true, compilerOptions: {module: 'esnext', moduleResolution: 'node'}},
-};
+const tsLoader = {loader: 'ts-loader', options: {onlyCompileBundledFiles: true}};
 
 module.exports = (env, argv) => {
 	const buildType = env.build || 'dist'; // 'dist' or 'watch'
@@ -30,10 +25,10 @@ module.exports = (env, argv) => {
 	const main = {
 		mode: production ? 'production': 'development',
 		entry: {
-			main: './_js/main.js',
-			everyday_items: './_js/everyday_items.js',
-			custom_sizes: './_js/custom_sizes.js',
-			protocol_decoder: './_js/protocol_decoder.js'
+			main: './_js/main.ts',
+			'everyday-items': './_js/everyday-items.ts',
+			'custom-sizes': './_js/custom-sizes.ts',
+			'protocol-decoder': './_js/protocol-decoder.ts'
 		},
 		output: {
 			filename: '[name].js',

@@ -18,7 +18,7 @@ Any change to the C# wire must be replicated here. The normative format is `vipa
 
 ## Public API
 
-`ViPaqSerializer` is the default export of `src/ViPaqSerializer.ts` and a **named** export of the package root
+`ViPaqSerializer` is the default export of `src/vipaq-serializer.ts` and a **named** export of the package root
 `index.ts`. It exposes two **async** static methods:
 
 ```ts
@@ -36,7 +36,7 @@ Both work in raw bytes (no base64). They are **async** because the codec uses th
 `compress` (default `false`) and `layout` (default `RowMajor`). `index.ts` re-exports `Dimensions`, `Coordinates`,
 `Layout`, and the `ViPaqSerializationOptions` type.
 
-`src/headerNotation.ts` mirrors C# `HeaderNotation` — the header's text form for the test vectors,
+`src/header-notation.ts` mirrors C# `HeaderNotation` — the header's text form for the test vectors,
 `v{N}_{raw|comp}_{row|col}_{binW}_{itemDimW}_{itemCoordW}` (e.g. `v1_comp_col_16_8_16`). The **geometry** text
 notation (`"LxWxH (X,Y,Z) [Q]"`) is **not** here — it lives in the shared `@binacle/compact-notation` package (the
 TS mirror of C# `Binacle.CompactNotation`), which both the vector parser and the interop generator import.

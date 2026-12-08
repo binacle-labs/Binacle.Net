@@ -35,7 +35,7 @@ delegate hop (a test reaching its assert through a `Dictionary<Type, Action>` sh
 
 **Some findings survive with nothing honest to change** and are marked in the SonarCloud UI - the table below
 is the count, this paragraph is the reasoning. That jwt.io JWT;
-**S2245 "use a cryptographically strong RNG"** on `getRandomInt.ts`, not a security context, where swapping in
+**S2245 "use a cryptographically strong RNG"** on `get-random-int.ts`, not a security context, where swapping in
 `RandomNumberGenerator` to pick a demo box would be cargo cult (the rule is `scope: MAIN`, so the same finding
 in a benchmark or test support project disappears once that project is marked as test code) - it was also marked on
 `SampleDataService`, which the UIModule rebuild deleted; and **S2068 "hard-coded credential"** on
@@ -49,12 +49,12 @@ listing that asks for one status silently misses the other:
 |---|---|---|---|
 | Accepted | `csharpsquid:S6418` | `ServiceModule/v0/Contracts/Auth/TokenResponse.cs` | 35 |
 | Accepted | `csharpsquid:S2068` | `ServiceModule/v0/Contracts/Admin/AccountGetResponse.cs` | 94 |
-| Accepted | `typescript:S2245` | `shared/packages/apps/src/customSizes/getRandomInt.ts` | 4 |
+| Accepted | `typescript:S2245` | `shared/packages/apps/src/custom-sizes/get-random-int.ts` | 4 |
 | Accepted | `Web:S6850` | `UIModule/Pages/Shared/_ErrorsDialog.cshtml` | 4 |
 | Accepted | `csharpsquid:S125` | `vipaq/src/Binacle.ViPaq/ViPaqBase64Extensions.cs` | 6 |
 | False positive | `Web:UnsupportedTagsInHtml5Check` | `UIModule/Pages/Shared/_Navbar.cshtml` | 1 |
-| False positive | `typescript:S7758` | `shared/packages/apps/src/protocolDecoder/protocolDecoder.ts` | 34 |
-| False positive | `typescript:S7758` | `shared/packages/apps/src/protocolDecoder/protocolDecoder.ts` | 91 |
+| False positive | `typescript:S7758` | `shared/packages/apps/src/protocol-decoder/protocol-decoder.ts` | 34 |
+| False positive | `typescript:S7758` | `shared/packages/apps/src/protocol-decoder/protocol-decoder.ts` | 91 |
 
 **Four rows are not yet what the API returns.** The three TypeScript rows give where the code is now. They
 were marked when the two files sat in `packages/binacle-net-ui/src/apps/`, at lines 4, 30 and 87, and the API

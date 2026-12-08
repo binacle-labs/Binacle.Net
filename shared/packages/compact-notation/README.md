@@ -8,7 +8,7 @@ size, `"108x76x30 [40]"` for forty items of that size. The TypeScript twin of th
 
 | Folder or file | What it is |
 |---|---|
-| `src/compactNotation.ts` | The `parse` functions, the `format` functions, and `detect`, which says which block a string is |
+| `src/compact-notation.ts` | The `parse` functions, the `format` functions, and `detect`, which says which block a string is |
 | `src/types.ts` | `Dimensions`, `Coordinates` and `Item`, as plain shapes |
 | `index.ts` | The single entry point |
 | `tests/` | The jest tests |

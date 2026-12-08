@@ -1,2 +1,2 @@
 export * from "./src/types";
-export * from "./src/compactNotation";
+export * from "./src/compact-notation";

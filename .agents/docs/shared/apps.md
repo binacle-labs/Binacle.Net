@@ -23,11 +23,11 @@ a rename here breaks a page and no TypeScript check sees it.
 
 | Name | Kind | Registered by | Mounted in |
 |---|---|---|---|
-| `everyday_items_app` | `x-data`, takes `({baseUrl})` | `everydayItemsPlugin` | `sites/demo/pages/items.html` |
-| `custom_sizes_app` | `x-data`, takes `({baseUrl})` | `customSizesPlugin` | `sites/demo/pages/packing.html`, the module's `Packing.cshtml` |
-| `protocol_decoder_app` | `x-data` | `protocolDecoderPlugin` | `sites/demo/pages/vipaq.html`, the module's `Vipaq.cshtml` |
-| `pack_view` | `x-data`, the 3D view's wrapper | all three | `sites/demo/_includes/pack-view.html`, the module's `_PackView.cshtml` |
-| `errors_dialog` | `x-data`, takes the default title | all three | `sites/demo/_includes/errors-dialog.html`, the module's `_ErrorsDialog.cshtml` |
+| `everydayItemsApp` | `x-data`, takes `({baseUrl})` | `everydayItemsPlugin` | `sites/demo/pages/items.html` |
+| `customSizesApp` | `x-data`, takes `({baseUrl})` | `customSizesPlugin` | `sites/demo/pages/packing.html`, the module's `Packing.cshtml` |
+| `protocolDecoderApp` | `x-data` | `protocolDecoderPlugin` | `sites/demo/pages/vipaq.html`, the module's `Vipaq.cshtml` |
+| `packView` | `x-data`, the 3D view's wrapper | all three | `sites/demo/_includes/pack-view.html`, the module's `_PackView.cshtml` |
+| `errorsDialog` | `x-data`, takes the default title | all three | `sites/demo/_includes/errors-dialog.html`, the module's `_ErrorsDialog.cshtml` |
 | `x-field-prefix`, `$fieldId`, `$fieldName` | directive and magics | `customSizesPlugin` | the packing form's fields |
 | `$logger` | magic | all three | inside the components |
 
@@ -45,11 +45,11 @@ listener.
 
 | Event | Payload | Listener |
 |---|---|---|
-| `update-scene` | a function returning a promise of a scene, or of `null` | `pack_view.updateScene` |
-| `error-occurred` | `string[]`, or `{title, errors}` | `errors_dialog.onErrorOccurred` |
-| `highlight-item-type` | an item type's `id`, or `null` for all | `pack_view.highlight` - wired only in `demo`, as only *Everyday Items* sends it |
+| `update-scene` | a function returning a promise of a scene, or of `null` | `packView.updateScene` |
+| `error-occurred` | `string[]`, or `{title, errors}` | `errorsDialog.onErrorOccurred` |
+| `highlight-item-type` | an item type's `id`, or `null` for all | `packView.highlight` - wired only in `demo`, as only *Everyday Items* sends it |
 
-`pack_view` drops a scene whose promise resolves after a newer one was asked for, so a slow answer never draws
+`packView` drops a scene whose promise resolves after a newer one was asked for, so a slow answer never draws
 over a later edit.
 
 ## The API call
@@ -64,12 +64,12 @@ written here.
 
 **`lastRequest` is the seam for a host that prints the call.** Custom Sizes sets it as the request goes
 out: the method, the path - relative, from the client's `packCompareBinsPath` - and the body. The module's
-`_js/custom_sizes.js` turns it into a curl command with the page's own origin. `demo` does not print it.
+`_js/custom-sizes.ts` turns it into a curl command with the page's own origin. `demo` does not print it.
 
 ## The sample set
 
 **Randomize steps to the next hand-picked sample; it never rolls new sizes.** The page opens on sample zero.
-`src/customSizes/sampleData.ts` is generated and says so on its first line.
+`src/custom-sizes/sample-data.ts` is generated and says so on its first line.
 
 ## What each host build must set
 
@@ -92,7 +92,7 @@ Alpine.
 
 ## Adding a component
 
-- The factory is camelCase (`customSizesApp`), the `x-data` name snake_case (`custom_sizes_app`), joined by
-  `Alpine.data` in a `*Plugin` function. Wrap the factory in `defineComponent` for its types.
+- The factory and its `x-data` name are both camelCase (`customSizesApp`), joined by `Alpine.data` in a
+  `*Plugin` function. Files and folders are kebab-case. Wrap the factory in `defineComponent` for its types.
 - A reusable one goes in `src/components/<name>/`; one only an app uses stays in that app's folder.
 - Add its plugin to each app's `plugin.ts` that needs it, and its name to `tests/plugins.test.ts`.

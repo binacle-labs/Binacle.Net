@@ -1,9 +1,9 @@
-// mirrors src/utils/headerToBytes.ts + headerFromBytes.ts (inverse pair -> one file)
+// mirrors src/utils/header-to-bytes.ts + header-from-bytes.ts (inverse pair -> one file)
 // ports C#: HeaderBytesTests. All 32 combos: every header notation packs to its two bytes and back.
 //
-// "Header lands at index 0, body follows" is covered by the exact-bytes vectors in ViPaqSerializer.test.ts,
+// "Header lands at index 0, body follows" is covered by the exact-bytes vectors in vipaq-serializer.test.ts,
 // which pin bytes 0-1 as the header.
-import {headerBytesCases} from "../providers/HeaderBytesCases";
+import {headerBytesCases} from "../providers/header-bytes-cases";
 import {headerToBytes, headerFromBytes} from "../../src/utils";
 
 describe("header packing", () => {

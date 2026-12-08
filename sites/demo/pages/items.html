@@ -8,13 +8,13 @@ description: Pick a box, add the things that go in it, and see where each one la
 demo: true
 scripts:
   - type: "text/javascript"
-    src: "/js/everyday_items.js"
+    src: "/js/everyday-items.js"
 excerpt: |
   Pick a box, add the things that go in it, and see where each one lands. Items of the same type share a
   color, so you can follow them.
 ---
 
-<section class="band" x-data="everyday_items_app({ baseUrl: '{{ site.api_url }}' })">
+<section class="band" x-data="everydayItemsApp({ baseUrl: '{{ site.api_url }}' })">
   <div class="container">
     <div class="workbench">
 

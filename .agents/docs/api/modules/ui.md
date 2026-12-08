@@ -2,7 +2,7 @@
 id: api/modules/ui
 description: UIModule — optional Razor Pages demo host. Routes, the webpack and sass build, the applet list, and how error pages are decided.
 verified: 2026-11-09
-check: Routes match the @page directives under Pages/; the DI registrations match ModuleDefinition.cs, and every UIModuleOptions property and its shipped value are in the Configuration table; the script and stylesheet paths in Pages/Shared/_Layout.cshtml and _AppletScripts.cshtml match the webpack entries and cacheGroups in webpack.config.js; the partials listed match Pages/Shared/; the build table matches the copy-assets-to-uimodule task in gulpfile.js and the module's package.json scripts; the workspace names match the module's package.json and those of the packages it names; the applet list matches Services/AppletsService.cs; the switch list in Models/FeatureSwitch.cs matches the feature flag table in api/configuration; a grep for Blazor, IJSRuntime or .razor in the module returns nothing; the instance page still makes no browser fetch, so `_js/` carries no instance entry and `test ! -f api/src/Binacle.Net.UIModule/_js/instance.js` holds; `_js/custom_sizes.js` still registers `request_fold` and Pages/Packing.cshtml still nests it inside the demo's x-data and reads `lastRequest`
+check: Routes match the @page directives under Pages/; the DI registrations match ModuleDefinition.cs, and every UIModuleOptions property and its shipped value are in the Configuration table; the script and stylesheet paths in Pages/Shared/_Layout.cshtml and _AppletScripts.cshtml match the webpack entries and cacheGroups in webpack.config.js; the partials listed match Pages/Shared/; the build table matches the copy-assets-to-uimodule task in gulpfile.js and the module's package.json scripts; the workspace names match the module's package.json and those of the packages it names; the applet list matches Services/AppletsService.cs; the switch list in Models/FeatureSwitch.cs matches the feature flag table in api/configuration; a grep for Blazor, IJSRuntime or .razor in the module returns nothing; the instance page still makes no browser fetch, so `_js/` carries no instance entry and `test ! -f api/src/Binacle.Net.UIModule/_js/instance.ts` holds; `_js/custom-sizes.ts` still registers `requestFold` and Pages/Packing.cshtml still nests it inside the demo's x-data and reads `lastRequest`
 also_update:
   - packages
   - api/configuration
@@ -54,7 +54,7 @@ items), `_ErrorsDialog` and `_AppletScripts`. The header's links come from the a
 escaping.
 
 **The look is the design system's.** `_sass/main.scss` only `@use`s blocks from `@binacle/design-system`, and the
-pages use the same class names as the three sites. `_js/main.js` starts the design system's theme button, nav
+pages use the same class names as the three sites. `_js/main.ts` starts the design system's theme button, nav
 fade, code wrap, copy button and lightbox on every page.
 
 ## The build
@@ -75,13 +75,13 @@ are asserted separately from the entries** — a demo entry holds almost nothing
 `vendors`, `three`, `binacle-net-ui` and `binacle-vipaq`, so an entry alone answering 200 proves nothing. Why
 `binacle-net-ui` keeps the old package's name is `$shared/apps`.
 
-The webpack entries are `main`, `custom_sizes` and `protocol_decoder`. The chunk names and priorities match
+The webpack entries are `main`, `custom-sizes` and `protocol-decoder`. The chunk names and priorities match
 `sites/demo/webpack.config.js`; both compile the same package source, so there is one implementation and only
 the config is duplicated.
 
-**The request fold is this host's; the formatter behind it is the package's.** `_js/custom_sizes.js` registers a second Alpine
-component, `request_fold`, beside the plugin: it turns the demo's `lastRequest` - method, path, body, set by
-`custom_sizes_app` on every valid submit - into a `curl` command against `window.location.origin`. The package's
+**The request fold is this host's; the formatter behind it is the package's.** `_js/custom-sizes.ts` registers a second Alpine
+component, `requestFold`, beside the plugin: it turns the demo's `lastRequest` - method, path, body, set by
+`customSizesApp` on every valid submit - into a `curl` command against `window.location.origin`. The package's
 `curlCommand` formats it, one element per line so a wrapped line hangs under its start. `Pages/Packing.cshtml` puts it under the results: a `Request`
 fold, hidden until a call has gone out, holding the command in a code block with the design system's Copy
 button. The demo site has none; the reasoning is `$packages/decisions#P3`.

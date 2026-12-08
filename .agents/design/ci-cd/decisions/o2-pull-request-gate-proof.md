@@ -76,7 +76,7 @@ mapped, which is gated on `SWAGGER_UI` or `SCALAR_UI`, so they wait on the integ
 transformers under `Kernel/OpenApi/Transformers/` are at 100% from `api/test/Binacle.Net.Kernel.UnitTests/OpenApi/`,
 against hand-built transformer contexts and no host.
 
-**The 3D view's WebGL half is left untested** — `shared/packages/design-system/components/pack-view/packView.ts`,
+**The 3D view's WebGL half is left untested** — `shared/packages/design-system/components/pack-view/pack-view.ts`,
 which builds the renderer and the scene. It needs a WebGL context, so a test there could only assert that a
 call happened. The maths beside it - the camera fit, the colours, the print and scene positions - has tests in
 the design system's `tests/components/pack-view/`. The untested half stays in the denominator: excluding it

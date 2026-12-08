@@ -24,7 +24,7 @@ markup in `_includes/`. A site builds its own CSS from the parts it needs. Nothi
 | `tests/` | the jest tests, in the same folders as the code |
 
 A block's folder holds `_index.scss`, its look, and a `.ts` file when it has behaviour: `components/drawer/` holds
-`_index.scss` and `drawer.ts`. The theme button's `themeInit.ts` is the script that sets the theme before the first
+`_index.scss` and `drawer.ts`. The theme button's `theme-init.ts` is the script that sets the theme before the first
 paint.
 
 ## 📂 Why it is not a top-level folder
@@ -143,7 +143,7 @@ that breaks.
 **A host must build its scripts as ES modules.** Webpack drops the parts a site does not call only from ES
 modules. Built as CommonJS, every site would carry the 3D view and all of three.js.
 
-**`packView.ts` is not covered and is not meant to be.** It needs a WebGL context, so a test there could only
+**`pack-view.ts` is not covered and is not meant to be.** It needs a WebGL context, so a test there could only
 assert that a call happened. What needs no WebGL is split out of it and tested - the colours, the camera fit, the
 prints, the position.
 

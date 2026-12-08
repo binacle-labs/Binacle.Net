@@ -8,14 +8,14 @@ description: Put in your own box sizes and a list of items, pick an algorithm, a
 demo: true
 scripts:
   - type: "text/javascript"
-    src: "/js/custom_sizes.js"
+    src: "/js/custom-sizes.js"
 excerpt: |
   Put in your own bins and items, pick an algorithm, and watch Binacle.Net pack them in 3D.
   Each algorithm searches differently, so the same items can land in different places.
 units: Use whole numbers, in one unit, for every bin and every item. Centimeters are usual, but any unit works.
 ---
 
-<section class="band" x-data="custom_sizes_app({ baseUrl: '{{ site.api_url }}' })">
+<section class="band" x-data="customSizesApp({ baseUrl: '{{ site.api_url }}' })">
   <div class="container">
     <div class="workbench">
 

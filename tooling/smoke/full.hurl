@@ -41,10 +41,10 @@ HTTP 200
 GET http://localhost:8080/_content/Binacle.Net.UIModule/js/main.js
 HTTP 200
 
-GET http://localhost:8080/_content/Binacle.Net.UIModule/js/custom_sizes.js
+GET http://localhost:8080/_content/Binacle.Net.UIModule/js/custom-sizes.js
 HTTP 200
 
-GET http://localhost:8080/_content/Binacle.Net.UIModule/js/protocol_decoder.js
+GET http://localhost:8080/_content/Binacle.Net.UIModule/js/protocol-decoder.js
 HTTP 200
 
 # The shared chunks, which _AppletScripts.cshtml loads before either demo entry. A missing one leaves the

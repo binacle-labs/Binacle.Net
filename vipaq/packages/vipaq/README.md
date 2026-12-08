@@ -11,14 +11,14 @@ honest** - see [`../../test-vectors/README.md`](../../test-vectors/README.md).
 
 | Path | What it is |
 |---|---|
-| `src/ViPaqSerializer*.ts` | The entry points - `serialize` and `deserialize`, split into a file each |
+| `src/vipaq-serializer*.ts` | The entry points - `serialize` and `deserialize`, split into a file each |
 | `src/Protocol{Reader,Writer,Encoder}.ts` | The bit-level reader and writer the serializer sits on |
 | `src/models/` | Header, bin, item, dimensions, coordinates, layout, version, width |
 | `src/layouts/` | The two body layouts - row-major and columnar - behind a small factory |
-| `src/compression/` | The codecs - none, deflate, gzip. `src/resolveCodec.ts` picks between them |
+| `src/compression/` | The codecs - none, deflate, gzip. `src/resolve-codec.ts` picks between them |
 | `src/utils/` | Header build and byte conversion, width selection, body length, the format error type |
 | `tests/` | The jest suites, with their cases in `tests/providers/` and vector reading in `tests/support/` |
-| `tools/` | `generateVectors.ts`, the TS half of the interop vector generator |
+| `tools/` | `generate-vectors.ts`, the TS half of the interop vector generator |
 
 Its only dependency inside the repo is `@binacle/compact-notation`, the shared parser for the compact strings
 the vectors are written in.
@@ -33,7 +33,7 @@ Two of the suites are the cross-language ones and matter more than the rest:
 
 - **`interop.test.ts`** decodes what C# encoded and checks it against the **input**, never byte-for-byte
   against the C# bytes. Two encoders may make different valid blobs; both must decode to the same result.
-- **`interopIntegrity.test.ts`** catches the drift that happens when only one side is regenerated.
+- **`interop-integrity.test.ts`** catches the drift that happens when only one side is regenerated.
 
 ## 🔄 Regenerating the interop vectors
 
@@ -41,7 +41,7 @@ Two of the suites are the cross-language ones and matter more than the rest:
 just regen vipaq-interop-vectors # from the repo root
 ```
 
-That runs the C# generator **and** `tools/generateVectors.ts` in one recipe on purpose: both halves write from
+That runs the C# generator **and** `tools/generate-vectors.ts` in one recipe on purpose: both halves write from
 the same `input.json`, and regenerating one alone is exactly the drift the integrity test exists to catch.
 
 ## ⚠️ Read the protocol first

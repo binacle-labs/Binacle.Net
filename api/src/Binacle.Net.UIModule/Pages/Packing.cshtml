@@ -4,7 +4,7 @@
 	ViewData["Title"] = $"{Model.Applet.Title} - Binacle.Net";
 }
 
-<section class="band" x-data="custom_sizes_app({ baseUrl: '@Model.ApiBaseUrl' })">
+<section class="band" x-data="customSizesApp({ baseUrl: '@Model.ApiBaseUrl' })">
 	<div class="container">
 		<div class="workbench">
 
@@ -109,9 +109,9 @@
 						</template>
 					</ul>
 
-					@* `request_fold` is registered in _js/custom_sizes.js and nests under the demo's scope, so it reads
+					@* `requestFold` is registered in _js/custom-sizes.ts and nests under the demo's scope, so it reads
 					   `lastRequest`. *@
-					<details class="disclosure request-fold" x-data="request_fold" :hidden="!lastRequest">
+					<details class="disclosure request-fold" x-data="requestFold" :hidden="!lastRequest">
 						<summary class="disclosure__summary request-fold__summary label">Request</summary>
 						<p class="muted">The call this page just made, against the instance serving it.</p>
 						<div class="code-block" data-code-block>
@@ -130,5 +130,5 @@
 
 @section Scripts {
 	<partial name="_AppletScripts"/>
-	<script src="/_content/Binacle.Net.UIModule/js/custom_sizes.js"></script>
+	<script src="/_content/Binacle.Net.UIModule/js/custom-sizes.js"></script>
 }

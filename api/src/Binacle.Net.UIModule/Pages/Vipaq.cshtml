@@ -4,10 +4,10 @@
 	this.ViewData["Title"] = $"{Model.Applet.Title} - Binacle.Net";
 }
 
-@* `samples_panel` is registered by the decoder plugin and nests under the decoder's scope, so it reads
+@* `samplesPanel` is registered by the decoder plugin and nests under the decoder's scope, so it reads
    `samples` and can add one. *@
-<div x-data="protocol_decoder_app">
-	<section class="band" x-data="samples_panel">
+<div x-data="protocolDecoderApp">
+	<section class="band" x-data="samplesPanel">
 		<div class="container">
 			<div class="workbench">
 
@@ -110,5 +110,5 @@
 
 @section Scripts {
 	<partial name="_AppletScripts"/>
-	<script src="/_content/Binacle.Net.UIModule/js/protocol_decoder.js"></script>
+	<script src="/_content/Binacle.Net.UIModule/js/protocol-decoder.js"></script>
 }

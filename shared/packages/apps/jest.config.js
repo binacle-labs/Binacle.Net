@@ -10,7 +10,7 @@ module.exports = {
   // The components read document and window even where the logic under test does not.
   testEnvironment: "jsdom",
   moduleNameMapper: {
-    "^three/examples/jsm/controls/OrbitControls(\\.js)?$": "<rootDir>/tests/stubs/orbitControls.ts",
+    "^three/examples/jsm/controls/OrbitControls(\\.js)?$": "<rootDir>/tests/stubs/orbit-controls.ts",
     "^three/examples/jsm/lines/(LineMaterial|LineSegments2|LineSegmentsGeometry)(\\.js)?$": "<rootDir>/tests/stubs/lines.ts",
   },
   transform: {

@@ -239,7 +239,7 @@ Generators earn their keep on two kinds of file: `header-bytes.json` (32 combina
 error-prone by hand) and the interop artifacts — the actual bytes each encoder emits, which have to be derived
 because the point is to compare engines. **Both languages generate their own half**:
 `Binacle.ViPaq.VectorGenerators` writes `interop/cs/{raw,deflate,gzip}.json` and the TS
-`tools/interopArtifactGenerator.ts` writes `interop/ts/{...}`, from the same hand-authored `interop/input.json`,
+`tools/interop-artifact-generator.ts` writes `interop/ts/{...}`, from the same hand-authored `interop/input.json`,
 and each suite decodes the other's. Everything else stays **hand-authored** — `$vipaq/cross-language-testing`
 carries the current inventory and the regen recipe, so it is the list, not this line.
 

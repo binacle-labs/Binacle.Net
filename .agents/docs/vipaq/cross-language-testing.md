@@ -42,8 +42,8 @@ every other file is hand-authored.
   case under each codec → `interop/cs/{raw,deflate,gzip}.json`), `CompactJson.cs` (one-object-per-line writer),
   plus `IVectorGenerator.cs` / `Contracts.cs`. Geometry comes from the shared `Binacle.CompactNotation` +
   `Binacle.Geometry`.
-- **TS** — `vipaq/packages/vipaq/tools/`: `generateVectors.ts` (mirrors `Program.cs`),
-  `interopArtifactGenerator.ts` (same inputs → `interop/ts/{raw,deflate,gzip}.json`), `Artifact.ts`.
+- **TS** — `vipaq/packages/vipaq/tools/`: `generate-vectors.ts` (mirrors `Program.cs`),
+  `interop-artifact-generator.ts` (same inputs → `interop/ts/{raw,deflate,gzip}.json`), `artifact.ts`.
 
 `just regen vipaq-interop-vectors` runs both, in that order — one recipe, because regenerating one half alone is exactly what
 `InteropIntegrityTests` catches. Output is deterministic — a no-change re-run is byte-identical (no git noise),
@@ -60,7 +60,7 @@ valid DEFLATE stream. Raw artifacts are byte-identical and can be compared direc
   - `InteropDecodeTests` — decodes each language's `{raw,deflate,gzip}` artifacts back to the `input.json` case.
   - `InteropIntegrityTests` — each artifact file's `Name` set must equal `input.json`'s (catches a stale regen).
 - **TS** `vipaq/packages/vipaq/tests/`: `interop.test.ts` (decodes the artifacts) and
-  `interopIntegrity.test.ts` (the same `Name`-set guard).
+  `interop-integrity.test.ts` (the same `Name`-set guard).
 
 ## Reference docs (canonical)
 

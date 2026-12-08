@@ -6,9 +6,9 @@ module.exports = (env) => {
 	return {
 		mode: production ? 'production' : 'development',
 		entry: {
-			main: './_js/main.js',
-			custom_sizes: './_js/custom_sizes.js',
-			protocol_decoder: './_js/protocol_decoder.js'
+			main: './_js/main.ts',
+			'custom-sizes': './_js/custom-sizes.ts',
+			'protocol-decoder': './_js/protocol-decoder.ts'
 		},
 		output: {
 			filename: '[name].js',

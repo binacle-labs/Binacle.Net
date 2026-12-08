@@ -3,7 +3,8 @@
 /// <reference path="./src/types/global.d.ts" />
 /// <reference path="./src/types/alpine.d.ts" />
 
-export {everydayItemsPlugin} from "./src/everydayItems/plugin";
-export {curlCommand} from "./src/customSizes/curlCommand";
-export {customSizesPlugin} from "./src/customSizes/plugin";
-export {protocolDecoderPlugin} from "./src/protocolDecoder/plugin";
+export {everydayItemsPlugin} from "./src/everyday-items/plugin";
+export {curlCommand} from "./src/custom-sizes/curl-command";
+export type {SentRequest} from "./src/custom-sizes/custom-sizes";
+export {customSizesPlugin} from "./src/custom-sizes/plugin";
+export {protocolDecoderPlugin} from "./src/protocol-decoder/plugin";

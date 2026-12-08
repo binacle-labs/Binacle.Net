@@ -52,7 +52,7 @@ codec is **resolved from the header** — raw DEFLATE when `Compress` is set, a 
 `HeaderNotation` (internal) is the header's text form for the test vectors:
 `v{N}_{raw|comp}_{row|col}_{binW}_{itemDimW}_{itemCoordW}` — e.g. `v1_comp_col_16_8_16`. The geometry text
 notation (`"10x10x10 (0,0,0)"`) is not here; it lives in the shared `Binacle.CompactNotation`. TS mirror:
-`src/headerNotation.ts`.
+`src/header-notation.ts`.
 
 ## Repo layout
 

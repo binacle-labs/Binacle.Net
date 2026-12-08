@@ -12,7 +12,7 @@ Its host is <https://demo.binacle.net>.
 | `_layouts/`, `_includes/` | Templates and partials. `default.html` is the bare document and `page.html` the wrapper every page gets |
 | `_includes/drawings/` | The box cards and the home page's packed box, as SVG. A page pulls one in as an include, so its CSS reaches it |
 | `_sass/` | `main.scss`, which names the parts of [`shared/packages/design-system`](../../shared/packages/design-system) this site uses |
-| `_js/` | The webpack entry points - `main.js`, `everyday_items.js`, `custom_sizes.js`, `protocol_decoder.js`, and `theme-init.ts` for the head |
+| `_js/` | The webpack entry points - `main.ts`, `everyday-items.ts`, `custom-sizes.ts`, `protocol-decoder.ts`, and `theme-init.ts` for the head |
 
 `css/`, `js/`, `fonts/`, `media/` and the favicons at the root are **generated or copied in** and gitignored -
 the sass CLI writes the first, webpack the second, `just assets` the rest. Nothing there is edited by hand.

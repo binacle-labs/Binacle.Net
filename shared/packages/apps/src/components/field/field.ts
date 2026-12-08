@@ -1,5 +1,5 @@
 import {Alpine as AlpineType} from 'alpinejs'
-import {findClosestElement} from "./findClosestElement";
+import {findClosestElement} from "./find-closest-element";
 
 export function fieldPlugin(Alpine: AlpineType) {
 	Alpine.directive('field-prefix', function(el,  {value, modifiers, expression}, {evaluate}) {

@@ -42,20 +42,20 @@ public class PageContentTests : IClassFixture<UIModuleBinacleApi>
 	// The x-data names are registered in shared/packages/apps. Renamed on one side only, the page renders
 	// and does nothing at all.
 	[Theory]
-	[InlineData("/packing", "custom_sizes_app")]
-	[InlineData("/vipaq", "protocol_decoder_app")]
+	[InlineData("/packing", "customSizesApp")]
+	[InlineData("/vipaq", "protocolDecoderApp")]
 	public async Task A_Demo_Page_Names_The_Component_That_Drives_It(string path, string componentName)
 	{
 		var page = await this.GetPage(path);
 
 		page.ShouldContain(componentName);
-		page.ShouldContain("pack_view");
-		page.ShouldContain("errors_dialog");
+		page.ShouldContain("packView");
+		page.ShouldContain("errorsDialog");
 	}
 
 	[Theory]
-	[InlineData("/packing", "custom_sizes")]
-	[InlineData("/vipaq", "protocol_decoder")]
+	[InlineData("/packing", "custom-sizes")]
+	[InlineData("/vipaq", "protocol-decoder")]
 	public async Task A_Page_Asks_For_Its_Own_Bundle_And_The_Shared_One(string path, string entryName)
 	{
 		var page = await this.GetPage(path);
@@ -108,6 +108,6 @@ public class PageContentTests : IClassFixture<UIModuleBinacleApi>
 	{
 		var page = await this.GetPage("/packing");
 
-		page.ShouldContain("custom_sizes_app({ baseUrl: '' })");
+		page.ShouldContain("customSizesApp({ baseUrl: '' })");
 	}
 }
