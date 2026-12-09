@@ -1,5 +1,4 @@
-// Paths in a 10 x 10 box, v up. This file is also read as text, so what follows the = stays plain JSON, with no
-// type on it.
+// Paths in a 10 x 10 box, v up.
 export const PRINTS = {
 	kettle: {
 		paths: [

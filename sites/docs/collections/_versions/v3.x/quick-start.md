@@ -94,6 +94,8 @@ where each item landed - its dimensions as placed, and the corner it sits at:
 Both bins hold everything; the small one is the answer. `box_2` went in as 10 x 12 x 15 although it was sent
 as 12 x 15 x 10 - items are rotated to fit.
 
+{% include picture.html name="quick-start-still" size="10 x 40 x 60" text="4 items, the small bin" larger_text="The small bin: 4 items packed in a 10 x 40 x 60 bin" %}
+
 That is V3, the stable API. [V4]({% vlink /api/v4.md %}) answers the "which bin" question in one call with
 `pack/smallest-bin`, and is experimental.
 

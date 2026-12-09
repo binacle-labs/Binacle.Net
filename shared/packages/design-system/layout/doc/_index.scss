@@ -78,6 +78,11 @@
     margin-top: var(--step);
   }
 
+  // The picture's own margin of 0 beats the rule above.
+  > .pack-view {
+    margin-top: var(--step);
+  }
+
   > .lede {
     font-size: units.rem(19px);
     line-height: 1.55;

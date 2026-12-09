@@ -1,7 +1,7 @@
 ---
 id: sites/docs
 description: The published Jekyll documentation site at sites/docs/ — versioned API docs with Swagger UI embed. `$sites/docs` always means sites/docs/, never .agents/docs/.
-verified: 2026-12-06
+verified: 2026-12-10
 check: Collections, plugin list, and version folders match sites/docs/_config.yml and sites/docs/collections/_versions/ - one folder per major, named vN.x; every folder has an entry in sites/docs/_data/versions.yml carrying id, url_segment, label and version_tag, in the order the sidebar renders; collections/ holds _versions alone, pages/ holds 404.html and robots.txt alone, and _layouts and _includes have no versions/ subfolder; no file under collections/_versions/ carries a permalink; a built artifacts/docs renders the current folder at the root and every other under /version/<url_segment>/, has `noindex, follow` on every non-current version page and none on a root page, no sitemap listing a `noindex` URL, and a _redirects file at its root; the webpack entry, output, `clean` behaviour and splitChunks: false match sites/docs/webpack.config.js; sites/docs/_plugins/ still does not exist and every plugin the site loads except jekyll-tidy is a gem under ruby/ or sites/ruby/, in the order _config.yml lists them; the breadcrumbs: block's title_from is [menu_title, title] and _layouts/page.html renders page.breadcrumb_trail itself; the sitemaps: block in _config.yml writes version-current.xml alone under /sitemap/ with an index at /sitemap.xml; the top-level nav.order sequence is the same in every folder with Release Notes second
 paths:
   - "sites/docs/**"
@@ -238,8 +238,9 @@ run in parallel into the one directory.
 **Swagger UI is the one vendor library**, and only `_layouts/swagger.html` loads it. Docs does **not** use
 Alpine.js or material-dynamic-colors. Don't assume they're available here.
 
-**There is no live 3D view.** The home page's picture is a still inside the design system's `pack-view` frame,
-and the site loads no three.js.
+**There is no live 3D view.** The pictures on the home page and *Quick start* are stills inside the design
+system's `pack-view` frame, and the site loads no three.js. The *Quick start* one draws the small bin of the answer
+printed above it, so a changed example needs a new picture.
 
 ## Swagger UI {#swagger}
 
