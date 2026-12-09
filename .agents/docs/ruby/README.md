@@ -1,7 +1,7 @@
 ---
 id: ruby
 description: Ruby gems under ruby/ — the generic Jekyll plugins the sites under sites/ load, and which sites load which. The two only the sites read are in sites/ruby/.
-verified: 2026-11-26
+verified: 2026-12-10
 check: Gem list, filter names and tag names match ruby/ source; every gem still has one entry file at lib/<gem>.rb and everything else under lib/<gem>/, one module inside Jekyll, and a frozen_string_literal line on every .rb; jekyll-page-meta still resolves the four page.meta keys in a :low priority generator and all three sites load it; ruby/Gemfile still names every gem under ruby/; the gtm tags still take the id as an argument; docs, demo and www still load jekyll-filters and jekyll-gtm through their Gemfile :jekyll_plugins group and lists them under plugins: in _config.yml; all three sites still generate their sitemaps from a sitemaps: config block and write their Sitemap: lines with {% sitemap_links %}; all three sites render their link, script and prefetch elements with jekyll-resource-tags and none has a links, scripts or prefetch include; each site's _data/includes.yml still holds an icons: list; all three sites load jekyll-webmanifest through both halves, hold a webmanifest: block, write no manifest page of their own, and exclude *.webmanifest from jekyll_tidy; no file under ruby/ requires anything above its own gem folder; the Binacle-named gems are not under ruby/; and every gem test still has a step in shared-site-tests.yml and none in shared-image-tests.yml
 paths:
   - "ruby/**"
@@ -251,7 +251,8 @@ strips the indentation and the trailing newline. All three sites exclude it as `
 `ruby/jekyll-webmanifest/README.md` is written for that reader and holds the config and the tag.
 
 Source: `ruby/jekyll-webmanifest/lib/jekyll-webmanifest/` — `config.rb` reads the block and holds the
-reserved keys, `manifest.rb` builds the members, `json.rb` serialises, `generator.rb` writes the page.
+reserved keys, `manifest.rb` builds the members, `json.rb` serialises, `webmanifest_generator.rb` writes the
+page.
 
 ## The shape every gem has
 
@@ -263,17 +264,17 @@ reserved keys, `manifest.rb` builds the members, `json.rb` serialises, `generato
   `Jekyll::ResourceTags`, `Jekyll::StructuredData`, `Jekyll::BreadcrumbTrail`, `Jekyll::Webmanifest`,
   `Jekyll::SiteFilters`.
 - **`# frozen_string_literal: true` at the top of every `.rb`**, gemspecs and specs included.
-- **`ruby/.rubocop.yml` covers every gem.** It disables `Metrics`, allows any hyphenated entry filename and
-  sets the line length to 120. Nothing runs it. What it reports is under "Running the specs".
+- **A file is named after the class in it**, one class per file, and its spec after the same class.
+- **`ruby/.rubocop.yml` covers every gem.** What it reports is under "Running the specs".
 
 ## Running the specs
 
-Each gem has an RSpec suite under `spec/` and declares `rspec` as a development dependency in its gemspec.
+Each gem has an RSpec suite under `spec/`. `rspec` itself is in `ruby/Gemfile`, not in the gemspecs.
 
 **One `Gemfile` covers every gem here, at `ruby/`, and no gem has one of its own.** `sites/ruby/` has a second
 one for its gems, with its own lock. It names each gem with
-`gemspec path:`, which also pulls in that gemspec's development dependencies. `ruby/Gemfile.lock` is
-committed, so every spec run uses the same Jekyll — 4.4.1 — rather than whatever the machine has installed.
+`gemspec path:`. `ruby/Gemfile.lock` is committed, so every spec run uses the same Jekyll — 4.4.1 — rather than
+whatever the machine has installed.
 
 **Bundler walks up from the current directory**, so `bundle exec rspec` inside a gem folder finds `ruby/Gemfile`
 by itself. Plain `rspec` also works and ignores the lock. `bundle exec rspec` from `ruby/` itself does not:
@@ -288,20 +289,12 @@ the pull request workflow and `deploy-site.yml` call it. `shared-image-tests.yml
 nothing under `ruby/` reaches the Docker image, so a gem must never be written in
 there.
 
-**Style is `ruby/.rubocop.yml`, one config for every gem.** Rubocop is in the bundle, and **nothing runs
-it** - there is no recipe and no pipeline step. Run it by hand with `cd ruby && bundle exec rubocop`. **It
-does not come back clean.** 41 offences over 110 files, measured 4 Sep 2026 while the two site gems were still
-under `ruby/`, 31 of them autocorrectable and none of it decided on:
+**Style is `ruby/.rubocop.yml`, one config for every gem**: RuboCop's defaults and `rubocop-rspec`, with the few
+changes the file gives a reason for. **Nothing runs it** - there is no recipe and no pipeline step. Run it by hand
+with `cd ruby && bundle exec rubocop`. It does not come back clean: what is left is the size rules (`Metrics`).
 
-| Count | Cop |
-|---|---|
-| 16 | `Style/StringLiterals` |
-| 10 | `Gemspec/DevelopmentDependencies` |
-| 10 | `Gemspec/RequireMFA` |
-| 1 each | `Layout/EmptyLineAfterGuardClause`, `Style/FrozenStringLiteralComment`, `Style/RedundantRegexpEscape`, `Style/SafeNavigation`, `Style/StringConcatenation` |
-
-**It is on no pipeline and in no test group.** A test that fails on arrival is not a test, and no linting is
-set up in this repository.
+**A spec with more than one `expect` in a test has `:aggregate_failures` on its `RSpec.describe` line**, so a failing
+test reports every check that failed, not only the first.
 
 ## Coverage
 

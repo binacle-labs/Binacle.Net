@@ -41,7 +41,10 @@ module Binacle
 
       # By nav.order, as the menu sorts; a page with none goes last, and a tie keeps the order it came in.
       def ordered(docs)
-        docs.each_with_index.sort_by { |doc, position| [doc.data.dig('nav', 'order') || Float::INFINITY, position] }.map(&:first)
+        sorted = docs.each_with_index.sort_by do |doc, position|
+          [doc.data.dig('nav', 'order') || Float::INFINITY, position]
+        end
+        sorted.map(&:first)
       end
 
       def menu_title(doc)

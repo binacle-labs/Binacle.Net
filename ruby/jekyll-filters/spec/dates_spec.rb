@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Jekyll::SiteFilters::Dates do
+RSpec.describe Jekyll::SiteFilters::Dates, :aggregate_failures do
   let(:filter) { Class.new { include Jekyll::SiteFilters::Dates }.new }
 
   describe '#expand_year' do
@@ -32,8 +32,8 @@ RSpec.describe Jekyll::SiteFilters::Dates do
     end
 
     it 'uses site.time when Liquid gives it a context' do
-      site = double('site', time: Time.new(1999, 6, 1))
-      context = double('context', registers: { site: site })
+      site = instance_double(Jekyll::Site, time: Time.new(1999, 6, 1))
+      context = instance_double(Liquid::Context, registers: { site: site })
       filter.instance_variable_set(:@context, context)
 
       expect(filter.expand_year('(c) {now}')).to eq('(c) 1999')

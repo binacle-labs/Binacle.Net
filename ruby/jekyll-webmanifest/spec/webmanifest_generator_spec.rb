@@ -6,7 +6,7 @@ DEFAULT_MANIFEST = 'site.webmanifest'
 CONFIGURED_PATH = '/app/manifest.json'
 ICON_TYPE = 'image/png'
 
-RSpec.describe Jekyll::Webmanifest::WebmanifestGenerator do
+RSpec.describe Jekyll::Webmanifest::WebmanifestGenerator, :aggregate_failures do
   it 'writes no file at all when the site has no webmanifest block' do
     site = build_site
 
@@ -99,12 +99,10 @@ RSpec.describe Jekyll::Webmanifest::WebmanifestGenerator do
       'categories' => %w[utilities productivity],
       'shortcuts' => [{ 'name' => 'Second page', 'url' => '/second/' }]
     }
-    site = build_site('webmanifest' => extras)
-    written = manifest(site)
+    # A copy, because the build writes its own url into the hash it is given.
+    site = build_site('webmanifest' => extras.dup)
 
-    expect(written['orientation']).to eq('portrait')
-    expect(written['categories']).to eq(%w[utilities productivity])
-    expect(written['shortcuts']).to eq([{ 'name' => 'Second page', 'url' => '/second/' }])
+    expect(manifest(site)).to include(extras)
   end
 
   it 'writes the keys it knows first, then the ones it does not' do

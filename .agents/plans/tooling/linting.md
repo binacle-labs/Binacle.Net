@@ -46,10 +46,9 @@ every language here to the same standard.** Then the material below is the TypeS
   (`tooling/lint.just`). Before that, style was held only by `.editorconfig` and `strict` in the tsconfigs.
 - **Sass: nothing** until 2026-12-09, when Prettier and Stylelint came in (`tooling/lint.just`). The first run
   found no class name off BEM and no `&__x`; every finding was notation or blank lines, all fixable by the tool.
-- **Ruby: a config, never run.** `ruby/.rubocop.yml` covers every gem and writes down the style it enforces.
-  rubocop is in `ruby/Gemfile`, and nothing calls it - no `just` recipe and no pipeline step. **41 offences
-  over 110 files, measured 2026-08-31, 31 of them autocorrectable.** It lands red before it lands green, and
-  `rubocop -a` clears three quarters of that in one command - reading what it changed is the actual work.
+- **Ruby: a config nothing calls.** `ruby/.rubocop.yml` covers every gem, `sites/ruby/` too, and RuboCop and
+  `rubocop-rspec` are in both Gemfiles. There is no `just` recipe and no pipeline step. Checked
+  2026-12-10: only the size rules still report.
 - **C#: no in-build linter, but not nothing.** There are no analyzer packages, no `EnforceCodeStyleInBuild`,
   no `AnalysisMode` and no `TreatWarningsAsErrors`. The single root `.editorconfig` carries formatting rules
   and exactly one `dotnet_diagnostic` line, and it is a suppression (`IDE0130`, scoped to the ViPaq unit

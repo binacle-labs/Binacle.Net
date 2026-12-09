@@ -2,56 +2,65 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::Docs::Pager do
-  page = Struct.new(:data, :url)
-
-  define_method(:entry) do |title, url, nav = {}, extra = {}|
-    page.new({ 'title' => title, 'nav' => nav }.merge(extra), url)
+RSpec.describe Binacle::Docs::Pager, :aggregate_failures do
+  let(:pages) do
+    {
+      kubernetes: entry('Kubernetes', '/k8s/', { 'order' => 3 }),
+      k8s_minimal: entry('Minimal', '/k8s/minimal/', { 'parent' => 'Kubernetes', 'order' => 1 }),
+      docker: entry('Docker', '/docker/', { 'order' => 2 }),
+      hidden: entry('Hidden', '/hidden/', { 'exclude' => true }),
+      docker_minimal: entry('Minimal', '/docker/minimal/', { 'parent' => 'Docker', 'order' => 1 }),
+      start: entry('Quick Start Guide', '/start/', { 'order' => 1 }, { 'menu_title' => 'Start' }),
+      index: entry('Welcome', '/', { 'exclude' => true })
+    }
   end
 
-  let(:index) { entry('Welcome', '/', { 'exclude' => true }) }
-  let(:docker) { entry('Docker', '/docker/', { 'order' => 2 }) }
-  let(:kubernetes) { entry('Kubernetes', '/k8s/', { 'order' => 3 }) }
-  let(:docker_minimal) { entry('Minimal', '/docker/minimal/', { 'parent' => 'Docker', 'order' => 1 }) }
-  let(:k8s_minimal) { entry('Minimal', '/k8s/minimal/', { 'parent' => 'Kubernetes', 'order' => 1 }) }
-  let(:start) { entry('Quick Start Guide', '/start/', { 'order' => 1 }, { 'menu_title' => 'Start' }) }
-  let(:hidden) { entry('Hidden', '/hidden/', { 'exclude' => true }) }
-  let(:docs) { [kubernetes, k8s_minimal, docker, hidden, docker_minimal, start, index] }
+  before { described_class.new(pages.values, pages[:index]).stamp }
 
-  before { described_class.new(docs, index).stamp }
+  def page(data, url)
+    instance_double(Jekyll::Document, data: data, url: url)
+  end
+
+  def entry(title, url, nav = {}, extra = {})
+    page({ 'title' => title, 'nav' => nav }.merge(extra), url)
+  end
+
+  def pager(name)
+    pages[name].data['prev_next']
+  end
 
   it 'starts at the index, with no previous' do
-    expect(index.data['prev_next']).to eq('next' => { 'title' => 'Start', 'url' => '/start/' })
+    expect(pager(:index)).to eq('next' => { 'title' => 'Start', 'url' => '/start/' })
   end
 
   it 'walks the menu in order, children after their parent' do
-    expect(docker.data['prev_next']['next']['url']).to eq('/docker/minimal/')
-    expect(docker_minimal.data['prev_next']['next']['url']).to eq('/k8s/')
+    expect(pager(:docker)['next']['url']).to eq('/docker/minimal/')
+    expect(pager(:docker_minimal)['next']['url']).to eq('/k8s/')
   end
 
   it 'calls the index Home' do
-    expect(start.data['prev_next']['previous']).to eq('title' => 'Home', 'url' => '/')
+    expect(pager(:start)['previous']).to eq('title' => 'Home', 'url' => '/')
   end
 
   it 'uses the menu title' do
-    expect(docker.data['prev_next']['previous']['title']).to eq('Start')
+    expect(pager(:docker)['previous']['title']).to eq('Start')
   end
 
   it 'names the parent where two pages share a title' do
-    expect(kubernetes.data['prev_next']['previous']['title']).to eq('Docker / Minimal')
-    expect(kubernetes.data['prev_next']['next']['title']).to eq('Kubernetes / Minimal')
+    expect(pager(:kubernetes)['previous']['title']).to eq('Docker / Minimal')
+    expect(pager(:kubernetes)['next']['title']).to eq('Kubernetes / Minimal')
   end
 
   it 'ends at the last page, with no next' do
-    expect(k8s_minimal.data['prev_next'].keys).to eq(['previous'])
+    expect(pager(:k8s_minimal).keys).to eq(['previous'])
   end
 
   it 'gives a page out of the menu no pager' do
-    expect(hidden.data['prev_next']).to be_nil
+    expect(pager(:hidden)).to be_nil
   end
 
   it 'walks past a page with no title' do
-    nameless = page.new({ 'nav' => { 'order' => 1 } }, '/nameless/')
+    nameless = page({ 'nav' => { 'order' => 1 } }, '/nameless/')
     other = entry('Other', '/other/', { 'order' => 2 })
     described_class.new([nameless, other], nil).stamp
 

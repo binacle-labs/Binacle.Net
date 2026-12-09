@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::Www::Sections do
+RSpec.describe Binacle::Www::Sections, :aggregate_failures do
   let(:filter) { Class.new { include Binacle::Www::Sections }.new }
 
   def page(html)

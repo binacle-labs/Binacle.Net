@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe 'attributes' do
+RSpec.describe Jekyll::ResourceTags::ResourceTag, :aggregate_failures do
   it 'writes them in the order the data declares them' do
     expect(built('links.html')).to start_with('<link rel="stylesheet" type="text/css"')
     expect(built('links-reordered.html')).to eq(

@@ -5,7 +5,7 @@ require 'spec_helper'
 HOME_PAGE = 'index.html'
 TYPELESS_PAGE = 'no-type.html'
 
-RSpec.describe Jekyll::StructuredData::StructuredDataTag do
+RSpec.describe Jekyll::StructuredData::StructuredDataTag, :aggregate_failures do
   it 'writes one block holding the organisation, the page and the trail' do
     expect(graph(build_site(configured), HOME_PAGE).map { |entry| entry['@type'] })
       .to eq(%w[Organization WebApplication BreadcrumbList])

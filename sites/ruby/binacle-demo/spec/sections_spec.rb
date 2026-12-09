@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::Demo::Sections do
+RSpec.describe Binacle::Demo::Sections, :aggregate_failures do
   let(:filter) { Class.new { include Binacle::Demo::Sections }.new }
 
   def page(html)
@@ -16,7 +16,8 @@ RSpec.describe Binacle::Demo::Sections do
   end
 
   it 'turns a tile list into a nav named by its heading' do
-    html = page(%(<h2 class="band--tint">More</h2><ul class="doors doors--row"><li><a href="/a/">A</a> - Text.</li></ul>))
+    html = page('<h2 class="band--tint">More</h2>' \
+                '<ul class="doors doors--row"><li><a href="/a/">A</a> - Text.</li></ul>')
 
     expect(html.at_css('.band__body > nav.doors.doors--row')['aria-label']).to eq('More')
   end
@@ -59,8 +60,11 @@ RSpec.describe Binacle::Demo::Sections do
       expect(html.at_css('section')['class']).to eq('band band--split')
       expect(html.at_css('.container')['class']).to eq('container band__grid')
       expect(html.at_css('.container > div')['class']).to eq('band__body split hero split--text-left split--centred')
-      expect(html.css('.band__body > *').map { |block| block['class'] }).to eq(['hero__copy', 'pack-view', 'lightbox'])
-      expect(html.css('.hero__copy > *').map { |block| block['class'] })
+      expect(html.css('.band__body > *').map { |block| block['class'] }).to eq(%w[hero__copy pack-view lightbox])
+    end
+
+    it 'puts the title, the words, the boxes and the button in the copy' do
+      expect(page(marked).css('.hero__copy > *').map { |block| block['class'] })
         .to eq(['split__title display-1', 'prose prose--marketing', 'box-cards', 'actions'])
     end
 

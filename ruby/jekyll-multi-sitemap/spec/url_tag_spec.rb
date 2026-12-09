@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Jekyll::MultiSitemap::UrlTag do
+RSpec.describe Jekyll::MultiSitemap::UrlTag, :aggregate_failures do
   def render(markup, site, assigns = {})
     payload = { 'site' => Jekyll::Drops::SiteDrop.new(site) }.merge(assigns)
     Liquid::Template.parse(markup).render!(payload, registers: { site: site })
@@ -21,8 +21,7 @@ RSpec.describe Jekyll::MultiSitemap::UrlTag do
     page = site.pages.find { |candidate| candidate.url == '/about.html' }
     output = render('{% sitemap_url page %}', site, 'page' => page)
 
-    expect(output).not_to include('urlset')
-    expect(output).not_to include('<?xml')
+    expect(output).not_to include('urlset', '<?xml')
     expect(output).to include('<loc>https://example.com/about.html</loc>')
   end
 
@@ -37,7 +36,7 @@ RSpec.describe Jekyll::MultiSitemap::UrlTag do
   it 'raises when the markup is an expression rather than a variable name' do
     site = build_site
 
-    expect { render("{% sitemap_url site.pages | first %}", site) }
+    expect { render('{% sitemap_url site.pages | first %}', site) }
       .to raise_error(Jekyll::MultiSitemap::Error, /variable name/)
   end
 

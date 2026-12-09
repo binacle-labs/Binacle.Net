@@ -22,8 +22,15 @@ module Binacle
           include Binacle::SitesCore::Markup
 
           # A keycap or a picture, with whatever joins to it.
-          OPENING_EMOJI = /\A\s*(?:[0-9#*]\u{FE0F}?\u{20E3}|\p{Extended_Pictographic})(?:\u{FE0F}|\u{200D}\p{Extended_Pictographic})*\s*/
+          OPENING_EMOJI = /
+            \A\s*
+            (?:[0-9#*]\u{FE0F}?\u{20E3}|\p{Extended_Pictographic})
+            (?:\u{FE0F}|\u{200D}\p{Extended_Pictographic})*
+            \s*
+          /x
           EMOJI_PLACES = 'h2, h3, h4, h5, h6, p, li, li > a:first-child'
+
+          TABS = '<div class="tabs" data-tabs=""><div class="tabs__list" role="tablist"></div></div>'
 
           BLOCK_CLASSES = {
             'p' => 'doc__text',
@@ -139,11 +146,12 @@ module Binacle
             names = blocks.map { |block| block['data-tab'] }
             raise ArgumentError, "a tab with no data-tab, in #{label}" unless names.all?
 
-            box = Nokogiri::HTML5.fragment('<div class="tabs" data-tabs=""><div class="tabs__list" role="tablist"></div></div>').first_element_child
+            box = Nokogiri::HTML5.fragment(TABS).first_element_child
             list = box.first_element_child
             list['aria-label'] = label
             blocks.each_with_index do |block, index|
-              list.add_child(%(<button type="button" class="tabs__tab" role="tab" aria-selected="#{index.zero?}"></button>))
+              list.add_child('<button type="button" class="tabs__tab" role="tab"></button>')
+              list.last_element_child['aria-selected'] = index.zero?.to_s
               list.last_element_child.content = names[index]
               box.add_child(%(<div class="tabs__panel" role="tabpanel"#{' hidden=""' unless index.zero?}></div>))
               copy = block.dup
@@ -286,7 +294,9 @@ module Binacle
           # marked reserved or more is drawn faint.
           def name_bit_diagrams
             @fragment.css('table.bit-diagram').each do |table|
-              raise ArgumentError, 'a bit-diagram needs an aria-label: a screen reader hears only that' unless table['aria-label']
+              unless table['aria-label']
+                raise ArgumentError, 'a bit-diagram needs an aria-label: a screen reader hears only that'
+              end
 
               rows = table.css('tbody tr').map { |row| row.css('td') }
               fields = rows.map { |cells| bit_field(cells) }
@@ -301,15 +311,19 @@ module Binacle
           def bit_field(cells)
             name = cells[1]&.at_css('> code')
             unless cells.size == 4 && name && cells[3].text.strip.match?(WIDTH)
-              raise ArgumentError, "a bit-diagram row is size, `name`, note, width, not: #{cells.map(&:text).join(' | ')}"
+              raise ArgumentError,
+                    "a bit-diagram row is size, `name`, note, width, not: #{cells.map(&:text).join(' | ')}"
             end
 
             kind = (name.classes & FIELD_KINDS).map { |mark| " bit-diagram__field--#{mark}" }.join
             size, note, width = [cells[0], cells[2], cells[3]].map { |cell| cell.inner_html.strip }
-            %(<div class="bit-diagram__field#{kind}" style="--span:#{width}">) +
-              '<span class="dimension-line dimension-line--small dimension-line--cell"><span class="dimension-line__tick"></span>' +
-              %(<span class="dimension-line__number">#{size}</span><span class="dimension-line__tick"></span></span>) +
+            [
+              %(<div class="bit-diagram__field#{kind}" style="--span:#{width}">),
+              '<span class="dimension-line dimension-line--small dimension-line--cell">',
+              '<span class="dimension-line__tick"></span>',
+              %(<span class="dimension-line__number">#{size}</span><span class="dimension-line__tick"></span></span>),
               %(<code class="bit-diagram__name">#{name.inner_html}</code><span class="muted">#{note}</span></div>)
+            ].join
           end
 
           # The shared table, in the docs' class and a box that scrolls.

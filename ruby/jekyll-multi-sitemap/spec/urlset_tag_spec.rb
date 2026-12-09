@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Jekyll::MultiSitemap::UrlsetTag do
+RSpec.describe Jekyll::MultiSitemap::UrlsetTag, :aggregate_failures do
   def render(markup, site, assigns = {})
     payload = { 'site' => Jekyll::Drops::SiteDrop.new(site) }.merge(assigns)
     Liquid::Template.parse(markup).render!(payload, registers: { site: site })

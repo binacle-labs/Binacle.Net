@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::SitesCore::Markup do
+RSpec.describe Binacle::SitesCore::Markup, :aggregate_failures do
   def fragment(html)
     Nokogiri::HTML5.fragment(html)
   end
@@ -65,14 +65,19 @@ RSpec.describe Binacle::SitesCore::Markup do
   describe '.name_doors' do
     let(:list) { '<ul class="doors"><li><a href="/api/">API</a> - The <code>v3</code> endpoints.</li></ul>' }
 
-    it 'turns a marked list into a nav of links, each with its title and text' do
+    it 'turns a marked list into a nav of links' do
       html = fragment(list)
       described_class.name_doors(html)
-      link = html.at_css('nav.doors > a.doors__link')
 
-      expect(link['href']).to eq('/api/')
-      expect(link.at_css('h3.doors__title').text).to eq('API')
-      expect(link.at_css('p.doors__text').inner_html).to eq('The <code>v3</code> endpoints.')
+      expect(html.at_css('nav.doors > a.doors__link')['href']).to eq('/api/')
+    end
+
+    it 'gives each link its title and text' do
+      html = fragment(list)
+      described_class.name_doors(html)
+
+      expect(html.at_css('a.doors__link h3.doors__title').text).to eq('API')
+      expect(html.at_css('a.doors__link p.doors__text').inner_html).to eq('The <code>v3</code> endpoints.')
     end
 
     it 'keeps the classes the list has and gives back the navs' do
@@ -133,20 +138,25 @@ RSpec.describe Binacle::SitesCore::Markup do
         %(<code class="language-json"><span class="nl">"a"</span>\n#{code}\n</code></pre></div></div>)
     end
 
-    def blocks(html, **options, &)
+    def blocks(html, **, &)
       page = fragment(html)
-      described_class.name_code_blocks(page, selector: 'pre', **options, &)
+      described_class.name_code_blocks(page, selector: 'pre', **, &)
       page
     end
 
-    it 'wraps the block, with the copy button floating when it has no name' do
+    it 'wraps the block' do
       block = blocks(rouge('x')).at_css('div.code-block')
 
       expect(block.key?('data-code-block')).to be(true)
       expect(block.at_css('pre.code-block__pre')).not_to be_nil
+      expect(block.at_css('code').key?('class')).to be(false)
+    end
+
+    it 'floats the copy button when the block has no name' do
+      block = blocks(rouge('x')).at_css('div.code-block')
+
       expect(block.at_css('> button')['class']).to eq('copy-button code-block__copy')
       expect(block.at_css('.code-block__head')).to be_nil
-      expect(block.at_css('code').key?('class')).to be(false)
     end
 
     it 'has a head with the name the markdown gives, escaped' do
@@ -169,13 +179,18 @@ RSpec.describe Binacle::SitesCore::Markup do
       expect(code.to_html).to eq(%(<code>"a"\nx</code>))
     end
 
-    it 'lets the caller work on the block and give its own head' do
+    it 'lets the caller work on the block' do
       page = blocks(rouge('x')) do |pre, code, outer|
         pre['data-seen'] = code['class'] + outer['class'][/language-\w+/]
-        described_class.code_head(described_class.code_label('mine'))
+        nil
       end
 
       expect(page.at_css('pre')['data-seen']).to eq('language-jsonlanguage-json')
+    end
+
+    it 'lets the caller give its own head' do
+      page = blocks(rouge('x')) { described_class.code_head(described_class.code_label('mine')) }
+
       expect(page.at_css('.code-block__head > [data-code-lang]').text).to eq('mine')
     end
 
@@ -242,7 +257,7 @@ RSpec.describe Binacle::SitesCore::Markup do
       found = described_class.name_tables(page, selector: 'table:not([class])')
 
       expect(found.size).to eq(1)
-      expect(page.css('table').map { |node| node['class'] }).to eq(['x', 'table'])
+      expect(page.css('table').map { |node| node['class'] }).to eq(%w[x table])
     end
   end
 end

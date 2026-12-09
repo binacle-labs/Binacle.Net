@@ -9,7 +9,8 @@ RSpec.describe Binacle::Docs::Markup::Sections do
     it 'lists each h2 with its id and text, in order' do
       html = '<h2 id="one">One</h2><p>text</p><h2 id="two">Two</h2>'
 
-      expect(filter.doc_sections(html)).to eq([{ 'id' => 'one', 'title' => 'One' }, { 'id' => 'two', 'title' => 'Two' }])
+      expect(filter.doc_sections(html)).to eq([{ 'id' => 'one', 'title' => 'One' },
+                                               { 'id' => 'two', 'title' => 'Two' }])
     end
 
     it 'finds the id after another attribute' do

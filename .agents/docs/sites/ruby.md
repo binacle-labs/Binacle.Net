@@ -48,7 +48,7 @@ supplies that, and `{%- robots -%}` would eat it and change the bytes.
 **The content signals are commented out**, and a spec pins that. Turning them on is a decision, and it would
 reach all three sites at once.
 
-Source: `lib/binacle-robots/` - `body.rb` reads the file, `tag.rb` writes it.
+Source: `lib/binacle-robots/` - `body.rb` reads the file, `robots_tag.rb` writes it.
 
 ## binacle-sites-core
 
@@ -173,8 +173,8 @@ Which emoji the page keeps is in `$sites/docs`.
 **`doc_sections`** lists the page's `h2` headings as `id` and `title`, for the *On this page* outline. It reads
 them with a pattern, not a parser, because kramdown writes every `h2` the same way.
 
-Source: `lib/binacle-docs/` - `versions/` (`generator.rb`, `urls.rb`, `pages.rb`, `versioned_file.rb`,
-`vlink_tag.rb`), `pager.rb`, and `markup/` (`doc_body.rb`, `sections.rb`).
+Source: `lib/binacle-docs/` - `versions/` (`version_generator.rb`, `urls.rb`, `pages.rb`,
+`versioned_file.rb`, `vlink_tag.rb`), `pager.rb`, and `markup/` (`doc_body.rb`, `sections.rb`).
 
 ## binacle-www
 
@@ -215,8 +215,9 @@ Source: `lib/binacle-demo/sections.rb`.
 ## The bundle
 
 **`sites/ruby/Gemfile` is a second bundle**, apart from `ruby/Gemfile`, with its own lock. Both locks have to
-hold the same Jekyll, or the two sets of gems are tested against different versions. The coverage gems and
-Rubocop are in it too, and `.rubocop.yml` takes its rules from `ruby/.rubocop.yml`.
+hold the same Jekyll, or the two sets of gems are tested against different versions. The coverage gems,
+RSpec and RuboCop are in it too, and `.rubocop.yml` takes its rules from `ruby/.rubocop.yml`; only the `Exclude`
+lists are said again.
 
 **The specs run the same way as the generic gems'** - `just test rb_binacle-docs_unit`, `rb_binacle-demo_unit` and `rb_binacle-sites-core_unit`, one step each in
 `shared-site-tests.yml`, which sets up both bundles. Coverage is merged with theirs - `$ruby`, *Coverage*.

@@ -6,7 +6,7 @@ module Jekyll
       include Jekyll::Filters::URLFilters
 
       # A scheme, or the protocol-relative form, means the path is already whole.
-      WHOLE_PATH = %r{\A(?:[a-zA-Z][a-zA-Z0-9+.\-]*:|//)}
+      WHOLE_PATH = %r{\A(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)}
 
       SKIP = [].freeze
 

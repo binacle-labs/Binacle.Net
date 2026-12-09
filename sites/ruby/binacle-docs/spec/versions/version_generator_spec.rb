@@ -8,7 +8,7 @@ REDIRECT_PAGE = 'redirect.md'
 V2_ENTRY = { 'id' => 'v2.x', 'url_segment' => '2.0.4', 'label' => 'v2.0.4', 'version_tag' => '2.0' }.freeze
 V1_ENTRY = { 'id' => 'v1.x', 'url_segment' => '1.0.3', 'label' => 'v1.0.3', 'version_tag' => '1.0.3' }.freeze
 
-RSpec.describe Binacle::Docs::Versions::VersionGenerator do
+RSpec.describe Binacle::Docs::Versions::VersionGenerator, :aggregate_failures do
   describe 'the version comes off the folder' do
     it 'stamps the folder name under _versions as the version' do
       expect(doc(build_site, V1_GUIDE).data['version']).to eq('v1.x')
@@ -29,7 +29,8 @@ RSpec.describe Binacle::Docs::Versions::VersionGenerator do
     end
 
     it 'holds no static file' do
-      urls = build_site.documents.filter_map { |item| item.data['prev_next'] }.flat_map(&:values).map { |link| link['url'] }
+      links = build_site.documents.filter_map { |item| item.data['prev_next'] }.flat_map(&:values)
+      urls = links.map { |link| link['url'] }
 
       expect(urls).not_to be_empty
       expect(urls.grep(/\.json\z/)).to be_empty
@@ -221,13 +222,20 @@ RSpec.describe Binacle::Docs::Versions::VersionGenerator do
       expect(generator.removed_pages(pages_of(build_site), 'v1.x', nil)).to eq([])
     end
 
-    it 'prints the list at build, one page per line' do
+    it 'prints how many there are at build' do
       allow(Jekyll.logger).to receive(:info)
 
       build_site
 
       expect(Jekyll.logger).to have_received(:info)
         .with('Docs versions:', '3 pages in v1.x have no counterpart in v2.x')
+    end
+
+    it 'prints the list at build, one page per line' do
+      allow(Jekyll.logger).to receive(:info)
+
+      build_site
+
       expect(Jekyll.logger).to have_received(:info).with('', '  v1.x/deep/nested.md')
       expect(Jekyll.logger).to have_received(:info).with('', '  v1.x/swagger.md')
       expect(Jekyll.logger).to have_received(:info).with('', '  v1.x/swagger/v3.json')

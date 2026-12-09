@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Jekyll::BreadcrumbTrail::BreadcrumbsTag do
+RSpec.describe Jekyll::BreadcrumbTrail::BreadcrumbsTag, :aggregate_failures do
   it 'renders a navigation landmark, an ordered list and the current page marked' do
     expect(nav(build_site(versioned), DEEP_PAGE).split("\n")).to eq(
       [

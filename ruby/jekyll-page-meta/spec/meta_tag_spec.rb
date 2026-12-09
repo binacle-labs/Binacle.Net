@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Jekyll::PageMeta::MetaTag do
+RSpec.describe Jekyll::PageMeta::MetaTag, :aggregate_failures do
   it 'writes the whole head block from the resolved keys' do
     site = build_site('og_image' => '/media/card.png')
 

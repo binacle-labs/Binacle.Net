@@ -8,7 +8,7 @@ SITEMAP_DIR = '/sitemap'
 INDEX_PATH = '/sitemap.xml'
 HOME_URL = 'https://example.com/'
 
-RSpec.describe Jekyll::MultiSitemap::SitemapGenerator do
+RSpec.describe Jekyll::MultiSitemap::SitemapGenerator, :aggregate_failures do
   it 'writes nothing when the site has no sitemaps block' do
     site = build_site
     expect(File.exist?(File.join(site.dest, ROOT_SITEMAP))).to be false

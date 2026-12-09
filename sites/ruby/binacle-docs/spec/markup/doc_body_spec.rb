@@ -2,15 +2,16 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::Docs::Markup::DocBody do
+RSpec.describe Binacle::Docs::Markup::DocBody, :aggregate_failures do
   let(:filter) { Class.new { include Binacle::Docs::Markup::DocBody }.new }
 
   def body(html)
     Nokogiri::HTML5.fragment(filter.doc_body(html))
   end
 
-  def rouge(language, code)
-    %(<div class="language-#{language} highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#{code}</code></pre></div></div>)
+  def rouge(language, code, attribute = nil)
+    opening = [%(<div class="language-#{language} highlighter-rouge"), attribute].compact.join(' ')
+    %(#{opening}><div class="highlight"><pre class="highlight"><code>#{code}</code></pre></div></div>)
   end
 
   describe 'opening emoji' do
@@ -105,13 +106,13 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     end
 
     it 'names a file or a field the markdown gives it, in place of the language' do
-      block = %(<div class="language-json highlighter-rouge" data-name="Presets.json"><div class="highlight"><pre class="highlight"><code>{}</code></pre></div></div>)
+      block = rouge('json', '{}', 'data-name="Presets.json"')
 
       expect(body(block).at_css('[data-code-lang]').text).to eq('Presets.json')
     end
 
     it 'wraps a block the markdown marks, and leaves the rest' do
-      block = %(<div class="language-text highlighter-rouge" data-wrap=""><div class="highlight"><pre class="highlight"><code>AAAF</code></pre></div></div>)
+      block = rouge('text', 'AAAF', 'data-wrap=""')
 
       expect(filter.doc_body(block)).to include('<pre class="code-block__pre code-block__pre--wrap" data-wrap="">')
       expect(filter.doc_body(block.sub(' data-wrap=""', ''))).not_to include('data-wrap')
@@ -123,8 +124,14 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
   end
 
   describe 'example heads' do
+    let(:page) do
+      %(<p><code>POST /api/v3/pack</code></p><p><strong>Request Example</strong></p>#{rouge('json', '{}')}) +
+        %(<p><strong>Response Example</strong></p>#{rouge('json', '{}')}#{rouge('json', '{}')}) +
+        %(<h3 id="n">Next</h3>#{rouge('json', '{}')})
+    end
+
     it 'names a call the markdown gives it' do
-      block = %(<div class="language-bash highlighter-rouge" data-call="POST /api/v3/pack"><div class="highlight"><pre class="highlight"><code>curl</code></pre></div></div>)
+      block = rouge('bash', 'curl', 'data-call="POST /api/v3/pack"')
       line = body(block).at_css('.code-block__head .http-line')
 
       expect(line.css('.http-line__badge').text).to eq('POST')
@@ -132,17 +139,11 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     end
 
     it 'names a status the markdown gives it' do
-      block = %(<div class="language-json highlighter-rouge" data-call="200"><div class="highlight"><pre class="highlight"><code>{}</code></pre></div></div>)
+      block = rouge('json', '{}', 'data-call="200"')
       head = body(block).at_css('.code-block__head')
 
       expect(head.at_css('.http-line__badge').text).to eq('200')
       expect(head.at_css('[data-code-lang]')).to be_nil
-    end
-
-    let(:page) do
-      %(<p><code>POST /api/v3/pack</code></p><p><strong>Request Example</strong></p>#{rouge('json', '{}')}) +
-        %(<p><strong>Response Example</strong></p>#{rouge('json', '{}')}#{rouge('json', '{}')}) +
-        %(<h3 id="n">Next</h3>#{rouge('json', '{}')})
     end
 
     it 'names the call over a request' do
@@ -173,13 +174,15 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     end
 
     it 'gives a cell the mono class when all it holds is mono code' do
-      cells = body(%(<table><tr><td><a href="#a"><code class="mono">GET</code></a></td><td><code class="mono">0</code> is valid</td><td>text</td></tr></table>)).css('td')
+      cells = body('<table><tr><td><a href="#a"><code class="mono">GET</code></a></td>' \
+                   '<td><code class="mono">0</code> is valid</td><td>text</td></tr></table>').css('td')
 
       expect(cells.map { |cell| cell['class'] }).to eq(['mono', nil, nil])
     end
 
     it 'gives a right-aligned column the number class, and no style' do
-      table = body('<table><tr><th style="text-align: right">A</th></tr><tr><td style="text-align: right">1</td><td style="text-align: center">2</td></tr></table>')
+      table = body('<table><tr><th style="text-align: right">A</th></tr>' \
+                   '<tr><td style="text-align: right">1</td><td style="text-align: center">2</td></tr></table>')
 
       expect(table.at_css('th').to_html).to eq('<th class="table__number">A</th>')
       expect(table.css('td').map { |cell| cell['class'] }).to eq(['table__number', nil])
@@ -187,20 +190,24 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     end
 
     it 'greys out a cell that is only marked emphasis' do
-      cells = body('<table><tr><td><em class="table__off">reserved</em></td><td><em class="table__off">a</em> b</td></tr></table>').css('td')
+      cells = body('<table><tr><td><em class="table__off">reserved</em></td>' \
+                   '<td><em class="table__off">a</em> b</td></tr></table>').css('td')
 
       expect(cells.first.to_html).to eq('<td class="table__off">reserved</td>')
       expect(cells.last['class']).to be_nil
     end
 
-    it 'names the blocks at the top level and keeps a class they have' do
-      html = body('<h2 id="a">A</h2><h5 id="b">B</h5><p class="lede">c</p><ol><li>d<ul><li>e</li></ul></li></ol>')
+    it 'names the blocks at the top level' do
+      html = body('<h2 id="a">A</h2><h5 id="b">B</h5><ol><li>d<ul><li>e</li></ul></li></ol>')
 
       expect(html.at_css('h2')['class']).to eq('doc__heading doc__heading--2')
       expect(html.at_css('h5')['class']).to eq('doc__heading doc__heading--4')
-      expect(html.at_css('p')['class']).to eq('lede doc__text')
       expect(html.at_css('ol')['class']).to eq('doc__list')
       expect(html.at_css('ul')['class']).to eq('doc__list--nested')
+    end
+
+    it 'keeps a class a block has' do
+      expect(body('<p class="lede">c</p>').at_css('p')['class']).to eq('lede doc__text')
     end
 
     it 'leaves a paragraph inside something else alone' do
@@ -264,16 +271,23 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     let(:first) { tab('a', 'data-tabs="Operating system" data-tab="Linux &amp; macOS"') }
     let(:second) { tab('b', 'data-tab="Windows"') }
 
-    it 'turns marked code blocks in a row into tabs, with the first one showing' do
-      html = body("#{first}\n#{second}")
-      box = html.at_css('div.tabs[data-tabs]')
+    it 'turns marked code blocks in a row into tabs' do
+      box = body("#{first}\n#{second}").at_css('div.tabs[data-tabs]')
 
       expect(box.at_css('[role=tablist]')['aria-label']).to eq('Operating system')
       expect(box.css('[role=tab]').map(&:text)).to eq(['Linux & macOS', 'Windows'])
+      expect(box.css('[role=tabpanel] > div.code-block code').map(&:text)).to eq(%w[a b])
+    end
+
+    it 'shows the first tab' do
+      box = body("#{first}\n#{second}").at_css('div.tabs[data-tabs]')
+
       expect(box.css('[role=tab]').map { |button| button['aria-selected'] }).to eq(%w[true false])
       expect(box.css('[role=tabpanel]').map { |panel| panel.key?('hidden') }).to eq([false, true])
-      expect(box.css('[role=tabpanel] > div.code-block code').map(&:text)).to eq(%w[a b])
-      expect(html.css('[data-tab]')).to be_empty
+    end
+
+    it 'takes the mark off the code blocks' do
+      expect(body("#{first}\n#{second}").css('[data-tab]')).to be_empty
     end
 
     it 'takes a block Rouge has no lexer for' do
@@ -319,14 +333,18 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
   end
 
   describe 'folds' do
+    let(:marked) { rouge('json', '{}', 'data-call="200" data-fold="Response · a &amp; b"') }
+
     it 'puts a marked code block under its text, closed' do
-      html = body(rouge('json', '{}').sub('<div ', '<div data-call="200" data-fold="Response · a &amp; b" '))
-      fold = html.at_css('details.disclosure')
+      fold = body(marked).at_css('details.disclosure')
 
       expect(fold.key?('open')).to be(false)
       expect(fold.at_css('summary.disclosure__summary.label').text).to eq('Response · a & b')
       expect(fold.at_css('> div.code-block .http-line__badge').text).to eq('200')
-      expect(html.css('[data-fold]')).to be_empty
+    end
+
+    it 'takes the mark off the code block' do
+      expect(body(marked).css('[data-fold]')).to be_empty
     end
 
     it 'takes a block Rouge has no lexer for' do
@@ -339,15 +357,19 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
   describe 'result lists' do
     def results(cells)
       columns = cells.map { |cell| "<td>#{cell}</td>" }.join
-      %(<table class="result-list" aria-label="The response"><thead><tr><th>Bin</th></tr></thead><tbody><tr>#{columns}</tr></tbody></table>)
+      '<table class="result-list" aria-label="The response"><thead><tr><th>Bin</th></tr></thead>' \
+        "<tbody><tr>#{columns}</tr></tbody></table>"
     end
 
-    it 'turns a marked table into result rows, one per row' do
-      list = body(results(['bin_1', '10 x 40 x 60', '15.83', 'AllItemsFit', '4 of 4 items'])).at_css('ul')
+    let(:list) { body(results(['bin_1', '10 x 40 x 60', '15.83', 'AllItemsFit', '4 of 4 items'])).at_css('ul') }
 
+    it 'turns a marked table into a list, one item per row' do
       expect(list['class']).to eq('result-list result-list--full doc__list')
       expect(list['aria-label']).to eq('The response')
       expect(list.css('li').size).to eq(1)
+    end
+
+    it 'fills an item from the cells of its row' do
       expect(list.at_css('.result-row__title').text).to eq('bin_1 · 10 x 40 x 60')
       expect(list.at_css('.result-row__fill-line')['style']).to eq('width:15.83%')
       expect(list.css('.result-row__meta span').map(&:text)).to eq(['AllItemsFit', '4 of 4 items'])
@@ -366,15 +388,22 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     end
 
     let(:version) { ['7-6', '<code>Version</code>', '0 here', '2'] }
-    let(:reserved) { ['5-0', '<code class="language-plaintext highlighter-rouge reserved">reserved</code>', 'always 0', '6'] }
+    let(:reserved) do
+      ['5-0', '<code class="language-plaintext highlighter-rouge reserved">reserved</code>', 'always 0', '6']
+    end
 
-    it 'turns a marked table into boxes, as wide together as their widths' do
+    it 'puts a box in place of a marked table, as wide as its fields together' do
       html = body(diagram([version, reserved]))
       box = html.at_css('div.bit-diagram[role=img]')
 
       expect(html.at_css('table')).to be_nil
       expect(box['aria-label']).to eq('Byte 0')
       expect(box['style']).to eq('--cols:8')
+    end
+
+    it 'draws a field for each row' do
+      box = body(diagram([version, reserved])).at_css('div.bit-diagram[role=img]')
+
       expect(box.css('.bit-diagram__field').map { |field| field['style'] }).to eq(%w[--span:2 --span:6])
       expect(box.css('.dimension-line__number').map(&:text)).to eq(%w[7-6 5-0])
       expect(box.css('code.bit-diagram__name').map(&:text)).to eq(%w[Version reserved])
@@ -382,9 +411,9 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     end
 
     it 'draws a marked name faint' do
-      fields = body(diagram([version, reserved])).css('.bit-diagram__field')
+      classes = body(diagram([version, reserved])).css('.bit-diagram__field').map { |field| field['class'] }
 
-      expect(fields.map { |field| field['class'] }).to eq(['bit-diagram__field', 'bit-diagram__field bit-diagram__field--reserved'])
+      expect(classes).to eq(['bit-diagram__field', 'bit-diagram__field bit-diagram__field--reserved'])
     end
 
     it 'fails on a row short of a column, a name not in code, a width that is not a number, or no label' do
@@ -397,7 +426,8 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
 
   describe 'labelled lists' do
     let(:items) do
-      body('<ul class="labelled-list"><li>Fast.</li><li><strong>Costs</strong> Leaves <code>room</code>.</li></ul>').css('li')
+      body('<ul class="labelled-list"><li>Fast.</li>' \
+           '<li><strong>Costs</strong> Leaves <code>room</code>.</li></ul>').css('li')
     end
 
     it 'makes the bold that opens an item its label, and the item the cost' do

@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::SitesCore::Sections do
+RSpec.describe Binacle::SitesCore::Sections, :aggregate_failures do
   def page(html)
     Nokogiri::HTML5.fragment(described_class.new(html).to_html)
   end

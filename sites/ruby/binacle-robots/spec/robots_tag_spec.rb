@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe Binacle::Robots::RobotsTag do
+RSpec.describe Binacle::Robots::RobotsTag, :aggregate_failures do
   let(:built) { build_site }
 
   it 'writes the body and nothing else, so the file ends where the site says it ends' do

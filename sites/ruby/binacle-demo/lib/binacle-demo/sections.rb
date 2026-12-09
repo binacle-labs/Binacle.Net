@@ -41,7 +41,7 @@ module Binacle
           end
 
           pictures, copy = rest.partition { |block| PICTURE.include?(block.name) }
-          unless pictures.count { |block| block.name == 'figure' } == 1
+          unless pictures.one? { |block| block.name == 'figure' }
             raise ArgumentError, "a #{HERO} has one picture, on: #{heading.text.strip}"
           end
 
