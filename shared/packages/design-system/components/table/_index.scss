@@ -181,24 +181,9 @@
   }
 }
 
-// Under a wide heading the second column starts where the text beside the heading does.
-.band--wide .band__body > .prose:first-child + .table {
-  @media (width >= tiers.$desktop) {
-    table-layout: fixed;
-
-    th:first-child {
-      width: 50%;
-    }
-
-    :is(th, td):nth-child(2) {
-      padding-left: calc(var(--col-gap) / 2);
-    }
-  }
-}
-
 // A docs table stays a table on a phone. Its tables are reference, read across a row, and stacked they lose
 // half the width. A long path wraps inside its column.
-.doc__table {
+.table--reference {
   @media (width < tiers.$tablet) {
     display: table;
 
@@ -240,10 +225,4 @@
   :is(code, .mono) {
     overflow-wrap: break-word;
   }
-}
-
-// A table wider than a phone scrolls in its own box, so the page never scrolls sideways.
-.doc__table-scroll {
-  overflow-x: auto;
-  scrollbar-color: var(--rule) transparent;
 }

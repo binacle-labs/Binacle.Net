@@ -162,14 +162,14 @@ RSpec.describe Binacle::Docs::Markup::DocBody do
     it 'names a table, wherever it sits' do
       table = body('<div><table><tr><td>a</td></tr></table></div>').at_css('table')
 
-      expect(table['class']).to eq('table doc__table')
+      expect(table['class']).to eq('table table--reference')
       expect(table.key?('data-table')).to be(true)
     end
 
     it 'puts a table in a box that scrolls when the table is too wide' do
       html = body('<table><tr><td>a</td></tr></table>')
 
-      expect(html.at_css('div.doc__table-scroll > table.doc__table')).not_to be_nil
+      expect(html.at_css('div.doc__table-scroll > table.table--reference')).not_to be_nil
     end
 
     it 'gives a cell the mono class when all it holds is mono code' do

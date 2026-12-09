@@ -54,7 +54,3 @@
     align-items: center;
   }
 }
-
-.doc--home .split__title {
-  font-size: clamp(units.rem(36px), calc(4vw - units.rem(4px)), var(--size-display-2));
-}

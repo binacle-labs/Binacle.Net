@@ -1,7 +1,7 @@
 ---
 id: sites/ruby
 description: sites/ruby/ - the gems only the Binacle sites read, binacle-robots, binacle-docs, binacle-sites-core, binacle-www and binacle-demo. What each stamps and writes, what fails the build, and how their bundle differs from ruby/.
-verified: 2026-11-28
+verified: 2026-12-10
 check: The gems in sites/ruby/Gemfile match the folders; binacle-sites-core registers no filter, tag or generator, and binacle-docs, binacle-www and binacle-demo each depend on it in their gemspec; binacle-demo registers one filter, demo_sections, and its Converter subclasses Binacle::SitesCore::Sections and adds the hero look, and the home page has no nomarkdown block around its top; binacle-www registers one filter, www_sections, and its Converter subclasses Binacle::SitesCore::Sections; binacle-robots registers one robots tag and its spec still pins the content signals commented out; binacle-docs registers vlink, doc_body, doc_doors and doc_sections, and its generator still runs at priority :high and stamps version, version_tag, version_label, version_urls, prev_next, title_suffix and robots, the url on each versions list entry, and the three redirect keys; www, docs and demo load binacle-robots and only docs loads binacle-docs, each through its Gemfile with path ../ruby/<gem> and its plugins list; docs, www and demo list binacle-sites-core in their Gemfile by path, outside group :jekyll_plugins, and not under plugins:; sites/ruby/ruby.rbproj still carries the ruby coverage report path; both locks hold the same Jekyll
 also_update:
   - ruby
@@ -141,7 +141,7 @@ title loses its version, and the pager disappears.
 it is. `sites/docs/_layouts/page.html` pipes every page through it except the home
 page, where `home.html` calls `doc_doors`. It:
 
-- names each top-level block with the design system's `doc__` classes, tables as the shared table plus `doc__table`
+- names each top-level block with the design system's `doc__` classes, tables as the shared table plus `table--reference`
   inside a `doc__table-scroll` box, and a table cell holding only code as `mono`;
 - turns a quote marked `{: .block-warning }` or another kind, or opening with a GitHub `[!NOTE]` line, into a
   `callout` of that kind;

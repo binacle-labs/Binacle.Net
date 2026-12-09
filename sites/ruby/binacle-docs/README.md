@@ -162,7 +162,7 @@ to nothing fails the build rather than writing a link to a 404.
 - A table marked `{: .bit-diagram aria-label="..." }` becomes a row of boxes. Its columns are the size, the name in
   code, the note and the width. A name marked `{:.reserved}` or `{:.more}` is drawn faint. A row that does not fit, or no
   `aria-label`, stops the build.
-- Every table takes the class `doc__table` and a box that scrolls, on top of the shared table.
+- Every table takes the class `table--reference` and a box that scrolls, on top of the shared table.
 - A table cell that holds only code marked `{:.mono}` takes the class `mono` too. A right-aligned column (`--:`)
   holds numbers. A cell that is only `*text*{:.table__off}` is greyed out.
 - A code block after a paragraph that starts *Request Example* or *Response Example* names the call or the

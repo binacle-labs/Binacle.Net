@@ -96,7 +96,7 @@ module Binacle
           list['class'] = 'path__list'
           list.css('> li').each { |item| path_item(item) }
           <<~HTML
-            <nav class="band path"#{%( aria-label="#{escape(name.value)}") if name}>
+            <nav class="band band--path"#{%( aria-label="#{escape(name.value)}") if name}>
             <div class="container">
             #{list.to_html}
             </div>

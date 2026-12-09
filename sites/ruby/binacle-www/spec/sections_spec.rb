@@ -152,7 +152,7 @@ RSpec.describe Binacle::Www::Sections do
 
       expect(html.element_children.map(&:name)).to eq(%w[section nav section])
       expect(html.at_css('nav')['aria-label']).to eq('Steps')
-      expect(html.at_css('nav.band.path > .container > ol.path__list').inner_html)
+      expect(html.at_css('nav.band.band--path > .container > ol.path__list').inner_html)
         .to eq('<li class="path__item"><a href="#b" class="path__link">B</a></li>')
     end
 

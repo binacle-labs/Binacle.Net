@@ -6,6 +6,11 @@
   min-width: 0;
 }
 
+// A size shrinks with a narrow drawing, so three sizes never run together.
+.fit-row__drawing {
+  container-type: inline-size;
+}
+
 .fit-row__caption {
   padding-top: 10px;
 }

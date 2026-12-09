@@ -5,7 +5,6 @@
 .callout {
   display: grid;
   gap: 4px 16px;
-  max-width: var(--measure-prose);
   padding: var(--step) 16px;
   border: 0;
   border-left: 2px solid var(--info);
@@ -58,23 +57,4 @@
   > .label {
     color: var(--error);
   }
-}
-
-// The old-version notice is a warning box but only a notice, so it is info. It sits above everything else on
-// the page.
-.doc > .callout {
-  margin-bottom: calc(var(--step) * 2);
-}
-
-.doc > .callout--warning {
-  border-left-color: var(--info);
-
-  > .label {
-    color: var(--info);
-  }
-}
-
-// On a docs page it runs to the column's edge, as code and tables do.
-.doc .callout {
-  max-width: none;
 }

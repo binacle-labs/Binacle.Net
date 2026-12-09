@@ -9,7 +9,7 @@ layout: page
 {% assign picture = top | remove_first: copy %}
 <div class="split hero split--centred">
   <div class="hero__copy">
-    <h1 class="split__title">{{ page.title }}</h1>
+    <h1 class="doc__title doc__title--home">{{ page.title }}</h1>
     <p class="doc__meta label"><span class="doc__value">{{ page.version_label }}</span><span>Docker tag {{ page.version_tag }}</span></p>
     {{ copy }}
   </div>

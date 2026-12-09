@@ -1,10 +1,5 @@
 // The row of steps under the hero. It counts the way the bands do, so the two match.
 
-.band.path {
-  padding: var(--step) 0;
-  border-top-color: var(--rule);
-}
-
 .path__list {
   counter-reset: path;
   list-style: none;

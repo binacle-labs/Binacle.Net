@@ -29,6 +29,7 @@ main {
 
 .band--tint {
   --rule: var(--tint-rule);
+  --band-ground: var(--tint);
 
   background: var(--tint);
 }
@@ -40,6 +41,11 @@ main {
 // One short line, less padding.
 .band--compact {
   padding: calc(var(--step) * 2) 0;
+}
+
+// The row of steps under the hero.
+.band--path {
+  padding: var(--step) 0;
 }
 
 // The instance readout, a thin band under the hero.

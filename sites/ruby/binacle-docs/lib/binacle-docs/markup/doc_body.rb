@@ -316,7 +316,7 @@ module Binacle
           def name_docs_tables
             name_tables(@fragment, selector: 'table', cell: ->(cell) { add_class(cell, 'mono') if all_mono?(cell) })
               .each do |table|
-                add_class(table, 'doc__table')
+                add_class(table, 'table--reference')
                 table.wrap('<div class="doc__table-scroll"></div>')
               end
           end

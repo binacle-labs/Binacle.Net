@@ -128,11 +128,6 @@
   }
 }
 
-// A size shrinks with a narrow drawing, so three sizes never run together.
-.fit-row .drawing {
-  container-type: inline-size;
-}
-
 // The inside of an open compartment, a step towards the rule.
 .drawing__hollow-shape {
   fill: color-mix(in oklab, var(--ground-rule) 40%, var(--ground));
@@ -187,7 +182,8 @@
 // object's outline 2px and the rest 1px. The body is steel; its faces are shaded as an item's are, and its
 // lines are a darker step of it.
 .drawing.drawing--painted {
-  --ground: var(--paper);
+  // With no ground of its own, it takes the band's.
+  --ground: var(--band-ground, var(--paper));
   --body: var(--drawing-steel-body);
   --door: var(--drawing-steel-door);
   --line: var(--drawing-steel-line);
@@ -314,11 +310,6 @@
   font-size: 10px;
   font-weight: 600;
   dominant-baseline: hanging;
-}
-
-// With no ground of its own, a painted drawing takes the band's.
-.band.band--tint .drawing.drawing--painted {
-  --ground: var(--tint);
 }
 
 // A drawing of named things takes the category colours.

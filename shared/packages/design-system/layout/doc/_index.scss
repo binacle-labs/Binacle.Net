@@ -37,6 +37,16 @@
   }
 }
 
+// Beside the picture the title has half the width, so it grows with the window.
+.doc__title--home {
+  font-size: clamp(units.rem(36px), calc(4vw - units.rem(4px)), var(--size-display-2));
+}
+
+// The old-version notice, above everything else on the page.
+.doc__callout {
+  margin-bottom: calc(var(--step) * 2);
+}
+
 // The page's button, under the title.
 .doc__actions {
   margin-top: calc(var(--step) * 1.5);
@@ -78,6 +88,17 @@
 .doc__list,
 .doc__heading {
   max-width: var(--measure-prose);
+}
+
+// Steps run to the column's edge, as code and tables do.
+.doc__steps {
+  max-width: none;
+}
+
+// A table wider than a phone scrolls in its own box, so the page never scrolls sideways.
+.doc__table-scroll {
+  overflow-x: auto;
+  scrollbar-color: var(--rule) transparent;
 }
 
 .doc__heading--2 {

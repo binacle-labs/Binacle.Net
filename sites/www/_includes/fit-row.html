@@ -1,7 +1,7 @@
 {%- comment -%} kramdown does not take a figure for a block, and would wrap it in a paragraph. {%- endcomment -%}
 {::nomarkdown}
 <figure class="fit-row">
-    <div class="drawing drawing--painted">
+    <div class="drawing drawing--painted fit-row__drawing">
         {% include drawings/{{ include.drawing }}.svg %}
         <ol class="fit-row__verdicts fit-row__verdicts--{{ include.row }}">
             {%- for box in site.data.fit_rows[include.row] %}

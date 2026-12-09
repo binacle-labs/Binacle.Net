@@ -41,18 +41,17 @@ Razor library for the UI module - or if it is ever published on its own.
 
 **One folder per block, named after it.** `.drawer` is in `components/drawer/_index.scss`.
 
-**A rule goes in the file of the last block its selector names.** `.doc > .callout` is in `callout/`, so
-everything that can change a callout is in one place. A second class counts the same: `.doc__table` is in
-`table/`. The page width, `container`, and the type styles - `label`, `prose`, `mono` - do not count:
-`.site-header .container` is in `site-header/`.
+**A block's file styles only its own classes,** as BEM has it. `.callout` is in `callout/`; `.doc__callout`, which
+places one on a docs page, is in `doc/`. A selector may look at another block, as `.field-row` does with
+`:has(> .field)`, but what it styles is its own. The page width, `container`, and the type styles - `label`,
+`prose`, `mono` - do not count: `.site-header .container` is in `site-header/`.
 
 **Every class is written out in full, never glued with `&`,** so a search for its name finds it - the
 *Sass Guidelines* rule on selector nesting. `&--primary` is not used; `.button--primary` is.
 
 **What is nested, and what is flat.** A block's `is-` states, its `:hover` and `:focus`, its media queries and
 the bare HTML elements inside it are nested in the block. Each modifier and each `__element` is its own rule
-after the block, one class, as BEM has it: `.band--tint`, never `.band.band--tint`. A rule that reaches into
-another block is flat.
+after the block, one class, as BEM has it: `.band--tint`, never `.band.band--tint`.
 
 **A block inside another block.** If it changes what the block sets, or reaches its elements, it is a modifier
 in the block's own file: `.close-button--bin`. If it only places the block, it is an element of the parent,
