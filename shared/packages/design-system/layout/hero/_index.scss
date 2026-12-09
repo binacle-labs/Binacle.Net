@@ -77,8 +77,10 @@
 
 // Stacked, a home hero's text runs as wide as any other hero's.
 .hero__copy .prose--marketing {
-  @media (width < tiers.$desktop) {
-    max-width: var(--measure-prose);
+  max-width: var(--measure-prose);
+
+  @media (width >= tiers.$desktop) {
+    max-width: var(--measure-marketing);
   }
 }
 

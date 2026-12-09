@@ -17,26 +17,24 @@
   flex-direction: column;
   gap: calc(var(--step) * 2);
   min-width: 0;
+  order: -1;
 
   @media (width >= tiers.$desktop) {
     position: sticky;
     top: var(--step);
-  }
-
-  @media (width < tiers.$desktop) {
-    order: -1;
+    order: 0;
   }
 }
 
 // The intro and the form share the left column.
 .workbench__side {
-  display: flex;
+  display: contents;
   flex-direction: column;
   gap: calc(var(--step) * 3);
   min-width: 0;
 
-  @media (width < tiers.$desktop) {
-    display: contents;
+  @media (width >= tiers.$desktop) {
+    display: flex;
   }
 }
 
@@ -44,8 +42,9 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--step) * 2);
+  order: -2;
 
-  @media (width < tiers.$desktop) {
-    order: -2;
+  @media (width >= tiers.$desktop) {
+    order: 0;
   }
 }

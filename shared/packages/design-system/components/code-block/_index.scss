@@ -17,8 +17,10 @@
 
   // Below 1100 a long line wraps instead, so the block clips nothing.
   &:has(.code-block__line) {
-    @media (width < tiers.$wider) {
-      overflow-x: hidden;
+    overflow-x: hidden;
+
+    @media (width >= tiers.$wider) {
+      overflow-x: auto;
     }
   }
 }
@@ -31,13 +33,17 @@
 // A wrapped line hangs under the start of its own line, so no number is hidden past the edge.
 .code-block__pre .code-block__line {
   display: block;
-  padding-left: var(--indent, 0);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: calc(var(--indent, 0ch) + 2ch);
+  text-indent: -2ch;
 
-  @media (width < tiers.$wider) {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    padding-left: calc(var(--indent, 0ch) + 2ch);
-    text-indent: -2ch;
+  // From 1100 a line runs on, as the block it sits in says.
+  @media (width >= tiers.$wider) {
+    white-space: inherit;
+    overflow-wrap: inherit;
+    padding-left: var(--indent, 0);
+    text-indent: inherit;
   }
 }
 

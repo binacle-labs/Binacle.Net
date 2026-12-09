@@ -81,8 +81,10 @@
 // A drawing's numbers shrink with it, to about 6px on a phone, so there they go. A vertical dimension is
 // dropped, not shortened.
 .drawing__dims {
-  @media (width < tiers.$tablet) {
-    display: none;
+  display: none;
+
+  @media (width >= tiers.$tablet) {
+    display: inline;
   }
 }
 
@@ -147,8 +149,10 @@
 // On a phone a drawing keeps its shapes and drops the small parts.
 .drawing__detail,
 .drawing__door-number {
-  @media (width < tiers.$tablet) {
-    display: none;
+  display: none;
+
+  @media (width >= tiers.$tablet) {
+    display: inline;
   }
 }
 
@@ -160,16 +164,16 @@
 
 // The hero is a pair: the whole bank, and on a phone its left part, larger.
 .drawing__art--cropped {
-  display: none;
-
-  @media (width < tiers.$tablet) {
-    display: block;
+  @media (width >= tiers.$tablet) {
+    display: none;
   }
 }
 
 .drawing__art--whole {
-  @media (width < tiers.$tablet) {
-    display: none;
+  display: none;
+
+  @media (width >= tiers.$tablet) {
+    display: block;
   }
 }
 
@@ -353,10 +357,10 @@
 
 // A card's small copy of a drawing: its shapes, not its small parts.
 .drawing__art--thumb {
-  height: 88px;
+  height: 64px;
 
-  @media (width < tiers.$tablet) {
-    height: 64px;
+  @media (width >= tiers.$tablet) {
+    height: 88px;
   }
 }
 

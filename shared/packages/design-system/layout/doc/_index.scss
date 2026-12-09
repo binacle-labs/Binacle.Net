@@ -7,18 +7,17 @@
   min-width: 0;
   padding: calc(var(--step) * 2) 16px calc(var(--step) * 4);
 
+  // Below 1000 the page keeps the width it has beside the menu at 1000, so text and blocks end where they do
+  // there and the empty space sits once, past the page.
+  max-width: calc(tiers.$wide - var(--sidebar) - 80px + 2 * var(--gutter));
+
   @media (width >= tiers.$tablet) {
     padding-left: var(--gutter);
     padding-right: var(--gutter);
   }
 
-  // Below 1000 the page keeps the width it has beside the menu at 1000, so text and blocks end where they do
-  // there and the empty space sits once, past the page.
-  @media (width < tiers.$wide) {
-    max-width: calc(tiers.$wide - var(--sidebar) - 80px + 2 * var(--gutter));
-  }
-
   @media (width >= tiers.$wide) {
+    max-width: none;
     padding: calc(var(--step) * 3) 40px calc(var(--step) * 5);
   }
 

@@ -17,13 +17,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 5.8%;
   font-family: var(--font-mono);
-  font-size: var(--size-label);
+
+  // On a phone a column is narrower than NotAllItemsFit at label size.
+  font-size: units.rem(9px);
   line-height: 1.4;
   color: var(--ground-muted);
 
-  // On a phone a column is narrower than NotAllItemsFit at label size.
-  @media (width < tiers.$tablet) {
-    font-size: units.rem(9px);
+  @media (width >= tiers.$tablet) {
+    font-size: var(--size-label);
   }
 }
 

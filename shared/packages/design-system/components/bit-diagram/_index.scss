@@ -11,7 +11,7 @@
 }
 
 .bit-diagram__field {
-  --pad: 10px;
+  --pad: 6px;
 
   grid-column: span var(--span, 1);
   display: grid;
@@ -30,15 +30,15 @@
     border-left-width: 1px;
   }
 
-  @media (width < tiers.$tablet) {
-    --pad: 6px;
+  @media (width >= tiers.$tablet) {
+    --pad: 10px;
   }
 
   .muted {
-    font-size: units.rem(13px);
+    font-size: units.rem(12px);
 
-    @media (width < tiers.$tablet) {
-      font-size: units.rem(12px);
+    @media (width >= tiers.$tablet) {
+      font-size: units.rem(13px);
     }
   }
 }

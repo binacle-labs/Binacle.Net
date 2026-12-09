@@ -65,6 +65,9 @@ mixed on: `class="copy-button command__copy"`. Two blocks on one element never s
 `abstracts/_tiers.scss` holds them: `$tablet`, `$desktop`, `$wide`, `$wider`, `$docs-widest`.
 One only a single site uses starts with that site's name.
 
+**Media queries are mobile-first:** the plain rules are the phone's, and `>=` adds for wider. `<` is only for something that
+exists only on small screens, as the drawer.
+
 ## 🔀 Where it leaves a convention
 
 On purpose, each for a reason:

@@ -61,7 +61,7 @@
 .sidebar__link {
   display: flex;
   align-items: center;
-  min-height: 30px;
+  min-height: var(--hit);
   margin-left: -12px;
   padding: 4px 10px;
   border-left: 2px solid transparent;
@@ -70,8 +70,8 @@
   color: var(--muted);
   text-decoration: none;
 
-  @media (width < tiers.$desktop) {
-    min-height: var(--hit);
+  @media (width >= tiers.$desktop) {
+    min-height: 30px;
   }
 
   &:hover {
@@ -118,12 +118,12 @@
   top: 0;
   right: 0;
   display: flex;
-  height: 30px;
+  height: var(--hit);
   list-style: none;
   cursor: pointer;
 
-  @media (width < tiers.$desktop) {
-    height: var(--hit);
+  @media (width >= tiers.$desktop) {
+    height: 30px;
   }
 
   &::-webkit-details-marker {

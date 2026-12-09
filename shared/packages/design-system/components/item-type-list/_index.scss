@@ -23,16 +23,18 @@
 // The size sits beside the name, so a row is one hit tall. It drops under the name only when there is no room.
 .item-type-list__name {
   display: flex;
-  flex-wrap: wrap;
+
+  // Below 1000 every size goes under its name, so the rows match.
+  flex-flow: column wrap;
   align-items: baseline;
   gap: 0 10px;
   min-width: 0;
+  padding: 4px 0;
   font-size: var(--size-ui);
 
-  // Below 1000 every size goes under its name, so the rows match.
-  @media (width < tiers.$wide) {
-    flex-direction: column;
-    padding: 4px 0;
+  @media (width >= tiers.$wide) {
+    flex-direction: row;
+    padding: 0;
   }
 
   .mono {

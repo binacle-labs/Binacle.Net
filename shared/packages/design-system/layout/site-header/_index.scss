@@ -17,25 +17,22 @@
   }
 }
 
+// Below 800 the nav is its own row under the logo.
 .site-header .container {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--step) calc(var(--step) * 2);
+  gap: 0 calc(var(--step) * 2);
   padding-top: var(--step);
-  padding-bottom: var(--step);
-
-  // Below 800 the nav is its own row under the logo.
-  @media (width < tiers.$desktop) {
-    position: relative;
-    row-gap: 0;
-    padding-bottom: 0;
-  }
+  padding-bottom: 0;
 
   @media (width >= tiers.$desktop) {
+    position: static;
     flex-wrap: nowrap;
-    column-gap: 20px;
+    gap: var(--step) 20px;
+    padding-bottom: var(--step);
   }
 }
 
@@ -127,21 +124,19 @@
   flex-wrap: nowrap;
   align-items: center;
   gap: 0 var(--nav-gap);
+
+  // One row that scrolls sideways, edge to edge.
+  overflow-x: auto;
+  scrollbar-width: none;
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  padding: 0 16px;
+  border-top: 1px solid var(--rule);
   font-size: var(--size-ui);
   white-space: nowrap;
   order: 3;
 
-  // One row that scrolls sideways, edge to edge.
-  @media (width < tiers.$desktop) {
-    overflow-x: auto;
-    scrollbar-width: none;
-    width: calc(100% + 32px);
-    margin: 0 -16px;
-    padding: 0 16px;
-    border-top: 1px solid var(--rule);
-  }
-
-  @media (tiers.$tablet <= width < tiers.$desktop) {
+  @media (width >= tiers.$tablet) {
     width: calc(100% + 2 * var(--gutter));
     margin: 0 calc(-1 * var(--gutter));
     padding: 0 var(--gutter);
@@ -153,14 +148,21 @@
 
     order: 0;
     gap: 4px var(--nav-gap);
-    margin-left: auto;
+    overflow-x: visible;
+    scrollbar-width: auto;
+    width: auto;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border-top: 0;
   }
 
   // The left edge fades once the row is scrolled.
   &[data-more="left"],
   &[data-more="both"] {
-    @media (width < tiers.$desktop) {
-      mask-image: linear-gradient(to right, transparent, #000 40px);
+    mask-image: linear-gradient(to right, transparent, #000 40px);
+
+    @media (width >= tiers.$desktop) {
+      mask-image: none;
     }
   }
 }
