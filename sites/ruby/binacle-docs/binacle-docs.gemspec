@@ -12,5 +12,6 @@ Gem::Specification.new do |spec|
   spec.metadata['rubygems_mfa_required'] = 'true'
   spec.add_dependency 'binacle-sites-core'
   spec.add_dependency 'jekyll', '>= 4.2'
+  spec.add_dependency 'kramdown-parser-gfm', '~> 1.0'
   spec.add_dependency 'nokogiri', '~> 1.12'
 end

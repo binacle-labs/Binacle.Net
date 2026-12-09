@@ -47,7 +47,7 @@ variable.
 - 📁 **Location**: `/app/Config_Files`
 - 📌 **Full path**: `/app/Config_Files/ForwardedHeaders.Production.json`
 
-The [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page has every
+The [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page has every
 way to override a setting.
 
 ## 🔧 Configuration options

@@ -1,8 +1,8 @@
 ---
 id: sites/decisions
-description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, and why an old line is restyled but never reworded. What a review would otherwise re-litigate.
-verified: 2026-12-08
-check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc
+description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character. What a review would otherwise re-litigate.
+verified: 2026-12-10
+check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc; S16 against input under kramdown in sites/docs/_config.yml, which must be DocsGfm
 paths:
   - "sites/demo/**"
   - "sites/docs/**"
@@ -164,7 +164,15 @@ it a smaller a bit compact not the tiled style in version 3 but do give it a lif
 
 The layouts are shared, so every line takes the new look, and that is meant. Its words are a record of what was
 true for that release (S11), so none change. The `v2.x` and `v1.x` home pages keep their link headings, smaller
-and closer, with every heading id, so old links still land. How: `$sites/docs`, *Versioning model*.
+and closer, each still a heading with an id. How: `$sites/docs`, *Versioning model*.
+
+### S16 - a docs heading id holds no hidden emoji character
+
+**Decided (the maintainer, 2026-12-10):** "clean", over fixing the one link that missed.
+
+Some emoji end in a character nobody sees, and GFM keeps it in the id, as GitHub does. A link typed as `#-<heading>`
+then misses. The docs drop it, on every version, old lines included. The cost, told to him first: a link saved from
+outside to one of those headings opens the page at its top. How: `$sites/ruby`, *The markup*.
 
 ## Pending
 

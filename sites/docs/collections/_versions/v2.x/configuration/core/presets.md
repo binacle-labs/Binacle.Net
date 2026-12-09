@@ -66,7 +66,7 @@ This file contains predefined bin configurations that can be used directly in yo
 ```
 
 Although you can modify the presets using any method described in the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page,
+[Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page,
 it's generally recommended to replace the entire file rather than making incremental changes.
 
 Please refer to the [Configuration > Direct File Edits]({% vlink /configuration/index.md %}#-direct-file-edits)

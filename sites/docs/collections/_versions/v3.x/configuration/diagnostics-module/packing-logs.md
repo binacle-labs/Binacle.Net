@@ -46,7 +46,7 @@ To change one, add a `PackingLogs.Production.json` holding only what changes, or
 - 📁 **Location**: `/app/Config_Files/DiagnosticsModule`
 - 📌 **Full path**: `/app/Config_Files/DiagnosticsModule/PackingLogs.Production.json`
 
-The [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page has every
+The [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page has every
 way to override a setting.
 
 ## 🔧 Configuration options

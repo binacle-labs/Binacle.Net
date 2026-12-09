@@ -16,6 +16,7 @@ collection folder `_versions`. The filters write the design's class names, such 
 |---|---|
 | the generator | decides the url of every file under `_versions/`; stamps `version`, `version_tag`, `title_suffix`, `robots`, `version_urls` and `prev_next`, the page before and after in the menu; fails the build on two files at one url; prints the pages the previous version had that the current one lacks |
 | `{% vlink /path %}` | links to a file inside the current page's version, or inside the version named first |
+| `DocsGfm` | the markdown parser: GFM, with the invisible parts of an emoji left out of heading ids |
 | `doc_body` | turns a rendered page into the design's markup |
 | `doc_doors` | turns only the lists marked `doors`, and keeps the emoji |
 | `doc_sections` | lists a page's `h2`s, for an outline |
@@ -38,7 +39,12 @@ end
 # _config.yml
 plugins:
   - binacle-docs
+
+kramdown:
+  input: DocsGfm
 ```
+
+With `input: GFM` the build still passes, and the links to a heading like `⚙️ Settings` stop landing.
 
 One thing has to be true of the site - every folder under `_versions/` is in the list, and every entry carries
 all four keys. Nothing is derived; a missing one stops the build.
@@ -139,7 +145,8 @@ to nothing fails the build rather than writing a link to a 404.
 
 ## 🧱 The markup
 
-`doc_body` runs on the page after kramdown and Rouge, so heading ids stay as kramdown made them.
+`doc_body` runs on the page after kramdown and Rouge, so heading ids stay as `DocsGfm` made them. The emoji goes and
+its space becomes a dash: `## ⚙️ Settings` is `#-settings`, and `## 1️⃣ Install Docker` is `#1-install-docker`.
 
 - It drops the emoji that opens a heading, a bullet or a paragraph, makes callouts and code blocks, and puts a
   class on each block.

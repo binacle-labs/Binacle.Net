@@ -80,7 +80,7 @@ To change one, add a `Serilog.Production.json` holding only what changes.
 - 📁 **Location**: `/app/Config_Files/DiagnosticsModule`
 - 📌 **Full path**: `/app/Config_Files/DiagnosticsModule/Serilog.Production.json`
 
-The [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page has every
+The [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page has every
 way to override a setting.
 
 > A wrong Serilog setting can stop the app from starting. Change the logging only when you need to, and one

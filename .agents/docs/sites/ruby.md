@@ -2,7 +2,7 @@
 id: sites/ruby
 description: sites/ruby/ - the gems only the Binacle sites read, binacle-robots, binacle-docs, binacle-sites-core, binacle-www and binacle-demo. What each stamps and writes, what fails the build, and how their bundle differs from ruby/.
 verified: 2026-12-10
-check: The gems in sites/ruby/Gemfile match the folders; binacle-sites-core registers no filter, tag or generator, and binacle-docs, binacle-www and binacle-demo each depend on it in their gemspec; binacle-demo registers one filter, demo_sections, and its Converter subclasses Binacle::SitesCore::Sections and adds the hero look, and the home page has no nomarkdown block around its top; binacle-www registers one filter, www_sections, and its Converter subclasses Binacle::SitesCore::Sections; binacle-robots registers one robots tag and its spec still pins the content signals commented out; binacle-docs registers vlink, doc_body, doc_doors and doc_sections, and its generator still runs at priority :high and stamps version, version_tag, version_label, version_urls, prev_next, title_suffix and robots, the url on each versions list entry, and the three redirect keys; www, docs and demo load binacle-robots and only docs loads binacle-docs, each through its Gemfile with path ../ruby/<gem> and its plugins list; docs, www and demo list binacle-sites-core in their Gemfile by path, outside group :jekyll_plugins, and not under plugins:; sites/ruby/ruby.rbproj still carries the ruby coverage report path; both locks hold the same Jekyll
+check: The gems in sites/ruby/Gemfile match the folders; binacle-sites-core registers no filter, tag or generator, and binacle-docs, binacle-www and binacle-demo each depend on it in their gemspec; binacle-demo registers one filter, demo_sections, and its Converter subclasses Binacle::SitesCore::Sections and adds the hero look, and the home page has no nomarkdown block around its top; binacle-www registers one filter, www_sections, and its Converter subclasses Binacle::SitesCore::Sections; binacle-robots registers one robots tag and its spec still pins the content signals commented out; binacle-docs registers vlink, doc_body, doc_doors and doc_sections, and defines Kramdown::Parser::DocsGfm, which sites/docs/_config.yml names as kramdown input; and its generator still runs at priority :high and stamps version, version_tag, version_label, version_urls, prev_next, title_suffix and robots, the url on each versions list entry, and the three redirect keys; www, docs and demo load binacle-robots and only docs loads binacle-docs, each through its Gemfile with path ../ruby/<gem> and its plugins list; docs, www and demo list binacle-sites-core in their Gemfile by path, outside group :jekyll_plugins, and not under plugins:; sites/ruby/ruby.rbproj still carries the ruby coverage report path; both locks hold the same Jekyll
 also_update:
   - ruby
   - sites/docs
@@ -138,6 +138,10 @@ only if the versions list knows it, because a path may carry Liquid with spaces 
 title loses its version, and the pager disappears.
 
 ### The markup
+
+**The docs' markdown parser is `DocsGfm`**, set as `input` under `kramdown` in `sites/docs/_config.yml`. It is GFM with
+the invisible characters of an emoji left out of heading ids, so a heading is always linked as `#-<heading>`. Set back
+to `GFM`, the build passes and those links miss. Why: `$sites/decisions`, S16.
 
 **`doc_body` runs on the rendered page**, so kramdown's heading ids are already made and the markdown stays as
 it is. `sites/docs/_layouts/page.html` pipes every page through it except the home

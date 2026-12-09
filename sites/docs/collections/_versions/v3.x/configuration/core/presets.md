@@ -73,7 +73,7 @@ The presets live in `Presets.json`.
 ```
 {: data-name="Presets.json" }
 
-Any way on the [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page
+Any way on the [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page
 can change a preset, but replace the whole file. An override is merged with the shipped file, so the example
 presets would stay beside yours. [Direct file edits]({% vlink /configuration/index.md %}#-direct-file-edits)
 says how.

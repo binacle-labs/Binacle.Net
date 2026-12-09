@@ -12,6 +12,7 @@ PATH
     binacle-docs (1.0.0)
       binacle-sites-core
       jekyll (>= 4.2)
+      kramdown-parser-gfm (~> 1.0)
       nokogiri (~> 1.12)
 
 PATH

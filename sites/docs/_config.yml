@@ -114,7 +114,7 @@ kramdown:
   entity_output     : as_char
   toc_levels        : '1..6'
   smart_quotes      : lsquo,rsquo,ldquo,rdquo
-  input             : GFM
+  input             : DocsGfm
   hard_wrap         : false
   footnote_nr       : 1
   show_warnings     : false

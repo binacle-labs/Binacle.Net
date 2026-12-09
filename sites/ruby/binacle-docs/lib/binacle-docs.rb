@@ -12,6 +12,7 @@ require_relative 'binacle-docs/versions/versioned_file'
 require_relative 'binacle-docs/versions/version_generator'
 require_relative 'binacle-docs/versions/vlink_tag'
 require_relative 'binacle-docs/markup/doc_body'
+require_relative 'binacle-docs/markup/docs_gfm'
 require_relative 'binacle-docs/markup/sections'
 
 Liquid::Template.register_tag(Binacle::Docs::Versions::VLinkTag::NAME, Binacle::Docs::Versions::VLinkTag)

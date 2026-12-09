@@ -33,7 +33,7 @@ read at startup, so a change needs a restart.
 - 📌 **Full path**: `/app/Config_Files/Cors.json`
 
 The same value can come from an environment variable - `Cors__CoreApi__AllowedOrigins__0=https://your-site.example` -
-as the [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page describes.
+as the [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page describes.
 
 ## 🔧 Configuration options
 
