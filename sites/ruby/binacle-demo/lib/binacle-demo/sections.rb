@@ -41,19 +41,23 @@ module Binacle
           end
 
           pictures, copy = rest.partition { |block| PICTURE.include?(block.name) }
-          unless pictures.one? { |block| block.name == 'figure' }
-            raise ArgumentError, "a #{HERO} has one picture, on: #{heading.text.strip}"
-          end
-
+          check_picture(heading, pictures)
           heading['class'] = HERO_TITLE.join(' ')
+          hero_html(hero_copy(heading, copy), pictures, id)
+        end
+
+        def check_picture(heading, pictures)
+          return if pictures.one? { |block| block.name == 'figure' }
+
+          raise ArgumentError, "a #{HERO} has one picture, on: #{heading.text.strip}"
+        end
+
+        def hero_html(copy, pictures, id)
           <<~HTML
             #{open_section(['band--split'], id)}
             <div class="container band__grid">
             <div class="#{HERO_BODY.join(' ')}">
-            <div class="hero__copy">
-            #{heading.to_html}
-            #{hero_copy(copy)}
-            </div>
+            #{copy}
             #{join(pictures)}
             </div>
             </div>
@@ -61,9 +65,10 @@ module Binacle
           HTML
         end
 
-        def hero_copy(blocks)
+        def hero_copy(heading, blocks)
           words = blocks.take_while { |block| words?(block) && !block.classes.include?('actions') }
-          [prose(join(words), ['prose--marketing']), join(blocks.drop(words.size))].join("\n")
+          parts = [heading.to_html, prose(join(words), ['prose--marketing']), join(blocks.drop(words.size))]
+          %(<div class="hero__copy">\n#{parts.join("\n")}\n</div>)
         end
       end
     end

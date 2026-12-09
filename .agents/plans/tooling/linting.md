@@ -48,7 +48,7 @@ every language here to the same standard.** Then the material below is the TypeS
   found no class name off BEM and no `&__x`; every finding was notation or blank lines, all fixable by the tool.
 - **Ruby: a config nothing calls.** `ruby/.rubocop.yml` covers every gem, `sites/ruby/` too, and RuboCop and
   `rubocop-rspec` are in both Gemfiles. There is no `just` recipe and no pipeline step. Checked
-  2026-12-10: only the size rules still report.
+  2026-12-10: both folders are clean.
 - **C#: no in-build linter, but not nothing.** There are no analyzer packages, no `EnforceCodeStyleInBuild`,
   no `AnalysisMode` and no `TreatWarningsAsErrors`. The single root `.editorconfig` carries formatting rules
   and exactly one `dotnet_diagnostic` line, and it is a suppression (`IDE0130`, scoped to the ViPaq unit

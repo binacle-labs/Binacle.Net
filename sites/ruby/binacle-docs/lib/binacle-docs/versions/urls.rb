@@ -10,8 +10,9 @@ module Binacle
         INDEX = 'index'
 
         def initialize(site)
-          @segments = segments_of(site)
-          @current = site.data.dig('versions', 'current').to_s
+          list = VersionList.new(site)
+          @segments = list.segments
+          @current = list.current
         end
 
         def for(item)
@@ -34,17 +35,6 @@ module Binacle
           segments = without_ext.split('/')
           segments.pop if segments.last == INDEX
           segments.empty? ? '' : "#{segments.join('/')}/"
-        end
-
-        def segments_of(site)
-          list = site.data.dig('versions', 'list')
-          return {} unless list.is_a?(Array)
-
-          list.each_with_object({}) do |entry, segments|
-            next unless entry.is_a?(Hash) && entry['id'] && entry['url_segment']
-
-            segments[entry['id'].to_s] = entry['url_segment'].to_s
-          end
         end
       end
     end

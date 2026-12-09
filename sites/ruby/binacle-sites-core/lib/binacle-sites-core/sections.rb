@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-require 'cgi/escape'
 require 'nokogiri'
+require_relative 'frame'
 require_relative 'markup'
+require_relative 'prose'
 
 module Binacle
   module SitesCore
@@ -10,9 +11,10 @@ module Binacle
     # the heading say how the section looks. A site subclasses it and overrides the hooks at the bottom.
     class Sections
       include Markup
+      include Prose
+      include Frame
 
       HEADINGS = %w[h1 h2].freeze
-      WORDS = %w[h1 h2 h3 h4 p ul ol].freeze
       # What a heading may be marked on every site. Anything else is a typo, which would show as a section with
       # no look.
       BANDS = %w[
@@ -21,9 +23,6 @@ module Binacle
       ].freeze
       SPLITS = %w[split--centred split--text-left split--text-right].freeze
       BODIES = %w[band__body--code-left].freeze
-      ONE_LINE = 'prose--one-line'
-      # With no label column, any other band would put its body in the label's place.
-      ONE_COLUMN = %w[band--mirrored band--split band--wide].freeze
 
       def initialize(html)
         @fragment = Nokogiri::HTML5.fragment(html)
@@ -34,11 +33,7 @@ module Binacle
         blocks = @fragment.element_children.to_a
         return @fragment.to_html if blocks.none? { |block| heading?(block) }
 
-        unless heading?(blocks.first)
-          raise ArgumentError, "a page starts with its heading, not: #{blocks.first.text.strip}"
-        end
-
-        blocks.slice_before { |block| heading?(block) }.flat_map { |group| part(group) }.join("\n")
+        groups(blocks).flat_map { |group| part(group) }.join("\n")
       end
 
       private
@@ -76,49 +71,42 @@ module Binacle
         HEADINGS.include?(block.name)
       end
 
+      # Each heading with the blocks under it.
+      def groups(blocks)
+        unless heading?(blocks.first)
+          raise ArgumentError, "a page starts with its heading, not: #{blocks.first.text.strip}"
+        end
+
+        blocks.slice_before { |block| heading?(block) }
+      end
+
       def section(blocks)
         heading = blocks.first
         looks = known_looks(heading)
         label = heading.remove_attribute('data-label')
         id = heading.remove_attribute('id')
         heading.remove_attribute('class')
-        own = site_section(blocks, looks, label, id)
-        return own if own
+        site_section(blocks, looks, label, id) || shared_section(blocks, looks, label, id)
+      end
 
-        bands = looks & BANDS
-        split = looks & SPLITS
-        name_heading(heading, split.any?)
-        if label && bands.include?('band--mirrored')
-          blocks = [label_over(heading, label), *blocks]
+      def shared_section(blocks, looks, label, id)
+        name_heading(blocks.first, looks.intersect?(SPLITS))
+        if label && looks.include?('band--mirrored')
+          blocks = [label_over(blocks.first, label), *blocks]
           label = nil
         end
 
-        body_classes = looks & BODIES
-        body_classes += ['split', *split] if split.any?
-        inner, is_prose = body(blocks, looks, split)
-        body_classes << 'prose' if is_prose
-
-        in_grid = label || bands.intersect?(ONE_COLUMN)
-        <<~HTML
-          #{open_section(bands, id)}
-          <div class="container#{' band__grid' if in_grid}">
-          #{%(<div class="band__label">#{%(<p class="label">#{escape(label.value)}</p>) unless label.value.empty?}</div>) if label}
-          <div class="#{['band__body', *body_classes].join(' ')}">
-          #{inner}
-          </div>
-          </div>
-          </section>
-        HTML
+        inner, is_prose = body(blocks, looks)
+        classes = body_classes(looks, is_prose)
+        section_html(%(<div class="#{classes.join(' ')}">\n#{inner}\n</div>), looks & BANDS, label, id)
       end
 
-      def open_section(classes, id)
-        %(<section class="#{['band', *classes].join(' ')}"#{%( id="#{escape(id.value)}") if id}>)
-      end
-
-      # A mirrored section has no label column, so its label sits over the heading.
-      def label_over(heading, label)
-        heading.add_previous_sibling(%(<p class="label">#{escape(label.value)}</p>))
-        heading.previous_element
+      def body_classes(looks, is_prose)
+        split = looks & SPLITS
+        classes = ['band__body', *(looks & BODIES)]
+        classes.push('split', *split) if split.any?
+        classes << 'prose' if is_prose
+        classes
       end
 
       def known_looks(heading)
@@ -137,68 +125,25 @@ module Binacle
       end
 
       # The inside of a section, and whether the whole of it is one prose box.
-      def body(blocks, looks, split)
+      def body(blocks, looks)
         before, own, after = divide(blocks, looks)
-        # A divide takes the rules it uses. One left over is a typo, which would draw a stray line.
-        if (before + own + after).any? { |block| block.name == 'hr' }
-          raise ArgumentError, "a --- only ends columns, in: #{blocks.first.text.strip}"
-        end
+        refuse_rules([*before, *own, *after], blocks.first)
+        return [join(before), true] if own.empty? && one_box?(before, looks)
 
-        one_line = looks.include?(ONE_LINE)
-        all_words = own.empty? && before.all? { |block| words?(block) }
-        return [join(before), true] if all_words && split.empty? && !one_line
-
-        opening, rest = part_opening(before)
-        drawn = own.empty? ? [] : [draw_columns(own)]
-        [[opening_html(opening, split, one_line), *beside(rest, split), *drawn, *runs(after)].join("\n"), false]
+        opened = open_body(before, looks & SPLITS, looks.include?(ONE_LINE))
+        drawn = draw_columns(own) if own.any?
+        [[*opened, *drawn, *runs(after)].join("\n"), false]
       end
 
-      # The heading and the words straight under it.
-      def part_opening(blocks)
-        opening = blocks.take_while { |block| words?(block) }
-        [opening, blocks.drop(opening.size)]
+      # A divide takes the rules it uses. One left over is a typo, which would draw a stray line.
+      def refuse_rules(blocks, heading)
+        return if blocks.none? { |block| block.name == 'hr' }
+
+        raise ArgumentError, "a --- only ends columns, in: #{heading.text.strip}"
       end
 
-      # A heading on its own keeps out of the box, for the space the design puts under it.
-      def opening_html(blocks, split, one_line)
-        return join(blocks) if blocks.size == 1 && split.empty?
-
-        blocks.each { |block| add_class(block, 'band__text') if block.name == 'p' } if one_line
-        classes = []
-        classes << ONE_LINE if one_line
-        classes << 'split__text' if split.include?('split--text-right')
-        prose(join(blocks), classes)
-      end
-
-      # In a split all of it shares a box, or each block would take a cell of the grid.
-      def beside(blocks, split)
-        return runs(blocks) if split.empty? || blocks.size < 2
-
-        [%(<div class="band__body">\n#{runs(blocks).join("\n")}\n</div>)]
-      end
-
-      # Every run of words sits in a prose box. The rest stands on its own.
-      def runs(blocks)
-        blocks.chunk_while { |one, next_one| words?(one) == words?(next_one) }.map do |run|
-          words?(run.first) ? prose(join(run)) : join(run)
-        end
-      end
-
-      # A block that brings its own prose is outside the run.
-      def words?(block)
-        WORDS.include?(block.name) && !block.classes.intersect?(%w[prose verdict])
-      end
-
-      def prose(html, classes = [])
-        %(<div class="#{['prose', *classes].join(' ')}">\n#{html}\n</div>)
-      end
-
-      def join(blocks)
-        blocks.map(&:to_html).join("\n")
-      end
-
-      def escape(text)
-        CGI.escapeHTML(text)
+      def one_box?(blocks, looks)
+        !looks.intersect?([*SPLITS, ONE_LINE]) && blocks.all? { |block| words?(block) }
       end
     end
   end

@@ -6,10 +6,7 @@ module Binacle
       # Plain keys, written for whatever renders them. This gem does not know what any of them is for.
       class VersionGenerator < Jekyll::Generator
         COLLECTION = '_versions'
-        REDIRECT_LAYOUT = 'redirect'
         FOLDER = %r{\A#{Regexp.escape(COLLECTION)}/([^/]+)/}
-        # What every entry in the versions list carries, beside its id.
-        KEYS = %w[url_segment label version_tag].freeze
 
         safe true
         # title_suffix is read by a generator at :low. Stamp after it and the suffix is silently missing.
@@ -17,36 +14,13 @@ module Binacle
 
         def generate(site)
           replace_static_files(site)
-          versioned = site.documents.select { |doc| folder_of(doc) }
+          versioned = versioned_documents(site)
           return if versioned.empty?
 
-          # The folder under _versions/ is the version. Nothing in the folder, and no config block, has to say so.
-          versioned.each { |doc| doc.data['version'] ||= folder_of(doc) }
-
-          current = current_version(site, versioned)
-          entries = list_entries(site, versioned)
-          stamp_urls(site, versioned)
-          pages = Pages.new(versioned)
-          stamp_list_urls(site, pages)
-          # The label and tag come off the page's own version. The suffix keeps an old page's title apart from
-          # the root page of the same name; the root page itself carries no version in its url, so none in its
-          # title either.
-          versioned.each do |doc|
-            version = version_of(doc)
-            entry = entries.fetch(version)
-            doc.data['version_label'] ||= entry['label']
-            doc.data['version_tag'] ||= entry['version_tag']
-            next if version == current
-
-            doc.data['title_suffix'] ||= "(#{entry['label']})"
-            doc.data['robots'] ||= 'noindex, follow'
-          end
-
-          stamp_version_urls(pages, versioned)
-          stamp_pagers(pages, versioned)
-          stamp_redirects(site, current)
-          check_collisions(site)
-          print_removed(pages, current, previous_version(site, current))
+          list = VersionList.new(site)
+          list.check(versioned.map { |doc| version_of(doc) }.uniq)
+          pages = stamp(site, versioned, list)
+          finish(site, pages, list)
         end
 
         # Every page in the previous version with no page at the same path in the current one. Printed, not
@@ -58,6 +32,44 @@ module Binacle
         end
 
         private
+
+        # The folder under _versions/ is the version. Nothing in the folder, and no config block, has to say so.
+        def versioned_documents(site)
+          site.documents.select { |doc| folder_of(doc) }.each { |doc| doc.data['version'] ||= folder_of(doc) }
+        end
+
+        def stamp(site, versioned, list)
+          stamp_urls(site, versioned)
+          pages = Pages.new(versioned)
+          list.stamp_urls(pages)
+          versioned.each { |doc| stamp_version(doc, list) }
+          stamp_version_urls(pages, versioned)
+          stamp_pagers(pages, versioned)
+          pages
+        end
+
+        # Every url is set by now, which all three need.
+        def finish(site, pages, list)
+          Redirects.new(site, list.current).stamp
+          check_collisions(site)
+          print_removed(pages, list.current, list.previous)
+        end
+
+        # The label and tag come off the page's own version.
+        def stamp_version(doc, list)
+          version = version_of(doc)
+          entry = list.entry(version)
+          doc.data['version_label'] ||= entry['label']
+          doc.data['version_tag'] ||= entry['version_tag']
+          stamp_old(doc, entry['label']) unless version == list.current
+        end
+
+        # The suffix keeps an old page's title apart from the root page of the same name; the root page itself
+        # carries no version in its url, so none in its title either.
+        def stamp_old(doc, label)
+          doc.data['title_suffix'] ||= "(#{label})"
+          doc.data['robots'] ||= 'noindex, follow'
+        end
 
         # The gem is the only place a url is decided, so a permalink a page wrote is overwritten, not kept.
         # Set before anything reads url: Jekyll memoises it on the first read and a later permalink is ignored.
@@ -102,39 +114,6 @@ module Binacle
           end
         end
 
-        # For the version list and the selector: each entry in versions.yml learns where its index renders, so no
-        # template builds a url from an id.
-        def stamp_list_urls(site, pages)
-          list = site.data.dig('versions', 'list')
-          return unless list.is_a?(Array)
-
-          list.each do |entry|
-            next unless entry.is_a?(Hash) && entry['id']
-
-            index = pages.index_of(entry['id'].to_s)
-            entry['url'] ||= index.url unless index.nil?
-          end
-        end
-
-        # Every version folder has a list entry, and every entry carries all of KEYS - nothing is derived. A
-        # folder without one would print a pull command with nothing after the colon, or a nameless selector row.
-        def list_entries(site, versioned)
-          list = site.data.dig('versions', 'list')
-          list = [] unless list.is_a?(Array)
-          entries = list.select { |entry| entry.is_a?(Hash) && entry['id'] }.to_h { |entry| [entry['id'].to_s, entry] }
-
-          versioned.map { |doc| version_of(doc) }.uniq.each do |version|
-            entry = entries[version]
-            if entry.nil?
-              raise Error, "versions list has no entry for #{version}; it has #{entries.keys.sort.join(', ')}"
-            end
-
-            missing = KEYS.reject { |key| entry[key] }
-            raise Error, "versions list entry #{version} has no #{missing.join(', ')}" unless missing.empty?
-          end
-          entries.transform_values { |entry| entry.transform_values(&:to_s) }
-        end
-
         # Jekyll only warns when two files render to one destination, and a warning is how the wrong page ships.
         def check_collisions(site)
           outputs = (site.pages + site.documents).select(&:write?)
@@ -144,17 +123,6 @@ module Binacle
             paths = files.map { |file| file.relative_path.to_s }.sort
             raise Error, "#{paths.join(' and ')} both render at #{files.first.url}"
           end
-        end
-
-        # The folder listed right after current in versions.yml. The list is newest first, so that is the line
-        # current grew out of.
-        def previous_version(site, current)
-          list = site.data.dig('versions', 'list')
-          return nil unless list.is_a?(Array)
-
-          ids = list.filter_map { |entry| entry['id'].to_s if entry.is_a?(Hash) && entry['id'] }
-          position = ids.index(current)
-          position.nil? ? nil : ids[position + 1]
         end
 
         def print_removed(pages, current, previous)
@@ -169,43 +137,8 @@ module Binacle
           doc.relative_path.to_s[FOLDER, 1]
         end
 
-        # The redirect page's canonical is the page it points at, which is what says the two are one
-        # destination. Both keys carry the same url so the head and the redirect cannot disagree.
-        def stamp_redirects(site, current)
-          pages = (site.pages + site.documents).select { |doc| doc.data['layout'].to_s == REDIRECT_LAYOUT }
-          return if pages.empty?
-
-          url = current_root(site, current)
-          pages.each do |doc|
-            doc.data['redirect_to'] ||= url
-            doc.data['canonical'] ||= doc.data['redirect_to']
-            doc.data['robots'] ||= 'noindex'
-          end
-        end
-
-        def current_root(site, current)
-          index = %r{\A#{Regexp.escape(COLLECTION)}/#{Regexp.escape(current)}/index\.\w+\z}
-          found = site.documents.find { |doc| doc.relative_path.to_s.match?(index) }
-          if found.nil?
-            raise Error, "#{COLLECTION}/#{current}/index has no document, so a redirect has nowhere to point"
-          end
-
-          found.url
-        end
-
         def version_of(doc)
           doc.data['version'].to_s
-        end
-
-        # Raising rather than skipping: a current that matches nothing would noindex the whole site, silently.
-        def current_version(site, versioned)
-          known = versioned.map { |doc| version_of(doc) }.uniq.sort
-          current = site.data.dig('versions', 'current').to_s
-          raise Error, "versions current is not set, and the site has #{known.join(', ')}" if current.empty?
-
-          return current if known.include?(current)
-
-          raise Error, "versions current is #{current.inspect}, which is not one of #{known.join(', ')}"
         end
       end
     end

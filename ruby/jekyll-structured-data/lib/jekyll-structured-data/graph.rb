@@ -25,21 +25,29 @@ module Jekyll
       private
 
       def page_node
-        type = @page_config['type'] || @config.default_type
-        return nil if type.nil? || type.to_s.empty?
+        type = (@page_config['type'] || @config.default_type).to_s
+        return nil if type.empty?
 
-        node = { '@type' => type.to_s }
-        node['@id'] = "#{canonical}#page" if canonical
-        node['name'] = name if name
-        node['description'] = @meta['description'] if @meta['description']
-        node['url'] = canonical if canonical
-        node['image'] = @meta['image'] if @meta['image']
-        node['publisher'] = { '@id' => @config.organization_id } if @config.organization_id
-        node['breadcrumb'] = { '@id' => breadcrumb_id } if breadcrumb_node && breadcrumb_id
+        resolved_keys(type)
+          .merge(@config.defaults_for(type)) { |_key, resolved, _default| resolved }
+          .merge(@page_config.except('type'))
+      end
 
-        @config.defaults_for(type).each { |key, value| node[key] = value unless node.key?(key) }
-        @page_config.each { |key, value| node[key] = value unless key == 'type' }
-        node
+      def resolved_keys(type)
+        {
+          '@type' => type,
+          '@id' => canonical && "#{canonical}#page",
+          'name' => name,
+          'description' => @meta['description'],
+          'url' => canonical,
+          'image' => @meta['image'],
+          'publisher' => reference(@config.organization_id),
+          'breadcrumb' => breadcrumb_node && reference(breadcrumb_id)
+        }.select { |_key, value| value }
+      end
+
+      def reference(id)
+        id && { '@id' => id }
       end
 
       def breadcrumb_node

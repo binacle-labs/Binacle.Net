@@ -52,8 +52,8 @@ Source: `lib/binacle-robots/` - `body.rb` reads the file, `robots_tag.rb` writes
 
 ## binacle-sites-core
 
-**What the site gems share.** The markup module `Binacle::SitesCore::Markup`, on a Nokogiri fragment, and the
-section builder `Binacle::SitesCore::Sections`, a class a site gem subclasses. **It registers no Liquid filter, tag
+**What the site gems share.** The markup modules `Binacle::SitesCore::Markup` and `CodeBlocks`, on a Nokogiri
+fragment, and the section builder `Binacle::SitesCore::Sections`, a class a site gem subclasses. **It registers no Liquid filter, tag
 or generator**; a site gem calls it from its own filter. `$ruby/decisions#R9` is why it is one gem.
 
 - **Sections.** Every `h1` and `h2` starts a section; the kramdown attributes on the heading say how it looks. The
@@ -63,7 +63,8 @@ or generator**; a site gem calls it from its own filter. `$ruby/decisions#R9` is
   neither the class nor the site lists stops the build and is named.
 - **Link tiles.** A list marked `doors` becomes a `nav`, named by the nearest heading above it. An item that is not
   `[Title](link) - text` stops the build.
-- **Code blocks.** The shared wrapper, the copy button and a head named by `data-name`.
+- **Code blocks.** The shared wrapper, the copy button and a head named by `data-name`. `Sections` does not include
+  `CodeBlocks`; www and docs include it themselves.
 - **Tables.** The `table` class, `scope="col"`, a `data-label` per cell, `table__number` and greyed cells.
 - **Labelled lists**, and `add_class`.
 
@@ -72,7 +73,8 @@ table cell is each site's own. Docs and www add their classes on top.
 
 **It writes the design system's class names**, so a class renamed in the Sass breaks every site that uses it.
 
-Source: `lib/binacle-sites-core/` - `markup.rb`, `sections.rb`.
+Source: `lib/binacle-sites-core/` - `markup.rb`, `code_blocks.rb`, and `sections.rb` with its two parts, `frame.rb` (the
+section element and its label) and `prose.rb` (the boxes around the words).
 
 ## binacle-docs
 
@@ -173,8 +175,9 @@ Which emoji the page keeps is in `$sites/docs`.
 **`doc_sections`** lists the page's `h2` headings as `id` and `title`, for the *On this page* outline. It reads
 them with a pattern, not a parser, because kramdown writes every `h2` the same way.
 
-Source: `lib/binacle-docs/` - `versions/` (`version_generator.rb`, `urls.rb`, `pages.rb`,
-`versioned_file.rb`, `vlink_tag.rb`), `pager.rb`, and `markup/` (`doc_body.rb`, `sections.rb`).
+Source: `lib/binacle-docs/` - `pager.rb`, `versions/` and `markup/`. In `versions/`, `version_list.rb` is the only
+reader of `_data/versions.yml` and `redirects.rb` stamps the redirect pages. In `markup/`, `doc_body.rb` runs the steps
+in order and each kind of block has its own file; `sections.rb` is the outline.
 
 ## binacle-www
 
@@ -197,7 +200,7 @@ section; `parse_block_html: false`, since with it on kramdown reads the indented
 **It is apart from `binacle-docs` on purpose**, though both draw labelled lists. It does not depend on `binacle-docs`; the two share `binacle-sites-core`. The maintainer, 2026-11-26: "lets go
 separate gem for www and we see if we need to join them later".
 
-Source: `lib/binacle-www/sections.rb`.
+Source: `lib/binacle-www/` - `sections.rb`, with `hero.rb` and `columns.rb` for those two looks.
 
 ## binacle-demo
 

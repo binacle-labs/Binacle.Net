@@ -17,19 +17,9 @@ module Jekyll
       def initialize(raw)
         @path = raw['path'].nil? ? '/' : raw['path'].to_s
         @index = raw['index']&.to_s
-        @mode = raw['mode'].nil? ? 'opt-in' : raw['mode'].to_s
-        raise Error, "sitemaps mode must be one of #{MODES.join(', ')}: #{@mode.inspect}" unless MODES.include?(@mode)
-
+        @mode = build_mode(raw['mode'])
         @files = build_files(raw['files'])
         @raw = raw
-      end
-
-      # No files key at all is a site that only uses the tags.
-      def build_files(files)
-        return [] if files.nil?
-        raise Error, 'sitemaps files must be a non-empty list' unless files.is_a?(Array) && !files.empty?
-
-        files.map { |file| FileConfig.new(file, @path) }
       end
 
       def index_dir
@@ -47,6 +37,23 @@ module Jekyll
       # Liquid reads this back as site.sitemaps.urls.
       def publish_urls(urls)
         @raw['urls'] = urls
+      end
+
+      private
+
+      def build_mode(value)
+        mode = value.nil? ? 'opt-in' : value.to_s
+        raise Error, "sitemaps mode must be one of #{MODES.join(', ')}: #{mode.inspect}" unless MODES.include?(mode)
+
+        mode
+      end
+
+      # No files key at all is a site that only uses the tags.
+      def build_files(files)
+        return [] if files.nil?
+        raise Error, 'sitemaps files must be a non-empty list' unless files.is_a?(Array) && !files.empty?
+
+        files.map { |file| FileConfig.new(file, @path) }
       end
     end
   end

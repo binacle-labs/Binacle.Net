@@ -28,15 +28,13 @@ module Jekyll
         seo_title = doc.data['seo_title'].to_s
         return seo_title unless seo_title.empty?
 
-        site_title = @site.config['title'].to_s
-        page_title = doc.data['title'].to_s
-        return site_title if page_title.empty?
+        [page_title(doc), @site.config['title'].to_s].reject(&:empty?).join(@config.title_separator)
+      end
 
+      def page_title(doc)
+        title = doc.data['title'].to_s
         suffix = doc.data['title_suffix'].to_s
-        page_title = "#{page_title} #{suffix}" unless suffix.empty?
-        return page_title if site_title.empty?
-
-        "#{page_title}#{@config.title_separator}#{site_title}"
+        title.empty? || suffix.empty? ? title : "#{title} #{suffix}"
       end
 
       def description(doc)

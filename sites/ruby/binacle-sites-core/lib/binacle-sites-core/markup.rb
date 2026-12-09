@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'cgi/escape'
 require 'nokogiri'
 
 module Binacle
@@ -59,68 +58,19 @@ module Binacle
       def door(item)
         picture = item.at_css('> figure:first-child')&.unlink
         picture['class'] = 'doors__picture' if picture
-        link = item.at_css('> a:first-child')
-        text = item.inner_html.strip.delete_prefix(link.to_s)
-        unless link && text.match?(DOOR_DASH)
-          raise ArgumentError, "a doors item is written [Title](link) - text, not: #{item.text.strip}"
-        end
-
-        title = link.inner_html
+        link, text = door_parts(item)
         link['class'] = 'doors__link'
         link.inner_html =
-          %(#{picture&.to_html}<h3 class="doors__title">#{title}</h3>) +
-          %(<p class="doors__text">#{text.sub(DOOR_DASH, '')}</p>)
+          %(#{picture&.to_html}<h3 class="doors__title">#{link.inner_html}</h3><p class="doors__text">#{text}</p>)
         link.to_html
       end
 
-      # Wraps each code block that `selector` finds. The block, if given, runs on each one and may return the
-      # head to use in place of the shared one. `plain` strips the highlighter's spans, leaving text.
-      def name_code_blocks(fragment, selector:, plain: false)
-        fragment.css(selector).each do |pre|
-          code = pre.at_css('code')
-          next unless code
+      def door_parts(item)
+        link = item.at_css('> a:first-child')
+        text = item.inner_html.strip.delete_prefix(link.to_s)
+        return [link, text.sub(DOOR_DASH, '')] if link && text.match?(DOOR_DASH)
 
-          outer = pre.ancestors('div.highlighter-rouge').first || pre
-          pre['class'] = 'code-block__pre'
-          head = yield(pre, code, outer) if block_given?
-          code.remove_attribute('class')
-          drop_last_newline(code, plain)
-          outer.replace(<<~HTML.chomp)
-            <div class="code-block" data-code-block>
-            #{head || code_head_for(outer['data-name'])}
-            #{pre.to_html}
-            </div>
-          HTML
-        end
-      end
-
-      # With no name there is no head, and the button floats in the corner.
-      def code_head_for(name)
-        return copy_button('copy-button code-block__copy') unless name
-
-        code_head(code_label(name))
-      end
-
-      def code_label(name)
-        %(<span class="label" data-code-lang>#{CGI.escapeHTML(name)}</span>)
-      end
-
-      def code_head(inner_html)
-        %(<div class="code-block__head">#{inner_html}#{copy_button('copy-button')}</div>)
-      end
-
-      def copy_button(classes)
-        %(<button type="button" class="#{classes}" data-copy hidden>Copy</button>)
-      end
-
-      # The newline that ends the code would show as an empty last line.
-      def drop_last_newline(code, plain)
-        if plain
-          code.content = code.text.chomp
-        else
-          last = code.xpath('.//text()').last
-          last.content = last.content.chomp if last
-        end
+        raise ArgumentError, "a doors item is written [Title](link) - text, not: #{item.text.strip}"
       end
 
       # Makes each table that `selector` finds the design's. Below 640 a row stacks, and each cell shows its
@@ -129,15 +79,19 @@ module Binacle
         fragment.css(selector).map do |table|
           add_class(table, 'table')
           table['data-table'] = ''
-          columns = table.css('thead th').each { |head| head['scope'] = 'col' }.map { |head| head.text.strip }
-          table.css('td').each do |data|
-            cell&.call(data)
-            column = columns[data.parent.element_children.index(data)]
-            data['data-label'] = column if column
-          end
+          table.css('td').each(&cell) if cell
+          label_cells(table)
           table.css('th, td').each { |data| align_number(data) }
           table.css('td').each { |data| grey_out(data) }
           table
+        end
+      end
+
+      def label_cells(table)
+        columns = table.css('thead th').each { |head| head['scope'] = 'col' }.map { |head| head.text.strip }
+        table.css('td').each do |data|
+          column = columns[data.parent.element_children.index(data)]
+          data['data-label'] = column if column
         end
       end
 

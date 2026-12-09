@@ -12,21 +12,26 @@ module Jekyll
       end
 
       def to_h
-        members = {
-          'name' => text(@config['name'] || @site.config['title']),
-          'description' => text(@config['description'] || @site.config['description']),
+        known.compact.merge(@config.extras)
+      end
+
+      private
+
+      def known
+        {
+          'name' => own_or_site('name', 'title'),
+          'description' => own_or_site('description', 'description'),
           'start_url' => Urls.relative(@site, @config['start_url'] || '/'),
           'display' => text(@config['display'] || 'standalone'),
           'background_color' => text(@config['background_color']),
           'theme_color' => text(@config['theme_color']),
           'icons' => icons
-        }.compact
-
-        @config.extras.each { |key, value| members[key] = value }
-        members
+        }
       end
 
-      private
+      def own_or_site(key, site_key)
+        text(@config[key] || @site.config[site_key])
+      end
 
       def icons
         raw = @config['icons']

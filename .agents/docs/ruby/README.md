@@ -291,7 +291,7 @@ there.
 
 **Style is `ruby/.rubocop.yml`, one config for every gem**: RuboCop's defaults and `rubocop-rspec`, with the few
 changes the file gives a reason for. **Nothing runs it** - there is no recipe and no pipeline step. Run it by hand
-with `cd ruby && bundle exec rubocop`. It does not come back clean: what is left is the size rules (`Metrics`).
+with `bundle exec rubocop` from `ruby/`, and again from `sites/ruby/`. Both come back clean.
 
 **A spec with more than one `expect` in a test has `:aggregate_failures` on its `RSpec.describe` line**, so a failing
 test reports every check that failed, not only the first.

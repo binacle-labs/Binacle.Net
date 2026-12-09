@@ -2,7 +2,7 @@
 id: ruby/decisions
 description: Ruby gem decisions ledger — why one computation feeds every gem, the one key whose generator order is load-bearing, how a gem's config names are chosen, what the gem name says about portability, why a portable gem may not name the product, and what decides a tag against a generator. Also why the docs markup filter is in binacle-docs and not in a generic gem, a theme gem or the site's _plugins, and why the markup both site gems share is one gem of its own, binacle-sites-core.
 verified: 2026-12-10
-check: R1 against the one place each key in the table is written, where a second writer is a bug; R2 against `priority :high` in sites/ruby/binacle-docs/lib/binacle-docs/versions/version_generator.rb and `priority :low` in jekyll-page-meta/meta_generator.rb; R5 by grepping every `ruby/jekyll-*` for the product and for its subject matter; R8 against sites/ruby/binacle-docs/lib/binacle-docs/markup/doc_body.rb, its only home, jekyll-filters having no nokogiri in its gemspec, no ruby/jekyll-* gem naming a docs class, and no _plugins folder in sites/docs; R9 against sites/ruby/binacle-sites-core, whose lib registers no Liquid filter, tag or generator and holds the Sections class that Converter in binacle-www subclasses, against the gemspecs of binacle-docs, binacle-www and binacle-demo, which must each depend on it, and against sites/docs/Gemfile, sites/www/Gemfile and sites/demo/Gemfile, which must list it by path outside `group :jekyll_plugins`
+check: R1 against the one place each key in the table is written, where a second writer is a bug; R2 against `priority :high` in sites/ruby/binacle-docs/lib/binacle-docs/versions/version_generator.rb and `priority :low` in jekyll-page-meta/meta_generator.rb; R5 by grepping every `ruby/jekyll-*` for the product and for its subject matter; R8 against sites/ruby/binacle-docs/lib/binacle-docs/markup/, its only home, jekyll-filters having no nokogiri in its gemspec, no ruby/jekyll-* gem naming a docs class, and no _plugins folder in sites/docs; R9 against sites/ruby/binacle-sites-core, whose lib registers no Liquid filter, tag or generator and holds the Sections class that Converter in binacle-www subclasses, against the gemspecs of binacle-docs, binacle-www and binacle-demo, which must each depend on it, and against sites/docs/Gemfile, sites/www/Gemfile and sites/demo/Gemfile, which must list it by path outside `group :jekyll_plugins`
 paths:
   - "ruby/**"
   - "sites/ruby/**"
@@ -139,8 +139,8 @@ levels rule allows. A class renamed in the Sass breaks a docs style with no erro
 ### R9 — the markup both site gems repeat is one gem of its own, `binacle-sites-core`
 
 `binacle-docs` and `binacle-www` wrote the same markup jobs twice: link tiles, code blocks, tables, labelled lists
-and `add_class`. They are now in `sites/ruby/binacle-sites-core`, a plain Ruby module, `Binacle::SitesCore::Markup`,
-that works on a Nokogiri fragment. The section builder is there too, as a class, `Binacle::SitesCore::Sections`,
+and `add_class`. They are now in `sites/ruby/binacle-sites-core`, two plain Ruby modules, `Binacle::SitesCore::Markup` and
+`CodeBlocks`, that work on a Nokogiri fragment. The section builder is there too, as a class, `Binacle::SitesCore::Sections`,
 which a site gem subclasses for its own looks and parts. The three site gems, `binacle-docs`, `binacle-www` and `binacle-demo`, depend on it in their gemspec, and each site's `Gemfile` lists it
 by path outside `group :jekyll_plugins`, as it has no plugin to load.
 

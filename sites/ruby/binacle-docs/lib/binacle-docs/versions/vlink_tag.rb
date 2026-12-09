@@ -31,29 +31,26 @@ module Binacle
             return relative_url(item) if item.relative_path == versioned_path
           end
 
-          raise ArgumentError, <<~MSG
-            Could not find document '#{relative_path}' in version '#{version}' in tag '#{NAME}'.
+          raise ArgumentError, not_found(relative_path, version)
+        end
+
+        private
+
+        def not_found(path, version)
+          <<~MSG
+            Could not find document '#{path}' in version '#{version}' in tag '#{NAME}'.
 
             Make sure the document exists and the path is correct.
           MSG
         end
 
-        private
-
         # The first word is a version only if the versions list knows it; a path may carry Liquid with spaces
         # in it, so the split cannot be blind.
         def split(site, own_version)
           first, rest = @markup.split(/\s+/, 2)
-          return [first, rest] if rest && known_versions(site).include?(first)
+          return [first, rest] if rest && VersionList.new(site).ids.include?(first)
 
           [own_version, @markup]
-        end
-
-        def known_versions(site)
-          list = site.data.dig('versions', 'list')
-          return [] unless list.is_a?(Array)
-
-          list.filter_map { |entry| entry['id'].to_s if entry.is_a?(Hash) && entry['id'] }
         end
       end
     end

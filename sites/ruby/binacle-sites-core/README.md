@@ -14,8 +14,8 @@ filter, tag or generator: a site gem calls it from its own filter.
 | `name_code_blocks(fragment, selector:, plain:)` | wraps each code block in the design's `code-block`, with the copy button |
 | `name_tables(fragment, selector:, cell:)` | gives each table the design's class and markup, and gives back the tables |
 
-The methods are module functions of `Binacle::SitesCore::Markup`. A converter includes the module and calls them
-as its own.
+`name_code_blocks` is a module function of `Binacle::SitesCore::CodeBlocks`, the rest of `Binacle::SitesCore::Markup`.
+A converter includes the modules and calls the methods as its own. `Sections` includes `Markup` already.
 
 `Binacle::SitesCore::Sections.new(html).to_html` turns a page into the design's sections. A site subclasses it.
 

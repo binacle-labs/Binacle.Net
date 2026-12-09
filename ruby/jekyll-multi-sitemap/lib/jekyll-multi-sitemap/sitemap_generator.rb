@@ -12,19 +12,10 @@ module Jekyll
         return if config.nil? || config.files.empty?
 
         pages = config.files.map { |file| build_file(site, file, config.mode) }
-        urls = pages.map { |page| Urls.absolute(site, page.url) }
+        index = build_index(site, config, pages) if config.index
 
-        if config.index
-          collision = pages.find { |page| page.url == config.index_path }
-          raise Error, "the sitemaps index path #{config.index} is also a generated file" if collision
-
-          index = build_index(site, config, urls)
-          pages << index
-          urls = [Urls.absolute(site, index.url)]
-        end
-
-        config.publish_urls(urls)
-        site.pages.concat(pages)
+        config.publish_urls(urls(site, index ? [index] : pages))
+        site.pages.concat([*pages, index].compact)
       end
 
       private
@@ -34,8 +25,16 @@ module Jekyll
         page(site, file.dir, file.filename, Renderer.urlset(site, documents))
       end
 
-      def build_index(site, config, urls)
-        page(site, config.index_dir, config.index_name, Renderer.index(site, urls))
+      def build_index(site, config, files)
+        if files.any? { |file| file.url == config.index_path }
+          raise Error, "the sitemaps index path #{config.index} is also a generated file"
+        end
+
+        page(site, config.index_dir, config.index_name, Renderer.index(site, urls(site, files)))
+      end
+
+      def urls(site, pages)
+        pages.map { |page| Urls.absolute(site, page.url) }
       end
 
       def page(site, dir, name, content)
