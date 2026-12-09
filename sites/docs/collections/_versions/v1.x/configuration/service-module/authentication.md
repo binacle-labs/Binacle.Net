@@ -40,7 +40,7 @@ For more information on this refer to the
 >
 > This enables you to securely store only the **TokenSecret** as an environment variable while 
 > keeping the rest of the configuration in the JSON file.
-{: .block-warning}
+{: .block-note}
 
 
 ## 🔧 Configuration Options

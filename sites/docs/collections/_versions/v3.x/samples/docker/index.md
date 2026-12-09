@@ -16,8 +16,8 @@ Five Docker Compose setups. Pick the one that matches what you are doing, downlo
 |---|---|---|
 | [Minimal]({% vlink /samples/docker/minimal/index.md %}) | You want the smallest setup that still answers requests | nothing |
 | [Quick start]({% vlink /samples/docker/quickstart/index.md %}) | You are trying Binacle.Net out for the first time | Swagger UI, Scalar UI, the web UI |
-| [Prod]({% vlink /samples/docker/prod/index.md %}) | **Your own backend calls the API** | health checks, packing logs |
-| [Service]({% vlink /samples/docker/service/index.md %}) | **Callers you do not control reach the API directly** | Prod's, plus Swagger UI, Scalar UI, accounts, JWT auth, rate limiting and a database |
+| [Prod]({% vlink /samples/docker/prod/index.md %}) | Your own backend calls the API | health checks, packing logs |
+| [Service]({% vlink /samples/docker/service/index.md %}) | Callers you do not control reach the API directly | Prod's, plus Swagger UI, Scalar UI, accounts, JWT auth, rate limiting and a database |
 | [Full]({% vlink /samples/docker/full/index.md %}) | You want to see everything it can do, on a machine nobody else can reach | everything, `/_debug` included |
 
 ## 🤔 Prod or Service?

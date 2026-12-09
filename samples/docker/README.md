@@ -7,8 +7,8 @@ doing, copy the folder, and change `Presets.json` to your own bin set.
 |---|---|---|
 | [minimal](minimal) | You want the smallest thing that answers | none |
 | [quickstart](quickstart) | You are trying Binacle.Net out for the first time | docs + web UI |
-| [prod](prod) | **Your own backend calls the API** | health checks, packing logs |
-| [service](service) | **Callers you do not control reach the API directly** | + docs, accounts, JWT auth, rate limiting, a database |
+| [prod](prod) | Your own backend calls the API | health checks, packing logs |
+| [service](service) | Callers you do not control reach the API directly | + docs, accounts, JWT auth, rate limiting, a database |
 | [full](full) | You want to see everything it can do, on a machine nobody else can reach | everything, including `/_debug` |
 
 ## 🤔 Which of prod and service?

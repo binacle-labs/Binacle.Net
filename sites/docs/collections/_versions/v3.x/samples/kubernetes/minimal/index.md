@@ -28,9 +28,8 @@ A minimal deployment of Binacle.Net on a Kubernetes cluster you already have.
 Edit the JSON in `binacle-presets-configmap.yaml` and replace the example bins with your own. Until you do, the
 answers describe someone else's packaging.
 
-> `binacle-pvc.yaml` assumes your cluster has dynamic provisioning enabled.
-> Otherwise you will need to create a matching PersistentVolume.
-{:.block-note}
+`binacle-pvc.yaml` assumes your cluster has dynamic provisioning enabled.
+Otherwise you will need to create a matching PersistentVolume.
 
 > **The CPU and memory values in `binacle-deployment.yaml` are a starting point.**
 > Measure your own load and adjust them. There is deliberately no CPU limit: packing is CPU bound, and a limit

@@ -40,7 +40,7 @@ For more information on this refer to the
 > Environment variables take precedence over settings defined in the `Users.json` and `Users.Production.json` files.
 >
 > This allows you to securely store the default admin credentials without exposing them in configuration files.
-{: .block-warning}
+{: .block-note}
 
 ## 🔧 Configuration Options
 - **DefaultAdminUser** : Specifies the default admin user. The format is `{email}:{password}`.

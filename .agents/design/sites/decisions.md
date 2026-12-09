@@ -2,7 +2,7 @@
 id: sites/decisions
 description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character. What a review would otherwise re-litigate.
 verified: 2026-12-10
-check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc; S16 against input under kramdown in sites/docs/_config.yml, which must be DocsGfm
+check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S6 against sites/demo/_data/footer.yml and _includes/footer.html, which must fetch nothing from another host; S7 against sites/demo/_data/header.yml and footer.yml, which must both link the website and Docs; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc; S16 against input under kramdown in sites/docs/_config.yml, which must be DocsGfm
 paths:
   - "sites/demo/**"
   - "sites/docs/**"
@@ -166,6 +166,9 @@ The layouts are shared, so every line takes the new look, and that is meant. Its
 true for that release (S11), so none change. The `v2.x` and `v1.x` home pages keep their link headings, smaller
 and closer, each still a heading with an id. How: `$sites/docs`, *Versioning model*.
 
+**The kind of a box may change, its text may not.** Two boxes in `v1.x`, on *Authentication* and *Users*, were warnings
+about nothing that can go wrong. **Decided (the maintainer, 2026-12-10):** "note", over leaving them.
+
 ### S16 - a docs heading id holds no hidden emoji character
 
 **Decided (the maintainer, 2026-12-10):** "clean", over fixing the one link that missed.
@@ -234,28 +237,20 @@ shell has no links a crawler benefits from following.
 **The inconsistency is deliberate and it is the smaller cost.** Making them uniform would mean either
 following links that go nowhere, or dropping `follow` from every old page that has real ones.
 
-### S6 — the demo footer carries a version badge and no stars badge
+### S6 - the demo footer carries no badge
 
-`sites/demo/_data/footer.yml` fetches one `img.shields.io` badge, for the published image version. The GitHub
-stars badge that sat beside it is gone.
+`sites/demo/_data/footer.yml` holds the licences and four links, and nothing fetched from another host.
 
-**A third-party badge is a request on every page**, and it rendered as the last thing a visitor read. The version badge is the opposite case: it is a fact that stays true without anyone maintaining it,
-which is the whole argument for a badge.
+**A third-party badge is a request on every page**, for a line nobody came to the demo to read.
 
-**Rendering it at build time was considered and rejected.** Nothing in the site knows the published version —
-there is no version field in `_config.yml` — so a build-time badge would be a hand-maintained string, which is
-the one thing a badge is supposed not to be. The cost is one third-party request per page, and it is the only
-one on either site.
+**A version written at build time is no better.** Nothing in the site knows the published version - there is no
+version field in `_config.yml` - so it would be a string someone has to keep up by hand.
 
-### S7 — the demo's way out is Docs in the rail, the website in the top bar, and both in the footer
+### S7 - the demo's way out is the website and Docs, in the top bar and again in the footer
 
-Someone who has just watched a box get packed has no path to the documentation or to the product page, and
-leaves through the back button. The exits are in three places on purpose: the left rail carries Docs alone,
-because it is the exit a developer mid-demo actually wants; the top bar carries the website beside the GitHub
-and Docker marks, because that bar is already where you leave for another property; the footer carries all
-four, because that is where someone who has finished looks.
-
-**The rail carries one exit, not two, for a measured reason** — the second label overflowed an 80px rail.
+Someone who has just watched a box get packed needs a path to the documentation and to the product page, or they
+leave through the back button. `sites/demo/_data/header.yml` ends with both, after the demo's own pages. The footer
+carries both again, with GitHub and Docker Hub, because that is where someone who has finished looks.
 
 ### S8 - quotes are typed straight and the build curls them
 

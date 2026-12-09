@@ -10,9 +10,8 @@ nav:
 
 Release notes for the **v3.x** line, newest release first. Every release in this line is on this page.
 
-> Coming from v2? v3.0.0 breaks integrations - its section below has the [migration guide](#migration-guide).
-> Nothing after it does.
-{: .block-note}
+Coming from v2? v3.0.0 breaks integrations - its section below has the [migration guide](#migration-guide).
+Nothing after it does.
 
 > 🛡️ **The Service module has no public documentation.** Changes to it are listed on this page like anything
 > else, but no migration steps are given for them. A breaking change to it does not force a major version: a
