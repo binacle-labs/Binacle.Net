@@ -57,6 +57,10 @@ after the block, one class, as BEM has it: `.band--tint`, never `.band.band--tin
 in the block's own file: `.close-button--bin`. If it only places the block, it is an element of the parent,
 mixed on: `class="copy-button command__copy"`. Two blocks on one element never set the same property.
 
+**Every fixed colour is a custom property in `base/_tokens.scss`.** A component's own colours carry its name, as
+`--drawing-*`; every overlay reads `--scrim`. A shade worked out from a token, as
+`oklch(from var(--body) calc(l - 0.08) c h)`, and black in a mask are not fixed colours and stay where they are.
+
 **A state a script sets is an `is-` class**, always written beside its block: `.drawer.is-open`, never
 `.is-open` alone.
 
