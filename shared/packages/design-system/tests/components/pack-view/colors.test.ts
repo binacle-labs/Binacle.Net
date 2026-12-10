@@ -26,11 +26,19 @@ function tokenNumbers(source: string, prefix: string): number[] {
 	return [...source.matchAll(new RegExp(`--${prefix}-(\\d+):`, "g"))].map((match) => Number(match[1]));
 }
 
+function tokenValues(source: string, prefix: string): string[] {
+	return [...source.matchAll(new RegExp(`--${prefix}-\\d+:\\s*([^;]+);`, "g"))].map((match) => match[1].trim());
+}
+
 const oneTo = (count: number) => Array.from({ length: count }, (_, index) => index + 1);
 
 describe("parseOklch", () => {
 	test("reads the three numbers of a token", () => {
 		expect(parseOklch("oklch(0.88 0.08 247.2)")).toEqual([0.88, 0.08, 247.2]);
+	});
+
+	test("reads lightness written as a percentage, as the tokens are", () => {
+		expect(parseOklch("oklch(88% 0.08 247.2deg)")).toEqual([0.88, 0.08, 247.2]);
 	});
 
 	// An unset token reads as an empty string. It has to say so, not fail later inside three.js.
@@ -132,5 +140,18 @@ describe("the colour counts", () => {
 		expect(sassNumber(counts, variable)).toBe(count);
 		expect(tokenNumbers(light, prefix)).toEqual(oneTo(count));
 		expect(tokenNumbers(dark, prefix)).toEqual(oneTo(count));
+	});
+});
+
+// The view reads a token as the raw text the file holds, so a notation the parser does not know draws every box white.
+describe("the real tokens", () => {
+	const [light, dark] = read("base/_tokens.scss").split("@mixin -dark");
+	const tokens = [light, dark].flatMap((source) => [
+		...tokenValues(source, "item"),
+		...tokenValues(source, "category"),
+	]);
+
+	test.each(tokens)("%s draws in colour", (token) => {
+		expect(faceColors(token)).not.toContain("#ffffff");
 	});
 });

@@ -35,7 +35,7 @@ costs one edit, which is the friction you want.
 
 ### Date not recorded - fix the violation before building the check that watches it
 
-`Services/BinacleService.cs:5` and `ExtensionMethods/LogChannelExtensions.cs:3` both
+`Services/PackingLogBinacleService.cs:3` and `ExtensionMethods/LogChannelExtensions.cs:3` both
 `using Binacle.Net.DiagnosticsModule.Logs.Models;` for one type. The real problem is the core doing diagnostics
 work.
 

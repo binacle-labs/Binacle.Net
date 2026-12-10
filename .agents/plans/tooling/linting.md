@@ -1,6 +1,6 @@
 ---
 description: Linting is one decision for the whole repository, not a per-language one. TypeScript and Sass have their settings in the repository and a recipe. Ruby has the settings and no recipe. C# has no answer yet, and no linter runs in CI.
-state: ready
+state: blocked
 waits-on: "the maintainer - a recipe for Ruby, an answer for C#, and whether any of them gates a pull request"
 horizon: undecided
 paths:
@@ -54,6 +54,9 @@ only. **So the C# gap is a local, in-build style linter - not quality analysis, 
 - **C#: a style linter in the build, or a written no.** SonarCloud already does the quality half.
 - **Whether any of them gates a pull request.** Nothing in CI calls a linter today. A gate on code that is not clean
   blocks every pull request from the day it lands, so run each one first.
+- **An HTML check** over the built sites (agent's suggestion). Nothing checks the markup today.
+- **Update alerts for npm and the gems** (agent's suggestion). `.github/dependabot.yml` covers GitHub Actions
+  only, and leaves npm out on purpose: it is reviewed by hand. The gems are in neither.
 
 ## Done when
 
