@@ -2,13 +2,13 @@
 
 source 'https://rubygems.org'
 
-# Coverage, the same three as ruby/Gemfile. The specs load it through tooling/tests/ruby-coverage.rb and it
-# stays off unless COVERAGE_FORMAT is set.
+# Coverage. The specs load it through tooling/tests/ruby-coverage.rb and it stays off unless COVERAGE_FORMAT
+# is set.
 gem 'simplecov', require: false
 gem 'simplecov-cobertura', require: false
 gem 'simplecov_json_formatter', require: false
 
-# Style, with the config in .rubocop.yml beside this file. Not wired to any test or any workflow.
+# Style, with the config in .rubocop.yml beside this file.
 gem 'rubocop', require: false
 gem 'rubocop-rspec', require: false
 

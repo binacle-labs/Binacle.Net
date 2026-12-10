@@ -100,7 +100,7 @@ main {
   }
 }
 
-// number-in-column: the number in a label column, whatever the band's shape.
+// The number sits in a label column, whatever the band's shape.
 .band--numbered.band--number-in-column .band__grid {
   @media (width >= tiers.$desktop) {
     grid-template-columns: var(--label-col) minmax(0, 1fr);
@@ -108,7 +108,7 @@ main {
   }
 }
 
-// number-in-row: the number before the heading, on its row; the label keeps its own row.
+// The number sits before the heading, on its row; the label keeps its own row.
 .band--numbered.band--number-in-row .band__label .label::before {
   display: none;
 }

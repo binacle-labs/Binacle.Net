@@ -255,7 +255,7 @@ function createScene(figure: HTMLElement, stage: HTMLElement, renderer: WebGLRen
 		if (!bin) {
 			return;
 		}
-		// Offset behind the item faces, so an item against a wall hides the bin's line instead of being combed by it.
+		// Offset behind the item faces, so an item against a wall hides the bin's line instead of being striped by it.
 		binLines = edges(new BoxGeometry(bin.length, bin.height, bin.width), palette.binLine, 2);
 		scene.add(binLines);
 	}

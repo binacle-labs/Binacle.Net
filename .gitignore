@@ -65,7 +65,7 @@ _site
 .jekyll-cache
 .jekyll-metadata
 
-## Docs - the sass CLI writes css/ from _sass/, as on www.
+## Docs - the sass CLI writes css/ from _sass/.
 artifacts/docs
 sites/docs/js
 sites/docs/css
@@ -78,7 +78,7 @@ sites/docs/*.png
 ## UI module - wwwroot is entirely generated. Sources are _sass/ and _js/; `just build publish` fills it.
 api/src/Binacle.Net.UIModule/wwwroot
 
-## Demo site - the sass CLI writes css/ from _sass/, as on www.
+## Demo site - the sass CLI writes css/ from _sass/.
 artifacts/demo
 sites/demo/js
 sites/demo/css

@@ -1,4 +1,3 @@
-// mirrors src/protocol-writer.ts
 // ports C#: ProtocolWriterTests
 import { ProtocolWriter } from "../src/protocol-writer";
 import { Sizes } from "../src/utils";

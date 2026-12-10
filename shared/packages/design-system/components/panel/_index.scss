@@ -15,7 +15,7 @@
   padding: 0;
   border: 0;
 
-  // An ink edge turns near white in dark.
+  // Not ink: in dark it turns near white.
   border-left: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
@@ -36,7 +36,7 @@
   @include overlays.head;
 }
 
-// A panel's text runs a step smaller than the page's.
+// A panel's title runs a step smaller than a page's.
 .panel__title {
   font-size: units.rem(24px);
 }

@@ -407,8 +407,8 @@ served and watched. **The deploy workflow calls these and hands `artifacts/<site
 what they build is what gets served. Three steps in a fixed order: copy the assets, `npm run build` over `_sass/` and `_js/`, then
 `jekyll build` with `_config.yml,_config.prod.yml`. **Skipping any of them still produces a site**, just one
 with no styles, no scripts and no logo, because `css/`, `js/`, `fonts/` and `media/` are gitignored and filled by the first two
-steps. The prod config overrides the three values that differ off localhost: the site url, the api url and the
-analytics container.
+steps. The prod config overrides the values that differ off localhost: the site url, the analytics container, the
+cookie domain, and on the demo the api url.
 
 ## Checks
 

@@ -84,7 +84,7 @@
   }
 }
 
-// Stacked but wide enough, the button and the command share a row.
+// The command takes the rest of the row.
 .hero__command {
   @media (width >= tiers.$tablet) {
     flex: 1;

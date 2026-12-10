@@ -149,8 +149,8 @@ function wrapShellBlock(code: Element): void {
 	}
 }
 
-// Sets where commands, inline code and code lines may break. The steps run in this order on purpose: a
-// later one reads what an earlier one wrote.
+// Sets where commands, inline code and code lines may break. Unspaced strings go first: the loop then marks
+// shell blocks with data-wrap, and those keep the lines it built.
 export function initCodeWrap(): void {
 	wrapCommands();
 	breakAtNameParts(markLongInlineCode());

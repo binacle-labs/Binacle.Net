@@ -1,14 +1,14 @@
 const path = require("path");
 const dest = "js";
 
-// No splitChunks and no vendors group, unlike demo. One workspace dependency, the design system,
-// is not worth a vendors chunk.
+// No splitChunks. The page loads main.js alone, and a vendors chunk it never loads stops main.js
+// from running.
 module.exports = (env) => {
 	const buildType = env.build || "dist"; // 'dist' or 'watch'
 	const production = buildType === "dist";
 	console.log(`Environment Build: ${buildType}`);
 
-	// A second config, as on the other two sites: the head script ships alone and without a source map.
+	// A second config: the head script ships alone and without a source map.
 	const themeInit = {
 		mode: production ? "production" : "development",
 		entry: { "theme-init": "./_js/theme-init.ts" },

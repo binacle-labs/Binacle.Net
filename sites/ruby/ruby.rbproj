@@ -1,5 +1,4 @@
-<!-- Exists only so the Sonar scanner is offered these gems' sources, as ruby/ruby.rbproj does for the
-     generic ones. NoTargets compiles nothing. -->
+<!-- Exists only so the Sonar scanner is offered these gems' sources. NoTargets compiles nothing. -->
 <Project Sdk="Microsoft.Build.NoTargets/3.7.56">
     <PropertyGroup>
         <IsPackable>false</IsPackable>

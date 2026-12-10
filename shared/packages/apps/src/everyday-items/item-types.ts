@@ -1,6 +1,6 @@
 import type { Dimensions } from "@binacle/design-system";
 
-// The API's built-in preset. Its bins are the three boxes, and each name is the bin's id in it.
+// The API's built-in preset. Each box name is the bin's id in it.
 export const PRESET = "sample";
 
 export interface BoxSize extends Dimensions {

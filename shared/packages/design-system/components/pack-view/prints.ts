@@ -1,4 +1,4 @@
-// Paths in a 10 x 10 box, v up.
+// Paths in a 10 x 10 box, y up.
 export const PRINTS = {
 	kettle: {
 		paths: [

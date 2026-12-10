@@ -1,4 +1,3 @@
-// mirrors src/protocol-reader.ts
 // ports C#: ProtocolReaderTests. TS reads into JS numbers, with no generic T. Nothing is range-checked: a
 // 16-bit value is always in range.
 import { ProtocolReader } from "../src/protocol-reader";

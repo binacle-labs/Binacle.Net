@@ -48,7 +48,7 @@ module Binacle
           pages
         end
 
-        # Every url is set by now, which all three need.
+        # Every url is set by now, and each call below needs it.
         def finish(site, pages, list)
           Redirects.new(site, list.current).stamp
           check_collisions(site)

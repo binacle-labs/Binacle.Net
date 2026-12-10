@@ -1,5 +1,4 @@
-// three ships its lines files as ESM only and the commonjs transform cannot load them. They reach the module
-// graph because the plugin barrels import the pack view; nothing that imports them here ever constructs one.
+// three ships these as ESM only, which jest cannot load. No test builds one.
 export class LineMaterial {}
 
 export class LineSegments2 {}

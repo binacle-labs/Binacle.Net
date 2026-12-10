@@ -59,9 +59,7 @@ export interface PackCustomRequest {
 	items: Box[];
 }
 
-// What the preset pack routes take: the bins come from the preset. The spec declares one schema per route
-// (PackPresetBinRequest, PackPresetCompareRequest, PackPresetSmallestBinRequest, PackPresetBestBinRequest)
-// and all four carry these same two fields.
+// What the preset pack routes take. The bins come from the preset.
 export interface PackPresetRequest {
 	parameters: OperationParameters;
 	items: Box[];

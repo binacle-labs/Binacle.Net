@@ -2,8 +2,7 @@ using Binacle.Net.UIModule.Services;
 
 namespace Binacle.Net.UIModule.UnitTests;
 
-// The applet list drives the header, the home page and every demo page's own heading. It is hand-written, so what is
-// checked here is that it stays usable as a lookup key rather than that it says anything in particular.
+// The applet list is hand-written, so this checks it works as a page lookup, not what it says.
 [Trait("Behavioral Tests", "Ensures the applet list stays usable as a page lookup")]
 public class AppletsServiceTests
 {

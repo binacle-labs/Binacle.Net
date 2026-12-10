@@ -27,7 +27,7 @@ const ASSETS = {
 //
 // swagger-ui, 6.2 MB: only sites/docs/_layouts/swagger.html reads it. The API serves its own from Swashbuckle.
 // docs, demo and www take the favicons and the link preview from media/, and nothing else there.
-// The two android icons go to the three sites, which name them in a web app manifest.
+// The android icons go to the sites, which name them in a web app manifest.
 // The UI module links favicon.ico alone; its mark comes from the design system.
 const UNUSED_MEDIA = [
 	"assets/media/docker/**",
@@ -78,7 +78,7 @@ function copyFonts(destinationDir) {
 	});
 }
 
-// The mark lives in the design system, but the sites still ask for it at its old address.
+// The sites request the mark at this path.
 function copyMark(destinationDir) {
 	const target = path.join(destinationDir, "media/logo/binacle-logo.svg");
 	fs.mkdirSync(path.dirname(target), { recursive: true });

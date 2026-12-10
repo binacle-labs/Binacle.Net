@@ -8,8 +8,7 @@ const rolls = 5000;
 
 const everyIndex = Array.from({ length: sampleCount }, (_, index) => index);
 
-// The set is generated from shared/data/demo-samples, so a bad file there is a 422 on the demo page and
-// nothing else here would catch it.
+// Built from shared/data/demo-samples. A bad file there is a 422 on the demo page, and only this catches it.
 describe("the sample set", () => {
 	test("holds one sample per source file", () => {
 		expect(sampleCount).toBe(sampleData.length);

@@ -1,6 +1,6 @@
 // Ports C#: Providers/ExactBytesProvider.cs. A named (bin, items) input paired with the exact wire bytes
 // the serializer must produce. The Bytes object mirrors the wire layout by segment; flatten() joins it into
-// one blob: Header :: Count :: Bin :: (Dims :: Coords per item). Consumed by vipaq-serializer.test.ts.
+// one blob: Header :: Count :: Bin :: (Dims :: Coords per item).
 // Not a *.test.ts file, so jest does not run it.
 
 import { readVectors } from "../support/vector-reader";

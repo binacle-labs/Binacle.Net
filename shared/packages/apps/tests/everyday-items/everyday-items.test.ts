@@ -20,7 +20,7 @@ type EverydayItems = ReturnType<typeof everydayItemsApp> & {
 	$nextTick: (callback: () => void) => void;
 };
 
-// Alpine's $watch is deep. The harness has plain objects, so it wraps the watched one to get the same reach.
+// Alpine's $watch is deep, so the harness wraps the watched object to match.
 function deepWatched<T extends object>(target: T, onChange: () => void): T {
 	return new Proxy(target, {
 		get(obj, key) {

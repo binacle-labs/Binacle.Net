@@ -14,7 +14,7 @@
   font-size: units.rem(12px);
 }
 
-// An outline, not a fill: a solid ink block was the loudest thing on the page.
+// An outline, not a fill: a solid block is too loud.
 .http-line__badge {
   border: 1px solid var(--ink);
   color: var(--ink);

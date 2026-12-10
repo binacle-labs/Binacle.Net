@@ -1,7 +1,5 @@
-// mirrors src/utils/get-dimensions-width.ts
-// Mirrors C# WidthHelper.GetDimensionsWidth, separate impl. Dimensions must be positive, so the guard is <= 0
-// and 0 is rejected, unlike coordinates. A value above the 16-bit ceiling is rejected: no wider tier, no
-// saturation.
+// ports C#: WidthHelper.GetDimensionsWidth. Dimensions must be positive, so the guard is <= 0 and 0 is
+// rejected, unlike coordinates. A value above the 16-bit ceiling is rejected: no wider tier, no saturation.
 import { getDimensionsWidth, Sizes } from "../../src/utils";
 import { Width } from "../../src/models";
 import { bin } from "../support/builders";

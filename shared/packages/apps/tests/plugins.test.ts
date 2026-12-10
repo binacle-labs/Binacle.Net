@@ -4,9 +4,7 @@ import { everydayItemsPlugin } from "../src/everyday-items/plugin";
 import { customSizesPlugin } from "../src/custom-sizes/plugin";
 import { protocolDecoderPlugin } from "../src/protocol-decoder/plugin";
 
-// The aggregate plugins are the package's whole public surface - a host page imports one, calls
-// Alpine.plugin, and uses the x-data names in its markup. What is asserted here is that list, because the
-// names are what the .cshtml and the Jekyll page write by hand.
+// x-data names are written by hand in the .cshtml and the Jekyll page, so pin them here.
 function fakeAlpine() {
 	const data: string[] = [];
 	const directives: string[] = [];

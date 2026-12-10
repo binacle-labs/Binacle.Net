@@ -1,5 +1,5 @@
-// Ports C#: Providers/DecodeInvalidProvider.cs. A raw blob the decoder must reject. Consumed by
-// decode-invalid.test.ts. Not a *.test.ts file, so jest does not run it.
+// Ports C#: Providers/DecodeInvalidProvider.cs. A raw blob the decoder must reject.
+// Not a *.test.ts file, so jest does not run it.
 
 import { readVectors } from "../support/vector-reader";
 import { parseBytes } from "../support/vector-parser";

@@ -11,7 +11,7 @@ shift 2
 # The one table. It is the only place an unknown name is rejected - a typo would otherwise fall through to
 # a compose default and report success for a stack nobody started.
 #
-# Four columns, `-` for none. Paths are relative to tooling/image/, because compose resolves a relative bind
+# `-` means none. Paths are relative to tooling/image/, because compose resolves a relative bind
 # source against the compose file's own directory.
 #
 #   stack     compose file      project name         /app/data   other folders it bind-mounts

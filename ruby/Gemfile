@@ -9,7 +9,7 @@ gem 'simplecov', require: false
 gem 'simplecov-cobertura', require: false
 gem 'simplecov_json_formatter', require: false
 
-# Style, one config for every gem at ruby/.rubocop.yml. Not wired to any test or any workflow.
+# Style, one config for every gem at ruby/.rubocop.yml.
 gem 'rubocop', require: false
 gem 'rubocop-rspec', require: false
 

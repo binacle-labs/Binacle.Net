@@ -1,4 +1,3 @@
-// mirrors src/utils/width-byte-count.ts
 // ports C#: WidthHelper.ByteCount coverage. Maps a Width to its wire byte width; getBodyLength multiplies by it.
 // Only Eight and Sixteen have a byte count. A reserved width never reaches the wire, so it throws.
 import { widthByteCount } from "../../src/utils";

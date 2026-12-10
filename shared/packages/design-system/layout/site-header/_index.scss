@@ -142,7 +142,7 @@
     padding: 0 var(--gutter);
   }
 
-  // Narrower gaps near 800, so six links and the theme button still fit on one row.
+  // Narrower gaps near 800, so the links and the theme button still fit on one row.
   @media (width >= tiers.$desktop) {
     --nav-gap: clamp(12px, calc(6vw - 36px), 18px);
 

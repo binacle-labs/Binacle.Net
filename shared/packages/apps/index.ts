@@ -1,5 +1,4 @@
-// The two declaration files add the Alpine global, its $logger magic and _x_fieldPrefix. Nothing else imports
-// them, so without these lines a host never loads them and each of those reports as a missing property.
+// Without these, a host never loads the types for the Alpine global, $logger and _x_fieldPrefix.
 import type {} from "./src/types/global";
 import type {} from "./src/types/alpine";
 

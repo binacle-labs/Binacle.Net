@@ -1,6 +1,5 @@
-// mirrors src/header-notation.ts (no direct C# test. The C# HeaderNotation is exercised indirectly; TS pins it
-// directly here since the vectors depend on it). Every one of the 32 header combos must round-trip through
-// parse/format, and a malformed label must be rejected. Reuses header-bytes.json (notation + parsed header).
+// No C# test of its own. The vectors depend on it, so TS pins it here: every header round-trips through
+// parse and format, and a malformed label is rejected.
 import { parseHeader, formatHeader } from "../src/header-notation";
 import { headerBytesCases } from "./providers/header-bytes-cases";
 

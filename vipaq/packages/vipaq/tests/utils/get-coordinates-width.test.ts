@@ -1,6 +1,5 @@
-// mirrors src/utils/get-coordinates-width.ts
-// Mirrors C# WidthHelper.GetCoordinatesWidth, separate impl. Unlike dimensions, coordinate 0 is legal (an item
-// flush against the origin), so the guard is < 0, not <= 0.
+// ports C#: WidthHelper.GetCoordinatesWidth. Unlike dimensions, coordinate 0 is legal (an item flush against
+// the origin), so the guard is < 0, not <= 0.
 import { getCoordinatesWidth, Sizes } from "../../src/utils";
 import { Width } from "../../src/models";
 import { anItem } from "../support/builders";

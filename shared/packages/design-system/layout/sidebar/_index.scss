@@ -78,7 +78,7 @@
     color: var(--ink);
   }
 
-  // The only orange on a docs page marks where you are.
+  // Orange marks where you are.
   &[aria-current="page"] {
     border-left-color: var(--accent);
     background: var(--panel);

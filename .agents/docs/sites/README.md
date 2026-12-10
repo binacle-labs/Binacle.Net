@@ -23,7 +23,7 @@ Every site this repo publishes, one directory each.
 | `sites/docs/` | the documentation site | `$sites/docs` |
 | `sites/demo/` | the demo site | `$sites/demo` |
 | `sites/www/` | the marketing site | `$sites/www` |
-| `sites/admin/` | **experimental, local only** - a page over the ServiceModule's admin routes through `binacle-net-service-client`. Nothing builds or deploys it | none |
+| `sites/admin/` | **experimental, local only** - a page over the ServiceModule's admin routes through `@binacle/service-client`. Nothing builds or deploys it | none |
 | `sites/ruby/` | **not a site** - the gems only these sites read, `binacle-robots`, `binacle-docs`, `binacle-sites-core`, `binacle-www` and `binacle-demo` | `$sites/ruby` |
 
 **All of it is off limits from a coding session.** Each site is written in its own session.

@@ -236,7 +236,7 @@ raise `ENOENT` and kills `just serve docs`. So a watch run leaves stale bundles 
 run in parallel into the one directory.
 
 **Swagger UI is the one vendor library**, and only `_layouts/swagger.html` loads it. Docs does **not** use
-Alpine.js or material-dynamic-colors. Don't assume they're available here.
+Alpine.js. Don't assume it is available here.
 
 **There is no live 3D view.** The pictures on the home page and *Quick start* are stills inside the design
 system's `pack-view` frame, and the site loads no three.js. The *Quick start* one draws the small bin of the answer

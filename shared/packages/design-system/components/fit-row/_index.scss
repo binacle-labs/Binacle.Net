@@ -6,7 +6,7 @@
   min-width: 0;
 }
 
-// A size shrinks with a narrow drawing, so three sizes never run together.
+// A size shrinks with a narrow drawing, so the sizes never run together.
 .fit-row__drawing {
   container-type: inline-size;
 }

@@ -20,8 +20,7 @@
     white-space: nowrap;
   }
 
-  // A size never breaks, so where three cannot sit side by side they stack: face, name, size on one row. That
-  // is a phone, and the hero's narrow column from 800 to 1000.
+  // A size never breaks, so a narrow card takes a full row: face, name and size side by side.
   @container (width < 460px) {
     grid-column: 1 / -1;
     display: grid;

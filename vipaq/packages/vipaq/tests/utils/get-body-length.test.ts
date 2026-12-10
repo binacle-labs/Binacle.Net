@@ -1,4 +1,3 @@
-// mirrors src/utils/get-body-length.ts
 // ports C#: Header.GetBodyLength. The length the writer pre-sizes its buffer to:
 // count(2) + 3*binBytes + count*(3*itemDimBytes + 3*itemCoordBytes). The two header bytes are NOT counted -
 // ProtocolEncoder prepends them. If this is short the writer runs off the end.

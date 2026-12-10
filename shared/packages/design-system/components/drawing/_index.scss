@@ -101,13 +101,13 @@
   padding-top: 10px;
 }
 
-// Three faces, painted: the top a step lighter, the right a step darker.
 @for $i from 1 through 3 {
   .drawing__item--step-#{$i} {
     --face: var(--item-#{$i});
   }
 }
 
+// Three faces, painted: the top a step lighter, the right a step darker.
 .drawing__item-shape--top {
   fill: oklch(from var(--face) calc(l + 0.08) c h);
 }
@@ -319,7 +319,7 @@
   }
 }
 
-// What is printed on a box: a kettle, a mug, a lid, tape.
+// What is printed on a box, such as a kettle or a mug.
 .drawing__print-shape {
   fill: none;
   stroke: oklch(from var(--face) calc(l - 0.3) c h);

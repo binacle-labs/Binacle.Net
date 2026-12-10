@@ -64,8 +64,8 @@ image version="local": publish
 # compiles _sass/ and _js/ into its gitignored css/ and js/, then jekyll assembles. `jekyll build` on its own
 # succeeds and ships a site with no styles, no scripts and no logo.
 #
-# Both config files: _config.yml holds everything, _config.prod.yml overrides the three values that differ
-# off localhost. Jekyll merges later files over earlier ones.
+# Both config files: _config.yml holds everything, _config.prod.yml overrides the values that differ off
+# localhost. Jekyll merges later files over earlier ones.
 #
 # The output directory is `destination` in each _config.yml, not passed here. The deploy workflows hand that
 # directory straight to the host.

@@ -1,5 +1,4 @@
-// mirrors src/utils/create-header.ts
-// Picks each section's width from the largest value in it. Mirrors C# Header.Create. Curated literals, no
+// ports C#: Header.Create. Picks each section's width from the largest value in it. Curated literals, no
 // faker: one value per bucket.
 import { createHeader } from "../../src/utils";
 import { Width } from "../../src/models";
