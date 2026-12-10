@@ -1,7 +1,7 @@
 ---
 permalink: /how-it-works/
 title: How the packing works
-heading: How Binacle.Net packs a box.
+heading: How Binacle.Net packs a box
 description: >-
   Binacle.Net runs three heuristic packing algorithms. What a yes means, what a no does not mean, and where
   the API stops.
@@ -106,7 +106,7 @@ are on the safe side already.
 **v4 is experimental.** It ships in the same image, under `/api/v4`, and its routes and responses can change in a
 patch release. Do not integrate against it by accident.
 
-[The API reference](https://docs.binacle.net/api/v3/) covers both, and the
+[The API reference](https://docs.binacle.net/api/) covers both, and the
 [v3 OpenAPI document](https://docs.binacle.net/swagger/v3/) is the contract itself.
 
 ## Read the code

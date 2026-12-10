@@ -2,7 +2,7 @@
 title: UI module
 description: >-
   The UI module adds the web UI: try Binacle.Net from a browser without writing API calls, and see what your
-  instance loaded. Off by default, and it has no settings of its own.
+  instance loaded. Off by default.
 nav:
   parent: Configuration
   order: 4

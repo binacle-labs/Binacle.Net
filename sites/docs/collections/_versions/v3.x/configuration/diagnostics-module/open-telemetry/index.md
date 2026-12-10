@@ -2,7 +2,7 @@
 title: OpenTelemetry
 description: >-
   Push traces, metrics and logs from Binacle.Net to Grafana, Jaeger, Prometheus or Azure Application Insights.
-  The OpenTelemetry.json settings, the exporters, and the stability of Binacle.Net's own names.
+  The OpenTelemetry.json settings and the exporters.
 nav:
   parent: Diagnostics module
   order: 4

@@ -6,9 +6,9 @@
         <ol class="fit-row__verdicts fit-row__verdicts--{{ include.row }}">
             {%- for box in site.data.fit_rows[include.row] %}
             {%- if box.fits %}
-            <li class="fit-row__verdict fit-row__verdict--fits"><span class="fit-row__number">{{ box.number }}</span> fits</li>
+            <li class="fit-row__verdict fit-row__verdict--fits"><span class="fit-row__number">{{ box.name }} {{ box.number }}</span> fits</li>
             {%- else %}
-            <li class="fit-row__verdict"><span class="fit-row__number">{{ box.number }}</span> does not fit</li>
+            <li class="fit-row__verdict"><span class="fit-row__number">{{ box.name }} {{ box.number }}</span> does not fit</li>
             {%- endif %}
             {%- endfor %}
         </ol>

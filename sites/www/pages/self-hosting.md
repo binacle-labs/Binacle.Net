@@ -1,10 +1,10 @@
 ---
 permalink: /self-hosting/
 title: Self-hosting with Docker
-heading: Self-hosting Binacle.Net.
+heading: Self-hosting Binacle.Net
 description: >-
-  Binacle.Net is one image you run on your own machine. It turns on only what you ask for: the API is always
-  there, and everything else is a module with its own files and switches.
+  Binacle.Net is one image you run on your own machine. The API is always there, and everything else is a module
+  you switch on.
 ---
 
 # {{ page.heading }}

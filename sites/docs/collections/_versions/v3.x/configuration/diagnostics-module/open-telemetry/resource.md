@@ -3,7 +3,7 @@ title: OpenTelemetry resource
 menu_title: Resource
 description: >-
   The resource attributes every Binacle.Net trace, metric and log record carries, which setting wins when two
-  set the same one, and how to name the server yourself.
+  set the same one, and how to name the server.
 nav:
   parent: OpenTelemetry
   order: 1

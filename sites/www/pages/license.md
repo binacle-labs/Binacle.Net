@@ -4,7 +4,7 @@ title: The AGPL-3.0 license, for companies
 heading: Can your company use it?
 description: >-
   Binacle.Net's code is under AGPL-3.0. Run the image as it ships and there is nothing to do. What counts as
-  changing it, what you publish if you do, and which parts carry a permissive license.
+  changing it, and what you publish if you do.
 ---
 
 # {{ page.heading }}
@@ -50,8 +50,9 @@ Versions up to and including `3.0.0-beta.6` were released under GPL-3.0, and tha
 Some parts exist to be copied or built on, so they carry a permissive license instead:
 
 - **The samples and the build tooling** - MIT. Copy them into your own project and nothing follows them.
-- **ViPaq and the compact notation**, with their specification and test vectors - Apache-2.0. Write a reader in
-  any language.
+- **ViPaq and the compact notation**, with their specification and test vectors - Apache-2.0. ViPaq is a
+  packing result as one short string, and the compact notation is a short way to write bins and items as text. Write
+  a reader in any language.
 - **The TypeScript API client** - Apache-2.0. It goes inside your application.
 - **The documentation** - CC BY 4.0.
 

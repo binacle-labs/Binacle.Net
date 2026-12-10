@@ -1,10 +1,10 @@
 ---
 permalink: /verify/
 title: Verify the image with cosign
-heading: Verify a release.
+heading: Verify a release
 description: >-
   Check that a Binacle.Net image is the one the release workflow built. Every image from 3.0.0 onward is signed
-  with Sigstore cosign, and carries a software bill of materials and build provenance.
+  with Sigstore cosign.
 ---
 
 # {{ page.heading }}

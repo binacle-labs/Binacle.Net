@@ -72,7 +72,7 @@ Each item goes into the space that leaves the least room behind.
 
 ### 🏆 Best
 Runs more than one of the three and keeps the best result. The response says which one produced it. Only
-[V4]({% vlink /api/v4.md %}) offers it, and its page says which heuristics each route runs.
+[V4]({% vlink /api/v4.md %}) offers it, and its page says which heuristics each endpoint runs.
 
 > Which algorithm is fastest, or packs tightest, depends on your bins and items. These descriptions say what
 > each one does, not how they rank. If it matters to your workload, measure all of them on your own data.

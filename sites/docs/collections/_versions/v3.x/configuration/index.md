@@ -2,7 +2,7 @@
 title: Configuration
 description: >-
   How Binacle.Net is configured: the files under /app/Config_Files, environment variable overrides, which one
-  wins, and what the Core, Diagnostics, Service and UI modules each need.
+  wins, and what each module needs.
 nav:
   order: 6
   icon: 🔧

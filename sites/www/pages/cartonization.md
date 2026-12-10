@@ -1,7 +1,7 @@
 ---
 permalink: /cartonization/
 title: Cartonization API you can self-host
-heading: Cartonization you can run yourself.
+heading: Cartonization you can run yourself
 description: >-
   Cartonization is picking the right box for an order. Binacle.Net answers in milliseconds, as a free and
   open source API you host yourself.
