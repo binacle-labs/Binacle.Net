@@ -1,8 +1,8 @@
 ---
 id: sites/decisions
-description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character. What a review would otherwise re-litigate.
+description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character, why no demo page moves, and why a new row starts empty. What a review would otherwise re-litigate.
 verified: 2026-12-10
-check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S6 against sites/demo/_data/footer.yml and _includes/footer.html, which must fetch nothing from another host; S7 against sites/demo/_data/header.yml and footer.yml, which must both link the website and Docs; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc; S16 against input under kramdown in sites/docs/_config.yml, which must be DocsGfm
+check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S6 against sites/demo/_data/footer.yml and _includes/footer.html, which must fetch nothing from another host; S7 against sites/demo/_data/header.yml and footer.yml, which must both link the website and Docs; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc; S16 against input under kramdown in sites/docs/_config.yml, which must be DocsGfm; S17 against the permalink: lines in sites/demo/pages/, which must still be /, /packing/, /items/, /vipaq/, /404.html and /robots.txt; S18 against addBin and addItem in shared/packages/apps/src/custom-sizes/custom-sizes.ts, which must push a row with null sizes
 paths:
   - "sites/demo/**"
   - "sites/docs/**"
@@ -16,6 +16,17 @@ says why, so a later pass does not undo a deliberate choice.
 **`sites/www` is not covered here.** Its record is `$sites/www-design`.
 
 ## Decided
+
+### S6 - the demo footer carries no badge and no release line
+
+**Decided (the maintainer, 2026-12-03):** "no", to a line naming the latest release in the footer.
+
+`sites/demo/_data/footer.yml` holds the licences and four links, and nothing fetched from another host.
+
+**A third-party badge is a request on every page**, for a line nobody came to the demo to read.
+
+**A version written at build time is no better.** Nothing in the site knows the published version - there is no
+version field in `_config.yml` - so it would be a string someone has to keep up by hand.
 
 ### S10 — the sites publish no CSS source map
 
@@ -177,6 +188,22 @@ Some emoji end in a character nobody sees, and GFM keeps it in the id, as GitHub
 then misses. The docs drop it, on every version, old lines included. The cost, told to him first: a link saved from
 outside to one of those headings opens the page at its top. How: `$sites/ruby`, *The markup*.
 
+### S17 - no demo page changes its address
+
+**Decided (the maintainer, 2026-12-03):** "none", asked which pages should move.
+
+*Custom Sizes* stays at `/packing/`, though its name no longer says packing. A name is words and can change
+freely. An address is what search engines ranked and what people saved, and moving it costs a redirect kept
+forever. The addresses are the `permalink:` lines in `sites/demo/pages/`.
+
+### S18 - Add bin and Add item add an empty row
+
+**Decided (the maintainer, 2026-12-03):** "blank", keeping what the buttons already did.
+
+The new row has no sizes; a new item's quantity starts at 1. A filled row would be a guess the visitor has to
+clear first. Filled rows come from *Randomize*, which shows another hand-picked sample. The code is `addBin` and
+`addItem` in `shared/packages/apps/src/custom-sizes/custom-sizes.ts`, which the image's packing page uses too.
+
 ## Pending
 
 What the sites do and why. No quote from the maintainer covers these yet.
@@ -236,15 +263,6 @@ shell has no links a crawler benefits from following.
 
 **The inconsistency is deliberate and it is the smaller cost.** Making them uniform would mean either
 following links that go nowhere, or dropping `follow` from every old page that has real ones.
-
-### S6 - the demo footer carries no badge
-
-`sites/demo/_data/footer.yml` holds the licences and four links, and nothing fetched from another host.
-
-**A third-party badge is a request on every page**, for a line nobody came to the demo to read.
-
-**A version written at build time is no better.** Nothing in the site knows the published version - there is no
-version field in `_config.yml` - so it would be a string someone has to keep up by hand.
 
 ### S7 - the demo's way out is the website and Docs, in the top bar and again in the footer
 

@@ -200,7 +200,7 @@ decisions (why) and the findings (measured evidence). Permanent and citable; rea
 
 ```yaml
 - file: packages/decisions.md
-  description: "Packages decisions ledger - why the v4 client is hand-written rather than generated, why the 3D view owns its own internals instead of sharing a utils folder, and why the request fold is the UI module's and the component only hands over the request. Also why a package sits with its slice, why theme-switcher and cookies stay generic, what @binacle/apps holds, and the levels that decide where code goes."
+  description: "Packages decisions ledger - why the v4 client is hand-written rather than generated, why the 3D view owns its own internals instead of sharing a utils folder, and why the request fold is the UI module's and the component only hands over the request. Also why a package sits with its slice, why theme-switcher and cookies stay generic, what @binacle/apps holds, and the levels that decide where code goes. Also kebab-case names, named exports and the es2020 target."
   paths: ["packages/**", "shared/packages/**", "api/packages/api-client/**", "shared/packages/apps/**"]
 ```
 
@@ -224,7 +224,7 @@ decisions (why) and the findings (measured evidence). Permanent and citable; rea
 
 ```yaml
 - file: sites/decisions.md
-  description: "Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character. What a review would otherwise re-litigate."
+  description: "Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character, why no demo page moves, and why a new row starts empty. What a review would otherwise re-litigate."
   paths: ["sites/demo/**", "sites/docs/**"]
 - file: sites/demo-and-image-boundary.md
   description: "The two demo tools ship on two hosts from one implementation - what is shared, what diverges freely, and the test that keeps the line where it is"

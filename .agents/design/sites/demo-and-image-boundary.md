@@ -1,7 +1,7 @@
 ---
 id: sites/demo-and-image-boundary
 description: The two demo tools ship on two hosts from one implementation - what is shared, what diverges freely, and the test that keeps the line where it is
-verified: 2026-11-25
+verified: 2026-12-10
 check: the shared/not-shared table against shared/packages/apps, sites/demo and api/src/Binacle.Net.UIModule; the duplicated pairs - the packing and ViPaq pages, the errors dialog, 3D view and size rows partials - diff -w each to keep the list of differences honest
 paths:
   - "sites/demo/**"
@@ -95,12 +95,16 @@ blocks; the two lists differ only by the blocks each host's pages use.
 - the copy and metadata - front matter on the site, `AppletsService` in the image;
 - the *Request* fold and its step line, in the image only;
 - the demo's 3D view also listens for the item-type highlight, which *Everyday Items* sends;
+- the blocks the demo adds below the tool: the example exchange on *Custom Sizes*, and *run it yourself* on both
+  pages;
 - comments.
 
 **Nothing checks that list.** The next difference that is a slip will look the same as these. **That is the
 duplication working exactly as it fails** - nothing tells you which differences are deliberate.
 
-**It ends in a decision, not a build.**
+**It ends in a decision, not a build.** **Deferred (the maintainer, 2026-11-29):** "so defer i think", on writing the
+packing and ViPaq pages once for both hosts. Until it is taken up, a fix to those pages or their partials is made
+in both copies.
 
 **It cost twice on 2026-08-26, which is what this section predicted.** Eight bugs were fixed in the packing
 form. The behaviour fixes landed once, in the package, and reached both hosts. **Four markup fixes had to be

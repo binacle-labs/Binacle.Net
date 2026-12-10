@@ -86,8 +86,7 @@ Every package has the same skeleton:
   not take the ES modules the base emits.
 
 A package may add a folder of its own: `spec/` for a client's OpenAPI document, `tools/` for a generator. File
-names are camelCase, as every TypeScript file here is. A folder that is a BEM block is kebab-case, because the
-block's Sass name is.
+and folder names are kebab-case.
 
 ## The design system's entry names
 
