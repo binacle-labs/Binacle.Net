@@ -1,7 +1,7 @@
 ---
 id: vipaq/findings
 description: ViPaq findings — the measured evidence (base64 size, encode/decode time) behind the decisions.
-verified: 2026-10-04
+verified: 2026-12-10
 check: The numbers under "Size today" match the files under vipaq/results/measurements/encoded-size/ - the per-format table, the share figures, the codec counts and the raw-wins packs were all recomputed from those files on 2026-10-04; the dated sections keep the numbers of their own run and are not renumbered; every benchmark and provider class named in the present tense still exists under vipaq/bench/Binacle.ViPaq.Benchmarks/ (Smoke_Encode, Sample_Encode, Smoke_Decode, Sample_Decode, Sample_CompressionCost_Encode, Sample_CompressionCost_Decode), vipaq/test/Binacle.ViPaq.Testing/ or vipaq/data/Binacle.ViPaq.Data/Packed/; the pack count still matches the entry count in vipaq/data/packed/**/*.json
 also_update:
   - vipaq/decisions

@@ -1,7 +1,7 @@
 ---
 id: vipaq/decisions
 description: ViPaq decisions ledger — the decisions and their reasons, plus the open questions.
-verified: 2026-09-29
+verified: 2026-12-10
 check: Decided entries are not contradicted by vipaq/PROTOCOL.md or vipaq/src/Binacle.ViPaq; D18 by vipaq/test/Binacle.ViPaq.UnitTests/*.csproj carrying no ProjectReference to Binacle.ViPaq.Testing; D15's generated-vs-hand-authored split still matches vipaq/test-vectors/ and the two generator folders; D4's ViPaqHeader still keeps every wire type off its public members
 also_update:
   - vipaq/architecture
@@ -239,8 +239,8 @@ Generators earn their keep on two kinds of file: `header-bytes.json` (32 combina
 error-prone by hand) and the interop artifacts — the actual bytes each encoder emits, which have to be derived
 because the point is to compare engines. **Both languages generate their own half**:
 `Binacle.ViPaq.VectorGenerators` writes `interop/cs/{raw,deflate,gzip}.json` and the TS
-`tools/interop-artifact-generator.ts` writes `interop/ts/{...}`, from the same hand-authored `interop/input.json`,
-and each suite decodes the other's. Everything else stays **hand-authored** — `$vipaq/cross-language-testing`
+`vipaq/packages/vipaq/tools/interop-artifact-generator.ts` writes `interop/ts/{...}`, from the same hand-authored
+`interop/input.json`, and each suite decodes the other's. Everything else stays **hand-authored** — `$vipaq/cross-language-testing`
 carries the current inventory and the regen recipe, so it is the list, not this line.
 
 Why: those are small, curated sets. Writing a C# scenario record plus a bespoke formatter to emit JSON

@@ -1,7 +1,7 @@
 ---
 id: vipaq/typescript
 description: Binacle.ViPaq TypeScript mirror (vipaq/packages/vipaq) — public API and how it differs from the C# library
-verified: 2026-09-29
+verified: 2026-12-10
 check: TS API signatures, the package root index.ts re-exports and every row of the divergence table match vipaq/packages/vipaq/
 also_update:
   - vipaq
@@ -26,9 +26,9 @@ ViPaqSerializer.serialize(
   bin: Dimensions,
   items: (Dimensions & Coordinates)[],
   options?: ViPaqSerializationOptions,   // { compress?: boolean; layout?: Layout }
-): Promise<Uint8Array>
+): Promise<Uint8Array<ArrayBuffer>>
 
-ViPaqSerializer.deserialize(data: Uint8Array): Promise<DeserializedResult>   // { bin, items }
+ViPaqSerializer.deserialize(data: Uint8Array<ArrayBuffer>): Promise<DeserializedResult>   // { bin, items }
 ```
 
 Both work in raw bytes (no base64). They are **async** because the codec uses the Web Streams
