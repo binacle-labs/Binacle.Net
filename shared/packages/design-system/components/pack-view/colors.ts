@@ -12,8 +12,8 @@ export function parseOklch(value: string): [number, number, number] {
 		throw new Error(`Expected an oklch() value, got "${value}"`);
 	}
 	// The lint rules write lightness as a percentage; the maths below needs 0 to 1.
-	const lightness = numbers[0].endsWith("%") ? parseFloat(numbers[0]) / 100 : Number(numbers[0]);
-	return [lightness, parseFloat(numbers[1]), parseFloat(numbers[2])];
+	const lightness = numbers[0].endsWith("%") ? Number.parseFloat(numbers[0]) / 100 : Number(numbers[0]);
+	return [lightness, Number.parseFloat(numbers[1]), Number.parseFloat(numbers[2])];
 }
 
 // three.js cannot read oklch(), so the tokens become hex here.

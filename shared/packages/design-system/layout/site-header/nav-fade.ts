@@ -18,7 +18,7 @@ export function initNavFade(): void {
 		window.addEventListener("resize", mark);
 		// A late font changes how wide the links are.
 		if (document.fonts) {
-			document.fonts.ready.then(mark);
+			void document.fonts.ready.then(mark);
 		}
 		mark();
 	});

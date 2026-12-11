@@ -119,4 +119,26 @@ describe("the word on the button", () => {
 
 		expect(button().textContent).toBe("Copied");
 	});
+
+	test("says Copy failed when the browser refuses the clipboard", async () => {
+		writeText.mockRejectedValue(new Error("denied"));
+
+		button().click();
+		await settle();
+
+		expect(button().textContent).toBe("Copy failed");
+		expect(button().classList.contains("is-failed")).toBe(true);
+		expect(button().classList.contains("is-copied")).toBe(false);
+	});
+
+	test("goes back after a failed copy", async () => {
+		writeText.mockRejectedValue(new Error("denied"));
+		button().click();
+		await settle();
+
+		jest.advanceTimersByTime(1500);
+
+		expect(button().textContent).toBe("Copy");
+		expect(button().classList.contains("is-failed")).toBe(false);
+	});
 });

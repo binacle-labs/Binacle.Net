@@ -56,7 +56,7 @@ export const everydayItemsApp = defineComponent((options: EverydayItemsOptions =
 		this.model.box = boxAsked(window.location.search) ?? OPENING_BOX;
 		this.$watch("model", () => this.onFormEdited());
 		// The view is a child of this component, so it is not listening until the next tick.
-		this.$nextTick(() => this.pack(false));
+		void this.$nextTick(() => this.pack(false));
 	},
 	box(): BoxSize {
 		return BOXES.find((box) => box.name === this.model.box) ?? BOXES[BOXES.length - 1];
@@ -99,7 +99,7 @@ export const everydayItemsApp = defineComponent((options: EverydayItemsOptions =
 	},
 	showBox() {
 		const scene = this.boxScene();
-		this.$dispatch("update-scene", async () => scene);
+		this.$dispatch("update-scene", () => scene);
 	},
 	onSubmit() {
 		// The button stays enabled while it works, so it keeps focus; a second press is dropped here.

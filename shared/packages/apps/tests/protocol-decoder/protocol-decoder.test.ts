@@ -430,14 +430,14 @@ describe("selecting a result", () => {
 		expect(decoder.isSelected(result)).toBe(true);
 	});
 
-	test("hands the scene a thunk resolving to the result", async () => {
+	test("hands the scene a thunk returning the result", () => {
 		const { decoder, dispatched } = createDecoder();
 		const result = new DecodedPackingResult("one", bin, items);
 
 		decoder.selectResult(result);
 
 		expect(dispatched[0].name).toBe("update-scene");
-		await expect((dispatched[0].detail as () => Promise<unknown>)()).resolves.toBe(result);
+		expect((dispatched[0].detail as () => unknown)()).toBe(result);
 	});
 
 	test("a result that is not selected reports false", () => {

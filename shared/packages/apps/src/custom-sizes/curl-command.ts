@@ -18,7 +18,7 @@ function words(text: string): string {
 
 // JSON in weight only, as on the docs: keys and numbers heavier, punctuation muted.
 function weigh(text: string): string {
-	const tokens = /("(?:[^"\\]|\\.)*")(\s*:)?|(-?\d+(?:\.\d+)?)(?![\w.])|([{}[\],])/g;
+	const tokens = /("(?:[^"\\]|\\.)*")(\s*:)?|(?<![\w.])(-?\d+(?:\.\d+)?)(?![\w.])|([{}[\],])/g;
 	let out = "";
 	let last = 0;
 	let match;

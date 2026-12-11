@@ -46,7 +46,7 @@ export const packViewComponent = defineComponent(() => {
 	}
 
 	return {
-		async updateScene(scenePromise: () => Promise<PackScene | null>) {
+		async updateScene(scenePromise: () => PackScene | null | Promise<PackScene | null>) {
 			// A slow answer must not draw over a newer scene.
 			const update = ++latest;
 			view.wait(bin);

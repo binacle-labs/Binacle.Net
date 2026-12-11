@@ -12,15 +12,20 @@ export function initCopyButton(): void {
 		}
 		button.hidden = false;
 		button.title = "Copy";
+		function flash(word: string, state: string): void {
+			button.textContent = word;
+			button.classList.add(state);
+			setTimeout(() => {
+				button.textContent = "Copy";
+				button.classList.remove(state);
+			}, COPIED_FOR_MS);
+		}
 		button.addEventListener("click", () => {
-			navigator.clipboard.writeText((source.textContent ?? "").trim()).then(() => {
-				button.textContent = "Copied";
-				button.classList.add("is-copied");
-				setTimeout(() => {
-					button.textContent = "Copy";
-					button.classList.remove("is-copied");
-				}, COPIED_FOR_MS);
-			});
+			// The browser can refuse the clipboard, so the button says so.
+			navigator.clipboard.writeText((source.textContent ?? "").trim()).then(
+				() => flash("Copied", "is-copied"),
+				() => flash("Copy failed", "is-failed"),
+			);
 		});
 	});
 }

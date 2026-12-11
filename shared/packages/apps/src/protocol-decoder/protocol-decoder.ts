@@ -31,7 +31,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 	status: "",
 	init() {
 		this.loadSavedResults().forEach((encodedResult) => {
-			const data = Uint8Array.from(atob(encodedResult), (x) => x.charCodeAt(0));
+			const data = Uint8Array.from(atob(encodedResult), (x) => x.codePointAt(0) ?? 0);
 			ViPaqSerializer.deserialize(data)
 				.then((result) => {
 					const decodedResult = new DecodedPackingResult(encodedResult, result.bin, result.items);
@@ -90,7 +90,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 		}
 
 		try {
-			const data = Uint8Array.from(atob(this.model.result), (x) => x.charCodeAt(0));
+			const data = Uint8Array.from(atob(this.model.result), (x) => x.codePointAt(0) ?? 0);
 
 			ViPaqSerializer.deserialize(data)
 				.then((result) => {
@@ -116,9 +116,7 @@ export const protocolDecoderApp = defineComponent(() => ({
 	},
 	selectResult(result: DecodedPackingResult | null) {
 		this.selectedResult = result;
-		this.$dispatch("update-scene", async () => {
-			return result;
-		});
+		this.$dispatch("update-scene", () => result);
 	},
 	deleteResult(result: DecodedPackingResult) {
 		const isSelected = this.isSelected(result);

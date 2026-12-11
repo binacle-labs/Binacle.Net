@@ -79,7 +79,7 @@ export const customSizesApp = defineComponent((options: CustomSizesOptions = {})
 		// a bin added or cleared.
 		this.$watch("model", () => this.onFormEdited());
 		// The view is a child of this component, so it is not listening until the next tick.
-		this.$nextTick(() => this.showBin());
+		void this.$nextTick(() => this.showBin());
 	},
 	// An answer belongs to the form it was asked for, so any edit drops it.
 	onFormEdited() {
@@ -108,7 +108,7 @@ export const customSizesApp = defineComponent((options: CustomSizesOptions = {})
 	showBin() {
 		const scene = this.binScene();
 		this.previewedBinSize = this.firstValidBin()?.size ?? "";
-		this.$dispatch("update-scene", async () => scene);
+		this.$dispatch("update-scene", () => scene);
 	},
 	// A row keeps quiet while it is being typed in.
 	showsErrors(touched: boolean) {
@@ -277,7 +277,7 @@ export const customSizesApp = defineComponent((options: CustomSizesOptions = {})
 	},
 	selectResult(result: PackBinResponse) {
 		this.selectedResult = result;
-		this.$dispatch("update-scene", async () => this.sceneOf(result));
+		this.$dispatch("update-scene", () => this.sceneOf(result));
 	},
 	// The status line is live, so this is how a screen reader learns the answer came back.
 	resultCountText() {

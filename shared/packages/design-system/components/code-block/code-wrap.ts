@@ -35,7 +35,7 @@ function breakAtNameParts(long: Element[]): void {
 		if (code.children.length) {
 			return;
 		}
-		code.innerHTML = code.innerHTML.replace(/([._=]+)(?=[^._=])/g, "$1<wbr>");
+		code.innerHTML = code.innerHTML.replace(/([._=])(?=[^._=])/g, "$1<wbr>");
 	});
 }
 
@@ -66,13 +66,13 @@ function breakInsideWord(text: string): string {
 // a comma or a slash first.
 function wrapWords(html: string): string {
 	// Markup inside a word stays with it. A span holding a space cannot, so that line is left alone.
-	if (/<span[^>]*>[^<]*\s[^<]*<\/span>/.test(html)) {
+	if (/<span[^>]*>[^<\s]*\s[^<]*<\/span>/.test(html)) {
 		return html;
 	}
 	const words: Word[] = [];
 	const gaps: string[] = [];
 	let word: Word | null = null;
-	const tokens = /(<[^>]*>)|(\s+)|([^<\s]+)/g;
+	const tokens = /(<[^<>]*>)|(\s+)|([^<\s]+)/g;
 	let token: RegExpExecArray | null;
 	while ((token = tokens.exec(html)) !== null) {
 		const [all, tag, gap] = token;
