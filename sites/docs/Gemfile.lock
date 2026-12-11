@@ -1,4 +1,16 @@
 PATH
+  remote: ../../ruby/binacle-docs-versions
+  specs:
+    binacle-docs-versions (1.0.0)
+      jekyll (>= 4.2)
+
+PATH
+  remote: ../../ruby/binacle-robots
+  specs:
+    binacle-robots (1.0.0)
+      jekyll (>= 4.2)
+
+PATH
   remote: ../../ruby/jekyll-breadcrumb-trail
   specs:
     jekyll-breadcrumb-trail (1.0.0)
@@ -44,19 +56,6 @@ PATH
   remote: ../../ruby/jekyll-webmanifest
   specs:
     jekyll-webmanifest (1.0.0)
-      jekyll (>= 4.2)
-
-PATH
-  remote: ../ruby/binacle-docs
-  specs:
-    binacle-docs (1.0.0)
-      jekyll (>= 4.2)
-      nokogiri (~> 1.12)
-
-PATH
-  remote: ../ruby/binacle-robots
-  specs:
-    binacle-robots (1.0.0)
       jekyll (>= 4.2)
 
 GEM
@@ -122,12 +121,9 @@ GEM
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
     mercenary (0.4.0)
-    nokogiri (1.19.4-x86_64-linux-gnu)
-      racc (~> 1.4)
     pathutil (0.16.2)
       forwardable-extended (~> 2.6)
     public_suffix (7.0.5)
-    racc (1.8.1)
     rake (13.3.1)
     rb-fsevent (0.11.2)
     rb-inotify (0.11.1)
@@ -146,7 +142,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  binacle-docs!
+  binacle-docs-versions!
   binacle-robots!
   http_parser.rb (~> 0.6.0)
   jekyll (~> 4.4.1)
