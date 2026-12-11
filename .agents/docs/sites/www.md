@@ -128,16 +128,15 @@ leaves the first running, and detaches the custom domain.
 `jekyll build` proves nothing about whether the site has styles. `just build www` does all three steps.
 
 **The exchange card is one card**: the request, the response, and an optional plain-English verdict - the paragraph
-marked `{: .verdict }` after the include, which the filter moves into the card. With `fold=true` the response sits closed behind *Response*. The verdict is what makes it marketing rather than
-documentation.
+marked `{: .verdict }` after the include, which the filter moves into the card. With `fold=true` the response sits closed behind *Response*.
 
 **`sitemap.xml` lists this site's pages and nothing else.** The old `/apps/*` paths are served from here
 as redirects to the demo host; a sitemap listing them is a sitemap full of 301s, which Search Console
 reports as an error.
 
 **The `docker run` line names `binacle/binacle-net:3`, the major tag.** It follows every minor and patch in
-the line, so a minor release does not touch it. That command is the primary conversion on the site; a tag
-that does not exist fails it with `manifest unknown`.
+the line, so a minor release does not touch it. A tag that does not exist makes the command fail with
+`manifest unknown`.
 
 **The `docker run` line is one line in `_data/exchange.yml`, with no backslash continuations.** The command
 block keeps newlines, so a continuation would show as a broken line on a phone. The block breaks it between
