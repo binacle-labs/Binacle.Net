@@ -14,7 +14,7 @@ carrying the bins. The shipped file holds example presets; replacing it with you
 to do, because until then every answer describes someone else's packaging.
 
 > Centimetres are assumed, but any unit works as long as every bin and every item uses the same one, as
-> integers. [Core Concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
+> integers. [Core concepts]({% vlink /core-concepts.md %}) has the rest of what a dimension must be.
 {: .block-caution}
 
 ## 📦 Choosing Your Bin Set
@@ -66,7 +66,7 @@ This file contains predefined bin configurations that can be used directly in yo
 ```
 
 Although you can modify the presets using any method described in the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page,
+[Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page,
 it's generally recommended to replace the entire file rather than making incremental changes.
 
 Please refer to the [Configuration > Direct File Edits]({% vlink /configuration/index.md %}#-direct-file-edits)
@@ -128,8 +128,6 @@ docker compose up
 
 > Using the long syntax in the Docker Compose file allows you to specify a relative path rather than an absolute one.
 {: .block-note}
-
-<br>
 
 ```yml
 services:

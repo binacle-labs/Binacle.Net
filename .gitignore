@@ -16,6 +16,11 @@ obj/
 !.vscode/extensions.json
 .history/*
 
+# Claude Code - local settings can hold paths from this machine
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
 # Rider
 .idea
 
@@ -60,9 +65,11 @@ _site
 .jekyll-cache
 .jekyll-metadata
 
-## Docs
+## Docs - the sass CLI writes css/ from _sass/.
 artifacts/docs
 sites/docs/js
+sites/docs/css
+sites/docs/fonts
 sites/docs/media
 sites/docs/lib
 sites/docs/*.ico
@@ -71,9 +78,11 @@ sites/docs/*.png
 ## UI module - wwwroot is entirely generated. Sources are _sass/ and _js/; `just build publish` fills it.
 api/src/Binacle.Net.UIModule/wwwroot
 
-## Demo site
+## Demo site - the sass CLI writes css/ from _sass/.
 artifacts/demo
 sites/demo/js
+sites/demo/css
+sites/demo/fonts
 sites/demo/media
 sites/demo/lib
 sites/demo/*.ico
@@ -85,11 +94,12 @@ sites/demo/*.png
 artifacts/admin
 sites/admin/js
 
-## Marketing site - css/ joins js/ here, unlike the other two sites. Jekyll compiles no sass on www; the
-## sass CLI writes css/main.css from _sass/, so it is build output like the bundle.
+## Marketing site - Jekyll compiles no sass here; the sass CLI writes css/main.css from _sass/, so it is build
+## output like the bundle.
 artifacts/www
 sites/www/js
 sites/www/css
+sites/www/fonts
 sites/www/media
 sites/www/lib
 sites/www/*.ico
@@ -97,3 +107,4 @@ sites/www/*.png
 
 ## Ruby gems - `bundler-cache: true` and a local `bundle install` both put the bundle here.
 ruby/vendor
+sites/ruby/vendor

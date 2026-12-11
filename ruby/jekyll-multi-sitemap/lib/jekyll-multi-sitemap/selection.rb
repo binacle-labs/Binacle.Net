@@ -36,15 +36,19 @@ module Jekyll
       def self.value(site, raw)
         return raw unless raw.is_a?(String) && raw.start_with?('$')
 
-        path = raw[1..].split('.')
-        path.shift if path.first == 'site'
-        raise Error, "a $ value must be a path into site data: #{raw.inspect}" unless path.shift == 'data'
-
-        path.reduce(site.data) do |found, key|
+        data_path(raw).reduce(site.data) do |found, key|
           raise Error, "#{raw} is not set in site data" unless found.is_a?(Hash) && found.key?(key)
 
           found[key]
         end
+      end
+
+      def self.data_path(raw)
+        path = raw[1..].split('.')
+        path.shift if path.first == 'site'
+        raise Error, "a $ value must be a path into site data: #{raw.inspect}" unless path.shift == 'data'
+
+        path
       end
     end
   end

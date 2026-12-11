@@ -20,13 +20,13 @@ see it work, start with the quick start.
 
 ---
 
-## 🚀 [Quick Start]({% vlink /quick-start.md %})
+## 🚀 [Quick start]({% vlink /quick-start.md %})
 One `docker run`, then the URLs to open. Start here if you have not run it yet.
 
-## 🛠️ [Release Notes]({% vlink release-notes.md %})
+## 🛠️ [Release notes]({% vlink release-notes.md %})
 What changed in each v2 release, and how to move from v1.
 
-## 🔍 [Core Concepts]({% vlink /core-concepts.md %})
+## 🔍 [Core concepts]({% vlink /core-concepts.md %})
 What a dimension must be, fit against pack, and what each algorithm does.
 
 ## 📡 [API]({% vlink /api/index.md %})
@@ -38,5 +38,5 @@ The files under `/app/Config_Files`, how to override a setting, and one page per
 ## 📦 [Samples]({% vlink /samples/index.md %})
 Docker Compose and Kubernetes setups to copy.
 
-## 🗜️ [ViPaq Protocol]({% vlink vipaq-protocol.md %})
+## 🗜️ [ViPaq protocol]({% vlink vipaq-protocol.md %})
 The compact format the V3 packing endpoint returns. Experimental in this line.

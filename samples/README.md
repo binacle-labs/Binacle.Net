@@ -26,5 +26,5 @@ matters.
 lockers or pallets is the first thing to do; until then the answers describe someone else's packaging.
 
 **The image tag is pinned to `binacle/binacle-net:3`**, the major tag, which follows every 3.x release and
-never a new major. The `service` sample is the exception and pins `3.1`: the Service Module may change between
+never a new major. The `service` sample is the exception and pins `3.2`: the Service Module may change between
 minor releases, so that sample moves to a new minor by hand.

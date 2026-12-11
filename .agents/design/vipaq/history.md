@@ -1,8 +1,8 @@
 ---
 id: vipaq/history
 description: ViPaq design history — superseded throwaway-prototype measurements (2026-07-05), the earlier framings of decisions that were later amended or reversed, and where the test files the v2 rebuild deleted ended up. Reference only, not current truth.
-verified: 2026-09-29
-check: The measurements are frozen and are never re-measured. What can rot is checked — every path in "Where the deleted test files went" still resolves under `vipaq/test/Binacle.ViPaq.UnitTests/` or `vipaq/packages/binacle-vipaq/`, and every claim about what the real library has since measured still matches `$vipaq/findings`. It declares no `paths:` on purpose, so a session working on live ViPaq code is not handed numbers that no longer describe it.
+verified: 2026-12-10
+check: The measurements are frozen and are never re-measured. What can rot is checked — every path in "Where the deleted test files went" still resolves under `vipaq/test/Binacle.ViPaq.UnitTests/` or `vipaq/packages/vipaq/`, and every claim about what the real library has since measured still matches `$vipaq/findings`. It declares no `paths:` on purpose, so a session working on live ViPaq code is not handed numbers that no longer describe it.
 ---
 
 # ViPaq — design history
@@ -94,7 +94,7 @@ Recovered 2026-08-13 from comments during the comment-thinning pass. The v2 rebu
 files and folded their cases into new ones. Nothing recorded where they went, so "was this ever covered?" had no
 answer outside the comments that are now gone.
 
-C# paths are relative to `vipaq/test/Binacle.ViPaq.UnitTests/`, TypeScript paths to `vipaq/packages/binacle-vipaq/`.
+C# paths are relative to `vipaq/test/Binacle.ViPaq.UnitTests/`, TypeScript paths to `vipaq/packages/vipaq/`.
 The named vector files are under `vipaq/test-vectors/`.
 
 | Deleted | Absorbed by | What happened to the cases |
@@ -103,5 +103,5 @@ The named vector files are under `vipaq/test-vectors/`.
 | `BitSizeHelperTests` | `Tests/Width/WidthSelectionTests.cs` | Its `255 -> Eight` / `256 -> Sixteen` rows now live in `width-selection.json`. |
 | `BitSizeHelperSaturationTests` | `Tests/Width/WidthInvalidTests.cs` | The old code capped every type at `2^53-1`; those cases became the "exceeds max (65536)" rows. |
 | `encodingInfo.test.ts`, `writeEncodingInfoToBuffer.test.ts` | `tests/utils/header.test.ts` | Both were written for the 1-byte header era. |
-| `compressBuffer.test.ts`, `getDecodingDataStream.test.ts` | `tests/compression.test.ts`, `tests/decodeInvalid.test.ts` | Deleted with the reason "compression is deferred", which D16 then overtook - but the coverage came back in the v2 shape rather than as the old files. Round-trip per codec, deflate-vs-gzip wrapper size and "rejects bytes that are not its stream" are in `compression.test.ts`; the uncompressed-passthrough case is its `noOp leaves the body identical` test; the reserved-version rejection moved to the shared `decode-invalid.json` vectors. Only the gzip-magic-bytes assertion has no direct successor. |
+| `compressBuffer.test.ts`, `getDecodingDataStream.test.ts` | `tests/compression.test.ts`, `tests/decode-invalid.test.ts` | Deleted with the reason "compression is deferred", which D16 then overtook - but the coverage came back in the v2 shape rather than as the old files. Round-trip per codec, deflate-vs-gzip wrapper size and "rejects bytes that are not its stream" are in `compression.test.ts`; the uncompressed-passthrough case is its `noOp leaves the body identical` test; the reserved-version rejection moved to the shared `decode-invalid.json` vectors. Only the gzip-magic-bytes assertion has no direct successor. |
 

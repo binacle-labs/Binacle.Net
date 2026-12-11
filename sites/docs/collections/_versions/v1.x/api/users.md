@@ -2,7 +2,7 @@
 title: Users API
 menu_title: Users
 description: >-
-  The User Management API in Binacle.Net, available once the Service Module is on. Auth tokens, admin-
+  The User Management API in Binacle.Net, available once the Service module is on. Auth tokens, admin-
   only management, and the rules.
 nav:
   parent: API
@@ -10,7 +10,7 @@ nav:
   icon: 👥
 ---
 
-The User Management API is available after enabling the Service Module, along with the Authentication API endpoint.
+The User Management API is available after enabling the Service module, along with the Authentication API endpoint.
 
 ---
 ## 📑 Contents
@@ -23,7 +23,7 @@ The User Management API is available after enabling the Service Module, along wi
 ---
 
 ## 🔑 Auth Token
-`POST /api/auth/token`
+`POST /api/auth/token` <br>
 Authenticate and obtain a JWT token for making the calls without rate limits.
 
 **Request Example**
@@ -64,10 +64,11 @@ Authenticate and obtain a JWT token for making the calls without rate limits.
 **Request Example**
 ```json
 {
-  "type": "User", // User/Admin
-  "status": "Active" // Active/Inactive
+  "type": "User",
+  "status": "Active"
 }
 ```
+`type` is `User` or `Admin`; `status` is `Active` or `Inactive`.
 
 ### Change Password
 `PATCH /api/users/{email}`
@@ -105,5 +106,5 @@ To maintain security and consistency, the following requirements must be met:
 ## 🔒 Recommended Practice: Creating a New Admin
 For enhanced security, follow these steps:
 
-1. **Create a New Admin User**: After the Service Module is configured and the default admin is set, create a new user account and promote it to admin status.
+1. **Create a New Admin User**: After the Service module is configured and the default admin is set, create a new user account and promote it to admin status.
 2. **Deactivate the Default Admin**: Once a new admin is established, deactivate the default admin account. This reduces the risk of exposing default credentials and enhances system security.

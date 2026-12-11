@@ -1,0 +1,11 @@
+@use "sass:math";
+
+// A text size written in pixels, given as rem so it follows the reader's font size.
+// 16px is the browsers' default root size, so the page looks the same until the reader changes it.
+@function rem($px) {
+  @if math.unit($px) != "px" {
+    @error "rem() takes pixels, got #{$px}.";
+  }
+
+  @return math.div($px, 16px) * 1rem;
+}

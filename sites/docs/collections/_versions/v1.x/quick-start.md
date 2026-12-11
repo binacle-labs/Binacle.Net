@@ -1,7 +1,7 @@
 ---
-title: Quick Start
+title: Quick start
 description: >-
-  Run Binacle.Net with one Docker command, with Swagger UI and the UI Module switched on so you can try
+  Run Binacle.Net with one Docker command, with Swagger UI and the UI module switched on so you can try
   it from a browser straight away.
 nav:
   order: 1
@@ -10,7 +10,7 @@ nav:
 
 Getting started with Binacle.Net is easy! 
 
-The following setup runs Binacle.Net with **Swagger UI** and the **UI Module**.
+The following setup runs Binacle.Net with **Swagger UI** and the **UI module**.
 
 ---
 
@@ -18,12 +18,12 @@ The following setup runs Binacle.Net with **Swagger UI** and the **UI Module**.
 
 The fastest way to try Binacle.Net is by running it in a Docker container.
 
-##### 1️⃣ Install Docker
+### 1️⃣ Install Docker
 
 Ensure Docker is installed on your system. If not, follow the instructions on
 the [Docker website](https://www.docker.com/get-started/).
 
-##### 2️⃣ Run Binacle.Net
+### 2️⃣ Run Binacle.Net
 
 Open your terminal and run:
 
@@ -34,13 +34,13 @@ docker run -d --name binacle-net -p 8080:8080 -e SWAGGER_UI=True -e UI_MODULE=Tr
 This command will:
 
 - ✔️ Pull the {{ page.version_label }} Binacle.Net image.
-- ✔️ Start the container with the **Swagger UI** and **UI Module** enabled.
+- ✔️ Start the container with the **Swagger UI** and **UI module** enabled.
 - ✔️ Expose the API on port 8080.
 
-##### 3️⃣ Access Binacle.Net
+### 3️⃣ Access Binacle.Net
 
 - **Swagger UI**: http://localhost:8080/swagger/
-- **UI Module**: http://localhost:8080/
+- **UI module**: http://localhost:8080/
 
 ---
 
@@ -49,11 +49,11 @@ This command will:
 For more advanced setups, you can use Docker Compose. Choose one of the
 provided [Samples]({% vlink /samples/docker/index.md %}) for a quick start:
 
-- 🔹 [Minimal Setup]({% vlink /samples/docker/minimal-setup/index.md %}): Set up
+- 🔹 [Minimal setup]({% vlink /samples/docker/minimal-setup/index.md %}): Set up
   Binacle.Net with minimal configuration.
-- 🔹 [Full Deployment]({% vlink /samples/docker/full-deployment/index.md %}): Run
-  Binacle.Net with all features enabled, including Azurite for local storage, Open Telemetry and Aspire Dashboard.
-- 🔹 [UI Module Only]({% vlink /samples/docker/ui-module-only/index.md %}): Run
-  Binacle.Net with just the UI Module for quick visual demos.
+- 🔹 [Full deployment]({% vlink /samples/docker/full-deployment/index.md %}): Run
+  Binacle.Net with all features enabled, including Azurite for local storage, OpenTelemetry and Aspire Dashboard.
+- 🔹 [UI module only]({% vlink /samples/docker/ui-module-only/index.md %}): Run
+  Binacle.Net with just the UI module for quick visual demos.
 
 

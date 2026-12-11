@@ -35,6 +35,8 @@ default:
 
 # Publish the API framework-dependent for linux-x64, into artifacts/binacle-net
 publish:
+    # dotnet publish never deletes, so a file removed from the source would still ship.
+    rm -rf {{ publish_dir }}
     npm run copy-assets-to-uimodule
     cd api/src/Binacle.Net.UIModule && npm run build
     dotnet publish {{ api_project }} -c Release -o {{ publish_dir }} --no-self-contained --runtime linux-x64
@@ -58,12 +60,12 @@ image version="local": publish
       --label "org.opencontainers.image.created=${created}" \
       -t "binacle-net:{{ version }}" .
 
-# Three steps in a fixed order: the asset copy fills the site's gitignored lib/ and media/, webpack compiles
-# _js/ into its gitignored js/, then jekyll assembles. `jekyll build` on its own succeeds and ships a site
-# with no scripts and no logo.
+# Three steps in a fixed order: the asset copy fills the site's gitignored media/ and fonts/, npm run build
+# compiles _sass/ and _js/ into its gitignored css/ and js/, then jekyll assembles. `jekyll build` on its own
+# succeeds and ships a site with no styles, no scripts and no logo.
 #
-# Both config files: _config.yml holds everything, _config.prod.yml overrides the three values that differ
-# off localhost. Jekyll merges later files over earlier ones.
+# Both config files: _config.yml holds everything, _config.prod.yml overrides the values that differ off
+# localhost. Jekyll merges later files over earlier ones.
 #
 # The output directory is `destination` in each _config.yml, not passed here. The deploy workflows hand that
 # directory straight to the host.

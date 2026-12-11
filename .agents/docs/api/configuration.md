@@ -203,7 +203,7 @@ one of them.
 | Env Var | What it enables | Default |
 |---|---|---|
 | `SERVICE_MODULE=True` | JWT auth, rate limiting, account management | False |
-| `UI_MODULE=True` | Razor Pages demo host — packing demo and ViPaq decoder | False |
+| `UI_MODULE=True` | the web UI, as Razor Pages — Custom Sizes, the ViPaq Decoder and This Instance | False |
 | `SWAGGER_UI=True` | Swagger UI at `/swagger` | False |
 | `SCALAR_UI=True` | Scalar UI at `/scalar` (alternative OpenAPI UI) | False |
 | `DEBUG_ENDPOINT=True` | `/_debug` — echoes the caller's own request: connection address, every header, and server info. Unauthenticated; use it to read the proxy address when configuring forwarded headers, then turn it off. | False |

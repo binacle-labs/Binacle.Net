@@ -19,11 +19,9 @@ module Jekyll
         @exclude = build_exclude(raw['exclude'])
         @title_from = build_title_from(raw['title_from'])
         @link_last = raw['link_last'] == true
-        @label = raw['label'].nil? ? LABEL : raw['label'].to_s
+        @label = text(raw['label'], LABEL)
         @extra_class = raw['class'].to_s
-        home = raw['home'].is_a?(Hash) ? raw['home'] : {}
-        @home_title = home['title'].nil? ? HOME_TITLE : home['title'].to_s
-        @home_html = home['html'].to_s
+        read_home(raw['home'].is_a?(Hash) ? raw['home'] : {})
       end
 
       def link_last?
@@ -43,6 +41,15 @@ module Jekyll
       end
 
       private
+
+      def read_home(home)
+        @home_title = text(home['title'], HOME_TITLE)
+        @home_html = home['html'].to_s
+      end
+
+      def text(value, default)
+        value.nil? ? default : value.to_s
+      end
 
       def build_exclude(exclude)
         return EXCLUDE if exclude.nil?

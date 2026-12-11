@@ -45,14 +45,18 @@ module Jekyll
         return nil if raw.nil?
         raise Error, 'structured_data organization must be a map' unless raw.is_a?(Hash)
 
-        id = raw['@id'].to_s
         # Derived from site.url it would be a different organisation on every host the site runs on.
-        raise Error, 'structured_data organization needs an @id, written out in full' if id.empty?
+        raise Error, 'structured_data organization needs an @id, written out in full' if raw['@id'].to_s.empty?
 
-        node = { '@type' => raw['@type'].nil? ? ORGANIZATION : raw['@type'].to_s, '@id' => id }
-        raw.each { |key, value| node[ALIASES.fetch(key, key)] = value unless %w[@type @id].include?(key) }
+        node = organization_node(raw)
         node['logo'] = Urls.join(node['url'], node['logo']) unless node['logo'].nil?
         node.compact
+      end
+
+      def organization_node(raw)
+        type = raw['@type'].nil? ? ORGANIZATION : raw['@type'].to_s
+        rest = raw.except('@type', '@id').transform_keys { |key| ALIASES.fetch(key, key) }
+        { '@type' => type, '@id' => raw['@id'].to_s }.merge(rest)
       end
     end
   end

@@ -4,37 +4,36 @@ description: >-
   Binacle.Net logs with Serilog to the console and to daily NDJSON files. The supported settings, log levels,
   and where the files are written.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 1
   icon: 📜
 ---
 
+Binacle.Net logs with Serilog, to the console and to one file a day.
 
-Binacle.Net uses Serilog as its logging framework to provide structured, flexible, and efficient logging capabilities.
+The image ships Serilog's Console and File sinks. Any other sink needs its own package, which the image does
+not have, so stay with the settings below.
 
-While Serilog offers many advanced features, Binacle.Net supports a predefined subset to ensure stability.
+## ⚙️ Default logging behavior
+Out of the box, every line goes to both places.
 
-It is recommended to stick with the provided configuration and avoid using unsupported Serilog features.
+## 📟 Console logging
+✅ Each line is written to the console as it happens, so `docker logs` shows it.
 
-## ⚙️ Default Logging Behavior
-By default, Binacle.Net logs to both the Console and File outputs, ensuring real-time monitoring and historical log retention.
+## 📁 File logging
+✅ One file a day in `/app/data/logs/`, named by its date, one JSON object per line:
 
-## 📟 Console Logging
-✅ Logs are output to the console, allowing you to monitor real-time activity.
-
-## 📁 File Logging
-✅ Logs are stored in the `/app/data/logs/` directory. Logs are created daily with the following naming format:
-
-```bash
-{date}.ndjson
+```text
+yyyyMMdd.ndjson
 ```
 
-⏳ Retention Policy:
-- Logs older than 7 days are automatically deleted to save storage.
-- No manual log cleanup is necessary.
+⏳ Retention:
+- The newest 7 files are kept; older ones are deleted.
+- Nothing needs cleaning up by hand.
 
 ## 🛠️ Configuration
-The default Serilog configuration for Binacle.Net is as follows:
+The settings live in `Serilog.json`. The default:
+
 ```json
 {
   "Serilog": {
@@ -76,16 +75,16 @@ The default Serilog configuration for Binacle.Net is as follows:
 }
 ```
 
-You can modify the logging configuration through **Production Overrides** by creating a `Serilog.Production.json` file.
+To change one, add a `Serilog.Production.json` holding only what changes.
 
 - 📁 **Location**: `/app/Config_Files/DiagnosticsModule`
-- 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/Serilog.Production.json`
+- 📌 **Full path**: `/app/Config_Files/DiagnosticsModule/Serilog.Production.json`
 
-For more details on overriding configurations,
-refer to the [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+The [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page has every
+way to override a setting.
 
-> Modifying the logging configuration is not recommended unless you fully understand its implications,
-> as improper configurations can impact application stability or even cause crashes.
+> A wrong Serilog setting can stop the app from starting. Change the logging only when you need to, and one
+> setting at a time.
 {: .block-warning}
 
 ## 📡 Sent over OpenTelemetry {#sent-over-opentelemetry}
@@ -98,7 +97,7 @@ is also sent there, after the levels above have filtered it. The OTLP `Logging` 
 - **Text values appear in quotes**, as Serilog renders them: `Now listening on: "https://localhost:7194"`. The
   console shows them without quotes.
 
-## ⏱️ Per-Operation Line
+## ⏱️ Per-operation line
 
 Each fit or pack logs a line such as `pack single_bin completed in 12.3ms`. Since 3.2.0 it is logged at Debug, so
 at the default level it does not show in the console, the log file or OpenTelemetry. The span and the
@@ -120,8 +119,8 @@ at the default level it does not show in the console, the log file or OpenTeleme
 
 ---
 
-## Advanced Customization
+## 📖 Going further
 
-For advanced customization, refer to the official Serilog documentation:
+Serilog's own docs cover the rest:
 - 📖 [Configuration Basics](https://github.com/serilog/serilog/wiki/Configuration-Basics)
 - 📖 [Serilog Settings Configuration](https://github.com/serilog/serilog-settings-configuration)

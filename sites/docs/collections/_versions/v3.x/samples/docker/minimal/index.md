@@ -1,5 +1,5 @@
 ---
-title: Docker Minimal
+title: Docker minimal
 menu_title: Minimal
 description: >-
   The smallest Docker Compose setup that still answers requests: the API, your presets, and somewhere to write
@@ -16,62 +16,43 @@ on.
 ## 🛠️ Prerequisites
 
 - [Docker](https://www.docker.com/get-started)
-- [Docker Compose](https://www.docker.com/get-started) (included with Docker Desktop)
+- [Docker Compose](https://docs.docker.com/compose/install/) (included with Docker Desktop)
 
-## 📥 Download the following files
+## 📥 Download the files
 - [`docker-compose.yml`]({% vlink /samples/docker/minimal/docker-compose.yml %}){:download="" target="_blank"}
 - [`Presets.json`]({% vlink /samples/docker/minimal/Presets.json %}){:download="" target="_blank"}
 
-Place both in a directory of your choice. That directory is your project root.
+Put both in one folder, and run every command below from there.
+
+## 📂 Make the data folder
+The logs are written to a `data` folder beside the files. Docker does not make it for you, and the container
+does not run as root, so on Linux give the folder to the user it runs as, `1654`:
+
+```bash
+mkdir -p data
+sudo chown -R 1654:1654 data
+```
 
 ## ✏️ Change this first
 Edit `Presets.json` and replace the example bins with your own. Until you do, the answers describe someone
-else's packaging.
+else's packaging. After a change, restart to load it:
 
-## 🚀 Running the Application
+```bash
+docker compose restart
+```
 
-In the project root, start the application:
+## 🚀 Run it
+
 ```bash
 docker compose up
 ```
 
-This launches the Binacle.Net API with:
-- 📖 **Custom Presets**: loaded from your `Presets.json`.
-- 📂 **Logs Folder**: a `./data/logs` folder is created for application logs.
+The API answers on `http://localhost:8080/`, and writes its logs to `data/logs`.
 
-## 🌐 Accessing the API
-Once the container is running, the API answers on:
-```bash
-http://localhost:8080/
-```
+There is no Swagger UI or Scalar UI in this setup. The [API]({% vlink /api/index.md %}) pages cover the
+endpoints, or take [Quick start]({% vlink /samples/docker/quickstart/index.md %}) to have both.
 
-There is no browsable documentation in this setup. Use the [API]({% vlink /api/index.md %}) pages, or the
-[Quickstart]({% vlink /samples/docker/quickstart/index.md %}) sample if you want Swagger UI.
-
-## ⚙️ Customizing Presets
-To change bin configurations:
-1. Open `Presets.json` in your editor.
-2. Edit the bin definitions.
-3. Restart to apply:<br>
-    ```bash
-    docker compose down
-    docker compose up
-    ```
-
-## 📂 Logs Folder
-A `./data` folder is created for application data, including logs. The `./data` and `./data/logs` directories
-need write permissions.
-
-### Setting Permissions
-```bash
-mkdir -p ./data/logs
-sudo chmod -R 777 ./data
-```
-
-> 777 gives full access to all users. Adjust permissions as needed for security.
-{:.block-note }
-
-## 📄 Additional Resources
-- [Docker Compose Reference](https://docs.docker.com/compose/)
+## 📄 Additional resources
+- [Docker Compose reference](https://docs.docker.com/compose/)
 
 Happy packing! 📦✨

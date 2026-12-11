@@ -1,10 +1,10 @@
 ---
-title: Open Telemetry
+title: OpenTelemetry
 description: >-
   Push traces, metrics and logs from Binacle.Net to Grafana, Jaeger, Prometheus or Azure Application
   Insights. The OpenTelemetry.json settings.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 4
   icon: 📡
 ---
@@ -71,7 +71,7 @@ You can modify OpenTelemetry configuration using **Production Overrides** by cre
 - 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/OpenTelemetry.Production.json`
 
 For more information on overriding configurations, refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+[Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page.
 
 ## 🔧 Configuration Options
 
@@ -97,7 +97,7 @@ It allows you to export traces, metrics, and logs to platforms like
 - `Enabled` (_boolean_): Enables or disables the OTLP exporter.
 - `Endpoint` (_string?_): The OTLP collector URL (e.g., `http://localhost:4317`).
 - `Protocol` (_string_): Supported values:
-    - `"grpc"` (__default__)
+    - `"grpc"` (**default**)
     - `"http/protobuf"`
 
 The recommended way to configure the OTLP exporter is via the officially supported environment variables.

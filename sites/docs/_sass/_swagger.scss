@@ -1,41 +1,18 @@
-@use 'variables' as *;
+// The Swagger page inside a wide panel. The frame holds the vendor's page, which keeps its own look.
 
-.swagger-fab {
-  margin-bottom: 75px !important;
+.swagger-dialog {
+  width: min(1100px, calc(100% - var(--hit)));
 }
 
+.swagger-dialog__frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}
 
-.swagger-dialog{
-  width: 70vw !important;
-  height: 100vh !important;
-
-  iframe {
-    width: 100% !important;
-    height: 100% !important;
-    border: none !important; // Removes border from iframe
-    display: block !important; // Ensures proper iframe display
-  }
-
-  .close-btn {
-    position: absolute;
-    border-radius: 50% !important; // Circle shape
-    inline-size: 2.5rem !important;
-    block-size: 2.5rem !important;
-    z-index: 1000 !important; // Ensures button is above other elements
-
-    i {
-      font-size: 1.25rem; // Material icon size
-    }
-  }
-
-  // Mobile - Full width
-  @media only screen and (max-width: $breakpoint-mobile-max) {
-    width: 90vw !important;
-  }
-
-  // Tablet - Slightly constrained
-  @media only screen and (min-width: $breakpoint-tablet-min) and (max-width: $breakpoint-tablet-max) {
-    width: 80vw !important;
-  }
-
+// The page stays put while Swagger is open.
+:root:has(.swagger-dialog[open]) {
+  overflow: hidden;
 }

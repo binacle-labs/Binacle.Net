@@ -1,0 +1,11 @@
+# The boxes under each fit-row picture, left to right. `fits` is the verdict of the same request in exchange.yml.
+
+cartons:
+  - { name: Small, number: 10, fits: false }
+  - { name: Medium, number: 20, fits: true }
+  - { name: Large, number: 30, fits: true }
+
+lockers:
+  - { name: S, number: 8, fits: false }
+  - { name: M, number: 19, fits: false }
+  - { name: L, number: 41, fits: true }

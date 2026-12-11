@@ -16,7 +16,7 @@ insert_final_newline = true
 
 
 # Code files 
-[*.{cs,csx,vb,vbx,js,jsx,ts,tsx}]
+[*.{cs,csx,vb,vbx,js,mjs,cjs,jsx,ts,mts,cts,tsx}]
 indent_size = 4 
 indent_style = tab
 insert_final_newline = true

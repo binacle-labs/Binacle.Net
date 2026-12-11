@@ -4,7 +4,7 @@
 title                   : "Binacle.Net Docs"
 
 # The link-preview image every page falls back to. A page overrides it with og_image.
-og_image                : /media/logo/binacle-logo-512x512.png
+og_image                : /media/social/binacle-link-card-1200x630.png
 description             : >-
   Binacle.Net answers which box an order goes in, in milliseconds. Docs for the free and open source 3D bin
   packing API you host yourself.
@@ -18,7 +18,7 @@ url                     : "http://localhost:7195"
 gtm                     : ''
 
 logo:
-  src                  : /media/logo/binacle-logo-512x512a.png
+  src                  : /media/logo/binacle-logo.svg
   alt                  : "Binacle.Net Logo"
 
 default_theme: "system"
@@ -33,12 +33,6 @@ plugins_dir         : _plugins       # takes an array of strings and loads plugi
 layouts_dir         : _layouts
 includes_dir        : _includes
 data_dir            : _data
-sass:
-  sass_dir          : _sass
-  cache             : false
-  style             : compressed
-  # A source map ships sourcesContent - every comment in _sass, served to anyone.
-  sourcemap         : never
 collections:
   versions:
     output          : true
@@ -120,7 +114,7 @@ kramdown:
   entity_output     : as_char
   toc_levels        : '1..6'
   smart_quotes      : lsquo,rsquo,ldquo,rdquo
-  input             : GFM
+  input             : DocsGfm
   hard_wrap         : false
   footnote_nr       : 1
   show_warnings     : false
@@ -141,7 +135,7 @@ plugins             :
   - jekyll-structured-data
   - jekyll-webmanifest
   - jekyll-breadcrumb-trail
-  - binacle-docs-versions
+  - binacle-docs
 
 ################################################################
 # Front Matter Defaults
@@ -152,7 +146,7 @@ defaults:
       path           : "pages/**"
       type           : "pages"
     values:
-      layout          : "default"
+      layout          : "page"
       locale          : "en_US"
       hreflang        : "en"
       nav:
@@ -167,7 +161,7 @@ defaults:
       path           : "**/**"
       type           : "versions"
     values:
-      layout          : "default"
+      layout          : "page"
       path_prefix     : "version"
       locale          : "en_US"
       hreflang        : "en"
@@ -217,8 +211,8 @@ jekyll_tidy:
 # Web app manifest
 ################################################################
 webmanifest:
-  theme_color: "#3c5d8b"
-  background_color: "#101010"
+  theme_color: "#efece4"
+  background_color: "#efece4"
   icons:
     - { src: /android-chrome-192x192.png, sizes: 192x192, type: image/png }
     - { src: /android-chrome-512x512.png, sizes: 512x512, type: image/png }
@@ -240,16 +234,17 @@ sitemaps:
 ################################################################
 page_meta:
   title_separator: " - "
+  # A wide card shown as summary is cropped to a square.
+  twitter_card: summary_large_image
 
 ################################################################
 # jekyll-breadcrumb-trail
 ################################################################
 breadcrumbs:
   exclude: ["version", "*.*"]
-  class: tiny-space
   title_from: [menu_title, title]
   home:
-    html: '<i class="small">home</i>'
+    title: Docs
 
 ################################################################
 # jekyll-structured-data
@@ -262,7 +257,7 @@ structured_data:
     "@id": https://www.binacle.net/#organization
     name: Binacle.Net
     url: https://www.binacle.net/
-    logo: /media/logo/binacle-logo-512x512.png
+    logo: /media/logo/binacle-logo-512x512a.png
     same_as:
       - https://github.com/binacle-labs
       - https://hub.docker.com/r/binacle/binacle-net

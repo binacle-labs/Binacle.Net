@@ -1,6 +1,0 @@
-{%- assign id = include.id | default: 'run' -%}
-<div class="command">
-    <span class="prompt" aria-hidden="true">$</span>
-    <code id="{{ id }}-text">{{ site.data.exchange.command.text | strip }}</code>
-    <button type="button" class="copy" data-copy="{{ id }}-text" hidden>Copy</button>
-</div>

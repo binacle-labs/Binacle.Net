@@ -1,5 +1,5 @@
 ---
-title: Release Notes
+title: Release notes
 description: >-
   What changed in this line of Binacle.Net, newest release first. v1.3.0 adds OpenTelemetry and removes
   Application Insights.
@@ -25,9 +25,9 @@ logging, and restructures internal components for better maintainability.
 
 ### 🔎 Overview
 - **OpenTelemetry** - fully implemented, replacing the previous incomplete version, now supporting export via OTLP Exporter and Azure Monitor.
-- **Packing Logs** - added logs to track API usage for analytics and data gathering.
-- **Service Module Logging** - enhanced logging in the Infrastructure layer to display a clear message when no repository is configured.
-- **UI Module Fix** - resolved an issue where sample data did not reset correctly when new data was entered.
+- **Packing logs** - added logs to track API usage for analytics and data gathering.
+- **Service module Logging** - enhanced logging in the Infrastructure layer to display a clear message when no repository is configured.
+- **UI module Fix** - resolved an issue where sample data did not reset correctly when new data was entered.
 - **Docker Image Update** - added `.dockerignore` to exclude development configuration files from the Docker image.
 
 ### 🚨 Breaking Changes
@@ -37,18 +37,18 @@ logging, and restructures internal components for better maintainability.
 - **Action required**: migrate to **Azure Monitor** or another OpenTelemetry-compatible tool to keep receiving telemetry.
 - The previous integration using Serilog and the old SDK has been removed.
 
-### 🧪 Diagnostics Module
+### 🧪 Diagnostics module
 - OpenTelemetry has fully replaced Application Insights, supporting export via OTLP Exporter and Azure Monitor.
   See [OpenTelemetry]({% vlink configuration/diagnostics-module/open-telemetry.md %}).
 - Added Binacle Service Name and Version to logs for better traceability.
-- Introduced Packing Logs to track API usage for analytics and data gathering.
-  See [Packing Logs]({% vlink configuration/diagnostics-module/packing-logs.md %}).
+- Introduced Packing logs to track API usage for analytics and data gathering.
+  See [Packing logs]({% vlink configuration/diagnostics-module/packing-logs.md %}).
 
-### 🔌 Service Module
+### 🔌 Service module
 - Enhanced logging in the Infrastructure layer to ensure clearer messaging when no repository is configured.
-- Improved error handling during initialization, ensuring clear error messages when the Service Module is not properly configured.
+- Improved error handling during initialization, ensuring clear error messages when the Service module is not properly configured.
 
-### 🎨 UI Module
+### 🎨 UI module
 - Fixed a bug where sample data persisted instead of being properly reset when new data was entered.
 
 ### 🧩 Miscellaneous

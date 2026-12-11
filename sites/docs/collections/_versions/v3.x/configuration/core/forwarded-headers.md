@@ -1,5 +1,5 @@
 ---
-title: Forwarded Headers
+title: Forwarded headers
 description: >-
   Put the caller's real address back when a proxy, load balancer, CDN or tunnel sits in front of Binacle.Net.
   New in v3.0.0, and nothing crashes without it.
@@ -26,9 +26,8 @@ Nothing crashes when it is misconfigured, so set it deliberately.
 {: .block-note}
 
 ## 🛠️ Configuration
-Forwarded headers are configured via the `ForwardedHeaders.json` file.
+The settings live in `ForwardedHeaders.json`. The default:
 
-**Default configuration:**
 ```json
 {
   "ForwardedHeaders": {
@@ -42,16 +41,16 @@ Forwarded headers are configured via the `ForwardedHeaders.json` file.
 }
 ```
 
-You can modify the settings through **Production Overrides** by creating a `ForwardedHeaders.Production.json`
-file, or by using **Environment Variables**.
+To change one, add a `ForwardedHeaders.Production.json` holding only what changes, or set an environment
+variable.
 
 - 📁 **Location**: `/app/Config_Files`
-- 📌 **Full Path**: `/app/Config_Files/ForwardedHeaders.Production.json`
+- 📌 **Full path**: `/app/Config_Files/ForwardedHeaders.Production.json`
 
-For more information on overriding configurations, refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+The [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page has every
+way to override a setting.
 
-## 🔧 Configuration Options
+## 🔧 Configuration options
 
 - `Enabled` (_boolean_): turns the feature on. **Off by default.**
 - `TrustLoopback` (_boolean_, default `true`): trust a proxy on the same machine (`127.0.0.0/8`, `::1`).
@@ -81,7 +80,7 @@ IPv4 address is four plain decimal parts, IPv6 is in its short lowercase form, a
 Anything else fails startup validation instead of trusting a host you did not name.
 
 The rule and the spellings it refuses are on the
-[Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}#entry-format) page.
+[Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %}#entry-format) page.
 
 ## 📦 In a container
 

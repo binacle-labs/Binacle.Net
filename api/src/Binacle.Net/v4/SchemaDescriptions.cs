@@ -27,7 +27,7 @@ internal static class SchemaDescriptions
 	// routes run FFD and BFD only. Spell that out - an integrator sizing a request budget reads this line.
 	public const string Algorithm =
 		"The heuristic algorithm to use: FFD, WFD, BFD, or Best to run more than one and keep the best result. "
-		+ "Best runs all three on fit/bin and pack/bin, and FFD plus BFD on every other route.";
+		+ "Best runs all three on fit/bin and pack/bin, and FFD plus BFD on every other endpoint.";
 	public const string AlgorithmUsed =
 		"The algorithm actually used for this result. When Best is requested, this is the heuristic that won.";
 

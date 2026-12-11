@@ -1,5 +1,5 @@
 ---
-title: Verifying a Release
+title: Verifying a release
 description: >-
   Check that a Binacle.Net image is the one the release workflow built. Two commands: cosign verify, then
   inspect the SBOM and build provenance.
@@ -29,13 +29,16 @@ docker buildx imagetools inspect binacle/binacle-net:3
 > The check has not failed; there is nothing there to check.
 {: .block-warning}
 
+The short version, the two commands and why, is
+[Verify a release](https://www.binacle.net/verify/) on the main site.
+
 ## 🛠️ Install cosign
 
 `cosign` is a single binary. Install it from the [Sigstore docs](https://docs.sigstore.dev/) or download it
 from the [cosign releases page](https://github.com/sigstore/cosign/releases). `docker buildx` already ships
 with Docker.
 
-Use **cosign 2.6.0 or later**, or 3.0.1 or later. Sigstore is moving the public transparency log that
+Use **cosign 2.6.0 or later**. On cosign 3, use **3.0.1 or later**. Sigstore is moving the public transparency log that
 signatures are recorded in, and older builds cannot read entries in the new one. An out-of-date binary fails
 the check the same way a tampered image would.
 

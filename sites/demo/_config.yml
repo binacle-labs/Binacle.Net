@@ -1,9 +1,7 @@
 ################################################################
 # Site settings
 ################################################################
-title                   : "Binacle.Net"
-# What the header and the index call this host. site.title stays the brand, for <title> and og:site_name.
-display_title           : "Binacle.Net Demo"
+title                   : "Binacle.Net Demo"
 description             : >-
   Binacle.Net answers which box an order goes in, in milliseconds. Try the free and open source 3D bin
   packing API in your browser - no signup.
@@ -18,11 +16,11 @@ api_url                 : "https://localhost:7194"
 gtm                     : ''
 
 logo:
-  src                  : /media/logo/binacle-logo-16x16.svg
+  src                  : /media/logo/binacle-logo.svg
   alt                  : "Binacle.Net Logo"
 
 # The link-preview image every page falls back to. A page overrides it with og_image.
-og_image                : /media/logo/binacle-logo-512x512.png
+og_image                : /media/social/binacle-link-card-1200x630.png
 
 default_theme: "system"
 theme_storage: "cookie"
@@ -35,13 +33,10 @@ collections_dir     : collections
 plugins_dir         : _plugins       # takes an array of strings and loads plugins in that order
 layouts_dir         : _layouts
 includes_dir        : _includes
+theme               : binacle-design-system   # shared includes; one here of the same name wins
 data_dir            : _data
-sass:
-  sass_dir          : _sass
-  cache             : false
-  style             : compressed
-  # A source map ships sourcesContent - every comment in _sass, served to anyone.
-  sourcemap         : never
+# No `sass:` block: the sass CLI compiles _sass/main.scss to css/main.css from package.json. Adding one gives two
+# compilers a claim on the same files.
 
 ################################################################
 # Handling Reading
@@ -114,15 +109,15 @@ liquid:
 # Markdown Processors
 ################################################################
 kramdown:
-  auto_ids          : true
+  auto_ids          : false          # or every section takes an id from its heading
   entity_output     : as_char
   toc_levels        : '1..6'
-  smart_quotes      : lsquo,rsquo,ldquo,rdquo
+  smart_quotes      : apos,apos,quot,quot
   input             : GFM
   hard_wrap         : false
   footnote_nr       : 1
   show_warnings     : false
-  parse_block_html  : true
+  parse_block_html  : false         # or kramdown reads an include's HTML as markdown and shows its tags
 
 ################################################################
 # Plugins
@@ -133,6 +128,7 @@ plugins             :
   - jekyll-gtm
   - jekyll-filters
   - binacle-robots
+  - binacle-demo
   - jekyll-multi-sitemap
   - jekyll-resource-tags
   - jekyll-page-meta
@@ -147,7 +143,7 @@ defaults:
       path           : "pages/**"
       type           : "pages"
     values:
-      layout          : "default"
+      layout          : "page"
       locale          : "en_US"
       hreflang        : "en"
       sitemap:
@@ -179,8 +175,8 @@ jekyll_tidy:
 ################################################################
 webmanifest:
   name: "Binacle.Net Demo"
-  theme_color: "#3c5d8b"
-  background_color: "#101010"
+  theme_color: "#efece4"
+  background_color: "#efece4"
   icons:
     - { src: /android-chrome-192x192.png, sizes: 192x192, type: image/png }
     - { src: /android-chrome-512x512.png, sizes: 512x512, type: image/png }
@@ -199,6 +195,8 @@ sitemaps:
 ################################################################
 page_meta:
   title_separator: " - "
+  # A wide card shown as summary is cropped to a square.
+  twitter_card: summary_large_image
 
 ################################################################
 # jekyll-structured-data
@@ -210,7 +208,7 @@ structured_data:
     "@id": https://www.binacle.net/#organization
     name: Binacle.Net
     url: https://www.binacle.net/
-    logo: /media/logo/binacle-logo-512x512.png
+    logo: /media/logo/binacle-logo-512x512a.png
     same_as:
       - https://github.com/binacle-labs
       - https://hub.docker.com/r/binacle/binacle-net

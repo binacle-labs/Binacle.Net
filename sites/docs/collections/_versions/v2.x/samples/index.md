@@ -15,13 +15,13 @@ You can find Docker Compose samples here, enabling different feature sets and de
 ## 🐳 Docker
 These samples demonstrate how to run Binacle.Net using Docker Compose.
 
-- [Minimal Setup]({% vlink samples/docker/minimal-setup/index.md %}): A minimal Docker Compose setup for Binacle.Net.
-- [UI Setup]({% vlink samples/docker/ui-setup/index.md %}): A sample with just the UI Module enabled.
+- [Minimal setup]({% vlink samples/docker/minimal-setup/index.md %}): A minimal Docker Compose setup for Binacle.Net.
+- [UI setup]({% vlink samples/docker/ui-setup/index.md %}): A sample with just the UI module enabled.
 
-## ☸️ Kubernetes Samples
+## ☸️ Kubernetes
 These samples will demonstrate how to run Binacle.Net on an existing Kubernetes cluster.
 
-- [Minimal Setup]({% vlink samples/kubernetes/minimal-setup/index.md %}): A minimal Kubernetes setup for Binacle.Net.
+- [Minimal setup]({% vlink samples/kubernetes/minimal-setup/index.md %}): A minimal Kubernetes setup for Binacle.Net.
 
 ## 📄 Copying these files
 Every file on these pages is under the **MIT License**, not the licence covering the API code. Copy one into

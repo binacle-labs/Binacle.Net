@@ -8,7 +8,7 @@ name: binacle-net-service
 services:
   binacle-net:
     # Pinned to the minor on purpose - the Service Module may change between minor releases.
-    image: binacle/binacle-net:3.1
+    image: binacle/binacle-net:3.2
     ports:
       - "8080:8080"
     volumes:

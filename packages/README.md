@@ -1,43 +1,37 @@
 # Packages
 
-Shared TypeScript packages used across the repo. They are npm workspaces, install once
-from the repo root with `npm install`.
+The generic TypeScript packages: they know nothing about Binacle, so any site could use them. Code that knows
+Binacle lives with the slice it belongs to - the API clients in [`api/packages`](../api/packages), ViPaq in
+[`vipaq/packages`](../vipaq/packages), and what several slices share, the design system and the apps among it,
+in [`shared/packages`](../shared/packages).
+
+They are npm workspaces; install once from the repo root with `npm install`. A package here is imported by its
+folder name, with no scope - `theme-switcher` for `theme-switcher/`.
 
 ## 📦 Packages
 
 | Package | What it is |
 |---|---|
-| [`binacle-net-ui`](binacle-net-ui) | Alpine.js components and a Three.js visualizer for the interactive packing demo |
-| [`binacle-net-client`](binacle-net-client) | Hand-written TypeScript client for the v4 API, with a committed copy of the OpenAPI spec and a test that keeps the types honest |
-| [`binacle-net-service-client`](binacle-net-service-client) | **Experimental, local only.** The same, for the service API - the token route and the admin routes |
-| `binacle-compact-notation` | Parses and formats the compact strings (`"60x40x30"`, `"108x76x30 [40]"`). TypeScript mirror of C# `Binacle.CompactNotation` |
-| `cookies` | Cookie read/write helpers. A vendored fork of js-cookie v3.0.5, MIT, kept close to upstream |
-| `theme-switcher` | Light/dark theme toggle, as a `<theme-switcher>` custom element |
+| [`cookies`](cookies) | Read, write and remove cookies. A copy of js-cookie v3.0.5, changed a little |
+| [`theme-switcher`](theme-switcher) | Auto, light and dark theme button, as a `<theme-switcher>` custom element, and the script that sets the theme before the first paint. Uses `cookies` |
 
-Every package has tests. From the repo root:
+Both are MIT. Every package here has tests. From the repo root:
 
 ```
-just test ts_binacle-compact-notation_unit                # binacle-compact-notation
-just test ts_binacle-net-client_unit      # binacle-net-client
-just test ts_binacle-net-service-client_unit  # binacle-net-service-client
-just test ts_binacle-net-ui_unit          # binacle-net-ui
-just test ts_cookies_unit         # cookies
-just test ts_theme-switcher_unit  # theme-switcher
+just test ts_cookies_unit              # cookies
+just test ts_theme-switcher_unit       # theme-switcher
 ```
-
-`binacle-compact-notation` has to agree with
-[`shared/src/Binacle.CompactNotation`](../shared/src/Binacle.CompactNotation) by hand; there is no codegen
-between them. Its leaf is named after `shared` for that reason, not after this folder.
 
 ## 🌐 Who imports them
 
-The sites and the API's UI module pull them in by package name and webpack bundles them:
-[`sites/demo`](../sites/demo) and [the UI module](../api/src/Binacle.Net.UIModule) use `binacle-net-ui` for
-the packing demo and the ViPaq decoder, those two, [`sites/www`](../sites/www) and [`sites/docs`](../sites/docs)
-use `theme-switcher`, and the local-only [`sites/admin`](../sites/admin) uses `binacle-net-service-client`.
-Nothing is copied: the import resolves through the workspace. (`just assets` is a different job - it copies the static files in
-[`assets/`](../assets), not these.)
+The design system in [`shared/packages/design-system`](../shared/packages/design-system) uses `theme-switcher`
+for its theme button. No site imports either one directly.
 
 **None of them has a build step.** Each host compiles the TypeScript from source with its own webpack and
-ts-loader, so a change here lands on every host at once and none of them can be updated on its own. That is
-also why an edit here is only proven by building the hosts, not by building the package.
+ts-loader, so a change here lands on every host at once. That is also why an edit here is only proven by
+building the hosts, not by building the package.
+
+## ⚠️ What will bite you
+
+**Both names are taken on the public npm registry** by other libraries. They resolve here only because they are
+workspaces. Do not publish either under its bare name.

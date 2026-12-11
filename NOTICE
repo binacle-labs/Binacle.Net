@@ -1,6 +1,6 @@
 Binacle.Net
 
-Copyright (c) 2023-2026 Chris Mavrommatis. All rights reserved.
+Copyright (c) 2023-2026 Chris Mavrommatis.
 
 This product carries more than one license. Which one applies depends on which part of
 the work you are using. Every part that is not the code is named below; anything not
@@ -31,14 +31,19 @@ documentation.
   Binacle.Geometry is here because both .NET implementations reference it, and an Apache
   grant that stopped short of it could not be built on:
     shared/src/Binacle.Geometry
-    shared/src/Binacle.CompactNotation    packages/binacle-compact-notation
-    vipaq/src/Binacle.ViPaq               vipaq/packages/binacle-vipaq
+    shared/src/Binacle.CompactNotation    shared/packages/compact-notation
+    vipaq/src/Binacle.ViPaq               vipaq/packages/vipaq
     vipaq/PROTOCOL.md                     vipaq/test-vectors
   Each directory carries its own LICENSE file; vipaq/PROTOCOL.md carries an SPDX header.
 
-- The Ruby gems are licensed under the MIT License
-  Every gem under ruby/. They are Jekyll plugins, built to be used by any site.
-  Each gem carries its own LICENSE file.
+- The API client is licensed under the Apache License 2.0 (Apache-2.0)
+  api/packages/api-client, the TypeScript client for the public API. It goes inside other
+  people's applications, so it carries no copyleft. It carries its own LICENSE file.
+
+- The generic Ruby gems are licensed under the MIT License
+  Every gem under ruby/. They are Jekyll plugins built to be used by any site.
+  Each one carries its own LICENSE file. The gems under sites/ruby/ are the Binacle sites'
+  own code and are not covered by this entry; the code license applies to them.
 
 - The sample deployments and the build tooling are licensed under the MIT License
   samples/, the versioned sample folders under sites/docs/collections/_versions/, and
@@ -49,6 +54,10 @@ documentation.
   The theme switcher custom element used by the sites and the browser UI. It is a generic
   widget with nothing in it specific to packing, so it carries no copyleft. It carries its
   own LICENSE file.
+
+- packages/cookies is licensed under the MIT License
+  It is adapted from js-cookie v3.0.5, which is MIT, and it keeps that license. It carries
+  the upstream LICENSE file.
 
 - shared/src/Binacle.FluxResults is licensed under the MIT License
   It came from the retired FluxResults NuGet package, which was MIT under the same
@@ -106,15 +115,8 @@ SQLitePCLRaw
 Swagger UI
   Copyright 2020-2021 SmartBear Software Inc.
   https://github.com/swagger-api/swagger-ui
-  Vendored at 5.11.0 in assets/lib/swagger-ui, which carries the upstream LICENSE and
+  Vendored at 5.34.1 in assets/lib/swagger-ui, which carries the upstream LICENSE and
   NOTICE. Used by the documentation site only; the API serves its own copy from Swashbuckle.
-
-
-
-Material Dynamic Colors
-  Copyright 2021 Google LLC
-  https://github.com/material-foundation/material-dynamic-color
-  Vendored in assets/lib/material-dynamic-colors, which carries the upstream LICENSE.
 
 --------------------------------------------------------------------------------
 BSD-3-Clause License Components
@@ -157,6 +159,20 @@ Microsoft.Testing.Extensions.CodeCoverage
   Build and test tooling only - it is not part of any published image.
 
 --------------------------------------------------------------------------------
+SIL Open Font License 1.1 Components
+--------------------------------------------------------------------------------
+
+Shipped in the browser UI and the websites. Each font's license text sits next to it.
+
+Familjen Grotesk
+  Copyright 2021 The Familjen Grotesk Project Authors
+  https://github.com/Familjen-Sthlm/Familjen-Grotesk
+
+Martian Mono
+  Copyright 2021 The Martian Mono Project Authors
+  https://github.com/evilmartians/mono
+
+--------------------------------------------------------------------------------
 MIT License Components
 --------------------------------------------------------------------------------
 
@@ -176,18 +192,24 @@ OpenApiExamples                   https://github.com/ChrisMavrommatis/OpenApiExa
 Shipped in the browser UI and the websites:
 
 Alpine.js                         https://github.com/alpinejs/alpine
-Beer CSS                          https://github.com/beercss/beercss
-                                  Copyright (c) 2021 Beer css! Vendored at 3.11.11 in
-                                  assets/lib/beercss, which carries the upstream LICENSE.
 three.js                          https://github.com/mrdoob/three.js
 js-cookie                         https://github.com/js-cookie/js-cookie
                                   Vendored and modified from v3.0.5 in packages/cookies, which
                                   carries the upstream LICENSE. The others above ship unmodified.
 
+Test data, not shipped:
+
+OR-Library container-loading data   https://people.brunel.ac.uk/~mastjjb/jeb/orlib/thpackinfo.html
+                                  Copyright (c) 2010 J E Beasley. Kept as published in
+                                  shared/data/or-library, which carries the upstream LICENSE.
+                                  shared/data/bischoff-suite is converted from it.
+
 Build, test and documentation tooling, not shipped:
 
-BenchmarkDotNet, Bogus, ConsoleTables, Jest, Gulp, webpack, ts-loader,
-concurrently, Jekyll and its Ruby gems.
+BenchmarkDotNet, Bogus, ConsoleTables, Jest, ts-node, Ajv, Gulp, webpack, ts-loader,
+Sass, concurrently, Jekyll. Jekyll's own Ruby dependencies are build-only too; most are
+MIT, the rest carry the Ruby, BSD or Apache-2.0 license, and each site's Gemfile.lock
+lists them.
 
 ================================================================================
 

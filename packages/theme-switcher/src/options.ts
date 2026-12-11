@@ -1,10 +1,11 @@
-import {isTheme} from "./theme";
-import type {DefaultTheme, Theme} from "./theme";
-import type {CookieAttributes} from "cookies";
+import { isTheme } from "./theme";
+import type { DefaultTheme, Theme } from "./theme";
+import type { CookieAttributes } from "cookies";
 
 export interface ThemeStorage {
 	read(): Theme | undefined;
 	write(theme: Theme): void;
+	clear(): void;
 }
 
 export type StorageKind = "cookie" | "local" | "none";
@@ -22,7 +23,7 @@ export const DEFAULT_OPTIONS: ThemeSwitcherOptions = {
 	defaultTheme: "system",
 	storage: "cookie",
 	storageKey: "theme",
-	cookie: {expires: 365}
+	cookie: { expires: 365 },
 };
 
 function asDefaultTheme(value: string | undefined): DefaultTheme {
@@ -34,9 +35,9 @@ function asStorageKind(value: string | undefined): StorageKind {
 }
 
 // cookie is merged rather than replaced: a caller passing only a domain would otherwise drop expires and
-// get the cookies package's 90 days instead of a year.
+// get js-cookie's 90 days instead of a year.
 export function mergeOptions(over: Partial<ThemeSwitcherOptions>): ThemeSwitcherOptions {
-	return {...DEFAULT_OPTIONS, ...over, cookie: {...DEFAULT_OPTIONS.cookie, ...over.cookie}};
+	return { ...DEFAULT_OPTIONS, ...over, cookie: { ...DEFAULT_OPTIONS.cookie, ...over.cookie } };
 }
 
 // One place a host declares its settings, so the pre-paint read and the switcher cannot disagree. A Jekyll
@@ -49,6 +50,6 @@ export function optionsFromDocument(): ThemeSwitcherOptions {
 		storageKey: data.themeKey || DEFAULT_OPTIONS.storageKey,
 		// Absent everywhere the host is not on a shared parent domain - the image especially, where a
 		// domain the host does not match makes the browser drop the cookie outright.
-		cookie: {domain: data.themeDomain}
+		cookie: { domain: data.themeDomain },
 	});
 }

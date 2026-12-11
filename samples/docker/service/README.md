@@ -1,14 +1,27 @@
 # Service
 
 **Binacle.Net offered to other people.** ServiceModule on, so accounts, JWT authentication and per-caller rate
-limiting, with a database behind it. Plus the interactive docs, health checks and packing logs.
+limiting, with a database behind it. Plus Swagger UI, Scalar UI, health checks and packing logs.
 
 Use this when callers you do not control reach the API directly. If your own backend is the only caller, you do
 not need any of it - use [prod](../prod), which has no accounts, no auth and no database.
 
 The web UI and `/_debug` are deliberately off. Other people can reach this deployment, and `/_debug` echoes the
-caller's whole request back including their `Authorization` header. The docs stay on because they are
-documentation, not a debug surface.
+caller's whole request back including their `Authorization` header. Swagger UI and Scalar UI stay on: they show
+the API, nothing about the caller.
+
+## 📂 Make the data folder
+
+The database, the logs and the packing logs are written to a `data` folder beside the files. Docker does not
+make it for you, and the container does not run as root, so on Linux give the folder to the user it runs as,
+`1654`:
+
+```bash
+mkdir -p data
+sudo chown -R 1654:1654 data
+```
+
+Without it the container stops on start with `unable to open database file`.
 
 ## 🚀 Run it
 

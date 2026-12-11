@@ -1,15 +1,15 @@
 ---
 title: Authentication
 description: >-
-  JWT authentication for the Service Module in Binacle.Net. The JwtAuth.json settings, and how a token
+  JWT authentication for the Service module in Binacle.Net. The JwtAuth.json settings, and how a token
   bypasses the rate limiter.
 nav:
-  parent: Service Module
+  parent: Service module
   order: 2
   icon: 🔐
 ---
 
-The **Service Module** in Binacle.Net uses **stateless JWT tokens** to authenticate users and bypass the rate limiter. 
+The **Service module** in Binacle.Net uses **stateless JWT tokens** to authenticate users and bypass the rate limiter. 
 These tokens are generated through the authentication endpoint and remain valid for a specified duration.
 
 
@@ -34,13 +34,13 @@ or by using **Environment Variables**.
 - 📌 **Full Path**: `/app/Config_Files/ServiceModule/JwtAuth.Production.json`
 
 For more information on this refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+[Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page.
 
 > Environment variables take precedence over settings defined in the `JwtAuth.json` and `JwtAuth.Production.json` files.
 >
 > This enables you to securely store only the **TokenSecret** as an environment variable while 
 > keeping the rest of the configuration in the JSON file.
-{: .block-warning}
+{: .block-note}
 
 
 ## 🔧 Configuration Options

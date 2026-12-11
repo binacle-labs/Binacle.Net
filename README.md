@@ -1,7 +1,9 @@
+<img src="assets/media/logo/binacle-logo-256x256a.png" alt="" width="96">
+
 # Binacle.Net
 
 **An order is ready to ship and something has to decide which box it goes in.** Binacle.Net answers that in
-milliseconds: give it your box sizes and a list of items and it returns the smallest box that holds them, and
+milliseconds: give it your box sizes and a list of items and it tells you which of them hold the items, and
 where every item sits.
 
 It is a free and open source 3D bin packing API that you host yourself. Nothing about your customers' orders
@@ -9,6 +11,11 @@ leaves your network.
 
 Built for checkout: your customer picks a locker or a box, and Binacle.Net says whether the order fits before
 they pay.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/media/packed-box-dark.png">
+  <img src=".github/media/packed-box-light.png" alt="Sixteen everyday items packed in one box, drawn in 3D" width="440">
+</picture>
 
 ## 🚀 Quick Start
 One command:
@@ -26,7 +33,7 @@ Images from `3.0.0` onward are signed and carry a bill of materials -
 ### 🌐 Access the Interface
 The three flags in that command turn on three optional pages:
 
-- <http://localhost:8080/> - the packing demo
+- <http://localhost:8080/> - the web UI
 - <http://localhost:8080/swagger/> - Swagger UI
 - <http://localhost:8080/scalar/> - Scalar, an alternative to Swagger
 
@@ -57,7 +64,7 @@ searches for 3D bin packing, so that is the term used here.
 ├── /lib          # Core 3D bin-packing engine (Binacle.Lib)
 ├── /vipaq        # ViPaq - compact binary format for packing results
 ├── /shared       # Shared libraries, scenario data and the code that reads it
-├── /packages     # JavaScript/TypeScript packages (npm workspaces)
+├── /packages     # TypeScript packages that belong to no one slice (npm workspaces)
 ├── /ruby         # Ruby gems - Jekyll plugins for the sites
 ├── /sites        # Every site (Jekyll)
 │   ├── /www      # binacle.net
@@ -94,11 +101,12 @@ This project carries more than one license. Which one applies depends on which p
 | The code - API, packing engine, browser UI | [AGPL-3.0-only](LICENSE.AGPL-3.0) |
 | Documentation, images and other content | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | The data formats - ViPaq, compact notation, [PROTOCOL.md](vipaq/PROTOCOL.md), its test vectors and the geometry primitives they use | [Apache-2.0](vipaq/src/Binacle.ViPaq/LICENSE) |
-| The Ruby gems under [`ruby/`](ruby) | MIT |
+| The generic Ruby gems under [`ruby/`](ruby) | MIT |
 | Sample deployments ([`samples/`](samples)) and build tooling ([`tooling/`](tooling)) | MIT |
 | [`packages/theme-switcher`](packages/theme-switcher) | MIT |
 | [`packages/cookies`](packages/cookies) - adapted from js-cookie | MIT |
 | [`shared/src/Binacle.FluxResults`](shared/src/Binacle.FluxResults) | MIT |
+| The API client, [`api/packages/api-client`](api/packages/api-client) | [Apache-2.0](api/packages/api-client/LICENSE) |
 
 `SPDX-License-Identifier: AGPL-3.0-only AND CC-BY-4.0 AND Apache-2.0 AND MIT`
 

@@ -1,5 +1,5 @@
 ---
-title: Release Notes
+title: Release notes
 description: >-
   What changed in this line of Binacle.Net, newest release first. v3.0.0 removed the V2 endpoints and changed
   ViPaq, so read its migration guide.
@@ -10,15 +10,14 @@ nav:
 
 Release notes for the **v3.x** line, newest release first. Every release in this line is on this page.
 
-> Coming from v2? v3.0.0 breaks integrations - its section below has the [migration guide](#migration-guide).
-> Nothing after it does.
-{: .block-note}
+Coming from v2? v3.0.0 breaks integrations - its section below has the [migration guide](#migration-guide).
+Nothing after it does.
 
-> 🛡️ **The Service Module has no public documentation.** Changes to it are listed on this page like anything
+> 🛡️ **The Service module has no public documentation.** Changes to it are listed on this page like anything
 > else, but no migration steps are given for them. A breaking change to it does not force a major version: a
-> **minor** release can break it, a **patch** will not. If you self-host with the Service Module enabled, read
+> **minor** release can break it, a **patch** will not. If you self-host with the Service module enabled, read
 > every minor release before upgrading. See the
-> [Service Module]({% vlink configuration/service-module/index.md %}) page.
+> [Service module]({% vlink configuration/service-module/index.md %}) page.
 {: .block-note}
 
 ---
@@ -32,12 +31,12 @@ Release notes for the **v3.x** line, newest release first. Every release in this
   `--OpenTelemetry:Otlp:Enabled=true` lost to a `false` in `OpenTelemetry.json`. Environment variables still beat
   every config file.
 
-### 🧪 Diagnostics Module
+### 🧪 Diagnostics module
 - **Each OpenTelemetry signal can be turned off on its own for OTLP.** `Otlp.Metrics`, `Otlp.Tracing` and
   `Otlp.Logging` are new keys, each `true` by default, so an existing config sends the same as before. A signal
   turned off is not exported over OTLP at all. Azure Monitor ignores these keys and still gets all three. With all
   three off, OTLP sends nothing and a warning is logged at startup. See
-  [Open Telemetry]({% vlink /configuration/diagnostics-module/open-telemetry/index.md %}).
+  [OpenTelemetry]({% vlink /configuration/diagnostics-module/open-telemetry/index.md %}).
 - **With any of the three off, the per-signal `OTEL_EXPORTER_OTLP_<SIGNAL>_*` environment variables are not
   read.** The signals still on share the one endpoint from `Otlp.Endpoint` or `OTEL_EXPORTER_OTLP_ENDPOINT`. With
   all three on they work as before.
@@ -70,7 +69,7 @@ Release notes for the **v3.x** line, newest release first. Every release in this
   lets a request in. A wrong key is refused even from an allowed address. With a key set and `RestrictedIPs`
   empty, only the key gets in. With no key set the header is ignored, so an existing config behaves as before.
   The key must be at least 32 printable ASCII characters with no spaces, or startup fails. Send it over HTTPS
-  only. See [Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}#access-key).
+  only. See [Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %}#access-key).
 - **Binacle now sends its own metrics.** On the `Binacle.Net` meter, `binacle.packing.operation.duration` is the
   time spent packing, in seconds. `binacle.packing.operation.items` is the number of items in an operation,
   counting quantity. `binacle.packing.results` counts the results returned, by algorithm and status, so it shows
@@ -114,7 +113,7 @@ Release notes for the **v3.x** line, newest release first. Every release in this
   `UriFormatException`. A bad `Otlp.Protocol` next to an endpoint also threw a raw exception before its own check
   ran. Both now stop startup with a clear message naming the key.
 
-### 🔌 Service Module
+### 🔌 Service module
 - **With Postgres, database calls now appear in traces and metrics.** Each command gets a span with its SQL text,
   and no password. Npgsql's own metrics, such as `db.client.operation.duration` and the connection pool ones, are
   sent too. Nothing changes with OpenTelemetry off. SQLite and Azure Storage send nothing new.
@@ -133,7 +132,7 @@ Release notes for the **v3.x** line, newest release first. Every release in this
 
 *Released 16 November 2026 - [release on GitHub](https://github.com/binacle-labs/Binacle.Net/releases/tag/v3.1.1)*
 
-### 🧪 Diagnostics Module
+### 🧪 Diagnostics module
 - **`Otlp.Protocol` accepts `"http/protobuf"`, the value the documentation gives.** Only `"httpProtobuf"` was
   accepted, so a config copied from the docs failed validation at startup. `"httpProtobuf"` still works.
 
@@ -162,7 +161,7 @@ Release notes for the **v3.x** line, newest release first. Every release in this
 - **The ServiceModule's routes can be called from a browser.** A `ServiceApi` CORS policy covers the token and admin
   routes, configured beside the existing `CoreApi` one. Nothing is allowed until you list an origin.
 
-### 🎨 UI Module
+### 🎨 UI module
 - **The packing demo calls `pack/compare-bins` on V4**, where it called `pack/by-custom` on V3. It still packs every bin
   you give it and still lets you click between the results - the endpoint with the same shape, on the newer version.
   Nothing about the page's behaviour changed with it.
@@ -199,7 +198,7 @@ Release notes for the **v3.x** line, newest release first. Every release in this
   Copy button. Paste one into the decoder to see what a decoded pack looks like before you have a response of your own.
   Each is a packed result from one of the demo's own worked examples.
 
-### 🔌 Service Module
+### 🔌 Service module
 - **The token and admin routes carry a CORS policy of their own, `ServiceApi`.** Until now only the packing routes had
   one, so a browser page could log in against this module only through a proxy. The origins go under a `ServiceApi` key -
   in `Config_Files/ServiceModule/Cors.json`, or beside `CoreApi` in the one `Cors.json`, since both feed the same
@@ -281,7 +280,7 @@ Work on the documentation site. Nothing here changes the image you pull.
 - **ViPaq** was rebuilt with a smaller, simpler format. Strings from earlier versions no longer decode.
 - **ViPaq** left experimental status - the format is stable as of this release.
 - **Algorithms** were unified - fitting and packing now share one implementation.
-- **Packing Logs** configuration was flattened, with breaking changes for existing integrations.
+- **Packing logs** configuration was flattened, with breaking changes for existing integrations.
 - **Forwarded headers** are now supported, so the real caller is resolved when running behind a proxy or CDN.
 - **Health check IP restrictions** are matched differently, with breaking changes for existing allow-lists.
 - **The demo UI was rebuilt**, its page addresses changed, and it gained a page describing the instance you are
@@ -322,9 +321,9 @@ Work on the documentation site. Nothing here changes the image you pull.
 - **ViPaq is no longer experimental.** The format is settled as of this release, where it carried an
   experimental warning through v2.1.1. A future format change takes a new `Version` code rather than altering
   the current one, so an older decoder rejects a newer string outright instead of misreading it. See
-  [ViPaq Protocol]({% vlink vipaq-protocol.md %}).
+  [ViPaq protocol]({% vlink vipaq-protocol.md %}).
 - Added **forwarded headers** support, configured in `Config_Files/ForwardedHeaders.json`. **Disabled by
-  default.** See [Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}).
+  default.** See [Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}).
 - When enabled, the caller's address and scheme are resolved from `X-Forwarded-For` and `X-Forwarded-Proto`
   before anything reads them, so rate limiting and health check IP restrictions see the real caller rather than
   the proxy.
@@ -368,7 +367,7 @@ Work on the documentation site. Nothing here changes the image you pull.
 
   The SPDX SBOM and SLSA provenance travel inside the image index;
   `docker buildx imagetools inspect binacle/binacle-net:3.0.0` lists them. See
-  [Verifying a Release]({% vlink verifying-a-release.md %}).
+  [Verifying a release]({% vlink verifying-a-release.md %}).
 - **The project moved to the `binacle-labs` organization, and the signing identity moved with it.** The command
   above names the new organization. GitHub redirects a moved repository's links, but a certificate identity is
   written into the signature and does not redirect - a stale one fails the check rather than warning.
@@ -381,9 +380,9 @@ Work on the documentation site. Nothing here changes the image you pull.
   with it, and the image no longer ships a `UiModule` config folder.
 - Every other environment variable is unchanged.
 
-### 🧪 Diagnostics Module
-- Packing Logs configuration was **flattened** - `Path`, `FileName`, `DateFormat`, and `ChannelLimit` now sit
-  directly under `PackingLogs`. See [Packing Logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}).
+### 🧪 Diagnostics module
+- Packing logs configuration was **flattened** - `Path`, `FileName`, `DateFormat`, and `ChannelLimit` now sit
+  directly under `PackingLogs`. See [Packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}).
 - Removed the **fitting** configuration block, now that fitting and packing share one log.
 - Implementations depending on the old nested shape must be updated, or startup validation will fail.
 - The default log path changed from `data/pack-logs/packing/` to `data/pack-logs/`.
@@ -400,7 +399,7 @@ Work on the documentation site. Nothing here changes the image you pull.
 - Health check **`RestrictedIPs` now uses CIDR notation correctly**. The value after `/` was previously read as
   an address mask, so `192.168.1.0/24` covered nearly the whole IPv4 range instead of 256 addresses. Existing
   CIDR entries are now **much narrower** than they were. See
-  [Health Checks]({% vlink /configuration/diagnostics-module/health-checks.md %}).
+  [Health checks]({% vlink /configuration/diagnostics-module/health-checks.md %}).
 - Health check `RestrictedIPs` now matches **IPv4 callers in containers**. Addresses arriving in IPv4-mapped
   IPv6 form are unmapped before comparison, which they previously were not - no IPv4 entry could match.
 - Removed the **`start-end` range form** from `RestrictedIPs`. Entries such as `192.168.1.0-192.168.1.255` now
@@ -411,8 +410,8 @@ Work on the documentation site. Nothing here changes the image you pull.
   fail startup validation instead of quietly admitting a host you did not name. `192.168.1.1/24` still means the
   whole `192.168.1.0/24` - that is what CIDR notation means - but the startup log now says so.
 
-### 🔌 Service Module
-- **No migration steps are given for Service Module changes** - see the note at the top of this page. Changes
+### 🔌 Service module
+- **No migration steps are given for Service module changes** - see the note at the top of this page. Changes
   before v3.0.0 were not listed at all.
 - **Breaking. The auth token rate limit no longer reads `X-Forwarded-For`.** It partitions on the connection's
   remote address. Before this, varying the header reset your own login throttle. Behind a proxy with
@@ -433,7 +432,7 @@ Work on the documentation site. Nothing here changes the image you pull.
   SQLite backend only.
 - **Rate limiting attaches by convention**, so the v4 endpoints are rate limited too.
 
-### 🎨 UI Module
+### 🎨 UI module
 - **The demo UI was rebuilt.** It was Blazor with an interactive server render mode; it is now Razor Pages, with
   everything interactive running in the browser. **No SignalR circuit and no WebSocket**, so the demo works
   behind a proxy or CDN that does not forward one.
@@ -446,7 +445,7 @@ Work on the documentation site. Nothing here changes the image you pull.
   `/swagger` and `/scalar` were exempt before, so a miss on `/openapi` or a diagnostics path answered a caller
   with a web page.
 - **The Protocol Decoder is now the ViPaq Decoder.** Same tool. It reads the **new ViPaq format only**, and
-  strings from earlier versions are rejected. See [ViPaq Protocol]({% vlink vipaq-protocol.md %}).
+  strings from earlier versions are rejected. See [ViPaq protocol]({% vlink vipaq-protocol.md %}).
 - **A new page, `/instance`.** The version and environment this container is running, which features are
   switched on and where each one answers, and the presets it loaded - so you can see whether your configuration
   arrived the way you meant it to. It also links to GitHub Discussions.
@@ -476,7 +475,7 @@ Work on the documentation site. Nothing here changes the image you pull.
   `Secure`, which a browser drops off https, so the demo reset to the default on every page load. It is marked
   `Secure` only where the page is served over https.
 - **The module reads no configuration at all.** `UI_MODULE=True` is the whole setup - see Core Changes for the
-  variable that went, and [UI Module]({% vlink /configuration/ui-module/index.md %}) for the page.
+  variable that went, and [UI module]({% vlink /configuration/ui-module/index.md %}) for the page.
 
 ### 📈 Algorithms
 - **Fitting and packing now share one algorithm.** Fitting stops early on the first item that does not fit.
@@ -543,7 +542,7 @@ To upgrade to **v3.0.0**, follow these steps:
    - Images before v3.0.0 produce the old ViPaq format; v3.0.0 onward produces and reads only the new one.
    - An encoder and a decoder on different sides of this release will not interoperate.
 
-5. **Update Packing Logs configuration**
+5. **Update packing logs configuration**
    - Move `Path`, `FileName`, `DateFormat`, and `ChannelLimit` out of the nested `Packing` block, directly under
      `PackingLogs`, and delete the `Fitting` block.
    - Left in the old shape with `Enabled: true`, startup validation now fails.
@@ -561,7 +560,7 @@ To upgrade to **v3.0.0**, follow these steps:
      check that host was not the one you meant. Write IPv6 entries in the short lowercase form: `2001:0DB8::1`
      becomes `2001:db8::1`.
    - If Binacle.Net runs behind a proxy, load balancer or CDN, enable
-     [Forwarded Headers]({% vlink /configuration/core/forwarded-headers.md %}) as well. Without it the list is
+     [Forwarded headers]({% vlink /configuration/core/forwarded-headers.md %}) as well. Without it the list is
      compared against the proxy's address and can never match your monitoring system.
 
 7. **Drop `BINACLEAPI_CONNECTION_STRING`**
@@ -577,4 +576,4 @@ To upgrade to **v3.0.0**, follow these steps:
      `ChrisMavrommatis` with `binacle-labs` in `--certificate-identity-regexp`.
    - Only affects you if you verify signatures in a script or a pipeline. A stale identity **fails** the check,
      it does not warn - so it reads as a tampered image rather than an out-of-date command.
-   - See [Verifying a Release]({% vlink verifying-a-release.md %}) for the full command.
+   - See [Verifying a release]({% vlink verifying-a-release.md %}) for the full command.

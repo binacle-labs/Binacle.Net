@@ -17,8 +17,20 @@ public class ErrorModelTests
 		return page;
 	}
 
+	[Fact]
+	public void A_Missing_Page_Reads_As_On_The_Other_Sites()
+	{
+		var page = ErrorPageIn("Production");
+
+		page.OnGet("404");
+
+		page.IsNotFound.ShouldBeTrue();
+		page.Title.ShouldBe("Page not found");
+		page.Heading.ShouldBe("Nothing is at this address.");
+		page.Message.ShouldBe("The page you asked for is not on this instance.");
+	}
+
 	[Theory]
-	[InlineData("404", "That page does not exist. Check the address, or start again from the home page.")]
 	[InlineData("403", "You do not have access to that page.")]
 	[InlineData("500", "Something went wrong on this instance. Try again, and check the server log if it keeps happening.")]
 	public void A_Known_Status_Gets_Its_Own_Message(string errorCode, string expectedMessage)
@@ -28,6 +40,7 @@ public class ErrorModelTests
 		page.OnGet(errorCode);
 
 		page.Title.ShouldBe($"Error {errorCode}");
+		page.Heading.ShouldBe($"Error {errorCode}");
 		page.Message.ShouldBe(expectedMessage);
 	}
 

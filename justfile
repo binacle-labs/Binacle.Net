@@ -47,6 +47,9 @@ mod smoke 'tooling/smoke.just'
 # Check what was built: `just check links` for every site, `just check links <site>` for one.
 mod check 'tooling/check.just'
 
+# Linters: `just lint ts` reports, `just lint ts-fix` applies what the tools can fix.
+mod lint 'tooling/lint.just'
+
 # The shell a workflow runs: `just ci gate <json>`, `just ci changed-paths <base> <head>`, one file each.
 mod ci 'tooling/ci.just'
 
@@ -61,6 +64,7 @@ install:
     cd sites/demo && bundle install
     cd sites/www && bundle install
     cd ruby && bundle install
+    cd sites/ruby && bundle install
     @just assets
 
 # Copy assets/ into the three sites and the UI module - run it after changing anything under assets/

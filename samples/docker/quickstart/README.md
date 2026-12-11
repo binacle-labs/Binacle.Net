@@ -1,10 +1,20 @@
 # Quickstart
 
-**A first look at Binacle.Net.** The same API as [minimal](../minimal), with the interactive docs and the
-packing demo switched on so you can click around before writing any code against it.
+**A first look at Binacle.Net.** The same API as [minimal](../minimal), with Swagger UI, Scalar UI and the
+web UI switched on so you can click around before writing any code against it.
 
 Those three pages are on because looking around is the point. For something you keep running, [prod](../prod)
 has nothing browsable at all, and [service](../service) keeps the docs but adds accounts and rate limiting.
+
+## 📂 Make the data folder
+
+The logs are written to a `data` folder beside the files. Docker does not make it for you, and the container
+does not run as root, so on Linux give the folder to the user it runs as, `1654`:
+
+```bash
+mkdir -p data
+sudo chown -R 1654:1654 data
+```
 
 ## 🚀 Run it
 
@@ -14,7 +24,7 @@ docker compose up -d
 
 | What | Where |
 |---|---|
-| Packing demo (web UI) | http://localhost:8080/ |
+| Web UI | http://localhost:8080/ |
 | Swagger UI | http://localhost:8080/swagger/ |
 | Scalar UI | http://localhost:8080/scalar/ |
 
@@ -30,11 +40,6 @@ describe someone else's packaging. Edit the file, then restart to pick it up:
 docker compose down
 docker compose up -d
 ```
-
-## 📂 The `./data` folder
-
-Logs are written to `/app/data`, bind-mounted to `./data`. The folder has to be writable by the container's
-non-root user before the first run - the [minimal](../minimal) sample has the two commands.
 
 ## ✅ Tested on every release
 

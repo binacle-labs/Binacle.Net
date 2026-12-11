@@ -17,8 +17,8 @@ set working-directory := '..'
 # gets through.
 set no-exit-message := true
 
-ts_package := "vipaq/packages/binacle-vipaq"
-ui_package := "packages/binacle-net-ui"
+ts_package := "vipaq/packages/vipaq"
+apps_package := "shared/packages/apps"
 
 # List the recipes
 default:
@@ -43,11 +43,11 @@ vipaq-packed-data:
 # Both interop halves and the header bytes -> vipaq/test-vectors
 vipaq-interop-vectors:
     dotnet run --project vipaq/tools/Binacle.ViPaq.VectorGenerators
-    npx ts-node --project {{ ts_package }}/tsconfig.json {{ ts_package }}/tools/generateVectors.ts
+    npx ts-node --project {{ ts_package }}/tsconfig.json {{ ts_package }}/tools/generate-vectors.ts
 
-# shared/data/demo-samples -> the demo's sample set in packages/binacle-net-ui
+# shared/data/demo-samples -> the demo's sample set in shared/packages/apps
 demo-samples:
-    npx ts-node --project {{ ui_package }}/tsconfig.json {{ ui_package }}/tools/generateSamples.ts
+    npx ts-node --project {{ apps_package }}/tsconfig.json {{ apps_package }}/tools/generate-samples.ts
 
 # Every generator is deterministic and its output is committed, so a clean tree after a full run is the whole
 # check. Nothing in CI calls this.
@@ -65,7 +65,7 @@ check: all
         ':(glob)vipaq/test-vectors/header/**/*.json'
         ':(glob)vipaq/test-vectors/interop/cs/**/*.json'
         ':(glob)vipaq/test-vectors/interop/ts/**/*.json'
-        'packages/binacle-net-ui/src/apps/packingDemo/sampleData.ts'
+        'shared/packages/apps/src/custom-sizes/sample-data.ts'
     )
 
     changed="$(git status --porcelain -- "${generated[@]}")"

@@ -25,7 +25,7 @@ decisions (why) and the findings (measured evidence). Permanent and citable; rea
 
 ```yaml
 - file: api/decisions.md
-  description: "API decisions ledger — why a module-off document carries no `429` and what guarantees it, what the generated documents are a document of, why the API sends no HSTS header, why the DiagnosticsModule alone is registered unconditionally, why an unknown enum answers with the same error a missing one does, why the shipped image calls the experimental v4 API, why the instance page renders its presets from a startup snapshot rather than a live provider, why OpenTelemetry's switches, endpoint paths and resource order are what they are, and why telemetry has a meter per module and wraps the service."
+  description: "API decisions ledger — why a module-off document carries no `429` and what guarantees it, what the generated documents are a document of, why the API sends no HSTS header, why the DiagnosticsModule alone is registered unconditionally, why an unknown enum answers with the same error a missing one does, why the shipped image calls the experimental v4 API, why the instance page renders its presets from a startup snapshot rather than a live provider, why OpenTelemetry's switches, endpoint paths and resource order are what they are, why telemetry has a meter per module and wraps the service, and why Binacle's own telemetry names are experimental and shaped as they are."
   paths: ["api/**"]
 - file: api/findings.md
   description: "API findings — the scratch-test evidence behind the OpenTelemetry decisions (exporter switching, endpoint paths, env vars, resource order)."
@@ -96,7 +96,7 @@ decisions (why) and the findings (measured evidence). Permanent and citable; rea
 - file: ci-cd/decisions/d22-gems-reach-sonar-built-project.md
   description: "the gems reach Sonar through a built project, and the project type is what decides that"
   status: pending
-  paths: ["ruby/ruby.rbproj", "Binacle.Net.slnx", "tooling/ci/sonar-analysis.xml"]
+  paths: ["ruby/ruby.rbproj", "sites/ruby/ruby.rbproj", "Binacle.Net.slnx", "tooling/ci/sonar-analysis.xml"]
 - file: ci-cd/decisions/d23-one-required-check.md
   description: "one required check, and the maintainer bypasses it"
   status: decided
@@ -200,33 +200,38 @@ decisions (why) and the findings (measured evidence). Permanent and citable; rea
 
 ```yaml
 - file: packages/decisions.md
-  description: "Packages decisions ledger - why the v4 client is hand-written rather than generated, why the visualizer owns its own internals instead of sharing a utils folder, and why the request panel is the UI module's and the component only hands over the request."
-  paths: ["packages/**"]
+  description: "Packages decisions ledger - why the v4 client is hand-written rather than generated, why the 3D view owns its own internals instead of sharing a utils folder, and why the request fold is the UI module's and the component only hands over the request. Also why a package sits with its slice, why theme-switcher and cookies stay generic, what @binacle/apps holds, and the levels that decide where code goes. Also kebab-case names, named exports and the es2020 target."
+  paths: ["packages/**", "shared/packages/**", "api/packages/api-client/**", "shared/packages/apps/**"]
 ```
 
 ## Ruby
 
 ```yaml
 - file: ruby/decisions.md
-  description: "Ruby gem decisions ledger — why one computation feeds every gem, the one key whose generator order is load-bearing, how a gem's config names are chosen, what the gem name says about portability, why a portable gem may not name the product, and what decides a tag against a generator."
-  paths: ["ruby/**"]
+  description: "Ruby gem decisions ledger — why one computation feeds every gem, the one key whose generator order is load-bearing, how a gem's config names are chosen, what the gem name says about portability, why a portable gem may not name the product, and what decides a tag against a generator. Also why the docs markup filter is in binacle-docs and not in a generic gem, a theme gem or the site's _plugins, and why the markup both site gems share is one gem of its own, binacle-sites-core."
+  paths: ["ruby/**", "sites/ruby/**"]
+```
+
+## Shared
+
+```yaml
+- file: shared/design-system.md
+  description: "Why the design system is built and looks the way it is - each surface builds its own CSS, the Sass conventions, the tiers, colour, type, lines and space, how a script finds an element. What a later change would otherwise undo. Also why the 3D view is here and a site loads only what it calls, the one copy of the mark, one folder per block, and why the shared markup is a Jekyll theme gem."
+  paths: ["shared/packages/design-system/**"]
 ```
 
 ## Sites
 
 ```yaml
 - file: sites/decisions.md
-  description: "Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, and why the docs site keeps one folder per major with the current line at the root. What a review would otherwise re-litigate."
+  description: "Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character, why no demo page moves, and why a new row starts empty. What a review would otherwise re-litigate."
   paths: ["sites/demo/**", "sites/docs/**"]
 - file: sites/demo-and-image-boundary.md
   description: "The two demo tools ship on two hosts from one implementation - what is shared, what diverges freely, and the test that keeps the line where it is"
-  paths: ["sites/demo/**", "packages/binacle-net-ui/**", "api/src/Binacle.Net.UIModule/**"]
+  paths: ["sites/demo/**", "shared/packages/apps/**", "api/src/Binacle.Net.UIModule/**"]
 - file: sites/docs-and-demo.md
-  description: "Why the docs and demo templates are shaped this way - the beercss and Alpine traps, the contrast measurements behind the component overrides, and the asset budget."
+  description: "Why the docs and demo templates are shaped this way - the version in a page title, the demo scripts and their prefetch, the outdated-version notice, and the breadcrumb separator."
   paths: ["sites/demo/**", "sites/docs/**"]
-- file: sites/packing-demo-set.md
-  description: "Why the packing demo sizes its items against the largest bin, and how sizingBin and addBin relate - the reasoning behind the numbers a visitor arrives to"
-  paths: ["packages/binacle-net-ui/**"]
 - file: sites/site-build.md
   description: "The webpack and sass machinery behind the three sites - the clean rule that keeps a watch alive, the chunk split and the asset budget, and the cache that lies about a clean build."
   paths: ["sites/www/webpack.config.js", "sites/docs/webpack.config.js", "sites/demo/webpack.config.js", "sites/*/package.json"]
@@ -234,14 +239,14 @@ decisions (why) and the findings (measured evidence). Permanent and citable; rea
   description: "What the three sites' _config.yml and _data files carry that a reader cannot recover - the version_tag trap, the cookie domain, the organisation block, and how the www exchange payloads are re-run."
   paths: ["sites/www/_config.yml", "sites/docs/_config.yml", "sites/demo/_config.yml", "sites/*/_config.prod.yml", "sites/*/_data/**"]
 - file: sites/site-theming-css.md
-  description: "The CSS side of the theme on all three sites - why the attribute is on html, why every dark block also lands on body, and the two rules that keep the switcher element from being a box or a dead control."
-  paths: ["sites/www/_sass/**", "sites/docs/_sass/**", "sites/demo/_sass/**"]
+  description: "The CSS side of the theme on every surface - why the attribute is on html and the system query lives in the stylesheet, how color-scheme follows the choice, and why the switcher element is not a box."
+  paths: ["shared/packages/design-system/base/_tokens.scss", "shared/packages/design-system/components/theme-button/**"]
+- file: sites/templates.md
+  description: "How the three Jekyll sites name and place their template files - one base layout and wrappers, where a partial sits says how far it reaches, and when a partial takes a generic name. The class names follow BEM; the template files do not have to."
+  paths: ["sites/www/_layouts/**", "sites/www/_includes/**", "sites/docs/_layouts/**", "sites/docs/_includes/**", "sites/demo/_layouts/**", "sites/demo/_includes/**"]
 - file: sites/webmanifest.md
   description: "Why the three sites ship a web app manifest rather than dropping the two android icons, where its colours come from, and why the UI module gets neither."
   paths: ["sites/**", "gulpfile.js"]
-- file: sites/www-stylesheets.md
-  description: "The www stylesheet system - the palette and its measured contrast numbers, the separation rhythm, the one-column hero and why the two-column version was dropped, and the exchange card's scroll behaviour."
-  paths: ["sites/www/_sass/**", "sites/www/_js/**"]
 - file: sites/www.md
   description: "Why the www site's templates are shaped the way they are - the traps that bite silently, and the constraints a rewrite would break without noticing."
   paths: ["sites/www/**"]

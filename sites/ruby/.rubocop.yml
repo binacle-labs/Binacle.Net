@@ -1,0 +1,15 @@
+# The same rules as the generic gems. Run `bundle exec rubocop` from sites/ruby/ itself.
+inherit_from: ../../ruby/.rubocop.yml
+
+# An inherited Exclude resolves against ruby/, so each one has to be said again here.
+AllCops:
+  Exclude:
+    - '*/spec/fixtures/**/*'
+
+Naming/FileName:
+  Exclude:
+    - '*/lib/*-*.rb'
+
+Metrics/BlockLength:
+  Exclude:
+    - '*/spec/**/*'

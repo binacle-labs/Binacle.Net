@@ -63,7 +63,7 @@ SonarCloud UI, and they are what the gate actually hangs on.
   main" - do not assume it applies here.** The Free plan analyses only `main` plus pull requests targeting it,
   and a pull request is already graded on its own diff whatever this says, so the setting may be unavailable
   or a no-op and "days = 30" may be permanent.
-- **Two findings marked in the UI**, neither with an honest code fix: `S2245` on `getRandomInt.ts`, which
+- **Two findings marked in the UI**, neither with an honest code fix: `S2245` on `get-random-int.ts`, which
   picks demo data rather than secrets, and `S2068` on the `AccountGetResponse` OpenAPI example, where
   `PasswordHash` is the literal `"type::hash::salt"`.
 - **Automatic Analysis stays off**, per this decision.

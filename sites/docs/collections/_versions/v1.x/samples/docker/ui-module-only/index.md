@@ -1,7 +1,7 @@
 ---
-title: UI Module Only
+title: UI module only
 description: >-
-  Docker Compose for Binacle.Net with only the UI Module enabled, so you can try packing from a browser.
+  Docker Compose for Binacle.Net with only the UI module enabled, so you can try packing from a browser.
   The files to download and run.
 nav:
   order: 3
@@ -9,7 +9,7 @@ nav:
   icon: 3️⃣
 ---
 
-This sample demonstrates how to set up and run Binacle.Net with the UI Module Enabled.
+This sample demonstrates how to set up and run Binacle.Net with the UI module enabled.
 
 ## 🛠️ Prerequisites
 
@@ -31,8 +31,8 @@ Edit the `Presets.json` file to adjust the bin configurations as per your needs.
 
 Create a `.env` file in the same directory with the content:
 ```text
- COMPOSE_PROJECT_NAME=binacle-net-ui-module-only
-```  
+COMPOSE_PROJECT_NAME=binacle-net-ui-module-only
+```
 
 This will set the project name for Docker Compose, allowing you to run multiple instances without conflicts.
 
@@ -45,7 +45,7 @@ docker compose up
 
 This will launch the Binacle.Net API with:
 - 🌐 **Swagger UI**: http://localhost:8080/swagger/ for easy API exploration.
-- 🖥️ **UI Module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
+- 🖥️ **UI module**: Accessible via http://localhost:8080/, providing an intuitive user interface for interacting with Binacle.Net.
 - 📂 **Logs Folder**: A `./data/logs` folder will be created to store API logs for monitoring and debugging.
 
 
@@ -54,7 +54,7 @@ This will launch the Binacle.Net API with:
   http://localhost:8080/swagger/  
   Use this to explore and test API endpoints directly.
 
-- **UI Module (Packing Demo)**:  
+- **UI module (Packing Demo)**:  
   http://localhost:8080/  
   Interact with Binacle.Net through a user-friendly interface.
 
@@ -81,12 +81,9 @@ Run the following commands to create the directory and set the required permissi
 
 ```bash
 mkdir -p ./data/logs
-sudo chmod -R 777 ./data
+sudo chown -R 1654:1654 ./data
 ```
-This will grant full access to `./data` and its subdirectories.
-
-> 777 gives full access to all users. Adjust permissions as needed for security.
-{:.block-note}
+The container does not run as root. This gives the folder to user `1654`, the user it runs as.
 
 Happy packing! 📦✨
  

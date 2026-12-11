@@ -68,7 +68,7 @@ Three, and only two of them are optional.
 |---|---|---|---|
 | `DiagnosticsModule` | none — always compiled in and always added | on | Logging, health checks, OpenTelemetry, packing logs |
 | `ServiceModule` | `SERVICE_MODULE=True` | disabled | JWT auth, rate limiting, account management, subscriptions |
-| `UIModule` | `UI_MODULE=True` | disabled | Razor Pages demo host — packing demo and ViPaq decoder |
+| `UIModule` | `UI_MODULE=True` | disabled | the web UI, as Razor Pages — Custom Sizes, the ViPaq Decoder and This Instance |
 
 `SWAGGER_UI`, `SCALAR_UI` and `DEBUG_ENDPOINT` are flags over features inside the core API and the
 DiagnosticsModule, not modules of their own. `$api/configuration` lists all five in one table.

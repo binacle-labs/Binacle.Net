@@ -1,0 +1,50 @@
+// A picture opened larger, over the page.
+
+.lightbox {
+  --ground: var(--tint);
+
+  width: min(96vw, 1200px);
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--ground-rule);
+  background: var(--ground);
+  color: var(--ground-ink);
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--scrim) 75%, transparent);
+  }
+}
+
+// A preset's boxes, each on its own scale.
+.lightbox--preset {
+  width: min(96vw, 640px);
+}
+
+.lightbox__cards {
+  padding: 12px;
+}
+
+.lightbox__still {
+  max-height: calc(92vh - 60px);
+  cursor: zoom-out;
+}
+
+// The page stays put while a picture is open.
+:root:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ground-rule);
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+}
+
+.lightbox__code {
+  font-size: inherit;
+}

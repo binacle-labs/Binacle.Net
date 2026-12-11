@@ -116,13 +116,17 @@ jobs:
         if: ${{ !cancelled() }}
         run: just test ts_binacle-vipaq_unit
 
-      - name: Test - binacle-net-client
+      - name: Test - binacle-api-client
         if: ${{ !cancelled() }}
-        run: just test ts_binacle-net-client_unit
+        run: just test ts_binacle-api-client_unit
 
-      - name: Test - binacle-net-ui
+      - name: Test - binacle-apps
         if: ${{ !cancelled() }}
-        run: just test ts_binacle-net-ui_unit
+        run: just test ts_binacle-apps_unit
+
+      - name: Test - binacle-design-system
+        if: ${{ !cancelled() }}
+        run: just test ts_binacle-design-system_unit
 
       - name: Test - cookies
         if: ${{ !cancelled() }}

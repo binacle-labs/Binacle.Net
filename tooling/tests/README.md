@@ -11,14 +11,14 @@ handed to shellcheck. A `.sh` file is both.
 | File | What it does |
 |---|---|
 | `dotnet.sh` | Runs one C# test project. Appends `DOTNET_TEST_ARGS`; takes a label for a project that runs more than once, so the two runs do not overwrite each other's files |
-| `rspec.sh` | Runs one gem's specs from inside the gem folder, against the Jekyll `ruby/Gemfile` locks |
+| `rspec.sh` | Runs one gem's specs from inside the gem folder, against the Jekyll its bundle locks - `ruby/Gemfile` or `sites/ruby/Gemfile` |
 | `jest.sh` | Runs one TypeScript package by its jest `displayName` |
 | `ruby-coverage.rb` | Not a script - what `rspec.sh` loads through `RUBYOPT` to start SimpleCov before the gem is required. Never loaded by a gem |
 
 ## 🚀 How you run one
 
 Through the `test` module: `just test cs_binacle-lib_unit`, `just test rb_jekyll-filters_unit`,
-`just test ts_cookies_unit`. `just test` with no argument lists the groups; the single names are in `tooling/tests.just`.
+`just test ts_theme-switcher_unit`. `just test` with no argument lists the groups; the single names are in `tooling/tests.just`.
 
 Each runner has two modes. With `COVERAGE_FORMAT` unset it runs the tests and nothing else. With it set to
 `cobertura` or `sonar` the same run also writes a test report to `artifacts/tests/` and a coverage file to

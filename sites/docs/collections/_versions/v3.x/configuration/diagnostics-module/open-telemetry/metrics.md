@@ -1,11 +1,11 @@
 ---
-title: OpenTelemetry Metrics
+title: OpenTelemetry metrics
 menu_title: Metrics
 description: >-
   The metrics Binacle.Net sends on its own meters - packing time, items, results and the packing log queue -
   with their units, attributes and values.
 nav:
-  parent: Open Telemetry
+  parent: OpenTelemetry
   order: 2
   icon: 📈
 ---
@@ -40,7 +40,7 @@ Each attribute key is under `binacle.packing.`, such as `binacle.packing.mode`:
 | `result.algorithm` | `ffd`, `wfd`, `bfd` - under `best`, the one that was picked |
 | `result.status` | `fully_packed`, `partially_packed`, `not_packed`, `early_exit` |
 
-## 📜 Packing Logs
+## 📜 Packing logs
 
 With [packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %}) on, the
 `Binacle.Net.DiagnosticsModule` meter adds:
@@ -58,8 +58,3 @@ With [packing logs]({% vlink /configuration/diagnostics-module/packing-logs.md %
 - the exception's full type name - lost because the write failed.
 - `already_shutdown` - not written because the packing log had stopped. After too many failed writes in a row the
   packing log stops and takes no more entries.
-
-## 🩺 Health Checks
-
-Requests to the health-check path are not counted in the HTTP request metrics, such as
-`http.server.request.duration`. Added in 3.2.0.

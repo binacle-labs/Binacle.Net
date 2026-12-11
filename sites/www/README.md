@@ -1,6 +1,6 @@
 # Marketing site
 
-The Jekyll site published at `www.binacle.net` - the four pages a stranger lands on. The documentation is a
+The Jekyll site published at `www.binacle.net` - the pages a stranger lands on. The documentation is a
 different site next door in [`../docs`](../docs), and the browser demos are in [`../demo`](../demo).
 
 **It is built differently from the other two, in three ways that will catch you out.** They are the section
@@ -10,12 +10,12 @@ below.
 
 | Path | What it is |
 |---|---|
-| `pages/` | The four pages, plus `404.html` and `robots.txt` |
-| `collections/_sitemaps/` | `sitemap.xml`, served at `/sitemap.xml` |
-| `_sass/` | The stylesheet source. Compiled by the sass CLI, **not by Jekyll** |
-| `_js/` | The TypeScript source. Two behaviours - the theme toggle and the copy controls |
-| `_data/` | The header nav, the footer, and `exchange.yml` - every request and response the site shows |
-| `_includes/` | The header and footer, the theme init, and the two conversion components |
+| `pages/` | The pages, in markdown, plus `404.md` and `robots.txt` |
+| `_sass/` | `main.scss`, which names the parts of `@binacle/design-system` this site uses. Compiled by the sass CLI, **not by Jekyll** |
+| `_js/` | The TypeScript source: the parts of `@binacle/design-system` this site calls - the theme button, the menu drawer and the rest - and the pre-paint theme script |
+| `_data/` | The header nav, the footer, `exchange.yml` - every request and response the site shows - and `fit_rows.yml`, the verdicts under the pictures of boxes |
+| `_layouts/` | `default.html` is the bare document, `page.html` the header, main and footer around a page |
+| `_includes/` | The header and footer, the exchange, the run command, the picture, the picture in a tile, the row of boxes, the scope table, and `drawings/`, one SVG per picture |
 
 ## 🛠️ Building and serving
 
@@ -38,8 +38,17 @@ the sass CLI over `_sass/main.scss` and writes `css/main.css`, the same way `Bin
 the block back and two compilers have a claim on the same files. It also means **`css/` is gitignored** - it
 is build output, like `js/`.
 
-**No framework and no npm dependencies.** The other two sites run BeerCSS; this one is plain CSS. There is no
-component library to reach for, and the asset copy deliberately skips `assets/lib/` entirely.
+**The look comes from `shared/packages/design-system`.** `build:css` reaches it by `pkg:`, so a part this site needs
+goes in `_sass/main.scss`. The asset copy puts the package's `fonts/` in `fonts/`, which is gitignored like `css/`,
+and skips everything under `assets/` this site does not read: `gulpfile.js` lists it.
+
+**Some includes are not in `_includes/`.** `_config.yml` sets `theme: binacle-design-system`, a gem the
+`Gemfile` loads from `shared/packages/design-system`, and Jekyll reads its `_includes/` after this site's. The copy
+button comes from there. An include here of the same name wins.
+
+**A markdown page becomes sections.** Each `#` and `##` starts one, and the `{: }` line under it says how the section
+looks. [`binacle-www`](../ruby/binacle-www) does it and holds the list of marks. The `picture`, `door-picture`,
+`fit-row` and `scope.md` includes are for markdown pages only: an HTML page would show their marks.
 
 **Every code block on the site is a real response.** They live in `_data/exchange.yml`, and that file says how
 to re-run them. A response that looks plausible but is not what the API returns is the one thing this audience

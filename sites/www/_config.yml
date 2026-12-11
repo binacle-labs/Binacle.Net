@@ -10,9 +10,8 @@ description             : >-
   Binacle.Net answers which box an order goes in, in milliseconds. A free and open source 3D bin packing API
   you host yourself, in one Docker command.
 
-# The link-preview image every page falls back to. Square today, so twitter_card stays `summary`.
-# Both change together the day a 1200x630 image exists.
-og_image                : /media/logo/binacle-logo-512x512.png
+# The link-preview image every page falls back to. A page overrides it with og_image.
+og_image                : /media/social/binacle-link-card-1200x630.png
 
 author:
   name                  : "Chris Mavrommatis"
@@ -24,7 +23,7 @@ url                     : "http://localhost:7197"
 gtm                     : ''
 
 logo:
-  src                   : /media/logo/binacle-logo-16x16.svg
+  src                   : /media/logo/binacle-logo.svg
   alt                   : "Binacle.Net Logo"
 
 default_theme: "system"
@@ -38,6 +37,7 @@ collections_dir     : collections
 plugins_dir         : _plugins       # takes an array of strings and loads plugins in that order
 layouts_dir         : _layouts
 includes_dir        : _includes
+theme               : binacle-design-system   # shared includes; one here of the same name wins
 data_dir            : _data
 # No `sass:` block, and that is deliberate. The sass CLI compiles _sass/main.scss to css/main.css from
 # package.json, the way api/src/Binacle.Net.UIModule does. Adding the block back gives two compilers a claim
@@ -116,15 +116,15 @@ liquid:
 # Markdown Processors
 ################################################################
 kramdown:
-  auto_ids          : true
+  auto_ids          : false
   entity_output     : as_char
   toc_levels        : '1..6'
-  smart_quotes      : lsquo,rsquo,ldquo,rdquo
+  smart_quotes      : apos,apos,quot,quot
   input             : GFM
   hard_wrap         : false
   footnote_nr       : 1
   show_warnings     : false
-  parse_block_html  : true
+  parse_block_html  : false   # or the includes in a markdown page come out as text
 
 ################################################################
 # Plugins
@@ -135,6 +135,7 @@ plugins             :
   - jekyll-gtm
   - jekyll-filters
   - binacle-robots
+  - binacle-www
   - jekyll-multi-sitemap
   - jekyll-resource-tags
   - jekyll-page-meta
@@ -150,7 +151,7 @@ defaults:
       path            : "pages/**"
       type            : "pages"
     values:
-      layout          : "default"
+      layout          : "page"
       locale          : "en_US"
       hreflang        : "en"
       nav:
@@ -181,8 +182,8 @@ jekyll_tidy:
 # Web app manifest
 ################################################################
 webmanifest:
-  theme_color: "#101010"
-  background_color: "#101010"
+  theme_color: "#efece4"
+  background_color: "#efece4"
   icons:
     - { src: /android-chrome-192x192.png, sizes: 192x192, type: image/png }
     - { src: /android-chrome-512x512.png, sizes: 512x512, type: image/png }
@@ -201,6 +202,8 @@ sitemaps:
 ################################################################
 page_meta:
   title_separator: " - "
+  # A wide card shown as summary is cropped to a square.
+  twitter_card: summary_large_image
 
 ################################################################
 # jekyll-structured-data
@@ -212,7 +215,7 @@ structured_data:
     "@id": https://www.binacle.net/#organization
     name: Binacle.Net
     url: https://www.binacle.net/
-    logo: /media/logo/binacle-logo-512x512.png
+    logo: /media/logo/binacle-logo-512x512a.png
     same_as:
       - https://github.com/binacle-labs
       - https://hub.docker.com/r/binacle/binacle-net

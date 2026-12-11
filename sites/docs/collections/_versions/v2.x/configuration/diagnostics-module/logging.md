@@ -4,7 +4,7 @@ description: >-
   Serilog logging in Binacle.Net: console and daily file output, the supported settings, and where the
   log files are written.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 1
   icon: 📜
 ---
@@ -25,7 +25,7 @@ By default, Binacle.Net logs to both the Console and File outputs, ensuring real
 ## 📁 File Logging
 ✅ Logs are stored in the `/app/data/logs/` directory. Logs are created daily with the following naming format:
 
-```bash
+```text
 {date}.ndjson
 ```
 
@@ -82,7 +82,7 @@ You can modify the logging configuration through **Production Overrides** by cre
 - 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/Serilog.Production.json`
 
 For more details on overriding configurations,
-refer to the [Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+refer to the [Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page.
 
 > Modifying the logging configuration is not recommended unless you fully understand its implications,
 > as improper configurations can impact application stability or even cause crashes.

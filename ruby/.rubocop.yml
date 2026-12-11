@@ -1,4 +1,7 @@
-# One config for every gem under ruby/. Rubocop is not in the bundle, so run `rubocop` from ruby/ itself.
+# One config for every gem under ruby/. Run `bundle exec rubocop` from ruby/ itself.
+
+plugins:
+  - rubocop-rspec
 
 AllCops:
   TargetRubyVersion: 3.4
@@ -12,14 +15,23 @@ Naming/FileName:
   Exclude:
     - '*/lib/*-*.rb'
 
-# The specs describe behaviour, so their blocks are long on purpose, and a render method that writes a
-# vendor snippet is one long string.
-Metrics:
-  Enabled: false
+# A describe block holds every test for its class.
+Metrics/BlockLength:
+  Exclude:
+    - '*/spec/**/*'
 
 # A comment above every class saying what the class is called.
 Style/Documentation:
   Enabled: false
 
-Layout/LineLength:
-  Max: 120
+# It wants the folders named after the modules, and a gem's folder is named after the gem.
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+# Data spread over several lines is there to be read, so it counts as one.
+RSpec/ExampleLength:
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call

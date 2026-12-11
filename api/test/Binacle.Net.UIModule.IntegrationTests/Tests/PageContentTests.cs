@@ -31,7 +31,7 @@ public class PageContentTests : IClassFixture<UIModuleBinacleApi>
 	{
 		var page = await this.GetPage("/");
 
-		page.ShouldContain("Packing Demo");
+		page.ShouldContain("Custom Sizes");
 		page.ShouldContain("ViPaq Decoder");
 		page.ShouldContain("This Instance");
 		page.ShouldContain("href=\"/packing\"");
@@ -39,23 +39,23 @@ public class PageContentTests : IClassFixture<UIModuleBinacleApi>
 		page.ShouldContain("href=\"/instance\"");
 	}
 
-	// The x-data names are registered in packages/binacle-net-ui. Renamed on one side only, the page renders
+	// The x-data names are registered in shared/packages/apps. Renamed on one side only, the page renders
 	// and does nothing at all.
 	[Theory]
-	[InlineData("/packing", "packing_demo_app")]
-	[InlineData("/vipaq", "protocol_decoder_app")]
+	[InlineData("/packing", "customSizesApp")]
+	[InlineData("/vipaq", "protocolDecoderApp")]
 	public async Task A_Demo_Page_Names_The_Component_That_Drives_It(string path, string componentName)
 	{
 		var page = await this.GetPage(path);
 
 		page.ShouldContain(componentName);
-		page.ShouldContain("packing_visualizer");
-		page.ShouldContain("errors_dialog");
+		page.ShouldContain("packView");
+		page.ShouldContain("errorsDialog");
 	}
 
 	[Theory]
-	[InlineData("/packing", "packing_demo")]
-	[InlineData("/vipaq", "protocol_decoder")]
+	[InlineData("/packing", "custom-sizes")]
+	[InlineData("/vipaq", "protocol-decoder")]
 	public async Task A_Page_Asks_For_Its_Own_Bundle_And_The_Shared_One(string path, string entryName)
 	{
 		var page = await this.GetPage(path);
@@ -108,6 +108,6 @@ public class PageContentTests : IClassFixture<UIModuleBinacleApi>
 	{
 		var page = await this.GetPage("/packing");
 
-		page.ShouldContain("packing_demo_app({ baseUrl: '' })");
+		page.ShouldContain("customSizesApp({ baseUrl: '' })");
 	}
 }

@@ -1,0 +1,72 @@
+// A label over a 1px box. Focus turns the box from rule to ink. Numbers are set in the mono.
+@use "../../abstracts/units";
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field__label {
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field__input,
+.field__select,
+.field__textarea {
+  width: 100%;
+  min-height: var(--hit);
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: units.rem(13px);
+  font-variant-numeric: tabular-nums;
+
+  &:focus {
+    outline: 0;
+    border-color: var(--ink);
+  }
+}
+
+.field__select {
+  font-family: var(--font-text);
+  font-size: var(--size-ui);
+}
+
+.field__textarea {
+  padding: 10px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+// The failing field gets a red border; the word goes in the message under the row.
+.field__input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+// Spinners off: the mono figure is the point.
+.field__input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+// The docs version picker is smaller than a form's field.
+.field__select--small {
+  min-height: 36px;
+  font-size: var(--size-label);
+  letter-spacing: 0.05em;
+}

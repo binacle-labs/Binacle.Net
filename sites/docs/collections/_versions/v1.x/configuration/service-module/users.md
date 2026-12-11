@@ -1,24 +1,24 @@
 ---
-title: Users Configuration
+title: Users configuration
 menu_title: Users
 description: >-
-  Admin accounts in the Service Module of Binacle.Net. The Users.json settings, the default admin, and
+  Admin accounts in the Service module of Binacle.Net. The Users.json settings, the default admin, and
   how to manage other users.
 nav:
-  parent: Service Module
+  parent: Service module
   order: 3
   icon: 👥
 ---
 
 
-In the **Service Module**, only **admin users** have the ability to manage other users. 
+In the **Service module**, only **admin users** have the ability to manage other users. 
 
 To ensure there's always an admin available, a default admin account is provided. 
 
 This section will guide you through configuring the default admin and managing admin accounts effectively.
 
 ## 🛠️ Configuration
-The user setting are configured via the `Users.json` file.
+The user settings are configured via the `Users.json` file.
 
 **Default configuration:**
 ```json
@@ -35,17 +35,17 @@ file, or by using **Environment Variables**.
 - 📌 Full Path: `/app/Config_Files/ServiceModule/Users.Production.json`
 
 For more information on this refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+[Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page.
 
 > Environment variables take precedence over settings defined in the `Users.json` and `Users.Production.json` files.
 >
 > This allows you to securely store the default admin credentials without exposing them in configuration files.
-{: .block-warning}
+{: .block-note}
 
 ## 🔧 Configuration Options
-- **DefaultAdminUser** : Specifies the default admin user. The fomat is `{email}:{password}`.
+- **DefaultAdminUser** : Specifies the default admin user. The format is `{email}:{password}`.
 
-> The Service Module will always ensure the default admin exists in the database. 
+> The Service module will always ensure the default admin exists in the database. 
 > 
 > However, it does not enforce whether the account is active.
 {: .block-note}

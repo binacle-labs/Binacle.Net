@@ -1,0 +1,8 @@
+// A row of box cards. Each card is drawn front on to the same scale and starts its tool with that box.
+
+.box-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  container-type: inline-size;
+}

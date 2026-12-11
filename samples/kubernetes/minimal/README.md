@@ -1,7 +1,7 @@
 # Minimal
 
 **Binacle.Net inside your cluster, reachable only from inside it.** One deployment, a ClusterIP service, your
-bin set in a ConfigMap and a persistent volume for the logs. No interactive docs and no web UI - in a cluster
+bin set in a ConfigMap and a persistent volume for the logs. No Swagger UI or Scalar UI, and no web UI - in a cluster
 you rarely want either.
 
 What the samples here assume about your cluster is in [the folder above](../README.md).

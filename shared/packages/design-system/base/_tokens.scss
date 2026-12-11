@@ -1,0 +1,182 @@
+// The colours, sizes and fonts, for both themes.
+// Load it first when passing `with`: Sass only takes settings on a module's first load, and stops otherwise.
+
+@use "../abstracts/units";
+
+// Font URLs resolve from the built CSS, not from here, so each site says where it serves the fonts.
+$font-path: "fonts/" !default;
+
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("#{$font-path}familjen-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("#{$font-path}martian-mono-latin.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #efece4;
+  --panel: #e7e3d9;
+  --ink: #221d18;
+  --muted: #57534b;
+  --rule: #cdc7ba;
+  --accent: #e80;
+  --on-accent: #221d18;
+  --error: #af2c2e;
+  --info: #1666aa;
+  --warn: #786914;
+
+  // The band tint and the line on it.
+  --tint: #e3ded1;
+  --tint-rule: #c3bcac;
+
+  // Colours on a drawing or the 3D view. Each sets its own --ground: the tint, or paper for a painted drawing.
+  --ground-ink: #221d18;
+  --ground-muted: #57534b;
+  --ground-rule: #cdc7ba;
+
+  // The footer and the statement band. Darkest of the page colours in both themes, so they read as a change.
+  --deep: #d7d1c1;
+  --deep-rule: #b7b1a2;
+
+  // One colour per item, by placement order, first placed lightest. Shades of the mark's blue.
+  --item-1: oklch(88% 0.08 247.2deg);
+  --item-2: oklch(79.8% 0.08 247.2deg);
+  --item-3: oklch(71.5% 0.08 247.2deg);
+  --item-4: oklch(63.3% 0.08 247.2deg);
+  --item-5: oklch(55% 0.08 247.2deg);
+  --item-6: oklch(46.8% 0.08 247.2deg);
+
+  // Items placed before the latest one, during playback.
+  --item-rest: oklch(86% 0.012 247.2deg);
+
+  // Colours that tell things apart, as the demo's item types.
+  // Lightness is spread so they stay apart for red-green colour blindness.
+  --category-1: oklch(62% 0.095 250deg);
+  --category-2: oklch(56% 0.11 32deg);
+  --category-3: oklch(82% 0.1 90deg);
+  --category-4: oklch(68% 0.09 142deg);
+  --category-5: oklch(74% 0.07 198deg);
+  --category-6: oklch(50% 0.085 345deg);
+
+  // The www drawings: a steel cabinet, and kraft cartons with a paper label. Faces are shaded from the body.
+  --drawing-steel-body: oklch(82% 0.012 75deg);
+  --drawing-steel-door: oklch(89% 0.008 75deg);
+  --drawing-steel-line: oklch(38% 0.015 75deg);
+  --drawing-kraft-body: oklch(80% 0.06 72deg);
+  --drawing-kraft-door: oklch(97% 0.006 80deg);
+  --drawing-kraft-line: oklch(40% 0.045 60deg);
+  --drawing-screen: oklch(30% 0.035 245deg);
+
+  // Colour emoji, toned down so they sit on the page.
+  --emoji-filter: saturate(0.72) sepia(0.14) contrast(0.96);
+  --emoji-opacity: 0.94;
+
+  // The line round each item in the 3D view.
+  --item-line: #8c857a;
+  --bin-line: var(--muted);
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --size-display-1: #{units.rem(68px)};
+  --size-display-2: #{units.rem(54px)};
+  --size-h2: #{units.rem(32px)};
+  --size-h3: #{units.rem(17px)};
+  --size-prose: #{units.rem(16.5px)};
+  --size-ui: #{units.rem(14.5px)};
+  --size-label: #{units.rem(10.5px)};
+  --size-code: #{units.rem(10.5px)};
+  --measure-prose: 68ch;
+  --measure-marketing: 50ch;
+  --page-max: 1240px;
+  --gutter: 30px;
+  --label-col: 190px;
+
+  // Docs only.
+  --sidebar: 250px;
+  --outline: 200px;
+  --col-gap: 40px;
+  --step: 13px;
+  --band-pad: calc(var(--step) * 4);
+  --hit: 44px;
+}
+
+// The dark layer behind a dialog or drawer, the same in both themes. Each overlay mixes its own strength.
+// Older browsers do not pass custom properties down to ::backdrop, so it gets its own copy.
+:root,
+::backdrop {
+  --scrim: #000;
+}
+
+// Dark applies in two cases: the reader picks it, or picks nothing and the system is dark.
+// Written once here so the two cannot drift apart.
+@mixin -dark {
+  color-scheme: dark;
+
+  --paper: #1a1815;
+  --panel: #221f1b;
+  --ink: #efece4;
+  --muted: #a9a296;
+  --rule: #4b453c;
+  --accent: #f59a1f;
+  --on-accent: #1a1815;
+  --error: #fc746e;
+  --info: #60aaf3;
+  --warn: #c8b962;
+  --tint: #2c2824;
+  --tint-rule: #5a5349;
+  --ground-ink: #efece4;
+  --ground-muted: #a9a296;
+  --ground-rule: #4b453c;
+
+  // Darker than paper, so the footer and the dark band read as a change.
+  --deep: #100f0d;
+  --deep-rule: #4b453c;
+  --item-1: oklch(93% 0.08 247.2deg);
+  --item-2: oklch(86.8% 0.08 247.2deg);
+  --item-3: oklch(80.6% 0.08 247.2deg);
+  --item-4: oklch(74.4% 0.08 247.2deg);
+  --item-5: oklch(68.2% 0.08 247.2deg);
+  --item-6: oklch(62% 0.08 247.2deg);
+  --item-rest: oklch(36% 0.008 80deg);
+  --category-1: oklch(70% 0.085 247deg);
+  --category-2: oklch(58% 0.1 42deg);
+  --category-3: oklch(66% 0.1 85deg);
+  --category-4: oklch(74% 0.08 140deg);
+  --category-5: oklch(78% 0.075 200deg);
+  --category-6: oklch(62% 0.08 350deg);
+  --item-line: #5a5349;
+  --drawing-steel-body: oklch(50% 0.012 75deg);
+  --drawing-steel-door: oklch(57% 0.012 75deg);
+  --drawing-steel-line: oklch(22% 0.01 75deg);
+
+  // Dark only: in light, the measurements take the drawing's line colour.
+  --drawing-steel-dim: oklch(90% 0.01 75deg);
+  --drawing-kraft-body: oklch(56% 0.055 68deg);
+  --drawing-kraft-door: oklch(80% 0.01 80deg);
+  --drawing-kraft-line: oklch(24% 0.03 60deg);
+  --emoji-filter: saturate(0.68) sepia(0.1) brightness(0.86) contrast(0.95);
+  --emoji-opacity: 0.92;
+
+  // The 3D view's bin: between muted and ink, since muted alone is too weak on the dark tint.
+  --bin-line: #ccc7bd;
+}
+
+:root[data-theme="dark"] {
+  @include -dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include -dark;
+  }
+}

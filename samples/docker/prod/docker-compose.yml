@@ -24,8 +24,8 @@ services:
         source: ./data
         target: /app/data/
 
-      # Running behind a proxy, a load balancer or a CDN? Uncomment this and the block at the bottom of this
-      # file. Without it the app sees your proxy's address as the caller, which silently makes health check
+      # Running behind a proxy, a load balancer or a CDN? Uncomment this and edit ForwardedHeaders.json.
+      # Without it the app sees your proxy's address as the caller, which silently makes health check
       # RestrictedIPs match the wrong host, partitions rate limiting wrongly, and puts the proxy's IP in every
       # log line instead of the client's.
       # - type: bind
@@ -54,10 +54,10 @@ services:
       # database, and every surface you do not enable is one you do not have to defend. In particular /_debug
       # echoes the caller's whole request back, including their Authorization header: never enable it here.
       #
-      # If you want the interactive docs on an internal deployment, add SWAGGER_UI=True and SCALAR_UI=True.
+      # If you want Swagger UI and Scalar UI on an internal deployment, add SWAGGER_UI=True and SCALAR_UI=True.
       # If you need accounts, JWT auth and rate limiting, you want the `service` sample instead.
 
-# OpenTelemetry, and somewhere to send it. Uncomment this service and the two blocks above, then point
+# OpenTelemetry, and somewhere to send it. Uncomment this service and the OpenTelemetry mount above, then point
 # OpenTelemetry.Production.json at whatever collector you actually use - the Aspire dashboard below is only the
 # easiest thing to look at while you are setting it up.
 #

@@ -1,5 +1,5 @@
 ---
-description: Some bench processes run slow from start to end because of tiered PGO, and one process per case hides it; a code fix was tried and did not hold
+description: Some bench processes run slow from start to end because of tiered PGO, and one process per case hides it; a code fix was tried and did not hold. On one core the image starts at a third of its speed and catches up once tiering is done
 state: idea
 waits-on: "nobody - it is an idea"
 horizon: undecided
@@ -27,6 +27,26 @@ too much to chase now.
 
 The numbers and the reports are in the lib findings record, and in the gitignored `BenchmarkDotNet.Artifacts/`
 folders `pgo-*`, `v3-proof` and `v3-spread*` of the racing, algorithms and ViPaq benches.
+
+## The image on one core - measured 2026-12-08
+
+The published `3.2.0` image, as a new user runs it, on a Debian 13 VM. Pack requests from 8 clients for 30 s,
+a quarter of them 630 items with FFD, the rest 24. Requests a second:
+
+| | As shipped | `DOTNET_TieredCompilation=0` | `DOTNET_TieredPGO=0` |
+|---|---|---|---|
+| 1 vCPU | 184 | 557 | 256 |
+| 2 vCPU | 1,389 | 1,046 | 1,220 |
+
+- **On one core the image runs at a third of its speed for its first 30 s of load.** It spends about 5 ms of CPU a request; with tiering
+  off, about 1.6 ms. The garbage collector is not it - `DOTNET_gcServer=1` changed nothing.
+- **On two cores the shipped setting is the fastest.** The PGO-tuned code beats both switches, so no single
+  setting wins on both.
+- **One core catches up.** Over a 300 s load, as shipped: 758 a second, about 1.1 ms of CPU a request - the
+  same as on two cores, and faster than with tiering off. It is slow only until the background tier-up,
+  which has no free core to run on, is done. No setting is needed for a server that stays up.
+- **The one-at-a-time times are of unoptimized code.** With tiering off, a 630-item batch takes half as long
+  on one core: FFD 8 ms against 17, WFD 62 against 139. A warm-up of one request does not reach tier 1.
 
 ## Two ways, not exclusive
 

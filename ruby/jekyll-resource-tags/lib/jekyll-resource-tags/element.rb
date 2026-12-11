@@ -7,7 +7,7 @@ module Jekyll
     module Element
       def self.write(name, attributes, closing:)
         written = attributes.filter_map { |key, value| attribute(key, value) }
-        opening = ["<#{name}", *written].join(' ') + '>'
+        opening = "<#{[name, *written].join(' ')}>"
         closing ? "#{opening}</#{name}>" : opening
       end
 

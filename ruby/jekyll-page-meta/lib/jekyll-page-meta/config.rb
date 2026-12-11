@@ -16,11 +16,11 @@ module Jekyll
       end
 
       def initialize(raw)
-        @title_separator = raw['title_separator'].nil? ? SEPARATOR : raw['title_separator'].to_s
+        @title_separator = text(raw['title_separator'], SEPARATOR)
         description = raw['description'].is_a?(Hash) ? raw['description'] : {}
         @from = build_from(description['from'])
         @truncate = build_truncate(description['truncate'])
-        @twitter_card = raw['twitter_card'].nil? ? CARD : raw['twitter_card'].to_s
+        @twitter_card = text(raw['twitter_card'], CARD)
         @twitter_site = raw['twitter_site'].to_s.strip
       end
 
@@ -34,6 +34,10 @@ module Jekyll
       end
 
       private
+
+      def text(value, default)
+        value.nil? ? default : value.to_s
+      end
 
       def build_from(from)
         return FROM if from.nil?

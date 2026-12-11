@@ -95,7 +95,7 @@ public class ReservedPathOptionsTests
 	[InlineData("/openapi/v4.json", true)]
 	[InlineData("/swagger/index.html", true)]
 	[InlineData("/scalar", true)]
-	[InlineData("/_content/Binacle.Net.UIModule/js/packing_demo.js", true)]
+	[InlineData("/_content/Binacle.Net.UIModule/js/custom-sizes.js", true)]
 	[InlineData("/health", true)]
 	[InlineData("/debug/request", true)]
 	[InlineData("/packing", false)]

@@ -1,6 +1,6 @@
 ---
-title: Docker Minimal Setup
-menu_title: Minimal Setup
+title: Docker minimal setup
+menu_title: Minimal setup
 description: >-
   A minimal Docker Compose setup for Binacle.Net with your own presets and basic API functionality. The
   files to download and run.
@@ -32,8 +32,8 @@ Edit the `Presets.json` file to adjust the bin configurations as per your needs.
 
 Create a `.env` file in the same directory with the content:
 ```text
- COMPOSE_PROJECT_NAME=binacle-net-minimal-setup
-```  
+COMPOSE_PROJECT_NAME=binacle-net-minimal-setup
+```
 This will set the project name for Docker Compose, allowing you to run multiple instances without conflicts.
 
 
@@ -50,7 +50,7 @@ This will launch the Binacle.Net API with:
 
 ## 🌐 Accessing the API
 Once the containers are running, you can start to interact with the API on:
-```bash
+```text
 http://localhost:8080/
 ```
 
@@ -73,12 +73,9 @@ Run the following commands to create the directory and set the required permissi
 
 ```bash
 mkdir -p ./data/logs
-sudo chmod -R 777 ./data
+sudo chown -R 1654:1654 ./data
 ```
-This will grant full access to `./data` and its subdirectories.
-
-> 777 gives full access to all users. Adjust permissions as needed for security.
-{:.block-note }
+The container does not run as root. This gives the folder to user `1654`, the user it runs as.
 
 ## 📄 Additional Resources
 - [Binacle.Net Documentation](https://docs.binacle.net/)

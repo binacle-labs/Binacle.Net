@@ -42,7 +42,7 @@ body:
         - The API - /api/v3
         - The API - /api/v4
         - Startup or configuration
-        - The packing demo, Swagger or Scalar
+        - The web UI, Swagger UI or Scalar UI
         - Something else
     validations:
       required: true

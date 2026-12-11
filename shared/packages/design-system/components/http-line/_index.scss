@@ -1,0 +1,30 @@
+// The method and path of a call, or the status of its answer.
+@use "../../abstracts/units";
+
+.http-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--size-code);
+}
+
+.http-line--small {
+  font-size: units.rem(12px);
+}
+
+// An outline, not a fill: a solid block is too loud.
+.http-line__badge {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  padding: 2px 6px;
+  font-weight: 600;
+}
+
+// In a code block's head it has no outline.
+.http-line__badge--plain {
+  border: 0;
+  padding: 0;
+  color: inherit;
+}

@@ -1,8 +1,8 @@
 ---
 id: sites/decisions
-description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, and why the docs site keeps one folder per major with the current line at the root. What a review would otherwise re-litigate.
-verified: 2026-09-29
-check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against display_title in sites/demo/_config.yml and its use in _includes/header.html; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag
+description: Decisions behind the demo and documentation sites — the link-preview pair, title order, what the demo host calls itself, why the demo has no collections, the two footer calls, why the docs site keeps one folder per major with the current line at the root, where the docs icons go, why Swagger UI keeps its own look, why an old line is restyled but never reworded, and why a docs heading id holds no hidden emoji character, why no demo page moves, and why a new row starts empty. What a review would otherwise re-litigate.
+verified: 2026-12-10
+check: S1 against the og_image in both sites' _config.yml and the twitter_card default in jekyll-page-meta, which must still agree; S2 against the page_meta title_separator in both _config.yml files; S3 against title in sites/demo/_config.yml and wordmark in sites/demo/_data/header.yml, which must agree; S4 against sites/demo/_config.yml, which must declare no collections: key at all, and against sites/docs/_config.yml, whose one collection is versions; S6 against sites/demo/_data/footer.yml and _includes/footer.html, which must fetch nothing from another host; S7 against sites/demo/_data/header.yml and footer.yml, which must both link the website and Docs; S8 against smart_quotes in sites/docs/_config.yml, which must still be set under kramdown; S9 against sites/docs/, every version folder, includes and _data included, which must hold no en dash and no em dash outside lib/swagger-ui; S11 against sites/docs/collections/_versions/, which must hold one folder per major and no permalink line, against sites/docs/collections/, which must hold _versions alone, and against sites/docs/_data/versions.yml, where every entry carries id, url_segment, label and version_tag; S13 against doc_body in sites/ruby/binacle-docs, which drops an opening emoji, and the nav.icon on the title in sites/docs/_layouts/page.html and on level 0 of _includes/menu.html; S14 against the swagger-dialog panel in _layouts/page.html, initSwaggerTheme in _js/main.ts and no !important in _sass/_swagger.scss; S15 against git diff main -- sites/docs/collections/_versions/v2.x and v1.x, which must change no word, and .doc__heading--2:has(> a) in the design system's layout/doc; S16 against input under kramdown in sites/docs/_config.yml, which must be DocsGfm; S17 against the permalink: lines in sites/demo/pages/, which must still be /, /packing/, /items/, /vipaq/, /404.html and /robots.txt; S18 against addBin and addItem in shared/packages/apps/src/custom-sizes/custom-sizes.ts, which must push a row with null sizes
 paths:
   - "sites/demo/**"
   - "sites/docs/**"
@@ -16,6 +16,17 @@ says why, so a later pass does not undo a deliberate choice.
 **`sites/www` is not covered here.** Its record is `$sites/www-design`.
 
 ## Decided
+
+### S6 - the demo footer carries no badge and no release line
+
+**Decided (the maintainer, 2026-12-03):** "no", to a line naming the latest release in the footer.
+
+`sites/demo/_data/footer.yml` holds the licences and four links, and nothing fetched from another host.
+
+**A third-party badge is a request on every page**, for a line nobody came to the demo to read.
+
+**A version written at build time is no better.** Nothing in the site knows the published version - there is no
+version field in `_config.yml` - so it would be a string someone has to keep up by hand.
 
 ### S10 — the sites publish no CSS source map
 
@@ -48,8 +59,8 @@ development build, not shipping the map.
 
 **Decided (the maintainer, 2026-09-11):** "1 ok ... 3 ok 4 ok but an agen will have to change and merge the changelog or mark whats 2.1.x only" (answering: no common layer, the six common pages move into `v3.x`, a selector on every page, `v2.0.x` and `v2.1.x` become one `v2.x`)
 
-**Set by the maintainer on 2026-09-11 and 2026-09-12; landed 2026-09-12** across `ruby/binacle-docs-versions`
-and `sites/docs`. Three rules replaced the old scheme: one folder per major (`v1.x`, `v2.x`, `v3.x`); the
+**Set by the maintainer on 2026-09-11 and 2026-09-12; landed 2026-09-12** across the version gem,
+now `binacle-docs` in `sites/ruby/`, and `sites/docs`. Three rules replaced the old scheme: one folder per major (`v1.x`, `v2.x`, `v3.x`); the
 folder named by `current` renders with no prefix and every other under `/version/<url_segment>/`; no page
 renders once for every version.
 
@@ -138,13 +149,68 @@ CORS is the third child - the shape Diagnostics already had.
 **What would reopen it:** a page that is genuinely the same in every line and changes often enough that
 three copies drift - the answer then is a generated include, not a common collection.
 
+### S13 - an icon on the page title and the top menu entries, nowhere else
+
+**Decided (the maintainer, 2026-10-23):** "icons are done", shown one toned emoji on the page title and on each
+top menu entry. On the markdown (2026-10-25): "we keep but not hard rule".
+
+An emoji opening every heading and menu entry made the new look read as the old site. His aim, 2026-10-23: "I
+want to achieve a clean and engaging look and I find icons bring out character and attention to the docs." So
+the icons stay, in two places, toned down per theme. The markdown is left as it is written and the build drops
+the rest, so no page had to be rewritten. How: `$sites/docs#icons`.
+
+### S14 - Swagger UI keeps its own look, in a drawer that follows the theme
+
+**Decided (the maintainer, 2026-11-06):** "trial but i dont think its called trial thater thatn modal or drawer /
+we also need the dark mode i believe". On the drawer's left edge (2026-11-07): "grey".
+
+Restyling Swagger UI means overriding its bundle, and each override can break at its next release. So the page
+around it converts and the frame keeps the vendor's look. The bundle was raised to a version with a dark mode so
+the frame can follow the site's theme. The edge is `--rule`, not ink. How: `$sites/docs#swagger`.
+
+### S15 - an old line is restyled, never reworded
+
+**Decided (the maintainer, 2026-11-07):** "i want the v2 and older docs home pages to remain their style but make
+it a smaller a bit compact not the tiled style in version 3 but do give it a lift".
+
+The layouts are shared, so every line takes the new look, and that is meant. Its words are a record of what was
+true for that release (S11), so none change. The `v2.x` and `v1.x` home pages keep their link headings, smaller
+and closer, each still a heading with an id. How: `$sites/docs`, *Versioning model*.
+
+**The kind of a box may change, its text may not.** Two boxes in `v1.x`, on *Authentication* and *Users*, were warnings
+about nothing that can go wrong. **Decided (the maintainer, 2026-12-10):** "note", over leaving them.
+
+### S16 - a docs heading id holds no hidden emoji character
+
+**Decided (the maintainer, 2026-12-10):** "clean", over fixing the one link that missed.
+
+Some emoji end in a character nobody sees, and GFM keeps it in the id, as GitHub does. A link typed as `#-<heading>`
+then misses. The docs drop it, on every version, old lines included. The cost, told to him first: a link saved from
+outside to one of those headings opens the page at its top. How: `$sites/ruby`, *The markup*.
+
+### S17 - no demo page changes its address
+
+**Decided (the maintainer, 2026-12-03):** "none", asked which pages should move.
+
+*Custom Sizes* stays at `/packing/`, though its name no longer says packing. A name is words and can change
+freely. An address is what search engines ranked and what people saved, and moving it costs a redirect kept
+forever. The addresses are the `permalink:` lines in `sites/demo/pages/`.
+
+### S18 - Add bin and Add item add an empty row
+
+**Decided (the maintainer, 2026-12-03):** "blank", keeping what the buttons already did.
+
+The new row has no sizes; a new item's quantity starts at 1. A filled row would be a guess the visitor has to
+clear first. Filled rows come from *Randomize*, which shows another hand-picked sample. The code is `addBin` and
+`addItem` in `shared/packages/apps/src/custom-sizes/custom-sizes.ts`, which the image's packing page uses too.
+
 ## Pending
 
 What the sites do and why. No quote from the maintainer covers these yet.
 
 ### S1 — the link preview is a square logo and a small card, and the two change together
 
-Every page on both sites emits `og:image` pointing at `media/logo/binacle-logo-512x512.png`, with
+Every page on both sites emits `og:image` pointing at `media/logo/binacle-logo-512x512a.png`, with
 `twitter:card` set to `summary`.
 
 **`summary` is not an oversight.** `summary_large_image` renders a wide card, and a wide card crops a square
@@ -158,20 +224,20 @@ wiring is what takes the time — swapping the file later is one line per site.
 
 ### S2 — page first, brand last, separated by ` - `
 
-`Packing Demo - Binacle.Net`, not `Binacle.Net | Packing Demo`.
+`Custom Sizes - Binacle.Net`, not `Binacle.Net | Custom Sizes`.
 
 **Tabs and search results truncate at the end.** Brand-first makes every tab and every search row open with the
 same characters, so a reader with several open can tell none of them apart. The distinguishing words have to
 lead. A page may override the whole string with `seo_title` when the composed one would stutter.
 
-### S3 — the demo host calls itself Binacle.Net Demo, and `site.title` stays the brand
+### S3 — the demo host calls itself Binacle.Net Demo, everywhere
 
-`sites/demo/_config.yml` carries both: `title` is `Binacle.Net`, `display_title` is `Binacle.Net Demo`. The
-header bar uses `display_title`; the `<title>` suffix and `og:site_name` use `title`.
+`title` in `sites/demo/_config.yml` is `Binacle.Net Demo`, so it is the `<title>` suffix and `og:site_name`:
+`Custom Sizes - Binacle.Net Demo`, the way `docs` ends in `Binacle.Net Docs`. The header bar's `wordmark` in
+`_data/header.yml` says the same.
 
-**Two different jobs.** A visitor needs to know which host they are on, because the demo and the marketing site
-otherwise wear the same name and the nav's exit link off the demo is meaningless. A `<title>` suffix needs the
-brand — `Packing Demo - Binacle.Net Demo` stutters, and the page half already says Demo where it matters.
+**A visitor needs to know which host they are on.** Without it the demo and the marketing site wear the same
+name, and the nav's `Binacle.Net` link off the demo reads as a link to the page they are already on.
 
 ### S4 — the demo site has no collections at all
 
@@ -198,28 +264,11 @@ shell has no links a crawler benefits from following.
 **The inconsistency is deliberate and it is the smaller cost.** Making them uniform would mean either
 following links that go nowhere, or dropping `follow` from every old page that has real ones.
 
-### S6 — the demo footer carries a version badge and no stars badge
+### S7 - the demo's way out is the website and Docs, in the top bar and again in the footer
 
-`sites/demo/_data/footer.yml` fetches one `img.shields.io` badge, for the published image version. The GitHub
-stars badge that sat beside it is gone.
-
-**A third-party badge is a request on every page**, and it rendered as the last thing a visitor read. The version badge is the opposite case: it is a fact that stays true without anyone maintaining it,
-which is the whole argument for a badge.
-
-**Rendering it at build time was considered and rejected.** Nothing in the site knows the published version —
-there is no version field in `_config.yml` — so a build-time badge would be a hand-maintained string, which is
-the one thing a badge is supposed not to be. The cost is one third-party request per page, and it is the only
-one on either site.
-
-### S7 — the demo's way out is Docs in the rail, the website in the top bar, and both in the footer
-
-Someone who has just watched a box get packed has no path to the documentation or to the product page, and
-leaves through the back button. The exits are in three places on purpose: the left rail carries Docs alone,
-because it is the exit a developer mid-demo actually wants; the top bar carries the website beside the GitHub
-and Docker marks, because that bar is already where you leave for another property; the footer carries all
-four, because that is where someone who has finished looks.
-
-**The rail carries one exit, not two, for a measured reason** — the second label overflowed an 80px rail.
+Someone who has just watched a box get packed needs a path to the documentation and to the product page, or they
+leave through the back button. `sites/demo/_data/header.yml` ends with both, after the demo's own pages. The footer
+carries both again, with GitHub and Docker Hub, because that is where someone who has finished looks.
 
 ### S8 - quotes are typed straight and the build curls them
 

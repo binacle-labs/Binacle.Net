@@ -1,6 +1,6 @@
 ---
-title: Kubernetes Minimal Setup
-menu_title: Minimal Setup
+title: Kubernetes minimal setup
+menu_title: Minimal setup
 description: >-
   A minimal Kubernetes deployment of Binacle.Net: deployment, service, a presets ConfigMap and a PVC. The
   manifests to download.
@@ -14,7 +14,7 @@ This sample demonstrates how to set up and run Binacle.Net on an existing Kubern
 
 ## 🛠️ Prerequisites
 - An existing Kubernetes cluster.
-- One or more eshops already running in the cluster, typically with Nginx Ingress Controller.
+- One or more online shops already running in the cluster, typically with Nginx Ingress Controller.
 - Binacle.Net will run in the same cluster and not be exposed.
 - `kubectl` configured to interact with your cluster.
 
@@ -27,11 +27,11 @@ This sample demonstrates how to set up and run Binacle.Net on an existing Kubern
 
 
 ## Customize (Optional)
-Edit the json in the `binacle-presets-configmap.yaml` file to customize the presets as needed.
+Edit the JSON in the `binacle-presets-configmap.yaml` file to customize the presets as needed.
 
-> [!Note]
 > `binacle-pvc.yaml` assumes your cluster has dynamic provisioning enabled.
 > Otherwise, you'll need to create a corresponding PersistentVolume.
+{: .block-note}
 
 
 ## 🚀 Running the Application

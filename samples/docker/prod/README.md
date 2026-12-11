@@ -1,11 +1,21 @@
 # Prod
 
-**The API behind your own backend.** Health checks and packing logs on, and nothing else: no interactive docs,
-no web UI, no `/_debug`, no accounts and no database.
+**The API behind your own backend.** Health checks and packing logs on, and nothing else: no Swagger UI or
+Scalar UI, no web UI, no `/_debug`, no accounts and no database.
 
 This is what most deployments should be. Your server calls Binacle.Net, so it does not need users or JWT auth,
 and every surface you do not switch on is one you do not have to defend. If you need accounts, tokens and rate
 limiting - because other people call it directly - use the [service](../service) sample instead.
+
+## 📂 Make the data folder
+
+The logs and the packing logs are written to a `data` folder beside the files. Docker does not make it for
+you, and the container does not run as root, so on Linux give the folder to the user it runs as, `1654`:
+
+```bash
+mkdir -p data
+sudo chown -R 1654:1654 data
+```
 
 ## 🚀 Run it
 

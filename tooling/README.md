@@ -95,6 +95,32 @@ reportgenerator's, and what it reads and drops is in `.netconfig` at the repo ro
 
 ---
 
+## 🧹 Lint
+`lint.just`, loaded as the `lint` module. Prettier formats everything below. ESLint checks the TypeScript and
+JavaScript; Stylelint checks the Sass.
+
+```bash
+just lint ts                     # report only, changes nothing
+just lint ts-fix                 # format, then apply ESLint's own fixes
+just lint scss                   # report only, changes nothing
+just lint scss-fix               # format, then apply Stylelint's own fixes
+```
+
+The settings are the tools' own files at the repo root - `.prettierrc.json`, `.prettierignore`,
+`eslint.config.mjs` and `stylelint.config.mjs` - so an editor with the plugins formats and checks the same way.
+Prettier takes tabs, or two spaces for stylesheets, from `.editorconfig`. Prettier and ESLint skip what
+`.gitignore` skips, the vendored `assets/lib/`, and the generated sample data, which `just regen check` would
+otherwise see as changed.
+
+Stylelint does not read `.gitignore`, so the recipe gives it only `.scss`; the built CSS is never matched.
+`sites/admin/css/admin.css` is plain CSS that Prettier formats and Stylelint leaves alone. Class names are BEM,
+written in full - `.drawer__head`, never `&__head` - and the config fails anything else. No build step adds
+vendor prefixes, so the few that older browsers need are written by hand and the config allows them.
+
+Nothing in CI calls these.
+
+---
+
 ## 📑 OpenAPI and the agent indexes
 Two small modules, `openapi.just` and `agents.just`. The agent one is a door onto
 `agents/generate-index.py`, which reads `agents/indexes.toml` - **[`agents/README.md`](agents/README.md) has
@@ -177,10 +203,11 @@ just image down [name] [-v]      # -v drops the named volumes, postgres included
 Extra arguments go straight through to `docker compose`. The name is positional, so pass it whenever you pass
 a flag - `just image up -d` reads `-d` as the stack name and is rejected.
 
-Two files, three stacks. `volume` and `bind` are one container differing only in where `/app/data` goes, so
-they share `image.local.yml`; `stack.sh` gives each its own project name and sets `BINACLE_DATA_DIR` for
-`bind` alone. `full` is `image.full.yml`, which `include:`s that file and `serve.services.yml` and overrides
-the app's storage and telemetry - about twenty lines, and nothing declared twice. It publishes the same 5432
+Three stacks, from the compose files in `image/`. `volume` and `bind` are one container differing only in
+where `/app/data` goes, so they share `image/local.yml`; `stack.sh` gives each its own project name and sets
+`BINACLE_DATA_DIR` for `bind` alone. `full` is `image/full.yml`, which `include:`s that file and
+`serve.services.yml`, and merges `image/full.override.yml` onto the app for its storage and telemetry -
+nothing declared twice. It publishes the same 5432
 as `serve services-up`, so those two cannot run at once.
 
 All three check `binacle-net:local` exists first and point you at `just build image` if it does not. Without

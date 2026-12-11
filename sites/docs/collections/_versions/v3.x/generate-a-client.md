@@ -1,5 +1,5 @@
 ---
-title: Generate a Client
+title: Generate a client
 description: >-
   Generate a typed API client from Binacle.Net's published OpenAPI documents. hey-api for TypeScript, Kiota for
   C#, two commands each.
@@ -14,7 +14,7 @@ in two commands.
 There are no SDK packages to install. The published document is the deliverable, and the client is yours to
 generate, read and keep in your own repository.
 
-## 📡 Where the Documents Are
+## 📡 Where the documents are
 
 {{ page.version_label }} serves one document per API version:
 
@@ -28,7 +28,7 @@ pages - pick the version in the sidebar.
 > regenerating, and your calling code will need editing, when the contracts move. Use V3 for anything you keep.
 {: .block-warning}
 
-## 🌐 Set the Base URL Yourself
+## 🌐 Set the base URL yourself
 
 The documents carry one `servers` entry and it is the relative URL `/`, because Binacle.Net is self-hosted
 and the document cannot know your host. A generated client therefore does not know where your instance is.
@@ -44,7 +44,7 @@ mkdir binacle-client && cd binacle-client
 npm init -y
 npm pkg set type=module
 npm install --save-dev @hey-api/openapi-ts typescript@5
-npx @hey-api/openapi-ts -i {{ site.url }}{% vlink /swagger/v4.json %} -o src/client
+npx @hey-api/openapi-ts -i {{ site.url }}{% vlink /swagger/v3.json %} -o src/client
 ```
 
 That writes `src/client` with the request functions, the types and a fetch client.
@@ -55,30 +55,35 @@ That writes `src/client` with the request functions, the types and a fetch clien
 
 ```typescript
 import { client } from './src/client/client.gen';
-import { packCustomBin } from './src/client';
+import { packByPreset } from './src/client';
 
 client.setConfig({ baseUrl: 'http://localhost:8080' });
 
-const { data, error } = await packCustomBin({
+const { data, error } = await packByPreset({
+  path: { preset: 'rectangular-cuboids' },
   body: {
-    bin: { id: 'medium-box', length: 40, width: 30, height: 20 },
-    items: [{ id: 'item-1', length: 10, width: 10, height: 10, quantity: 3 }],
-    parameters: { algorithm: 'Best' },
+    parameters: { algorithm: 'FFD' },
+    items: [{ id: 'box_3', quantity: 1, length: 12, width: 12, height: 12 }],
   },
 });
 
 if (error) throw error;
-console.log(data?.status, data?.packedItems?.length);
+for (const result of data?.data ?? []) {
+  console.log(result.bin.id, result.result);
+}
 ```
 
 ## 🟪 C# with Kiota
+
+There is no bin packing library for C# to install. Kiota writes a typed C# client for the API, and the packing
+runs on your Binacle.Net instance.
 
 ```bash
 dotnet tool install --global Microsoft.OpenApi.Kiota
 dotnet new console -o binacle-client
 cd binacle-client
 dotnet add package Microsoft.Kiota.Bundle
-kiota generate -l CSharp -d {{ site.url }}{% vlink /swagger/v4.json %} -c BinacleClient -n Binacle.Client -o ./Client
+kiota generate -l CSharp -d {{ site.url }}{% vlink /swagger/v3.json %} -c BinacleClient -n Binacle.Client -o ./Client
 ```
 
 That writes `Client` with one request builder per path segment and the models under `Client/Models`.
@@ -95,27 +100,29 @@ var adapter = new DefaultRequestAdapter(new AnonymousAuthenticationProvider())
 };
 var client = new BinacleClient(adapter);
 
-var response = await client.Api.V4.Pack.Bin.PostAsync(new PackCustomBinRequest
+var response = await client.Api.V3.Pack.ByPreset["rectangular-cuboids"].PostAsync(new PackByPresetRequest
 {
-    Bin = new Bin { Id = "medium-box", Length = 40, Width = 30, Height = 20 },
-    Items = [new Box { Id = "item-1", Length = 10, Width = 10, Height = 10, Quantity = 3 }],
-    Parameters = new OperationParameters { Algorithm = Algorithm.Best }
+    Parameters = new PackRequestParameters { Algorithm = Algorithm.FFD },
+    Items = [new Box { Id = "box_3", Quantity = 1, Length = 12, Width = 12, Height = 12 }]
 });
 
-Console.WriteLine($"{response?.Status} {response?.PackedItems?.Count}");
+foreach (var result in response?.Data ?? [])
+{
+    Console.WriteLine($"{result.Bin?.Id} {result.Result}");
+}
 ```
 
 `AnonymousAuthenticationProvider` is right for a Binacle.Net instance with no authentication in front of it.
 Put your own provider there if yours sits behind one.
 
-## 🏷️ How the Method Names Come Out
+## 🏷️ How the method names come out
 
 The two generators name things differently, and neither is wrong.
 
-- **hey-api names from `operationId`.** V4 uses dot notation, so `pack.customBin` becomes `packCustomBin()`.
-  V3's flatter ids come through as `packByCustom()`, `fitByPreset()` and so on.
-- **Kiota names from the URL path** and ignores `operationId` entirely, so `POST /api/v4/pack/bin` is
-  `client.Api.V4.Pack.Bin.PostAsync()`.
+- **hey-api names from `operationId`.** V3's ids come through as they are: `packByPreset()`, `fitByCustom()` and
+  so on. V4's use dot notation, so `pack.customBin` becomes `packCustomBin()`.
+- **Kiota names from the URL path** and ignores `operationId` entirely, so `POST /api/v3/pack/by-preset/{preset}`
+  is `client.Api.V3.Pack.ByPreset["rectangular-cuboids"].PostAsync()`.
 
 Both group the operations the same way, because the grouping comes from the tags in the document: `Pack`,
 `Fit` and `Presets`.

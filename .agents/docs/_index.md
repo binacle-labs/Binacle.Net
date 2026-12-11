@@ -28,6 +28,9 @@ table of [README.md](README.md).
 - file: api/README.md
   description: "Index for API slice docs — endpoints, contracts, service, kernel, presets, and module docs (Diagnostics, ServiceModule, UIModule)"
   paths: ["api/**"]
+- file: api/api-client.md
+  description: "@binacle/api-client in api/packages/api-client - the hand-written TypeScript client for the v4 API, its committed copy of the OpenAPI document, and the contract test that holds the two together."
+  paths: ["api/packages/api-client/**"]
 - file: api/configuration.md
   description: "Config file layout, env-var conventions, override precedence, and feature flag list"
   paths: ["api/src/Binacle.Net/Config_Files/**", "api/src/Binacle.Net/Configuration/**"]
@@ -131,24 +134,18 @@ table of [README.md](README.md).
 
 ```yaml
 - file: packages/README.md
-  description: "TypeScript packages under packages/ (npm workspaces) — UI components, the v4 API client, the experimental service client, compact-notation mirror, cookie utilities, and theme switching."
-  paths: ["packages/**"]
-- file: packages/binacle-net-client.md
-  description: "packages/binacle-net-client — the hand-written TypeScript client for the v4 API, its committed copy of the OpenAPI document, and the contract test that holds the two together."
-  paths: ["packages/**"]
-- file: packages/binacle-net-ui.md
-  description: "packages/binacle-net-ui — Alpine.js apps and components plus a Three.js visualizer for the packing demo. The apps/components/shared split, the plugins, and the window.binacle global."
+  description: "The TypeScript npm workspaces - where each package lives and what decides it, how they are named, the skeleton each one has, and the two generic ones under packages/, cookies and theme-switcher, in full."
   paths: ["packages/**"]
 - file: packages/dependencies.md
-  description: "TypeScript packages dependency tree — the npm workspaces and which package imports (and declares) which."
-  paths: ["packages/**"]
+  description: "TypeScript packages dependency tree - the npm workspaces and which package imports (and declares) which."
+  paths: ["packages/**", "api/packages/**", "shared/packages/**", "vipaq/packages/**"]
 ```
 
 ## Ruby
 
 ```yaml
 - file: ruby/README.md
-  description: "Ruby gems under ruby/ — the Jekyll plugins the sites under sites/ load, which sites load which, and the one that belongs to a single site."
+  description: "Ruby gems under ruby/ — the generic Jekyll plugins the sites under sites/ load, and which sites load which. The two only the sites read are in sites/ruby/."
   paths: ["ruby/**"]
 ```
 
@@ -166,6 +163,9 @@ table of [README.md](README.md).
 - file: shared/README.md
   description: "Shared slice — Binacle.Data (algorithm scenario data, compact-string formats, the set classes, the one embedded-resource reader) and shared/data (the fixture corpus more than one slice reads)"
   paths: ["shared/**"]
+- file: shared/apps.md
+  description: "shared/packages/apps (@binacle/apps) - the Alpine.js apps behind Everyday Items, Custom Sizes and the ViPaq decoder. The names the hosts write by hand, the events, the call seam, and what each host build must set."
+  paths: ["shared/packages/apps/**"]
 - file: shared/dependencies.md
   description: "Shared slice dependency tree — Geometry (the BCL-only leaf everything geometric bottoms out on), CompactNotation, Packing, FluxResults, Reporting, and Binacle.Data, the algorithm scenario hub; who references them and who sees internals."
   paths: ["shared/**"]
@@ -178,13 +178,16 @@ table of [README.md](README.md).
   description: "Every site lives under sites/, one directory each - three published, one experimental and local only. What they share, and what is per-site."
   paths: ["sites/**"]
 - file: sites/demo.md
-  description: "The published Jekyll demo site at sites/demo/ — a chooser index and the two interactive demos, the packing demo and the ViPaq decoder. `$sites/demo` always means sites/demo/."
+  description: "The published Jekyll demo site at sites/demo/ - a box picker home and the three interactive demos, Everyday Items, Custom Sizes and the ViPaq decoder. The look it takes from the design system, its bundles and its assets. `$sites/demo` always means sites/demo/."
   paths: ["sites/demo/**"]
 - file: sites/docs.md
   description: "The published Jekyll documentation site at sites/docs/ — versioned API docs with Swagger UI embed. `$sites/docs` always means sites/docs/, never .agents/docs/."
   paths: ["sites/docs/**"]
+- file: sites/ruby.md
+  description: "sites/ruby/ - the gems only the Binacle sites read, binacle-robots, binacle-docs, binacle-sites-core, binacle-www and binacle-demo. What each stamps and writes, what fails the build, and how their bundle differs from ruby/."
+  paths: ["sites/ruby/**"]
 - file: sites/www.md
-  description: "The published Jekyll marketing site at sites/www/ — four pages, no CSS framework, and the only site whose sass Jekyll does not compile."
+  description: "The published Jekyll marketing site at sites/www/ - its pages, the look it takes from the design system, the exchange data every API sample comes from, and what bites."
   paths: ["sites/www/**"]
 ```
 
@@ -212,6 +215,6 @@ table of [README.md](README.md).
   description: "ViPaq project dependency tree — who references whom, who can see internals, and the deliberate walls (UnitTests references ViPaq.Data, never Testing; no test project references a generator)."
   paths: ["vipaq/**"]
 - file: vipaq/typescript.md
-  description: "Binacle.ViPaq TypeScript mirror (vipaq/packages/binacle-vipaq) — public API and how it differs from the C# library"
+  description: "Binacle.ViPaq TypeScript mirror (vipaq/packages/vipaq) — public API and how it differs from the C# library"
   paths: ["vipaq/**"]
 ```

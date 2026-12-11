@@ -1,7 +1,7 @@
 ---
-title: Service Module
+title: Service module
 description: >-
-  The Service Module in Binacle.Net adds rate limiting, user management and JWT authentication. It is off
+  The Service module in Binacle.Net adds rate limiting, user management and JWT authentication. It is off
   by default.
 nav:
   parent: Configuration
@@ -9,30 +9,30 @@ nav:
   icon: 🛡️
 ---
 
-The Service Module enables Binacle.Net to function as a managed service in public environments, providing:
+The Service module enables Binacle.Net to function as a managed service in public environments, providing:
 - ✅ Rate limiting
 - ✅ User management
 - ✅ Authentication
 
-Authenticated users can bypass rate limits, ensuring seamless access to API endpoints.
+Authenticated users can bypass rate limits, so they can reach the API endpoints without limits.
 
 > This module is disabled by default.
 {: .block-note}
 
-> ⚠️ **{{ page.version_label }} is the last version with public Service Module documentation.**
+> **{{ page.version_label }} is the last version with public Service module documentation.**
 >
 > The module was rebuilt in v2.0.0 and its public documentation was withdrawn from that release onward. These
 > pages describe {{ page.version_label }} and are not a guide to any later version. From v2.0.0 the module is also
 > exempt from the usual versioning rules - a breaking change to it does not force a major version increment.
-> The [v2.x Service Module page]({% vlink v2.x /configuration/service-module/index.md %})
+> The [v2.x Service module page]({% vlink v2.x /configuration/service-module/index.md %})
 > explains the reasoning.
 {: .block-warning}
 
-While Binacle.Net is primarily designed for private cloud hosting, the Service Module enables controlled
+While Binacle.Net is primarily designed for private cloud hosting, the Service module enables controlled
 public deployment by balancing performance, security, and cost-effectiveness.
 
 ## ⚙️ Configuration
-All configuration files for the Service Module are located in the `/app/Config_Files/ServiceModule` directory.
+All configuration files for the Service module are located in the `/app/Config_Files/ServiceModule` directory.
 
 ### 📑 Directory Structure
 ```text
@@ -46,7 +46,7 @@ app
 ```
 
 ## 🗄️ Database
-The Service Module relies on a database to manage users. You must configure a database for proper operation.
+The Service module relies on a database to manage users. You must configure a database for proper operation.
 
 🔗 [Learn more about database configuration →]({% vlink /configuration/service-module/database.md %})
 
@@ -57,22 +57,22 @@ The module uses **stateless JWT tokens** for authentication. Users authenticate 
 🔗 [See authentication configuration →]({% vlink /configuration/service-module/authentication.md %})
 
 ## 👥 Users
-When the Service Module is first enabled, a default admin user is created.
+When the Service module is first enabled, a default admin user is created.
 
 🔗 [Users configuration guide →]({% vlink /configuration/service-module/users.md %})
 
-## 📊 Rate Limiter
+## 📊 Rate limiter
 To prevent excessive requests, unauthenticated users are rate-limited.
 
 🔗 [Configure rate limiting →]({% vlink /configuration/service-module/rate-limiter.md %})
 
 ## 📡 API Endpoints
-Once enabled, the Service Module exposes additional API endpoints for user authentication and management.
+Once enabled, the Service module exposes additional API endpoints for user authentication and management.
 
-🔗 [See User's API details →]({% vlink /api/users.md %})
+🔗 [See Users API details →]({% vlink /api/users.md %})
 
-## 🔧 Activating the Service Module
-To enable the Service Module, set the environment variable:
+## 🔧 Activating the Service module
+To enable the Service module, set the environment variable:
 ```bash
 SERVICE_MODULE=True
 ```

@@ -8,14 +8,15 @@ The documentation site, built with [Jekyll](https://jekyllrb.com/). It hosts the
 | Path | What it is |
 |---|---|
 | `collections/_versions/` | Every page, one folder per line. The current line renders at the root; a closed line's folder is frozen |
-| `pages/` | `404.html` and `robots.txt`. The landing page is the current line's index |
+| `pages/` | `404.md` and `robots.txt`. The landing page is the current line's index |
 | `_data/` | Site data. `versions.yml` is the version list: which one is current, where each renders, what docker tag each pulls |
 | `_redirects` | Old urls and where they went, one per line. Cloudflare reads it from the output root |
-| `_layouts/`, `_includes/`, `_sass/`, `css/` | Templates, partials and styles |
+| `_layouts/`, `_includes/` | Templates and partials. `default.html` is the bare document, `page.html` the wrapper every page gets, `home.html` the home page's own part inside it: what comes before the first `##` goes beside the picture, the rest in the tinted band. `error.html` is the 404's: the header, the title, the words and the footer, with no menu. `_includes/drawings/` holds the pictures, one SVG each, coloured by the page's CSS; `drawing.html` puts one on a page, `{% include drawing.html name="box" %}`. `picture.html` puts a 3D picture on a page with its size and words, and a larger view on a click; the words are passed to it |
+| `_sass/` | This site's stylesheets. `main.scss` names what it takes from [`shared/packages/design-system`](../../shared/packages/design-system). The sass command compiles them into `css/` |
 | `_js/` | TypeScript and JavaScript sources. Webpack bundles them into `js/` |
 
-`js/`, `lib/`, `media/` and the favicons at the root are **generated or copied in** and gitignored - webpack
-writes the first, `just assets` writes the rest. Nothing there is edited by hand.
+`css/`, `js/`, `fonts/`, `lib/`, `media/` and the favicons at the root are **generated or copied in** and
+gitignored - sass writes the first, webpack the second, `just assets` the rest. Nothing there is edited by hand.
 
 ## 🚀 Develop
 
@@ -25,7 +26,7 @@ From the repo root:
 just serve docs
 ```
 
-That runs `jekyll serve` and the webpack watch together in one terminal, and one Ctrl-C stops both. **Use it
+That runs `jekyll serve` and the sass and webpack watches together in one terminal, and one Ctrl-C stops them all. **Use it
 rather than `jekyll serve` on its own** - Jekyll alone does not rebuild the TypeScript or SCSS under `_js/`, so
 a script or style change appears to do nothing.
 
@@ -47,8 +48,9 @@ command with no tag, or a selector row with no name.
 
 - **`{% vlink %}`, not `{% link %}`**, for anything inside a version. It joins the path onto the page's own
   version, so the same guide can link its neighbour without naming a version number. The tag comes from the
-  `binacle-docs-versions` gem in [`ruby/`](../../ruby), with the generator that stamps the version keys.
-- **`pages/404.html` carries `permalink: /404.html`.** Cloudflare is configured with `not_found_handling:
+  `binacle-docs` gem in [`sites/ruby/`](../ruby), with the generator that stamps the version keys and the
+  `doc_body` filter that gives each page its markup.
+- **`pages/404.md` carries `permalink: /404.html`.** Cloudflare is configured with `not_found_handling:
   "404-page"`, which looks for that exact name in the site root.
 
 Custom Liquid filters and the Google Tag Manager tags come from the local gems in [`ruby/`](../../ruby),

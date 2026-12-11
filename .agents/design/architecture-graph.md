@@ -1,7 +1,7 @@
 ---
 id: architecture-graph
 description: Why the repo's dependency graph is generated rather than declared, what no generator can see, what an InternalsVisibleTo grant means for the graph, and the heavier architecture tools that were surveyed and not taken.
-verified: 2026-09-29
+verified: 2026-12-08
 check: The InternalsVisibleTo rule against `grep -rn 'InternalsVisibleTo' --include=*.csproj .` - every grant must name an assembly that references the granter; the ArchUnitNET xunit caveat against the runner pin in Directory.Packages.props; the claim that no root tsconfig.json exists
 paths:
   - "**/*.csproj"
@@ -97,7 +97,7 @@ Four things to settle before adopting ArchUnitNET, and the first decides whether
 - **Its test project must reference every slice it inspects**, becoming a node with an edge to everything.
 
 For `dependency-cruiser`, reading a graph file is the easy half. **There is no root `tsconfig.json`** - there
-is one per workspace - and imports are bare specifiers resolved
+is one per workspace, each extending `tsconfig.base.json` - and imports are bare specifiers resolved
 through npm workspace symlinks, so rules must be written against resolved real paths with symlink handling
 pinned.
 

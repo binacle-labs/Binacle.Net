@@ -1,5 +1,5 @@
 ---
-title: Core Concepts
+title: Core concepts
 description: >-
   What Binacle.Net needs from your dimensions, the two questions it answers - fit and pack - and what the
   FFD, WFD, BFD and Best algorithms each do.
@@ -9,21 +9,24 @@ nav:
 ---
 
 Binacle.Net answers one question: given some bins and some items, which bin holds them, and where does each
-item go. This page is what you need to know before calling it - the shape of the data, the two operations,
+item go. In logistics this is called [cartonization](https://www.binacle.net/cartonization/). This page is
+what you need to know before calling it - the shape of the data, the two operations,
 and the algorithms behind them.
+{:.lede}
 
-## 📏 Dimensions
+## 📐 Dimensions
 
 Every bin and every item is a box: a length, a width and a height. Binacle.Net knows nothing else about them.
 
-- **Integers, in one unit.** Centimetres are assumed, but any unit works as long as every bin and every item
-  uses the same one. Convert before you send, and round up - a value rounded down describes an item that is
-  smaller than the one in the warehouse.
+{% include drawing.html name="box" %}
+
+- **Use whole numbers, in one unit,** for every bin and every item. Centimeters are usual, but any unit works.
+  Round up, not down - a size rounded down describes an item smaller than the real one.
 - **Box the irregular ones.** A bottle, a tube or a bag is sent as the smallest box it fits in.
 - **Weight is not a dimension.** Binacle.Net does not read it. If a carrier has a weight limit, check it in
   your own code before or after the call.
 
-## 🧩 Fit and Pack
+## 🧩 Fit and pack
 
 Binacle.Net does two things, and every endpoint is one or the other.
 
@@ -49,24 +52,27 @@ item goes into.
 ### ⚖️ First Fit Decreasing (FFD)
 Each item goes into the first space it fits in.
 
-- ✅ Fast - it never compares spaces.
-- ⚖️ Can leave room unused, because it takes the first space and not the tightest one.
+- Fast - it never compares spaces.
+- **Costs** Can leave room unused, because it takes the first space and not the tightest one.
+{: .labelled-list }
 
 ### 🧊 Worst Fit Decreasing (WFD)
 Each item goes into the space that leaves the most room behind.
 
-- ✅ Spreads items out, which helps when the leftover space matters more than the fit.
-- ⚖️ Rarely the tightest packing.
+- Spreads items out, which helps when the leftover space matters more than the fit.
+- **Costs** Rarely the tightest packing.
+{: .labelled-list }
 
 ### 📏 Best Fit Decreasing (BFD)
 Each item goes into the space that leaves the least room behind.
 
-- ✅ The tightest placement it can find for each item.
-- ⚖️ Looks at every candidate space for every item, so it is the slowest of the three.
+- The tightest placement it can find for each item.
+- **Costs** Looks at every candidate space for every item, so it is the slowest of the three.
+{: .labelled-list }
 
 ### 🏆 Best
 Runs more than one of the three and keeps the best result. The response says which one produced it. Only
-[V4]({% vlink /api/v4.md %}) offers it, and its page says which heuristics each route runs.
+[V4]({% vlink /api/v4.md %}) offers it, and its page says which heuristics each endpoint runs.
 
 > Which algorithm is fastest, or packs tightest, depends on your bins and items. These descriptions say what
 > each one does, not how they rank. If it matters to your workload, measure all of them on your own data.
@@ -74,5 +80,6 @@ Runs more than one of the three and keeps the best result. The response says whi
 
 ## ➡️ Where to go next
 
-- [API]({% vlink /api/index.md %}) - the endpoints, and where the algorithm is chosen.
-- [Presets]({% vlink /configuration/core/presets.md %}) - your bin set, so a request need not carry the bins.
+- [API]({% vlink /api/index.md %}) - The endpoints, and where the algorithm is chosen.
+- [Presets]({% vlink /configuration/core/presets.md %}) - Your bin set, so a request need not carry the bins.
+{: .doors }

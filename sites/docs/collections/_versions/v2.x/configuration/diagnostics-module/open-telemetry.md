@@ -1,10 +1,10 @@
 ---
-title: Open Telemetry
+title: OpenTelemetry
 description: >-
   Push traces, metrics and logs from Binacle.Net to Grafana, Jaeger, Prometheus or Azure Application
   Insights. The OpenTelemetry.json settings.
 nav:
-  parent: Diagnostics Module
+  parent: Diagnostics module
   order: 4
   icon: 📡
 ---
@@ -71,7 +71,7 @@ You can modify OpenTelemetry configuration using **Production Overrides** by cre
 - 📌 **Full Path**: `/app/Config_Files/DiagnosticsModule/OpenTelemetry.Production.json`
 
 For more information on overriding configurations, refer to the
-[Configuration]({% vlink /configuration/index.md %}#%EF%B8%8F-overriding-configuration) page.
+[Configuration]({% vlink /configuration/index.md %}#-overriding-configuration) page.
 
 ## 🔧 Configuration Options
 

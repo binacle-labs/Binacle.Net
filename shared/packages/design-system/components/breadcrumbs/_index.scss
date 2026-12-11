@@ -1,0 +1,30 @@
+// Where a docs page sits, from the docs home down.
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin-bottom: calc(var(--step) * 1.5);
+
+  > * + *::before {
+    content: "/";
+    margin-right: 8px;
+  }
+
+  [aria-current] {
+    color: var(--ink);
+  }
+}
+
+// Tall enough to tap without hitting the line below when the trail wraps on a phone.
+.breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ink);
+  }
+}

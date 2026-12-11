@@ -7,8 +7,8 @@ doing, copy the folder, and change `Presets.json` to your own bin set.
 |---|---|---|
 | [minimal](minimal) | You want the smallest thing that answers | none |
 | [quickstart](quickstart) | You are trying Binacle.Net out for the first time | docs + web UI |
-| [prod](prod) | **Your own backend calls the API** | health checks, packing logs |
-| [service](service) | **Callers you do not control reach the API directly** | + docs, accounts, JWT auth, rate limiting, a database |
+| [prod](prod) | Your own backend calls the API | health checks, packing logs |
+| [service](service) | Callers you do not control reach the API directly | + docs, accounts, JWT auth, rate limiting, a database |
 | [full](full) | You want to see everything it can do, on a machine nobody else can reach | everything, including `/_debug` |
 
 ## 🤔 Which of prod and service?
@@ -34,7 +34,7 @@ configuration anywhere other people can reach.
 ## 🏷️ About the image tag
 
 Every sample pins `binacle/binacle-net:3`, the major tag, which follows every 3.x release and never a new
-major. `service` is the exception and pins `3.1`: the Service Module may change between minor releases, so that
+major. `service` is the exception and pins `3.2`: the Service Module may change between minor releases, so that
 sample moves to a new minor by hand. `latest` follows the newest release across majors, which is right for
 trying things out and wrong for anything you keep.
 

@@ -2,7 +2,7 @@
 title: Samples
 description: >-
   Sample configurations for running Binacle.Net with Docker Compose: a minimal setup, a full deployment,
-  or the UI Module only.
+  or the UI module only.
 nav:
   order: 7
   icon: 📦
@@ -17,9 +17,9 @@ Choose the setup that fits your needs, whether it's a minimal setup, a full depl
 ## 🐳 Docker
 These samples demonstrate how to run Binacle.Net using Docker Compose.
 
-- [Minimal Setup]({% vlink samples/docker/minimal-setup/index.md %}): A minimal Docker Compose setup for Binacle.Net.
-- [Full Deployment]({% vlink samples/docker/full-deployment/index.md %}): A complete setup with all features enabled.
-- [UI Module Only]({% vlink samples/docker/ui-module-only/index.md %}): A sample with just the UI Module enabled.
+- [Minimal setup]({% vlink samples/docker/minimal-setup/index.md %}): A minimal Docker Compose setup for Binacle.Net.
+- [Full deployment]({% vlink samples/docker/full-deployment/index.md %}): A complete setup with all features enabled.
+- [UI module only]({% vlink samples/docker/ui-module-only/index.md %}): A sample with just the UI module enabled.
 
 ## 📄 Copying these files
 Every file on these pages is under the **MIT License**, not the licence covering the API code. Copy one into

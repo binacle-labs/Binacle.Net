@@ -1,5 +1,5 @@
 ---
-title: ViPaq Protocol
+title: ViPaq protocol
 description: >-
   The ViPaq wire format as Binacle.Net writes and reads it. Strings from this version do not decode in
   v3.0.0 or later.
@@ -14,7 +14,7 @@ that is small to store, cheap to send and easy to share. It carries the bin's di
 dimensions and position, which is everything needed to redraw the packing. This page is the wire format as
 Binacle.Net {{ page.version_label }} writes and reads it.
 
-> ⚠️ ViPaq is experimental and may change between versions.
+> ViPaq is experimental and may change between versions.
 >
 > Strings produced by this version are not readable by Binacle.Net v3.0.0 or later, which uses a different format.
 {: .block-warning}

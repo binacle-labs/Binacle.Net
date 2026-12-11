@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- comment -%} No sidebar or outline: there is no page here to find your way around. {%- endcomment %}
+{% include header.html %}
+
+<main id="content" class="doc">
+  <h1 class="doc__title">{{ page.heading }}</h1>
+  <div class="doc__body">
+    {{ content }}
+  </div>
+</main>
+
+{% include footer.html %}

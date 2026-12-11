@@ -1,8 +1,8 @@
 ---
 id: vipaq/typescript
-description: Binacle.ViPaq TypeScript mirror (vipaq/packages/binacle-vipaq) — public API and how it differs from the C# library
-verified: 2026-09-29
-check: TS API signatures, the package root index.ts re-exports and every row of the divergence table match vipaq/packages/binacle-vipaq/
+description: Binacle.ViPaq TypeScript mirror (vipaq/packages/vipaq) — public API and how it differs from the C# library
+verified: 2026-12-10
+check: TS API signatures, the package root index.ts re-exports and every row of the divergence table match vipaq/packages/vipaq/
 also_update:
   - vipaq
 paths:
@@ -11,24 +11,24 @@ paths:
 
 # ViPaq — TypeScript Mirror
 
-`vipaq/packages/binacle-vipaq` is a **hand-maintained** TypeScript reimplementation of the ViPaq format — no
+`@binacle/vipaq`, in `vipaq/packages/vipaq`, is a **hand-maintained** TypeScript reimplementation of the ViPaq format — no
 codegen, no shared schema. It mirrors the C# file structure by hand, and the two are kept byte-compatible by hand.
 Any change to the C# wire must be replicated here. The normative format is `vipaq/PROTOCOL.md`; see
 `$vipaq` for the C# side.
 
 ## Public API
 
-`ViPaqSerializer` is the default export of `src/ViPaqSerializer.ts` and a **named** export of the package root
-`index.ts`. It exposes two **async** static methods:
+`ViPaqSerializer` is a named export of `src/vipaq-serializer.ts`, re-exported from the package root `index.ts`.
+It exposes two **async** static methods:
 
 ```ts
 ViPaqSerializer.serialize(
   bin: Dimensions,
   items: (Dimensions & Coordinates)[],
   options?: ViPaqSerializationOptions,   // { compress?: boolean; layout?: Layout }
-): Promise<Uint8Array>
+): Promise<Uint8Array<ArrayBuffer>>
 
-ViPaqSerializer.deserialize(data: Uint8Array): Promise<DeserializedResult>   // { bin, items }
+ViPaqSerializer.deserialize(data: Uint8Array<ArrayBuffer>): Promise<DeserializedResult>   // { bin, items }
 ```
 
 Both work in raw bytes (no base64). They are **async** because the codec uses the Web Streams
@@ -36,9 +36,9 @@ Both work in raw bytes (no base64). They are **async** because the codec uses th
 `compress` (default `false`) and `layout` (default `RowMajor`). `index.ts` re-exports `Dimensions`, `Coordinates`,
 `Layout`, and the `ViPaqSerializationOptions` type.
 
-`src/headerNotation.ts` mirrors C# `HeaderNotation` — the header's text form for the test vectors,
+`src/header-notation.ts` mirrors C# `HeaderNotation` — the header's text form for the test vectors,
 `v{N}_{raw|comp}_{row|col}_{binW}_{itemDimW}_{itemCoordW}` (e.g. `v1_comp_col_16_8_16`). The **geometry** text
-notation (`"LxWxH (X,Y,Z) [Q]"`) is **not** here — it lives in the shared `binacle-compact-notation` package (the
+notation (`"LxWxH (X,Y,Z) [Q]"`) is **not** here — it lives in the shared `@binacle/compact-notation` package (the
 TS mirror of C# `Binacle.CompactNotation`), which both the vector parser and the interop generator import.
 
 ## Identical to C# (by design)

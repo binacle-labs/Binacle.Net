@@ -14,7 +14,7 @@ files hold the carve-outs.
 | Rule | In one line |
 |---|---|
 | [never-commit](never-commit.md) | Never commit, stage or push. Leave changes in the working tree. |
-| [never-edit-published-sites](never-edit-published-sites.md) | Never edit anything under `sites/`. One carve-out, for security fixes to sample files. |
+| [never-edit-published-sites](never-edit-published-sites.md) | Never edit anything under `sites/`. Carve-outs: the READMEs, security fixes to sample files. |
 | [never-run-long-commands](never-run-long-commands.md) | The maintainer runs every suite, bench and measure. An agent never does. |
 | [who-references-whom](who-references-whom.md) | The one reference matrix. Every layer, the outward boundary, the four exceptions. |
 | [talking-to-the-maintainer](talking-to-the-maintainer.md) | In chat: plain English, no flattery, say when he is wrong. A question gets an answer, not work. |
@@ -25,7 +25,8 @@ files hold the carve-outs.
 
 | About to... | Read |
 |---|---|
-| write or edit a **code comment** | [comments-are-for-humans](comments-are-for-humans.md) - the not-obvious thing only; the reasoning goes in `design/` |
+| write or edit a **code comment** - in any language, Sass and HTML too | [comments-are-for-humans](comments-are-for-humans.md) - the reason for the line, short and plain; the long reasoning goes in `.agents/design/` |
+| write **words on a site page**, or add a page, band or include to a site | [words-in-markdown-not-html](words-in-markdown-not-html.md) - markdown or a data file, never HTML; no HTML inside markdown |
 | write **text a user will see** - exception, log line, OpenAPI description, UI string | [plain-ascii-for-user-text](plain-ascii-for-user-text.md) |
 | write **any doc, comment or explanation** | [plain-language](plain-language.md) |
 | write a **doc, README or results file** a human reads | [a-doc-is-not-a-report](a-doc-is-not-a-report.md) - state what is true, not what you did to find it |
@@ -37,6 +38,10 @@ files hold the carve-outs.
 | write or edit a **plan** | [plans-do-not-schedule-themselves](plans-do-not-schedule-themselves.md) |
 | write anything a human reads **outside `.agents/`** | [ref-codes-stay-in-the-agent-docs](ref-codes-stay-in-the-agent-docs.md) |
 | add a **fact** to any file under `.agents/` | [one-fact-one-place](one-fact-one-place.md) |
+| **name** something in code, or give a name, value or class a new use | [one-name-one-job](one-name-one-job.md) |
+| choose a **key or id**, or match on text a page shows | [keep-ids-apart-from-shown-words](keep-ids-apart-from-shown-words.md) |
+| **store** a value, add a class or flag, or copy a number the code already has | [compute-derived-state](compute-derived-state.md) |
+| copy a value into a **system that cannot read it** | [things-that-must-agree-get-a-test](things-that-must-agree-get-a-test.md) |
 | **edit a doc or design record** | [keep-verified-current](keep-verified-current.md) |
 | add **any link or `$` reference**, anywhere | [who-references-whom](who-references-whom.md) |
 | touch a **release file**, or pick what to work on next | [the-release-set](the-release-set.md) |

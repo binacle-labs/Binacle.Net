@@ -36,11 +36,17 @@ jobs:
       - name: Install npm packages
         run: npm ci --ignore-scripts
 
-      # ruby/, not a site: the gems share one Gemfile there and the sites have their own.
+      # Not a site: the generic gems share one Gemfile in ruby/, the gems only the sites read another in
+      # sites/ruby/, and each site has its own.
       - name: Setup - Ruby
         uses: ./.github/actions/setup-ruby
         with:
           working-directory: ruby
+
+      - name: Setup - Ruby, the site gems
+        uses: ./.github/actions/setup-ruby
+        with:
+          working-directory: sites/ruby
 
       # !cancelled() so every test still runs after one fails - you see all the red, not just the first.
       - name: Test - binacle-compact-notation
@@ -51,18 +57,22 @@ jobs:
         if: ${{ !cancelled() }}
         run: just test ts_binacle-vipaq_unit
 
-      - name: Test - binacle-net-client
+      - name: Test - binacle-api-client
         if: ${{ !cancelled() }}
-        run: just test ts_binacle-net-client_unit
+        run: just test ts_binacle-api-client_unit
 
       # Bundled by sites/admin alone, which is local only - but a site is what bundles it, so it runs here.
-      - name: Test - binacle-net-service-client
+      - name: Test - binacle-service-client
         if: ${{ !cancelled() }}
-        run: just test ts_binacle-net-service-client_unit
+        run: just test ts_binacle-service-client_unit
 
-      - name: Test - binacle-net-ui
+      - name: Test - binacle-apps
         if: ${{ !cancelled() }}
-        run: just test ts_binacle-net-ui_unit
+        run: just test ts_binacle-apps_unit
+
+      - name: Test - binacle-design-system
+        if: ${{ !cancelled() }}
+        run: just test ts_binacle-design-system_unit
 
       - name: Test - cookies
         if: ${{ !cancelled() }}
@@ -72,13 +82,25 @@ jobs:
         if: ${{ !cancelled() }}
         run: just test ts_theme-switcher_unit
 
-      - name: Test - binacle-docs-versions
+      - name: Test - binacle-demo
         if: ${{ !cancelled() }}
-        run: just test rb_binacle-docs-versions_unit
+        run: just test rb_binacle-demo_unit
+
+      - name: Test - binacle-docs
+        if: ${{ !cancelled() }}
+        run: just test rb_binacle-docs_unit
 
       - name: Test - binacle-robots
         if: ${{ !cancelled() }}
         run: just test rb_binacle-robots_unit
+
+      - name: Test - binacle-sites-core
+        if: ${{ !cancelled() }}
+        run: just test rb_binacle-sites-core_unit
+
+      - name: Test - binacle-www
+        if: ${{ !cancelled() }}
+        run: just test rb_binacle-www_unit
 
       - name: Test - jekyll-breadcrumb-trail
         if: ${{ !cancelled() }}

@@ -1,0 +1,13 @@
+// The first Tab stop on every page. Hidden until focused, so only keyboard users meet it.
+.skip-link {
+  position: absolute;
+
+  // Above the drawers, so it shows with one open.
+  z-index: 70;
+  top: 8px;
+  left: 8px;
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+  }
+}

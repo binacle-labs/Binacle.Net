@@ -1,4 +1,4 @@
-import converter from "../src/converter";
+import { converter } from "../src/converter";
 
 // The two regexes are upstream js-cookie's. They decide which characters survive a round trip literally
 // and which come back percent-encoded, so the character sets are pinned here rather than described.
@@ -21,7 +21,7 @@ describe("write", () => {
 	});
 
 	test("encodes the characters that would break the cookie string", () => {
-		const value = "\";,\\%";
+		const value = '";,\\%';
 
 		const written = converter.write(value);
 
@@ -49,7 +49,7 @@ describe("read", () => {
 	});
 
 	test("strips the quotes around a quoted value", () => {
-		const value = "\"quoted\"";
+		const value = '"quoted"';
 
 		const read = converter.read(value);
 
@@ -58,17 +58,14 @@ describe("read", () => {
 });
 
 describe("round trip", () => {
-	test.each([
-		"plain",
-		"a b",
-		"#$&+/:<=>?@[]^`{|}",
-		"\";,\\%",
-		"caf\u00e9",
-	])("'%s' survives write then read", (value) => {
-		const written = converter.write(value);
+	test.each(["plain", "a b", "#$&+/:<=>?@[]^`{|}", '";,\\%', "caf\u00e9"])(
+		"'%s' survives write then read",
+		(value) => {
+			const written = converter.write(value);
 
-		const read = converter.read(written);
+			const read = converter.read(written);
 
-		expect(read).toBe(value);
-	});
+			expect(read).toBe(value);
+		},
+	);
 });

@@ -27,9 +27,9 @@ break lives: a core endpoint keeps passing in the harness and fails in the image
 
 The harnesses boot with `WebApplicationFactory` and core modules only. Three `// TODO` comments say so:
 
-- `api/test/Binacle.Net.IntegrationTests/BinacleApi.cs:35`
+- `api/test/Binacle.Net.IntegrationTests/BinacleApi.cs:34`
 - `api/test/Binacle.Net.IntegrationTests/BinacleApiWithoutPresets.cs:33`
-- `api/test/Binacle.Net.ServiceModule.IntegrationTests/BinacleApi.cs:44`
+- `api/test/Binacle.Net.ServiceModule.IntegrationTests/BinacleApi.cs:51`
 
 In the core harness the pre-build configuration dictionary is literally empty, so Diagnostics, Service and UI
 are all off.

@@ -13,16 +13,9 @@
 </head>
 <body>
     {% gtm_body site.gtm %}
+    {% include components/skip-link.html %}
 
-    {% include glyphs.html %}
-
-    {% include header.html %}
-
-    <main id="content">
-        {{ content }}
-    </main>
-
-    {% include footer.html %}
+    {{ content }}
 
     {% script_tags site.data.includes.scripts_body_end %}
 </body>

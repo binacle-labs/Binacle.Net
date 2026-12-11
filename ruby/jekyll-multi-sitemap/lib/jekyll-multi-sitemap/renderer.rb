@@ -35,20 +35,18 @@ module Jekyll
           return ''
         end
 
+        lines = fields(site, doc, loc).map { |name, value| "#{indent}  <#{name}>#{escape(value)}</#{name}>" }
+        ["#{indent}<url>", *lines, "#{indent}</url>"].join("\n")
+      end
+
+      def self.fields(site, doc, loc)
         meta = Doc.sitemap(doc)
-        fields = {
+        {
           'loc' => loc,
           'lastmod' => Urls.xmlschema(meta['lastmod'], site),
           'changefreq' => meta['changefreq'],
           'priority' => meta['priority']
-        }
-
-        lines = fields.filter_map do |name, value|
-          next if value.nil? || value.to_s.empty?
-
-          "#{indent}  <#{name}>#{escape(value.to_s)}</#{name}>"
-        end
-        ["#{indent}<url>", *lines, "#{indent}</url>"].join("\n")
+        }.transform_values(&:to_s).reject { |_name, value| value.empty? }
       end
 
       def self.location(site, doc)

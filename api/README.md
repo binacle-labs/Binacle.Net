@@ -20,7 +20,14 @@ over versioned REST endpoints.
 | `src/Binacle.Net.ServiceModule` | `SERVICE_MODULE` | JWT auth, rate limiting, account management |
 | `src/Binacle.Net.ServiceModule.Domain` | - | Domain layer for ServiceModule |
 | `src/Binacle.Net.ServiceModule.Infrastructure` | - | Database backends (SQLite / PostgreSQL / Azure Tables) |
-| [`src/Binacle.Net.UIModule`](src/Binacle.Net.UIModule) | `UI_MODULE` | Razor Pages demo host - packing demo and ViPaq decoder |
+| [`src/Binacle.Net.UIModule`](src/Binacle.Net.UIModule) | `UI_MODULE` | The web UI - Custom Sizes, the ViPaq Decoder and This Instance, as Razor Pages |
+
+**TypeScript clients** - npm workspaces, imported by the sites and the UI module
+
+| Path | What it is |
+|---|---|
+| [`packages/api-client`](packages/api-client) | `@binacle/api-client`. A client for the v4 API, checked against a copy of its OpenAPI document |
+| [`packages/service-client`](packages/service-client) | `@binacle/service-client`. **Experimental, local only.** The same, for the service API |
 
 ## 🔢 API versions
 
@@ -39,7 +46,7 @@ just serve api [N|S|U|All]
 `N` core only · `S` with ServiceModule · `U` with UIModule · `All` everything.
 
 Once running, the API serves under `/api/v3` and `/api/v4`. With the UIs enabled, Swagger is at
-`/swagger/`, Scalar at `/scalar/`, and the packing demo at `/`.
+`/swagger/`, Scalar at `/scalar/`, and the web UI at `/`.
 
 ## 🧪 Tests
 

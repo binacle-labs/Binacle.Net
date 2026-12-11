@@ -6,6 +6,7 @@ module Jekyll
     module Doc
       def self.url(doc)
         return doc.url if doc.respond_to?(:url)
+
         field(doc, 'url')
       end
 

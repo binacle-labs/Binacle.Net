@@ -1,16 +1,4 @@
 PATH
-  remote: binacle-docs-versions
-  specs:
-    binacle-docs-versions (1.0.0)
-      jekyll (>= 4.2)
-
-PATH
-  remote: binacle-robots
-  specs:
-    binacle-robots (1.0.0)
-      jekyll (>= 4.2)
-
-PATH
   remote: jekyll-breadcrumb-trail
   specs:
     jekyll-breadcrumb-trail (1.0.0)
@@ -149,20 +137,25 @@ GEM
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
     rspec-support (3.13.7)
-    rubocop (1.90.0)
+    rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.1.0)
       parallel (>= 1.10)
       parser (>= 3.3.0.2)
       rainbow (>= 2.2.2, < 4.0)
-      regexp_parser (>= 2.9.3, < 3.0)
-      rubocop-ast (>= 1.49.0, < 2.0)
+      regexp_parser (>= 2.11.3, < 3.0)
+      rubocop-ast (>= 1.54.0, < 2.0)
       ruby-progressbar (~> 1.7)
       unicode-display_width (>= 2.4.0, < 4.0)
-    rubocop-ast (1.50.0)
+    rubocop-ast (1.54.0)
+      ast (~> 2.4)
       parser (>= 3.3.7.2)
-      prism (~> 1.7)
+      prism (>= 1.7)
+      racc
+    rubocop-rspec (3.11.0)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.92)
     ruby-progressbar (1.13.0)
     safe_yaml (1.0.5)
     sass-embedded (1.103.1-x86_64-linux-gnu)
@@ -181,8 +174,6 @@ PLATFORMS
   x86_64-linux-gnu
 
 DEPENDENCIES
-  binacle-docs-versions!
-  binacle-robots!
   jekyll-breadcrumb-trail!
   jekyll-filters!
   jekyll-gtm!
@@ -193,6 +184,7 @@ DEPENDENCIES
   jekyll-webmanifest!
   rspec (~> 3.0)
   rubocop
+  rubocop-rspec
   simplecov
   simplecov-cobertura
   simplecov_json_formatter

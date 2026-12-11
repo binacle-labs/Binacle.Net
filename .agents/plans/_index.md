@@ -27,6 +27,11 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   state: idea
   waits-on: "nobody - it is an idea. horizon: future - chosen by an agent, strike it if wrong"
   horizon: future
+- file: kubernetes-sample-log-volume.md
+  description: "The Kubernetes sample may not be able to write to its data volume, because the image runs as a non-root user and the deployment sets no fsGroup."
+  state: idea
+  waits-on: "nobody - it is an idea. Not checked on a cluster"
+  horizon: undecided
 - file: results-across-slices.md
   description: "A home for results that compare two slices - ViPaq's encode time against lib's pack time, what one request costs end to end"
   state: idea
@@ -39,6 +44,11 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nobody - it is an idea"
   horizon: undecided
   paths: ["lib/results/**", "vipaq/results/**"]
+- file: svg-drawings-as-png.md
+  description: "Serve the sites' SVG drawings as PNG pictures instead."
+  state: idea
+  waits-on: "nobody - it is an idea"
+  horizon: undecided
 - file: testing-techniques.md
   description: "The testing techniques this repo does not use - property-based, fuzzing, load, mutation - and the four yes-or-no answers"
   state: idea
@@ -96,6 +106,11 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "the signing story for a branch-built image. horizon: undecided - chosen by an agent, strike it if wrong"
   horizon: undecided
   paths: [".github/workflows/**", "tooling/ci/**", "tooling/image.just", "tooling/image/**"]
+- file: ci-cd/sample-minor-pin.md
+  description: "The Service sample pins the image to a minor version, and nothing moves it when a new minor ships."
+  state: idea
+  waits-on: "nobody - it is an idea"
+  horizon: undecided
 ```
 
 ## Lib
@@ -108,7 +123,7 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   horizon: undecided
   paths: ["lib/src/Binacle.Lib/Algorithms/**", "lib/src/Binacle.Lib/AlgorithmFactory.cs"]
 - file: lib/pgo-two-speeds.md
-  description: "Some bench processes run slow from start to end because of tiered PGO, and one process per case hides it; a code fix was tried and did not hold"
+  description: "Some bench processes run slow from start to end because of tiered PGO, and one process per case hides it; a code fix was tried and did not hold. On one core the image starts at a third of its speed and catches up once tiering is done"
   state: idea
   waits-on: "nobody - it is an idea"
   horizon: undecided
@@ -130,6 +145,11 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
 ## Shared
 
 ```yaml
+- file: shared/auto-theme-sticks.md
+  description: "On a host whose default theme is not system, picking auto does not last past the next page load."
+  state: idea
+  waits-on: "nobody - it is an idea"
+  horizon: undecided
 - file: shared/fixture-fill-per-algorithm.md
   description: "The scenario fixtures record which algorithms succeed, not how full the bin got"
   state: idea
@@ -142,10 +162,25 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nobody - it is an idea. horizon: future - chosen by an agent, strike it if wrong"
   horizon: future
   paths: ["shared/**"]
+- file: shared/icons-from-the-mark.md
+  description: "Make the favicons and logo PNGs from the design system's mark at build time, instead of keeping hand-made copies."
+  state: idea
+  waits-on: "nobody - it is an idea"
+  horizon: undecided
 - file: shared/orphaned-result-files.md
   description: "Nothing tells you a results file is stale - a dropped reporter's markdown stays on disk and git shows no change"
   state: idea
   waits-on: "nothing. Horizon picked by an agent to make the file legible; strike it if wrong"
+  horizon: undecided
+- file: shared/smallest-drawn-size.md
+  description: "Give a tiny box in the 3D view a smallest drawn size, so it stays visible beside a much larger one."
+  state: idea
+  waits-on: "nobody - it is an idea"
+  horizon: undecided
+- file: shared/type-scale.md
+  description: "Pull the design system's text sizes onto a short fixed list, as Material, Tailwind and Bootstrap do. A look change."
+  state: idea
+  waits-on: "the maintainer - he evaluates it later"
   horizon: undecided
 ```
 
@@ -163,11 +198,11 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nothing. Horizon picked by an agent to make the file legible; strike it if wrong"
   horizon: undecided
 - file: tooling/linting.md
-  description: "Answered no - linting is one decision for the whole repository, not a per-language one. TypeScript has nothing, Ruby has a config nobody runs, C# has SonarCloud but no in-build linter. Every language gets the same treatment or none does."
-  state: deferred
-  waits-on: "a decision to lint every language in this repository to the same standard - TypeScript alone is not the question"
+  description: "Linting is one decision for the whole repository, not a per-language one. TypeScript and Sass have their settings in the repository and a recipe. Ruby has the settings and no recipe. C# has no answer yet, and no linter runs in CI."
+  state: blocked
+  waits-on: "the maintainer - a recipe for Ruby, an answer for C#, and whether any of them gates a pull request"
   horizon: undecided
-  paths: ["packages/**", "sites/**", "api/src/Binacle.Net.UIModule/**", "vipaq/packages/**", "ruby/**", ".editorconfig"]
+  paths: ["packages/**", "shared/packages/**", "api/packages/**", "sites/**", "api/src/Binacle.Net.UIModule/**", "vipaq/packages/**", "ruby/**", ".editorconfig"]
 - file: tooling/regen-check-runs-nowhere.md
   description: "`just regen check` is called by no workflow, and two of the files it covers cannot pass it - .NET's deflate output moves between SDK patch versions and nothing pins the SDK"
   state: ready
