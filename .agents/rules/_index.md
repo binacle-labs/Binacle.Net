@@ -20,6 +20,11 @@ are fetched when their `when:` fires. See [README.md](README.md) for the trigger
   when: "writing or editing a code comment"
   load: on-trigger
   paths: ["**/*.cs", "**/*.ts", "**/*.js", "**/*.csproj", "**/*.props", "**/*.just", "**/*.yml", "**/*.scss", "**/*.css", "**/*.html"]
+- file: compute-derived-state.md
+  description: "A value that follows from another is computed where it is used, never written down beside it."
+  when: "storing a value, adding a class or flag, or copying a number that already exists elsewhere in the code"
+  load: on-trigger
+  paths: ["**/*.cs", "**/*.cshtml", "**/*.ts", "**/*.js", "**/*.scss", "**/*.html", "**/*.rb"]
 - file: config-goes-in-the-tools-own-file.md
   description: "If a tool reads a config file, use it. Do not invent a config format the code has to parse itself."
   when: "passing settings to a tool, or writing a table or list inside a script, recipe or workflow"
@@ -44,6 +49,11 @@ are fetched when their `when:` fires. See [README.md](README.md) for the trigger
   description: "One session, one step. Read only what the step needs, tell the maintainer to start fresh before the session gets big, and split big work into files one session can finish."
   when: "at the start of a session, when a task grows, and when planning work"
   load: always
+- file: keep-ids-apart-from-shown-words.md
+  description: "An id the code matches on is never the word a person reads. Give it a short fixed id and keep the shown word apart."
+  when: "choosing a key, id or lookup value, or matching on text that is shown on a page"
+  load: on-trigger
+  paths: ["**/*.cs", "**/*.cshtml", "**/*.ts", "**/*.js", "**/*.scss", "**/*.html", "**/*.rb"]
 - file: keep-verified-current.md
   description: "When you edit a doc, update its verified date and check its also_update list. One carve-out - a prose-only edit that checks nothing against code does not bump the date."
   when: "editing any doc or design record"
@@ -71,6 +81,11 @@ are fetched when their `when:` fires. See [README.md](README.md) for the trigger
   when: "adding a fact to any file under .agents/"
   load: on-trigger
   paths: [".agents/**"]
+- file: one-name-one-job.md
+  description: "Each name, value or number in the code means one thing. When one starts doing two jobs, split it."
+  when: "naming something in code, or giving an existing name, value or class a new use"
+  load: on-trigger
+  paths: ["**/*.cs", "**/*.cshtml", "**/*.ts", "**/*.js", "**/*.scss", "**/*.html", "**/*.rb"]
 - file: only-the-maintainer-decides.md
   description: "A plan holds suggestions. Only the maintainer turns one into a decision, in his own words. A suggestion is never a reason to argue with him."
   when: "writing into any file under .agents/, writing anything for the next session, or acting on what a plan says"
@@ -101,6 +116,11 @@ are fetched when their `when:` fires. See [README.md](README.md) for the trigger
   when: "touching a release file, or deciding what to work on next"
   load: on-trigger
   paths: [".agents/release-v*.md", ".agents/post-release-v*.md"]
+- file: things-that-must-agree-get-a-test.md
+  description: "When the same fact has to live in two places that cannot read each other, a unit test checks they agree."
+  when: "copying a value from one system, language or file into another that cannot read it"
+  load: on-trigger
+  paths: ["**/*.cs", "**/*.cshtml", "**/*.ts", "**/*.js", "**/*.scss", "**/*.html", "**/*.rb"]
 - file: who-references-whom.md
   description: "The one reference matrix - what every file type may point at, what it may never point at, and the four exceptions. Docs and design point at each other; nothing outside .agents/ points into it, ever."
   when: "adding any link, $ reference or pointer, anywhere in the repo"

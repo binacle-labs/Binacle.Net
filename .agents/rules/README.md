@@ -38,6 +38,10 @@ files hold the carve-outs.
 | write or edit a **plan** | [plans-do-not-schedule-themselves](plans-do-not-schedule-themselves.md) |
 | write anything a human reads **outside `.agents/`** | [ref-codes-stay-in-the-agent-docs](ref-codes-stay-in-the-agent-docs.md) |
 | add a **fact** to any file under `.agents/` | [one-fact-one-place](one-fact-one-place.md) |
+| **name** something in code, or give a name, value or class a new use | [one-name-one-job](one-name-one-job.md) |
+| choose a **key or id**, or match on text a page shows | [keep-ids-apart-from-shown-words](keep-ids-apart-from-shown-words.md) |
+| **store** a value, add a class or flag, or copy a number the code already has | [compute-derived-state](compute-derived-state.md) |
+| copy a value into a **system that cannot read it** | [things-that-must-agree-get-a-test](things-that-must-agree-get-a-test.md) |
 | **edit a doc or design record** | [keep-verified-current](keep-verified-current.md) |
 | add **any link or `$` reference**, anywhere | [who-references-whom](who-references-whom.md) |
 | touch a **release file**, or pick what to work on next | [the-release-set](the-release-set.md) |
