@@ -50,6 +50,10 @@ it constructs the internal algorithm classes.
   This keeps every version (including v1) under test without coupling it to the production factory.
 - `TestAlgorithmFactory<TAlgorithm>` — `delegate TAlgorithm (ScenarioBin bin, List<ScenarioItem> items)` — and
   `TestOperationParameters`, the `IOperationParameters` a test hands to `Execute`.
+- `GeometryChecks` — `EvaluateGeometry(minimumSupportPercent)` on an `OperationResult`: every packed item inside
+  the bin, no two overlapping, and every item above the floor resting on items whose tops meet its base, by at
+  least the share given (any contact when 0). `MinimumSupportPercent(Algorithm)` gives the share: 100 for FFD,
+  WFD and BFD, whose spaces always sit fully on the floor or one item's top. Throws on the first fault.
 - `ScenarioChecks` — the two `EvaluateResult` extensions, on `ScenarioMetrics` and on `AlgorithmResult`
   (**not** on `ScenarioResult`, which is the map). The `AlgorithmResult` one picks the packing or the fitting
   expected status by `result.AlgorithmOperation`, then throws on mismatch. `OperationResultExtensions` holds
@@ -78,13 +82,15 @@ void AssertResult(Scenario scenario, OperationResult result)
 ```
 
 `GetScenarioByName` resolves from `Binacle.Data.All.GetByName`. `Run` builds the algorithm
-and calls `Execute(parameters)`, checking nothing. `AssertResult` does both checks — `Metrics` pins how the
-algorithm got there, `Result` pins where it landed — and is marked `[AssertionMethod]` so the analyser knows
-where the assertion lives:
+and calls `Execute(parameters)`, checking nothing. `AssertResult` does three checks — `Metrics` pins how the
+algorithm got there, `Result` pins where it landed, `EvaluateGeometry` that every item sits where it can — and is marked
+`[AssertionMethod]` so the analyser knows where the assertion lives:
 
 ```csharp
+var algorithm = result.AlgorithmInfo.Algorithm;
 scenario.Metrics.EvaluateResult(result);
-scenario.Result.For(result.AlgorithmInfo.Algorithm).EvaluateResult(result);
+scenario.Result.For(algorithm).EvaluateResult(result);
+result.EvaluateGeometry(GeometryChecks.MinimumSupportPercent(algorithm));
 ```
 
 **`scenario.Result` is a map keyed by algorithm**, so the assert picks the entry for whichever algorithm ran

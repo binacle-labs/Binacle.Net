@@ -47,11 +47,14 @@ public sealed class CommonTestingFixture : IDisposable
 		return algorithmInstance.Execute(parameters);
 	}
 
-	// Assert. Both checks have to run: Metrics pins how the algorithm got there, Result pins where it landed.
+	// Assert. All three checks have to run: Metrics pins how the algorithm got there, Result pins where it landed,
+	// geometry that every item is where it can be.
 	[AssertionMethod]
 	public void AssertResult(Scenario scenario, OperationResult result)
 	{
+		var algorithm = result.AlgorithmInfo.Algorithm;
 		scenario.Metrics.EvaluateResult(result);
-		scenario.Result.For(result.AlgorithmInfo.Algorithm).EvaluateResult(result);
+		scenario.Result.For(algorithm).EvaluateResult(result);
+		result.EvaluateGeometry(GeometryChecks.MinimumSupportPercent(algorithm));
 	}
 }
