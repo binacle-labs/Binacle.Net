@@ -16,4 +16,9 @@ public class Full_WFD_Packing : FullBase
 	[BenchmarkOrder(20)]
 	public OperationResult v2()
 		=> this.Run(AlgorithmFactories.WFD_v2);
+
+	[Benchmark]
+	[BenchmarkOrder(30)]
+	public OperationResult v3()
+		=> this.Run(AlgorithmFactories.WFD_v3);
 }
