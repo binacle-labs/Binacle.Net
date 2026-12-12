@@ -45,7 +45,7 @@ does not reference it). `Binacle.Lib` grants it friend access, because
 it constructs the internal algorithm classes.
 
 - `AlgorithmFactories.cs` defines one `TestAlgorithmFactory<IPackingAlgorithm>` static per version — `FFD_v1/_v2`,
-  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1` — each constructing the algorithm directly
+  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1/_v2` — each constructing the algorithm directly
   (`new FirstFitDecreasing_v2<ScenarioBin, ScenarioItem>(bin, items)`), **not** through `IAlgorithmFactory`/DI.
   This keeps every version (including v1) under test without coupling it to the production factory.
 - `TestAlgorithmFactory<TAlgorithm>` — `delegate TAlgorithm (ScenarioBin bin, List<ScenarioItem> items)` — and
@@ -147,7 +147,7 @@ In `lib/bench/`. Three tiers, the tier in the class name. `BenchmarkBase` holds 
   every Bischoff problem. `short` job by default.
 
 Every recipe takes `dry`, `quick` or `precise`: the dry job, the short job, the default job.
-Every class is `[MemoryDiagnoser]`. The recipe picks a tier with `--filter '*.<Tier>_*'`. Every FFD, WFD and BFD `v1` method carries the deleted-with-v1 comment; AP's `v1` is its only version.
+Every class is `[MemoryDiagnoser]`. The recipe picks a tier with `--filter '*.<Tier>_*'`. Every `v1` method carries the deleted-with-v1 comment.
 
 ## Binacle.Lib.Benchmarks.ParallelAlgorithms
 

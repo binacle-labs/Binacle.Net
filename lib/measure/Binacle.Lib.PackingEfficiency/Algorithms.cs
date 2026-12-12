@@ -19,20 +19,22 @@ internal static class Algorithms
 	public static readonly MeasuredAlgorithm BFD_v2 = new("BFD", 2, AlgorithmFactories.BFD_v2);
 	public static readonly MeasuredAlgorithm BFD_v3 = new("BFD", 3, AlgorithmFactories.BFD_v3);
 	public static readonly MeasuredAlgorithm AP_v1 = new("AP", 1, AlgorithmFactories.AP_v1);
+	public static readonly MeasuredAlgorithm AP_v2 = new("AP", 2, AlgorithmFactories.AP_v2);
 
 	// Every version the runner packs.
 	public static readonly MeasuredAlgorithm[] All =
-		[FFD_v1, FFD_v2, WFD_v1, WFD_v2, WFD_v3, BFD_v1, BFD_v2, BFD_v3, AP_v1];
+		[FFD_v1, FFD_v2, WFD_v1, WFD_v2, WFD_v3, BFD_v1, BFD_v2, BFD_v3, AP_v1, AP_v2];
 
 	// packing-efficiency.md: one column each, in this order, and what Best and Margin compare.
 	public static readonly MeasuredAlgorithm[] PackingEfficiency =
-		[FFD_v2, WFD_v2, BFD_v2, AP_v1];
+		[FFD_v2, WFD_v2, BFD_v2, AP_v2];
 
 	// version-parity.md: one section each, comparing the versions listed.
 	public static readonly MeasuredAlgorithm[][] VersionParity =
 	[
 		[FFD_v1, FFD_v2],
 		[WFD_v1, WFD_v2, WFD_v3],
-		[BFD_v1, BFD_v2, BFD_v3]
+		[BFD_v1, BFD_v2, BFD_v3],
+		[AP_v1, AP_v2]
 	];
 }

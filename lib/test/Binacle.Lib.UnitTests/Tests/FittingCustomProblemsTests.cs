@@ -110,4 +110,15 @@ public class FittingCustomProblemsTests : IClassFixture<CommonTestingFixture>
 
 		this.Fixture.AssertResult(testScenario, result);
 	}
+
+	[Theory]
+	[MemberData(nameof(CustomProblems.TheoryNames), MemberType = typeof(CustomProblems))]
+	public void CustomProblems_Fitting_AP_v2(string scenario)
+	{
+		var testScenario = this.Fixture.GetScenarioByName(scenario);
+
+		var result = this.Fixture.Run(AlgorithmFactories.AP_v2, testScenario, AlgorithmOperation.Fitting);
+
+		this.Fixture.AssertResult(testScenario, result);
+	}
 }

@@ -6,8 +6,14 @@ public class Sample_AP_Packing : SampleBase
 	protected override AlgorithmOperation Operation
 		=> AlgorithmOperation.Packing;
 
-	[Benchmark]
+	// Deleted with v1.
+	[Benchmark(Baseline = true)]
 	[BenchmarkOrder(10)]
 	public OperationResult v1()
 		=> this.Run(AlgorithmFactories.AP_v1);
+
+	[Benchmark]
+	[BenchmarkOrder(20)]
+	public OperationResult v2()
+		=> this.Run(AlgorithmFactories.AP_v2);
 }

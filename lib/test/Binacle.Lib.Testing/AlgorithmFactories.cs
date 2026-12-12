@@ -30,4 +30,7 @@ public static class AlgorithmFactories
 
 	public static TestAlgorithmFactory<IPackingAlgorithm> AP_v1 = (bin, items)
 		=> new Binacle.Lib.Algorithms.AnchorPoint_v1<ScenarioBin, ScenarioItem>(bin, items);
+
+	public static TestAlgorithmFactory<IPackingAlgorithm> AP_v2 = (bin, items)
+		=> new Binacle.Lib.Algorithms.AnchorPoint_v2<ScenarioBin, ScenarioItem>(bin, items);
 }

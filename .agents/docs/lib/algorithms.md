@@ -22,7 +22,7 @@ experimental and test-only:
 | First Fit Decreasing (FFD) | v1, v2 |
 | Best Fit Decreasing (BFD) | v1, v2, v3 (test only) |
 | Worst Fit Decreasing (WFD) | v1, v2, v3 (test only) |
-| Anchor Point (AP) | v1 (test only, experimental) |
+| Anchor Point (AP) | v1, v2 (test only, experimental) |
 
 Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
 files:
@@ -53,6 +53,8 @@ looked up. It places items on corner points of the items already packed, not in 
 differently from the other three. Items above the floor must rest on other items' tops; the share of the base
 that must rest is `MinimumSupportPercent` in its `Algorithm.cs`. The other three need no such rule: every space
 they cut sits fully on the floor or on one item's top.
+AP v2 packs as v1 does, faster: it tries each distinct turn of an item once, and stops going through the points
+once none left can end lower than the best spot found.
 Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
 
 ## Trade-offs
