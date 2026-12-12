@@ -1,15 +1,15 @@
 # Binacle.Lib.Benchmarks.Algorithms
 
-Times the three packing algorithms, v1 against v2, on scenarios from the shared data. Three tiers; the tier
+Times the packing algorithms, each version against v1, on scenarios from the shared data. Three tiers; the tier
 is the first word of the class name, so it is in the report file name too.
 
 ## 📂 What is in it
 
 | Path | What it is |
 |---|---|
-| `Smoke_<Alg>_<Op>.cs` | Rows v1 and v2; the column is one of the smoke scenarios: full bin, one type / small order / typical container / many item types |
-| `Sample_<Alg>_<Op>.cs` | Rows v1 and v2; the column is one of the picked Bischoff problems, named `<category> (<id>)` |
-| `Full_<Alg>_<Op>.cs` | Rows v1 and v2; the column is every Bischoff problem |
+| `Smoke_<Alg>_<Op>.cs` | One row per version, v1 the baseline; the column is one of the smoke scenarios: full bin, one type / small order / typical container / many item types |
+| `Sample_<Alg>_<Op>.cs` | One row per version, v1 the baseline; the column is one of the picked Bischoff problems, named `<category> (<id>)` |
+| `Full_<Alg>_<Op>.cs` | One row per version, v1 the baseline; the column is every Bischoff problem |
 | `SmokeBase.cs`, `SampleBase.cs`, `FullBase.cs` | Where each tier gets its scenarios; the picks are `SmokeSet`, `SampleSet` and the Bischoff data provider |
 | `BenchmarkBase.cs` | Loads the scenario before the run and runs one algorithm on it |
 | `Program.cs` | Runs the classes with the config from `shared/test/Binacle.Benchmarking`, and fails when nothing ran |

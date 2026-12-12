@@ -1,5 +1,4 @@
 using Binacle.Data;
-using Binacle.Lib.Abstractions.Algorithms;
 using Microsoft.Extensions.Logging;
 using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
 
@@ -8,18 +7,6 @@ namespace Binacle.Lib.PackingEfficiency;
 // Packs every Bischoff suite scenario with every algorithm version, once.
 internal sealed class PackingRunner : IRunner
 {
-	private static readonly (string Family, int Version, TestAlgorithmFactory<IPackingAlgorithm> Create)[] algorithms =
-	[
-		("FFD", 1, AlgorithmFactories.FFD_v1),
-		("FFD", 2, AlgorithmFactories.FFD_v2),
-		("WFD", 1, AlgorithmFactories.WFD_v1),
-		("WFD", 2, AlgorithmFactories.WFD_v2),
-		("WFD", 3, AlgorithmFactories.WFD_v3),
-		("BFD", 1, AlgorithmFactories.BFD_v1),
-		("BFD", 2, AlgorithmFactories.BFD_v2),
-		("BFD", 3, AlgorithmFactories.BFD_v3)
-	];
-
 	private readonly PackingBag bag;
 	private readonly ILogger<PackingRunner> logger;
 
@@ -37,11 +24,11 @@ internal sealed class PackingRunner : IRunner
 			foreach (var scenario in BischoffSuite.ByCollection(collectionKey))
 			{
 				var fills = new Dictionary<string, decimal>();
-				foreach (var (family, version, create) in algorithms)
+				foreach (var measured in Algorithms.All)
 				{
-					var algorithm = create(scenario.Bin, scenario.Items);
+					var algorithm = measured.Create(scenario.Bin, scenario.Items);
 					var result = algorithm.Execute(new TestOperationParameters { Operation = AlgorithmOperation.Packing });
-					fills[Algorithms.Key(family, version)] = result.PackedBinVolumePercentage;
+					fills[measured.Key] = result.PackedBinVolumePercentage;
 				}
 
 				var packed = new PackedScenario(

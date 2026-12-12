@@ -14,13 +14,15 @@ paths:
 
 ## Heuristics
 
-Three heuristics, each with v1 and v2. BFD and WFD also have a test-only v3:
+Three heuristics, each with v1 and v2. BFD and WFD also have a test-only v3. A fourth, Anchor Point (AP), is
+experimental and test-only:
 
 | Heuristic | Versions |
 |---|---|
 | First Fit Decreasing (FFD) | v1, v2 |
 | Best Fit Decreasing (BFD) | v1, v2, v3 (test only) |
 | Worst Fit Decreasing (WFD) | v1, v2, v3 (test only) |
+| Anchor Point (AP) | v1 (test only, experimental) |
 
 Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
 files:
@@ -29,7 +31,7 @@ files:
 |---|---|
 | `Algorithm.cs` | the `internal partial` class, its `Algorithm`/`Version`, and the constructor with its guard clauses |
 | `AlgorithmOperation.cs` | `Execute(IOperationParameters)` — the packing loop itself |
-| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types |
+| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types. AP has no `SpaceVolume.cs`: it works from points |
 
 The class is split across the first two on purpose: construction validates and flattens the input, `Execute`
 does the work, and a version's loop can be read without the setup around it.
@@ -46,6 +48,11 @@ When writing new code, always use the latest shipped version (currently v2).
 measure reach it through `AlgorithmFactories` in `lib/test/Binacle.Lib.Testing`. It differs from v2 in
 one method: `FindAvailableSpace` scans the free spaces once for the smallest (BFD) or largest (WFD) that fits,
 where v2 sorts the list first. A tie goes to the earliest space in the list, as in v1.
+**AP is test-only too**, reached the same way, and the `Algorithm` enum carries `AP` so its results can be
+looked up. It places items on corner points of the items already packed, not in split free spaces, so it packs
+differently from the other three. Items above the floor must rest on other items' tops; the share of the base
+that must rest is `MinimumSupportPercent` in its `Algorithm.cs`. The other three need no such rule: every space
+they cut sits fully on the floor or on one item's top.
 Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
 
 ## Trade-offs
@@ -55,6 +62,8 @@ Old versions are kept, and a new version starts as a copy of the latest. Why: `$
   but generally slower and less efficient than FFD or BFD.
 - **BFD** — places each item in the space leaving the least unused room. Often slightly better packing
   efficiency than FFD or WFD. Middle ground on speed.
+- **AP** — tries every point and turn, and keeps the spot whose top ends lowest, then furthest back, then
+  furthest left. Slowest of the four.
 
 ## Guarantee
 

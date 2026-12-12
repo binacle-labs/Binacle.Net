@@ -6,7 +6,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "25x25x10 [2]"
@@ -19,7 +20,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x22x15 [2]"
@@ -32,7 +34,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "25x25x10 [1]",
@@ -46,7 +49,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x22x15 [1]",
@@ -60,7 +64,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [100]"
@@ -73,7 +78,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x15x15 [8]"
@@ -86,7 +92,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "30x30x30 [2]"
@@ -99,7 +106,8 @@
     "Result": {
       "FFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
       "WFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "BFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
+      "BFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
+      "AP": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
     },
     "Items": [
       "30x30x30 [3]"
@@ -112,7 +120,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x15x15 [16]"
@@ -125,7 +134,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [5]"
@@ -138,7 +148,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [13]"
@@ -151,7 +162,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [50]"
@@ -164,7 +176,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [200]"
@@ -177,7 +190,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "300x200x100 [4]"

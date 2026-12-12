@@ -10,6 +10,7 @@ packer shows up as a diff.
 | Path | What it is |
 |---|---|
 | `Program.cs` | Wires the bag, the runner, the reporters and the writer, pointed at `lib/results/measurements/` |
+| `Algorithms.cs` | The lists, written out by hand: every version the runner packs, the columns of the fill table, the versions each parity section compares |
 | `PackingRunner.cs` | Packs every Bischoff scenario with every algorithm version and fills the bag |
 | `PackingBag.cs` | What the runner measured; every reporter reads from here |
 | `ResultFiles.cs` | The two files and the header sentence they open with |

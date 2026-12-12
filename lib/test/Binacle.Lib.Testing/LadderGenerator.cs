@@ -16,7 +16,8 @@ public static class LadderGenerator
 			{
 				["FFD"] = "FullyPacked FullyPacked",
 				["WFD"] = "FullyPacked FullyPacked",
-				["BFD"] = "FullyPacked FullyPacked"
+				["BFD"] = "FullyPacked FullyPacked",
+				["AP"] = "FullyPacked FullyPacked"
 			}
 		);
 	}

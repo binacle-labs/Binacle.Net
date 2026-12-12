@@ -45,7 +45,7 @@ does not reference it). `Binacle.Lib` grants it friend access, because
 it constructs the internal algorithm classes.
 
 - `AlgorithmFactories.cs` defines one `TestAlgorithmFactory<IPackingAlgorithm>` static per version — `FFD_v1/_v2`,
-  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3` — each constructing the algorithm directly
+  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1` — each constructing the algorithm directly
   (`new FirstFitDecreasing_v2<ScenarioBin, ScenarioItem>(bin, items)`), **not** through `IAlgorithmFactory`/DI.
   This keeps every version (including v1) under test without coupling it to the production factory.
 - `TestAlgorithmFactory<TAlgorithm>` — `delegate TAlgorithm (ScenarioBin bin, List<ScenarioItem> items)` — and
@@ -53,7 +53,8 @@ it constructs the internal algorithm classes.
 - `GeometryChecks` — `EvaluateGeometry(minimumSupportPercent)` on an `OperationResult`: every packed item inside
   the bin, no two overlapping, and every item above the floor resting on items whose tops meet its base, by at
   least the share given (any contact when 0). `MinimumSupportPercent(Algorithm)` gives the share: 100 for FFD,
-  WFD and BFD, whose spaces always sit fully on the floor or one item's top. Throws on the first fault.
+  WFD and BFD, whose spaces always sit fully on the floor or one item's top; AP's own internal
+  `MinimumSupportPercent` for AP. Throws on the first fault.
 - `ScenarioChecks` — the two `EvaluateResult` extensions, on `ScenarioMetrics` and on `AlgorithmResult`
   (**not** on `ScenarioResult`, which is the map). The `AlgorithmResult` one picks the packing or the fitting
   expected status by `result.AlgorithmOperation`, then throws on mismatch. `OperationResultExtensions` holds
@@ -124,10 +125,12 @@ is a single comparison, so the test makes it itself with `selected.ShouldBe(scen
 
 ## Binacle.Lib.PackingEfficiency
 
-Console host (not xUnit), in `lib/measure/`. `PackingRunner` (an `IRunner`) packs every Bischoff-suite scenario
-with every algorithm version once and fills `PackingBag`; two `IReporter`s read the bag and each writes one
+Console host (not xUnit), in `lib/measure/`. `Algorithms.cs` holds three lists written out by hand: `All`, every
+version the runner packs; `PackingEfficiency`, the fill table's columns and what Best and Margin compare;
+`VersionParity`, the versions each parity section compares. `PackingRunner` (an `IRunner`) packs every
+Bischoff-suite scenario with every algorithm in `All` once and fills `PackingBag`; two `IReporter`s read the bag and each writes one
 file under `lib/results/measurements/` through `Binacle.Reporting`'s `Measure` + `MarkdownFileWriter`: `PackingEfficiencyReporter` (`packing-efficiency.md`, one row per scenario with
-the shipped fills, best and margin), `VersionParityReporter` (`version-parity.md`, one column per version, only rows
+a fill per `PackingEfficiency` entry, best and margin), `VersionParityReporter` (`version-parity.md`, one section per `VersionParity` list, one column per version, only rows
 where any version differs). `ResultFiles` holds the two `ResultFile`s and the shared header sentence. Nothing else under `lib/results/` is
 written by the harness. Not pass/fail; a change is a diff.
 
@@ -136,15 +139,15 @@ written by the harness. Not pass/fail; a change is a diff.
 In `lib/bench/`. Three tiers, the tier in the class name. `BenchmarkBase` holds the scenario, loads it in
 `[GlobalSetup]` through the abstract `Load`, and `Run(factory)` executes it with the abstract `Operation`.
 
-- `Smoke_<FFD|WFD|BFD>_<Packing|Fitting>` (`SmokeBase`): rows `v1` (baseline) and `v2`, the column from
+- `Smoke_<Alg>_<Packing|Fitting>` (`SmokeBase`): one row per version, `v1` the baseline, the column from
   `[ParamsSource]` over `SmokeSet.Names`. `short` job by default.
-- `Sample_<FFD|WFD|BFD>_<Packing|Fitting>` (`SampleBase`): rows `v1` (baseline) and `v2`, the column over
+- `Sample_<Alg>_<Packing|Fitting>` (`SampleBase`): one row per version, `v1` the baseline, the column over
   `SampleSet.Names`. Default job by default.
 - `Full_<Alg>_<Op>` (`FullBase`): the same rows, the column over `Binacle.Data.BischoffSuite.DataProvider.Names`,
   every Bischoff problem. `short` job by default.
 
 Every recipe takes `dry`, `quick` or `precise`: the dry job, the short job, the default job.
-Every class is `[MemoryDiagnoser]`. The recipe picks a tier with `--filter '*.<Tier>_*'`. Every `v1` method carries the deleted-with-v1 comment.
+Every class is `[MemoryDiagnoser]`. The recipe picks a tier with `--filter '*.<Tier>_*'`. Every FFD, WFD and BFD `v1` method carries the deleted-with-v1 comment; AP's `v1` is its only version.
 
 ## Binacle.Lib.Benchmarks.ParallelAlgorithms
 

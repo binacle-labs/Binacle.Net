@@ -13,8 +13,9 @@ rest.
 which the demo imports. A file whose entries disagree on their items fails that run rather than being taken
 from the first entry.
 
-**Hand-authored, and every `Result` was measured.** Each was run against the API on all three algorithms, on
-both the packing and the fitting endpoint. Nothing here was guessed.
+**Hand-authored, and every `Result` was measured.** Each was run against the API on FFD, WFD and BFD, on
+both the packing and the fitting endpoint. AP, which the API cannot run, was run through the library on both
+operations. Nothing here was guessed.
 
 ## 🧾 Format
 
@@ -28,14 +29,15 @@ Same compact format as the [Bischoff suite](../bischoff-suite/README.md) and
   "Metrics": "23400 48000 13 48.75",
   "Result": {
     "FFD": "PartiallyPacked PartiallyPacked",
+    "WFD": "PartiallyPacked PartiallyPacked",
     "BFD": "FullyPacked FullyPacked",
-    "WFD": "PartiallyPacked PartiallyPacked"
+    "AP": "FullyPacked FullyPacked"
   },
   "Items": ["12x10x15 [5]", "18x10x12 [4]", "8x15x12 [4]"]
 }
 ```
 
-Half the point of this set is that the three algorithms disagree, so every entry names all three, including
+Half the point of this set is that the algorithms disagree, so every entry names every algorithm, including
 the ones where they agree. Why `Result` is keyed by algorithm and never by version is in the
 [parent README](../README.md).
 

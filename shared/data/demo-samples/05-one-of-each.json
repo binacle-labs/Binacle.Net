@@ -6,7 +6,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "24x18x14 [1]",
@@ -20,7 +21,8 @@
     "Result": {
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked"
+      "BFD": "PartiallyPacked PartiallyPacked",
+      "AP": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "24x18x14 [1]",

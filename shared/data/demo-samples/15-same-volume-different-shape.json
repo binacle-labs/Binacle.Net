@@ -6,7 +6,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "12x12x12 [16]"
@@ -19,7 +20,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "12x12x12 [16]"
@@ -32,7 +34,8 @@
     "Result": {
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked"
+      "BFD": "PartiallyPacked PartiallyPacked",
+      "AP": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "12x12x12 [16]"

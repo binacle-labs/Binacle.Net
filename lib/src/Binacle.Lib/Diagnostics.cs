@@ -30,6 +30,7 @@ internal static class DiagnosticsTags
 		Algorithm.FFD => "ffd",
 		Algorithm.WFD => "wfd",
 		Algorithm.BFD => "bfd",
+		Algorithm.AP => "ap",
 		_ => "unknown"
 	};
 

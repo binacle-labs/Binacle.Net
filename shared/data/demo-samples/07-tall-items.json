@@ -6,7 +6,8 @@
     "Result": {
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked"
+      "BFD": "FullyPacked FullyPacked",
+      "AP": "FullyPacked FullyPacked"
     },
     "Items": [
       "8x8x55 [4]"
@@ -19,7 +20,8 @@
     "Result": {
       "FFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
       "WFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "BFD": "NotPacked EarlyExit-ContainerDimensionExceeded"
+      "BFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
+      "AP": "NotPacked EarlyExit-ContainerDimensionExceeded"
     },
     "Items": [
       "8x8x55 [4]"

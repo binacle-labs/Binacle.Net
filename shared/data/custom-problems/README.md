@@ -35,7 +35,7 @@ Same compact scenario format as the [Bischoff suite](../bischoff-suite/README.md
 
 `Metrics` is pure arithmetic over `Bin` + `Items`. `Result` is the **expected** outcome the tests assert against,
 hand-set per case (these problems are authored, not converted from a source). Every problem here is small
-enough that all three algorithms land on the same answer, so each names the same pair three times. This folder
+enough that every algorithm lands on the same answer, so each names the same pair once per algorithm. This folder
 is the single source:
 `Binacle.Data` embeds these files directly (via `Link`/`LogicalName` in `Binacle.Data.csproj`) under the
 manifest name `Binacle.Data.CustomProblems.<file>`, so there is no separate copy.

@@ -14,7 +14,8 @@ public static class CubeGenerator
             {
                 ["FFD"] = "FullyPacked FullyPacked",
                 ["WFD"] = "FullyPacked FullyPacked",
-                ["BFD"] = "FullyPacked FullyPacked"
+                ["BFD"] = "FullyPacked FullyPacked",
+                ["AP"] = "FullyPacked FullyPacked"
             }
         );
     }

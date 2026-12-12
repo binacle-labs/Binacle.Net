@@ -42,11 +42,10 @@ internal class Program
 			]),
 	];
 
-	// One generator per Algorithm value, so a new algorithm in the enum is generated with no edit here.
-	// AlgorithmFactory maps each value to its v2 implementation - the version the API runs - so the suffix
-	// names the family, not the version.
+	// Only the algorithms the API runs: AlgorithmFactory cannot create the test-only ones.
+	// It maps each value to its v2 implementation, so the suffix names the family, not the version.
 	private static readonly IReadOnlyList<PackedDataGenerator> Generators =
-		[.. Enum.GetValues<Algorithm>().Select(algorithm => new PackedDataGenerator(algorithm))];
+		[.. new[] { Algorithm.FFD, Algorithm.WFD, Algorithm.BFD }.Select(algorithm => new PackedDataGenerator(algorithm))];
 
 	static async Task Main(string[] args)
 	{

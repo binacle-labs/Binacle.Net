@@ -27,4 +27,7 @@ public static class AlgorithmFactories
 
 	public static TestAlgorithmFactory<IPackingAlgorithm> BFD_v3 = (bin, items)
 		=> new Binacle.Lib.Algorithms.BestFitDecreasing_v3<ScenarioBin, ScenarioItem>(bin, items);
+
+	public static TestAlgorithmFactory<IPackingAlgorithm> AP_v1 = (bin, items)
+		=> new Binacle.Lib.Algorithms.AnchorPoint_v1<ScenarioBin, ScenarioItem>(bin, items);
 }
