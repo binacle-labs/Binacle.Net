@@ -59,4 +59,12 @@ public sealed class CommonTestingFixture : IDisposable
 		scenario.Result.For(algorithm).EvaluateResult(result);
 		result.EvaluateGeometry(GeometryChecks.MinimumSupportPercent(algorithm));
 	}
+
+	// Assert, for a run with a support share of its own. No expected status exists for it, so Result is not checked.
+	[AssertionMethod]
+	public void AssertGeometry(Scenario scenario, OperationResult result, int minimumSupportPercent)
+	{
+		scenario.Metrics.EvaluateResult(result);
+		result.EvaluateGeometry(minimumSupportPercent);
+	}
 }

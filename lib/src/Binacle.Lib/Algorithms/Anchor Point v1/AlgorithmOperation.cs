@@ -90,7 +90,7 @@ internal partial class AnchorPoint_v1<TBin, TItem>
 				if (found && !IsBetter(top, point, bestTop, spot))
 					continue;
 
-				if (Overlaps(point, item, placed) || !IsSupported(point, item, placed))
+				if (Overlaps(point, item, placed) || !this.IsSupported(point, item, placed))
 					continue;
 
 				found = true;
@@ -126,7 +126,7 @@ internal partial class AnchorPoint_v1<TBin, TItem>
 		return false;
 	}
 
-	private static bool IsSupported(Coordinates point, Item item, List<Item> placed)
+	private bool IsSupported(Coordinates point, Item item, List<Item> placed)
 	{
 		if (point.Z == 0)
 			return true;
@@ -151,7 +151,7 @@ internal partial class AnchorPoint_v1<TBin, TItem>
 		}
 
 		return supportedArea > 0
-			&& supportedArea * 100 >= (long)MinimumSupportPercent * item.Length * item.Width;
+			&& supportedArea * 100 >= (long)this.minimumSupportPercent * item.Length * item.Width;
 	}
 
 	// Adds the three corners of the item just packed, then drops points that can no longer take an item.

@@ -33,4 +33,11 @@ public static class AlgorithmFactories
 
 	public static TestAlgorithmFactory<IPackingAlgorithm> AP_v2 = (bin, items)
 		=> new Binacle.Lib.Algorithms.AnchorPoint_v2<ScenarioBin, ScenarioItem>(bin, items);
+
+	// AP with a stricter support share than its default.
+	public static TestAlgorithmFactory<IPackingAlgorithm> AP_v1_WithSupport(int minimumSupportPercent) => (bin, items)
+		=> new Binacle.Lib.Algorithms.AnchorPoint_v1<ScenarioBin, ScenarioItem>(bin, items, minimumSupportPercent);
+
+	public static TestAlgorithmFactory<IPackingAlgorithm> AP_v2_WithSupport(int minimumSupportPercent) => (bin, items)
+		=> new Binacle.Lib.Algorithms.AnchorPoint_v2<ScenarioBin, ScenarioItem>(bin, items, minimumSupportPercent);
 }

@@ -54,7 +54,7 @@ it constructs the internal algorithm classes.
   the bin, no two overlapping, and every item above the floor resting on items whose tops meet its base, by at
   least the share given (any contact when 0). `MinimumSupportPercent(Algorithm)` gives the share: 100 for FFD,
   WFD and BFD, whose spaces always sit fully on the floor or one item's top; AP's own internal
-  `MinimumSupportPercent` for AP. Throws on the first fault.
+  `DefaultMinimumSupportPercent` for AP. Throws on the first fault.
 - `ScenarioChecks` — the two `EvaluateResult` extensions, on `ScenarioMetrics` and on `AlgorithmResult`
   (**not** on `ScenarioResult`, which is the map). The `AlgorithmResult` one picks the packing or the fitting
   expected status by `result.AlgorithmOperation`, then throws on mismatch. `OperationResultExtensions` holds
@@ -106,7 +106,9 @@ this.Fixture.AssertResult(testScenario, result);
 ```
 
 Test classes: `FittingBischoffSuiteTests`, `FittingCustomProblemsTests`, `PackingBischoffSuiteTests`,
-`PackingCustomProblemsTests`, `CustomSizesSamplesTests` (each a `[Theory]` × `[MemberData]` over every version), plus `CreationTests`,
+`PackingCustomProblemsTests`, `CustomSizesSamplesTests` (each a `[Theory]` × `[MemberData]` over every version),
+`SupportShareTests` (AP v1 and v2 through `AP_v1_WithSupport` and `AP_v2_WithSupport` at the measure's stricter shares, every scenario, checked
+by `AssertGeometry`: metrics and geometry, as no expected status exists for those runs), plus `CreationTests`,
 `SanityTests`, `ResultSelectionTests`, `BinProcessingCancellationTests`.
 
 `ResultSelectionTestingFixture`:
@@ -126,12 +128,14 @@ is a single comparison, so the test makes it itself with `selected.ShouldBe(scen
 ## Binacle.Lib.PackingEfficiency
 
 Console host (not xUnit), in `lib/measure/`. `Algorithms.cs` holds three lists written out by hand: `All`, every
-version the runner packs; `PackingEfficiency`, the fill table's columns and what Best and Margin compare;
-`VersionParity`, the versions each parity section compares. `PackingRunner` (an `IRunner`) packs every
-Bischoff-suite scenario with every algorithm in `All` once and fills `PackingBag`; two `IReporter`s read the bag and each writes one
+version the runner packs; `PackingEfficiency`, the fill table's columns and what Best and Margin compare; `SupportShare`, the support
+table's columns with their headers; `VersionParity`, the versions each parity section compares. A
+`MeasuredAlgorithm`'s `Variant` tells apart runs of one version with different settings. `PackingRunner` (an `IRunner`) packs every
+Bischoff-suite scenario with every algorithm in `All` once and fills `PackingBag`; three `IReporter`s read the bag and each writes one
 file under `lib/results/measurements/` through `Binacle.Reporting`'s `Measure` + `MarkdownFileWriter`: `PackingEfficiencyReporter` (`packing-efficiency.md`, one row per scenario with
-a fill per `PackingEfficiency` entry, best and margin), `VersionParityReporter` (`version-parity.md`, one section per `VersionParity` list, one column per version, only rows
-where any version differs). `ResultFiles` holds the two `ResultFile`s and the shared header sentence. Nothing else under `lib/results/` is
+a fill per `PackingEfficiency` entry, best and margin), `SupportShareReporter` (`support-share.md`, AP v2's fill at each support share beside BFD, the mean
+per set and every scenario), `VersionParityReporter` (`version-parity.md`, one section per `VersionParity` list, one column per version, only rows
+where any version differs). `ResultFiles` holds the three `ResultFile`s and the shared header sentence. Nothing else under `lib/results/` is
 written by the harness. Not pass/fail; a change is a diff.
 
 ## Binacle.Lib.Benchmarks.Algorithms

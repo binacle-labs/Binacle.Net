@@ -10,15 +10,20 @@ internal partial class AnchorPoint_v1<TBin, TItem> : IPackingAlgorithm
 	public Algorithm Algorithm => Algorithm.AP;
 	public int Version => 1;
 
-	// Share of an item's base that must rest on other items' tops. 0 means any touch.
-	internal const int MinimumSupportPercent = 0;
+	internal const int DefaultMinimumSupportPercent = 0;
 
+	// Share of an item's base that must rest on other items' tops. 0 means any touch.
+	private readonly int minimumSupportPercent;
 	private readonly Bin bin;
 	private readonly Item[] items;
 	private readonly int totalItemsVolume;
 
-	internal AnchorPoint_v1(TBin bin, IList<TItem> items)
+	internal AnchorPoint_v1(TBin bin, IList<TItem> items, int minimumSupportPercent = DefaultMinimumSupportPercent)
 	{
+		ArgumentOutOfRangeException.ThrowIfNegative(minimumSupportPercent);
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(minimumSupportPercent, 100);
+		this.minimumSupportPercent = minimumSupportPercent;
+
 		Guard.Against
 			.Null(bin)
 			.ZeroOrNegativeDimensions(bin)

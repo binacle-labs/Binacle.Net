@@ -51,9 +51,10 @@ where v2 sorts the list first. A tie goes to the earliest space in the list, as 
 **AP is test-only too**, reached the same way, and the `Algorithm` enum carries `AP` so its results can be
 looked up. It places items on corner points of the items already packed, not in split free spaces, so it packs
 differently from the other three. Items above the floor must rest on other items' tops; the share of the base
-that must rest is `MinimumSupportPercent` in its `Algorithm.cs`. The other three need no such rule: every space
+that must rest is an internal constructor value, default `DefaultMinimumSupportPercent` in its `Algorithm.cs`,
+so the measure can run stricter shares. The other three need no such rule: every space
 they cut sits fully on the floor or on one item's top.
-AP v2 packs as v1 does, faster: it tries each distinct turn of an item once, and stops going through the points
+AP v2 packs as v1 does at any share, faster: it tries each distinct turn of an item once, and stops going through the points
 once none left can end lower than the best spot found.
 Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
 

@@ -13,6 +13,13 @@ internal static class ResultFiles
 		Description = Header
 	};
 
+	public static readonly ResultFile SupportShare = new()
+	{
+		Filename = "support-share",
+		Title = "Support share",
+		Description = Header
+	};
+
 	public static readonly ResultFile VersionParity = new()
 	{
 		Filename = "version-parity",
