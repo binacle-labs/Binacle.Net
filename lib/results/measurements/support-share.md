@@ -27,12 +27,12 @@ Fill is the packed volume as a percentage of the bin. A share is how much of an 
 | OrLibrary_thpack1_5   | 81.26 | 77.01        | 77.62  | 77.62  | 77.01   |
 | OrLibrary_thpack1_6   | 80.48 | 79.24        | 79.24  | 78.83  | 78.67   |
 | OrLibrary_thpack1_7   | 80.30 | 82.02        | 82.02  | 81.66  | 80.71   |
-| OrLibrary_thpack1_8   | 82.34 | 89.45        | 89.45  | 89.03  | 88.40   |---
-| OrLibrary_thpack1_9   | 77.36 | 82.30        | 81.08  | 80.47  | 72.92   |---
+| OrLibrary_thpack1_8   | 82.34 | 89.45        | 89.45  | 89.03  | 88.40   |
+| OrLibrary_thpack1_9   | 77.36 | 82.30        | 81.08  | 80.47  | 72.92   |
 | OrLibrary_thpack1_10  | 85.84 | 87.25        | 87.25  | 86.54  | 86.54   |
 | OrLibrary_thpack1_11  | 76.12 | 77.06        | 77.06  | 77.06  | 77.06   |
 | OrLibrary_thpack1_12  | 65.88 | 76.15        | 77.75  | 77.12  | 76.49   |
-| OrLibrary_thpack1_13  | 88.18 | 84.76        | 84.76  | 84.76  | 82.43   |--
+| OrLibrary_thpack1_13  | 88.18 | 84.76        | 84.76  | 84.76  | 82.43   |
 | OrLibrary_thpack1_14  | 82.37 | 89.68        | 89.68  | 88.37  | 88.03   |
 | OrLibrary_thpack1_15  | 86.91 | 78.54        | 78.54  | 78.54  | 78.54   |
 | OrLibrary_thpack1_16  | 80.78 | 88.30        | 88.30  | 86.96  | 86.98   |

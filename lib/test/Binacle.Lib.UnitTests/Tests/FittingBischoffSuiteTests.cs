@@ -122,4 +122,15 @@ public class FittingBischoffSuiteTests : IClassFixture<CommonTestingFixture>
 
 		this.Fixture.AssertResult(testScenario, result);
 	}
+
+	[Theory]
+	[MemberData(nameof(BischoffSuite.TheoryNames), MemberType = typeof(BischoffSuite))]
+	public void OR_Library_Fitting_AP_v3(string scenario)
+	{
+		var testScenario = this.Fixture.GetScenarioByName(scenario);
+
+		var result = this.Fixture.Run(AlgorithmFactories.AP_v3, testScenario, AlgorithmOperation.Fitting);
+
+		this.Fixture.AssertResult(testScenario, result);
+	}
 }

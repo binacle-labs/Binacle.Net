@@ -16,4 +16,9 @@ public class Sample_AP_Packing : SampleBase
 	[BenchmarkOrder(20)]
 	public OperationResult v2()
 		=> this.Run(AlgorithmFactories.AP_v2);
+
+	[Benchmark]
+	[BenchmarkOrder(30)]
+	public OperationResult v3()
+		=> this.Run(AlgorithmFactories.AP_v3);
 }

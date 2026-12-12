@@ -26,6 +26,7 @@ internal static class Algorithms
 	public static readonly MeasuredAlgorithm BFD_v3 = new("BFD", 3, AlgorithmFactories.BFD_v3);
 	public static readonly MeasuredAlgorithm AP_v1 = new("AP", 1, AlgorithmFactories.AP_v1);
 	public static readonly MeasuredAlgorithm AP_v2 = new("AP", 2, AlgorithmFactories.AP_v2);
+	public static readonly MeasuredAlgorithm AP_v3 = new("AP", 3, AlgorithmFactories.AP_v3);
 	public static readonly MeasuredAlgorithm AP_v2_Support50 = new("AP", 2, AlgorithmFactories.AP_v2_WithSupport(50), "support50");
 	public static readonly MeasuredAlgorithm AP_v2_Support75 = new("AP", 2, AlgorithmFactories.AP_v2_WithSupport(75), "support75");
 	public static readonly MeasuredAlgorithm AP_v2_Support100 = new("AP", 2, AlgorithmFactories.AP_v2_WithSupport(100), "support100");
@@ -36,7 +37,7 @@ internal static class Algorithms
 		FFD_v1, FFD_v2,
 		WFD_v1, WFD_v2, WFD_v3,
 		BFD_v1, BFD_v2, BFD_v3,
-		AP_v1, AP_v2, AP_v2_Support50, AP_v2_Support75, AP_v2_Support100
+		AP_v1, AP_v2, AP_v3, AP_v2_Support50, AP_v2_Support75, AP_v2_Support100
 	];
 
 	// packing-efficiency.md: one column each, in this order, and what Best and Margin compare.
@@ -59,6 +60,6 @@ internal static class Algorithms
 		[FFD_v1, FFD_v2],
 		[WFD_v1, WFD_v2, WFD_v3],
 		[BFD_v1, BFD_v2, BFD_v3],
-		[AP_v1, AP_v2]
+		[AP_v1, AP_v2, AP_v3]
 	];
 }

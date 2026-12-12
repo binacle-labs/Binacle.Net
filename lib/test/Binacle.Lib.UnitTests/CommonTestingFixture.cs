@@ -20,7 +20,8 @@ public sealed class CommonTestingFixture : IDisposable
 			AlgorithmFactories.BFD_v2,
 			AlgorithmFactories.BFD_v3,
 			AlgorithmFactories.AP_v1,
-			AlgorithmFactories.AP_v2
+			AlgorithmFactories.AP_v2,
+			AlgorithmFactories.AP_v3
 		};
 	}
 

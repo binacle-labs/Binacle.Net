@@ -1,7 +1,7 @@
 ---
 id: lib/algorithms
 description: Packing heuristics (FFD/WFD/BFD) — versions, operation types, trade-offs, and the fit/pack guarantee
-verified: 2026-09-28
+verified: 2026-12-13
 check: The version directories and their shared file layout match lib/src/Binacle.Lib/Algorithms/; v2 default confirmed in AlgorithmFactory.cs; both early-exit paths still read AlgorithmOperation.Fitting in every heuristic's AlgorithmOperation.cs
 also_update:
   - lib/algorithm-factory
@@ -22,7 +22,7 @@ experimental and test-only:
 | First Fit Decreasing (FFD) | v1, v2 |
 | Best Fit Decreasing (BFD) | v1, v2, v3 (test only) |
 | Worst Fit Decreasing (WFD) | v1, v2, v3 (test only) |
-| Anchor Point (AP) | v1, v2 (test only, experimental) |
+| Anchor Point (AP) | v1, v2, v3 (test only, experimental) |
 
 Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
 files:
@@ -31,7 +31,7 @@ files:
 |---|---|
 | `Algorithm.cs` | the `internal partial` class, its `Algorithm`/`Version`, and the constructor with its guard clauses |
 | `AlgorithmOperation.cs` | `Execute(IOperationParameters)` — the packing loop itself |
-| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types. AP has no `SpaceVolume.cs`: it works from points |
+| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types. AP has no `SpaceVolume.cs`: it works from points. AP v3 adds `Grid.cs` |
 
 The class is split across the first two on purpose: construction validates and flattens the input, `Execute`
 does the work, and a version's loop can be read without the setup around it.
@@ -56,6 +56,9 @@ so the measure can run stricter shares. The other three need no such rule: every
 they cut sits fully on the floor or on one item's top.
 AP v2 packs as v1 does at any share, faster: it tries each distinct turn of an item once, and stops going through the points
 once none left can end lower than the best spot found.
+AP v3 packs as v2 does, and checks a spot for overlap only against items near it: `Grid.cs` splits the bin into cells
+about one item across, at most 16 a side, and lists the packed items that reach into each. The support check still
+reads every packed item.
 Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
 
 ## Trade-offs

@@ -124,4 +124,15 @@ public class PackingCustomProblemsTests : IClassFixture<CommonTestingFixture>
 
 		this.Fixture.AssertResult(testScenario, result);
 	}
+
+	[Theory]
+	[MemberData(nameof(CustomProblems.TheoryNames), MemberType = typeof(CustomProblems))]
+	public void CustomProblems_Packing_AP_v3(string scenario)
+	{
+		var testScenario = this.Fixture.GetScenarioByName(scenario);
+
+		var result = this.Fixture.Run(AlgorithmFactories.AP_v3, testScenario, AlgorithmOperation.Packing);
+
+		this.Fixture.AssertResult(testScenario, result);
+	}
 }

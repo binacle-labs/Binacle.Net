@@ -38,4 +38,15 @@ public class SupportShareTests : IClassFixture<CommonTestingFixture>
 
 		this.Fixture.AssertGeometry(testScenario, result, minimumSupportPercent);
 	}
+
+	[Theory]
+	[MemberData(nameof(Cases))]
+	public void Packing_AP_v3_WithSupport(string scenario, int minimumSupportPercent)
+	{
+		var testScenario = this.Fixture.GetScenarioByName(scenario);
+
+		var result = this.Fixture.Run(AlgorithmFactories.AP_v3_WithSupport(minimumSupportPercent), testScenario, AlgorithmOperation.Packing);
+
+		this.Fixture.AssertGeometry(testScenario, result, minimumSupportPercent);
+	}
 }

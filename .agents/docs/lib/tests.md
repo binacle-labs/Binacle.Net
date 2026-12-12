@@ -1,7 +1,7 @@
 ---
 id: lib/tests
 description: lib/test projects — Binacle.Lib.Testing (the one AlgorithmFactories, the scenario checks, the benchmark providers), unit tests, the bench projects in lib/bench with their tiers, and the measure project in lib/measure; CommonTestingFixture, ResultSelectionTestingFixture, and run aliases
-verified: 2026-10-03
+verified: 2026-12-13
 check: Project list, AlgorithmFactories/CommonTestingFixture/ResultSelectionTestingFixture and what AssertResult calls, and the aliases, match lib/test/, lib/measure/, lib/bench/ and tooling/tests.just + tooling/measure.just + tooling/bench.just
 also_update:
   - shared
@@ -45,7 +45,7 @@ does not reference it). `Binacle.Lib` grants it friend access, because
 it constructs the internal algorithm classes.
 
 - `AlgorithmFactories.cs` defines one `TestAlgorithmFactory<IPackingAlgorithm>` static per version — `FFD_v1/_v2`,
-  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1/_v2` — each constructing the algorithm directly
+  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1/_v2/_v3` — each constructing the algorithm directly
   (`new FirstFitDecreasing_v2<ScenarioBin, ScenarioItem>(bin, items)`), **not** through `IAlgorithmFactory`/DI.
   This keeps every version (including v1) under test without coupling it to the production factory.
 - `TestAlgorithmFactory<TAlgorithm>` — `delegate TAlgorithm (ScenarioBin bin, List<ScenarioItem> items)` — and
@@ -107,7 +107,7 @@ this.Fixture.AssertResult(testScenario, result);
 
 Test classes: `FittingBischoffSuiteTests`, `FittingCustomProblemsTests`, `PackingBischoffSuiteTests`,
 `PackingCustomProblemsTests`, `CustomSizesSamplesTests` (each a `[Theory]` × `[MemberData]` over every version),
-`SupportShareTests` (AP v1 and v2 through `AP_v1_WithSupport` and `AP_v2_WithSupport` at the measure's stricter shares, every scenario, checked
+`SupportShareTests` (AP v1, v2 and v3 through `AP_v1_WithSupport`, `AP_v2_WithSupport` and `AP_v3_WithSupport` at the measure's stricter shares, every scenario, checked
 by `AssertGeometry`: metrics and geometry, as no expected status exists for those runs), plus `CreationTests`,
 `SanityTests`, `ResultSelectionTests`, `BinProcessingCancellationTests`.
 
