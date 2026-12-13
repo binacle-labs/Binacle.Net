@@ -7,7 +7,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "108x76x30 [24]",
@@ -25,7 +27,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "49x25x21 [22]",
@@ -43,7 +47,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "97x81x27 [27]",
@@ -61,7 +67,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "113x92x33 [37]",
@@ -79,7 +87,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "88x54x39 [25]",
@@ -97,7 +107,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "86x84x45 [37]",
@@ -115,7 +127,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "118x79x51 [28]",
@@ -133,7 +147,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "75x58x57 [20]",
@@ -151,7 +167,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "90x70x63 [16]",
@@ -169,7 +187,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "68x66x31 [32]",
@@ -187,7 +207,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "74x63x61 [22]",
@@ -205,7 +227,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "95x80x57 [24]",
@@ -223,7 +247,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "52x36x25 [53]",
@@ -241,7 +267,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "68x48x31 [22]",
@@ -259,7 +287,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "100x44x37 [21]",
@@ -277,7 +307,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "43x40x39 [30]",
@@ -295,7 +327,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "72x49x35 [22]",
@@ -313,7 +347,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "104x55x30 [21]",
@@ -331,7 +367,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "60x45x26 [27]",
@@ -349,7 +387,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "97x77x66 [24]",
@@ -367,7 +407,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "109x93x72 [15]",
@@ -385,7 +427,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "89x78x50 [22]",
@@ -403,7 +447,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "84x81x23 [30]",
@@ -421,7 +467,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "113x80x29 [17]",
@@ -439,7 +487,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "75x54x35 [40]",
@@ -457,7 +507,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "86x71x41 [41]",
@@ -475,7 +527,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "118x66x47 [26]",
@@ -493,7 +547,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "62x59x52 [22]",
@@ -511,7 +567,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "91x58x57 [32]",
@@ -529,7 +587,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "64x53x32 [40]",
@@ -547,7 +607,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "70x63x49 [31]",
@@ -565,7 +627,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "95x76x44 [31]",
@@ -583,7 +647,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "40x36x21 [20]",
@@ -601,7 +667,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "68x35x27 [28]",
@@ -619,7 +687,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "100x33x31 [24]",
@@ -637,7 +707,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "41x39x26 [24]",
@@ -655,7 +727,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "98x73x44 [20]",
@@ -673,7 +747,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "104x94x50 [26]",
@@ -691,7 +767,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "89x56x45 [61]",
@@ -709,7 +787,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "85x77x62 [13]",
@@ -727,7 +807,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "109x80x68 [20]",
@@ -745,7 +827,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "76x74x50 [29]",
@@ -763,7 +847,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "82x80x71 [16]",
@@ -781,7 +867,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "114x67x25 [31]",
@@ -799,7 +887,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "63x55x31 [26]",
@@ -817,7 +907,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "86x58x36 [18]",
@@ -835,7 +927,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "118x54x42 [27]",
@@ -853,7 +947,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "59x49x48 [18]",
@@ -871,7 +967,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "91x54x45 [18]",
@@ -889,7 +987,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "60x40x32 [32]",
@@ -907,7 +1007,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "66x64x36 [30]",
@@ -925,7 +1027,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "96x72x31 [17]",
@@ -943,7 +1047,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "78x37x27 [38]",
@@ -961,7 +1067,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "99x68x23 [34]",
@@ -979,7 +1087,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "100x94x28 [25]",
@@ -997,7 +1107,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "90x41x34 [46]",
@@ -1015,7 +1127,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "85x73x40 [24]",
@@ -1033,7 +1147,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "105x81x46 [26]",
@@ -1051,7 +1167,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "76x52x46 [45]",
@@ -1069,7 +1187,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "78x72x58 [23]",
@@ -1087,7 +1207,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "109x68x64 [12]",
@@ -1105,7 +1227,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "70x63x50 [21]",
@@ -1123,7 +1247,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "82x76x59 [24]",
@@ -1141,7 +1267,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "114x54x20 [25]",
@@ -1159,7 +1287,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "55x50x26 [30]",
@@ -1177,7 +1307,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "87x45x32 [28]",
@@ -1195,7 +1327,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "119x41x38 [32]",
@@ -1213,7 +1347,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "60x44x36 [21]",
@@ -1231,7 +1367,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "91x50x32 [33]",
@@ -1249,7 +1387,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "56x32x28 [21]",
@@ -1267,7 +1407,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "99x64x62 [29]",
@@ -1285,7 +1427,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "96x95x68 [20]",
@@ -1303,7 +1447,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "90x73x37 [27]",
@@ -1321,7 +1467,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "86x79x69 [19]",
@@ -1339,7 +1487,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "101x81x24 [35]",
@@ -1357,7 +1507,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "77x42x30 [34]",
@@ -1375,7 +1527,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "73x73x36 [41]",
@@ -1393,7 +1547,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "105x68x42 [39]",
@@ -1411,7 +1567,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "64x48x46 [50]",
@@ -1429,7 +1587,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "78x59x54 [21]",
@@ -1447,7 +1607,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "110x60x55 [11]",
@@ -1465,7 +1627,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "65x51x50 [31]",
@@ -1483,7 +1647,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "83x71x46 [30]",
@@ -1501,7 +1667,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "114x77x42 [25]",
@@ -1519,7 +1687,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "55x37x22 [42]",
@@ -1537,7 +1707,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "87x33x28 [35]",
@@ -1555,7 +1727,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "119x34x28 [25]",
@@ -1573,7 +1747,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "100x60x40 [29]",
@@ -1591,7 +1767,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "95x92x46 [19]",
@@ -1609,7 +1787,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "91x52x33 [17]",
@@ -1627,7 +1807,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "86x65x57 [25]",
@@ -1645,7 +1827,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "96x82x63 [17]",
@@ -1663,7 +1847,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "78x69x37 [12]",
@@ -1681,7 +1867,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "75x73x69 [36]",
@@ -1699,7 +1887,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "101x69x20 [27]",
@@ -1717,7 +1907,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "64x42x26 [41]",
@@ -1735,7 +1927,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "74x60x32 [32]",
@@ -1753,7 +1947,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "106x55x38 [33]",
@@ -1771,7 +1967,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "51x46x44 [47]",
@@ -1789,7 +1987,9 @@
       "FFD": "PartiallyPacked PartiallyPacked",
       "WFD": "PartiallyPacked PartiallyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "78x49x47 [24]",

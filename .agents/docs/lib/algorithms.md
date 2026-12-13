@@ -23,6 +23,8 @@ experimental and test-only:
 | Best Fit Decreasing (BFD) | v1, v2, v3 (test only) |
 | Worst Fit Decreasing (WFD) | v1, v2, v3 (test only) |
 | Anchor Point (AP) | v1, v2, v3 (test only, experimental) |
+| Extreme Point First Fit Decreasing (EPFFD) | v1 (test only, experimental) |
+| Extreme Point Best Fit Decreasing (EPBFD) | v1 (test only, experimental) |
 
 Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
 files:
@@ -59,6 +61,15 @@ once none left can end lower than the best spot found.
 AP v3 packs as v2 does, and checks a spot for overlap only against items near it: `Grid.cs` splits the bin into cells
 about one item across, at most 16 a side, and lists the packed items that reach into each. The support check still
 reads every packed item.
+**EPFFD** is Crainic, Perboli and Tadei's EP-FFD (2008). Each packed item adds six points: its three corners, each
+pushed along the two other axes to the wall or the nearest item face. Items are sorted into bands by the area of
+their base as given, each band 10% of the bin's floor, largest band first, tallest first inside a band. Each item
+goes to the first point, lowest then furthest back then furthest left, where a turn fits; at a point the first
+turn that fits wins. Support is AP's rule and default.
+**EPBFD** is the paper's EP-BFD: EPFFD's points, sort and support, with best fit. Each point keeps its residual
+space - the distance along each axis to the wall or the nearest item face ahead of it, an estimate. The spot with
+the lowest sum of residual space minus the item's side, over the three axes, wins; the first of equals is kept.
+A new point's space is worked out against every packed item; an old point's shrinks as each item lands.
 Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
 
 ## Trade-offs

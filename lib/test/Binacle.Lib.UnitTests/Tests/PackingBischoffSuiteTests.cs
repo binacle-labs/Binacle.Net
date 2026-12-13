@@ -133,4 +133,26 @@ public class PackingBischoffSuiteTests : IClassFixture<CommonTestingFixture>
 
 		this.Fixture.AssertResult(testScenario, result);
 	}
+
+	[Theory]
+	[MemberData(nameof(BischoffSuite.TheoryNames), MemberType = typeof(BischoffSuite))]
+	public void OR_Library_Packing_EPFFD_v1(string scenario)
+	{
+		var testScenario = this.Fixture.GetScenarioByName(scenario);
+
+		var result = this.Fixture.Run(AlgorithmFactories.EPFFD_v1, testScenario, AlgorithmOperation.Packing);
+
+		this.Fixture.AssertResult(testScenario, result);
+	}
+
+	[Theory]
+	[MemberData(nameof(BischoffSuite.TheoryNames), MemberType = typeof(BischoffSuite))]
+	public void OR_Library_Packing_EPBFD_v1(string scenario)
+	{
+		var testScenario = this.Fixture.GetScenarioByName(scenario);
+
+		var result = this.Fixture.Run(AlgorithmFactories.EPBFD_v1, testScenario, AlgorithmOperation.Packing);
+
+		this.Fixture.AssertResult(testScenario, result);
+	}
 }

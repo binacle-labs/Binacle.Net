@@ -10,6 +10,8 @@ public static class GeometryChecks
 		// Their spaces sit on the floor or on one item's top, so every item rests fully.
 		Algorithm.FFD or Algorithm.WFD or Algorithm.BFD => 100,
 		Algorithm.AP => AnchorPoint_v1<ScenarioBin, ScenarioItem>.DefaultMinimumSupportPercent,
+		Algorithm.EPFFD => ExtremePointFirstFitDecreasing_v1<ScenarioBin, ScenarioItem>.DefaultMinimumSupportPercent,
+		Algorithm.EPBFD => ExtremePointBestFitDecreasing_v1<ScenarioBin, ScenarioItem>.DefaultMinimumSupportPercent,
 		_ => throw new InvalidOperationException($"No support share for algorithm: {algorithm}")
 	};
 

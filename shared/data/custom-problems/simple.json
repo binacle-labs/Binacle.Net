@@ -7,7 +7,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "25x25x10 [2]"
@@ -21,7 +23,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x22x15 [2]"
@@ -35,7 +39,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "25x25x10 [1]",
@@ -50,7 +56,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x22x15 [1]",
@@ -65,7 +73,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [100]"
@@ -79,7 +89,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x15x15 [8]"
@@ -93,7 +105,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "30x30x30 [2]"
@@ -107,7 +121,9 @@
       "FFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
       "WFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
       "BFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "AP": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
+      "AP": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
+      "EPFFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
+      "EPBFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
     },
     "Items": [
       "30x30x30 [3]"
@@ -121,7 +137,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "15x15x15 [16]"
@@ -135,7 +153,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [5]"
@@ -149,7 +169,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [13]"
@@ -163,7 +185,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [50]"
@@ -177,7 +201,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "5x5x5 [200]"
@@ -191,7 +217,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked"
+      "AP": "FullyPacked FullyPacked",
+      "EPFFD": "FullyPacked FullyPacked",
+      "EPBFD": "FullyPacked FullyPacked"
     },
     "Items": [
       "300x200x100 [4]"

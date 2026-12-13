@@ -7,7 +7,9 @@
       "FFD": "FullyPacked FullyPacked",
       "WFD": "FullyPacked FullyPacked",
       "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked"
+      "AP": "PartiallyPacked PartiallyPacked",
+      "EPFFD": "PartiallyPacked PartiallyPacked",
+      "EPBFD": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "16x25x10 [4]",

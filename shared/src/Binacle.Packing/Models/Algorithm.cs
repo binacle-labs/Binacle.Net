@@ -5,6 +5,8 @@ public enum Algorithm
 	FFD,
 	WFD,
 	BFD,
-	AP
+	AP,
+	EPFFD,
+	EPBFD
 }
 

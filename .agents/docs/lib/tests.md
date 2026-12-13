@@ -45,7 +45,7 @@ does not reference it). `Binacle.Lib` grants it friend access, because
 it constructs the internal algorithm classes.
 
 - `AlgorithmFactories.cs` defines one `TestAlgorithmFactory<IPackingAlgorithm>` static per version — `FFD_v1/_v2`,
-  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1/_v2/_v3` — each constructing the algorithm directly
+  `WFD_v1/_v2/_v3`, `BFD_v1/_v2/_v3`, `AP_v1/_v2/_v3`, `EPFFD_v1`, `EPBFD_v1` — each constructing the algorithm directly
   (`new FirstFitDecreasing_v2<ScenarioBin, ScenarioItem>(bin, items)`), **not** through `IAlgorithmFactory`/DI.
   This keeps every version (including v1) under test without coupling it to the production factory.
 - `TestAlgorithmFactory<TAlgorithm>` — `delegate TAlgorithm (ScenarioBin bin, List<ScenarioItem> items)` — and
@@ -53,8 +53,8 @@ it constructs the internal algorithm classes.
 - `GeometryChecks` — `EvaluateGeometry(minimumSupportPercent)` on an `OperationResult`: every packed item inside
   the bin, no two overlapping, and every item above the floor resting on items whose tops meet its base, by at
   least the share given (any contact when 0). `MinimumSupportPercent(Algorithm)` gives the share: 100 for FFD,
-  WFD and BFD, whose spaces always sit fully on the floor or one item's top; AP's own internal
-  `DefaultMinimumSupportPercent` for AP. Throws on the first fault.
+  WFD and BFD, whose spaces always sit fully on the floor or one item's top; for AP, EPFFD and EPBFD, each one's internal
+  `DefaultMinimumSupportPercent`. Throws on the first fault.
 - `ScenarioChecks` — the two `EvaluateResult` extensions, on `ScenarioMetrics` and on `AlgorithmResult`
   (**not** on `ScenarioResult`, which is the map). The `AlgorithmResult` one picks the packing or the fitting
   expected status by `result.AlgorithmOperation`, then throws on mismatch. `OperationResultExtensions` holds
