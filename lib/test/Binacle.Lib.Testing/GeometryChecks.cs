@@ -5,17 +5,20 @@ namespace Binacle.Lib.Testing;
 // Where the packer put each item, checked against the bin and the other items.
 public static class GeometryChecks
 {
-	public static int MinimumSupportPercent(Algorithm algorithm) => algorithm switch
+	// Null means no support check.
+	public static int? MinimumSupportPercent(Algorithm algorithm) => algorithm switch
 	{
 		// Their spaces sit on the floor or on one item's top, so every item rests fully.
 		Algorithm.FFD or Algorithm.WFD or Algorithm.BFD => 100,
 		Algorithm.AP => AnchorPoint_v1<ScenarioBin, ScenarioItem>.DefaultMinimumSupportPercent,
 		Algorithm.EPFFD => ExtremePointFirstFitDecreasing_v1<ScenarioBin, ScenarioItem>.DefaultMinimumSupportPercent,
 		Algorithm.EPBFD => ExtremePointBestFitDecreasing_v1<ScenarioBin, ScenarioItem>.DefaultMinimumSupportPercent,
+		// As the paper: a box stands on its layer's floor, which may be air.
+		Algorithm.EBAFIT => null,
 		_ => throw new InvalidOperationException($"No support share for algorithm: {algorithm}")
 	};
 
-	public static void EvaluateGeometry(this OperationResult result, int minimumSupportPercent)
+	public static void EvaluateGeometry(this OperationResult result, int? minimumSupportPercent)
 	{
 		var items = result.PackedItems;
 		for (var i = 0; i < items.Count; i++)
@@ -28,7 +31,8 @@ public static class GeometryChecks
 				CheckNoOverlap(item, items[j]);
 			}
 
-			CheckSupport(item, items, minimumSupportPercent);
+			if (minimumSupportPercent is int share)
+				CheckSupport(item, items, share);
 		}
 	}
 

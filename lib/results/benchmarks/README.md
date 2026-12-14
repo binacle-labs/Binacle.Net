@@ -10,6 +10,7 @@ Every file is a BenchmarkDotNet report, copied unchanged and renamed to the clas
 | Folder | What it is |
 |---|---|
 | [baseline/](baseline) | Every bench class at the shape the code has now. [Its README](baseline/README.md) says which recipe writes each report, at which job, and on which machine. |
+| [2026-12-14/](2026-12-14) | The `Smoke_` and `Sample_` reports for AP, EPFFD, EPBFD and EBAFIT, at the same jobs as the baseline's. Same machine, .NET 10.0.16 (SDK 10.0.116), so their times do not compare with the baseline's. |
 
 A report sits under its family:
 
@@ -40,9 +41,8 @@ next run of the same class overwrites it there - so copy it before running again
 just bench lib-algorithms-smoke    # run it; the report lands in the project's artifacts folder
 ```
 
-Copy the report into `baseline/<family>/`, named for its class. `baseline/` is the only folder while the
-benchmarking is still going on; dated folders, each holding only the reports that moved, start once it is
-finished.
+Copy the report into `<folder>/<family>/`, named for its class. `baseline/` holds the runs up to 2026-10-05;
+a later run sits in a folder named for its date.
 
 ## ⚠️ What will bite you
 

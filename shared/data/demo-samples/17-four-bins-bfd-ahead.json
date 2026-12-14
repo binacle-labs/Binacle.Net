@@ -9,7 +9,8 @@
       "BFD": "FullyPacked FullyPacked",
       "AP": "FullyPacked FullyPacked",
       "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked"
+      "EPBFD": "FullyPacked FullyPacked",
+      "EBAFIT": "FullyPacked FullyPacked"
     },
     "Items": [
       "18x18x18 [3]",
@@ -27,7 +28,8 @@
       "BFD": "FullyPacked FullyPacked",
       "AP": "FullyPacked FullyPacked",
       "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked"
+      "EPBFD": "FullyPacked FullyPacked",
+      "EBAFIT": "FullyPacked FullyPacked"
     },
     "Items": [
       "18x18x18 [3]",
@@ -45,7 +47,8 @@
       "BFD": "PartiallyPacked PartiallyPacked",
       "AP": "PartiallyPacked PartiallyPacked",
       "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked"
+      "EPBFD": "PartiallyPacked PartiallyPacked",
+      "EBAFIT": "PartiallyPacked PartiallyPacked"
     },
     "Items": [
       "18x18x18 [3]",
@@ -63,7 +66,8 @@
       "BFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
       "AP": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
       "EPFFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "EPBFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
+      "EPBFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
+      "EBAFIT": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
     },
     "Items": [
       "18x18x18 [3]",

@@ -18,6 +18,7 @@ public static class AlgorithmExtensions
 			Algorithm.AP => $"AP",
 			Algorithm.EPFFD => $"EPFFD",
 			Algorithm.EPBFD => $"EPBFD",
+			Algorithm.EBAFIT => $"EBAFIT",
 			_ => $"UNK"
 		};
 	}

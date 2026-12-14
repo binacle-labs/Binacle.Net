@@ -1,7 +1,7 @@
 ---
 id: lib/algorithms
 description: Packing heuristics (FFD/WFD/BFD) — versions, operation types, trade-offs, and the fit/pack guarantee
-verified: 2026-12-13
+verified: 2026-12-14
 check: The version directories and their shared file layout match lib/src/Binacle.Lib/Algorithms/; v2 default confirmed in AlgorithmFactory.cs; both early-exit paths still read AlgorithmOperation.Fitting in every heuristic's AlgorithmOperation.cs
 also_update:
   - lib/algorithm-factory
@@ -25,6 +25,7 @@ experimental and test-only:
 | Anchor Point (AP) | v1, v2, v3 (test only, experimental) |
 | Extreme Point First Fit Decreasing (EPFFD) | v1 (test only, experimental) |
 | Extreme Point Best Fit Decreasing (EPBFD) | v1 (test only, experimental) |
+| EB-AFIT (EBAFIT) | v1 (test only, experimental) |
 
 Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
 files:
@@ -33,7 +34,7 @@ files:
 |---|---|
 | `Algorithm.cs` | the `internal partial` class, its `Algorithm`/`Version`, and the constructor with its guard clauses |
 | `AlgorithmOperation.cs` | `Execute(IOperationParameters)` — the packing loop itself |
-| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types. AP has no `SpaceVolume.cs`: it works from points. AP v3 adds `Grid.cs` |
+| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types. AP has no `SpaceVolume.cs`: it works from points. AP v3 adds `Grid.cs`. EB-AFIT has `Step.cs`, `Turn.cs` and `Candidate.cs` in its place |
 
 The class is split across the first two on purpose: construction validates and flattens the input, `Execute`
 does the work, and a version's loop can be read without the setup around it.
@@ -70,6 +71,13 @@ turn that fits wins. Support is AP's rule and default.
 space - the distance along each axis to the wall or the nearest item face ahead of it, an estimate. The spot with
 the lowest sum of residual space minus the item's side, over the three axes, wins; the first of equals is kept.
 A new point's space is worked out against every packed item; an old point's shrinks as each item lands.
+**EB-AFIT** is Baltacioglu's layer-building packer (2001). It tries each turn of the bin, so each of its sides
+takes a turn as up, and each side of each box as the first layer's thickness. Each pair is one run from an empty
+bin, and only the best run is kept. A layer fills left to right from its shallowest step, picking the box whose
+height comes closest to the layer's. A box that fits nowhere leaves its gap empty. Each later layer takes the
+thickness that suits the boxes left best. Packing tries every run unless one packs every item. Fitting also ends
+a run once its empty space is more than the bin's spare room. It has no support rule: a box stands on its
+layer's floor, which may be air.
 Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
 
 ## Trade-offs

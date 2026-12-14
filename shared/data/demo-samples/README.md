@@ -14,7 +14,7 @@ which the demo imports. A file whose entries disagree on their items fails that 
 from the first entry.
 
 **Hand-authored, and every `Result` was measured.** Each was run against the API on FFD, WFD and BFD, on
-both the packing and the fitting endpoint. AP, EPFFD and EPBFD, which the API cannot run, were run through the library on both
+both the packing and the fitting endpoint. AP, EPFFD, EPBFD and EBAFIT, which the API cannot run, were run through the library on both
 operations. Nothing here was guessed.
 
 ## 🧾 Format

@@ -9,7 +9,8 @@
       "WFD": "FullyPacked FullyPacked",
       "AP": "FullyPacked FullyPacked",
       "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked"
+      "EPBFD": "FullyPacked FullyPacked",
+      "EBAFIT": "FullyPacked FullyPacked"
     },
     "Items": [
       "12x10x15 [5]",
@@ -27,7 +28,8 @@
       "WFD": "PartiallyPacked PartiallyPacked",
       "AP": "FullyPacked FullyPacked",
       "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked"
+      "EPBFD": "PartiallyPacked PartiallyPacked",
+      "EBAFIT": "FullyPacked FullyPacked"
     },
     "Items": [
       "12x10x15 [5]",

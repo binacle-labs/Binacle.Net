@@ -7,6 +7,7 @@ public enum Algorithm
 	BFD,
 	AP,
 	EPFFD,
-	EPBFD
+	EPBFD,
+	EBAFIT
 }
 

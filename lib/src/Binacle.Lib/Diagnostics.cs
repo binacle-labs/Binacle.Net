@@ -33,6 +33,7 @@ internal static class DiagnosticsTags
 		Algorithm.AP => "ap",
 		Algorithm.EPFFD => "epffd",
 		Algorithm.EPBFD => "epbfd",
+		Algorithm.EBAFIT => "ebafit",
 		_ => "unknown"
 	};
 

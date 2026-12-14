@@ -40,7 +40,8 @@ internal sealed class PackingEfficiencyReporter : IReporter
 				Title = "Fill per scenario",
 				Description = "Fill is the packed volume as a percentage of the bin. Best lists every algorithm that "
 					+ "reached the top fill; Margin is how far the top fill is ahead of the next lower fill, in points, "
-					+ "and 0 when all tie. AP, EPFFD and EPBFD are test-only; the API cannot run them.",
+					+ "and 0 when all tie. AP, EPFFD, EPBFD and EBAFIT are test-only; the API cannot run them. "
+					+ "EBAFIT lets an item stand over air; the others rest every item on something.",
 				Table = table
 			}
 		];

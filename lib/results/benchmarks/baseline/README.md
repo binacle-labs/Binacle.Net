@@ -4,8 +4,7 @@ Every lib bench class, at the shape the code has now. The baseline skips nothing
 its latest shape, so when a shape moves there are two acts and no third: a class or shape that is gone has its
 report **removed**, and a class whose shape moved is **re-run and its report replaced**.
 
-`baseline/` is the only folder here while the benchmarking is still going on. Dated folders start once it
-is finished.
+Later runs sit in dated folders beside this one.
 
 ## 📂 What is in it
 
