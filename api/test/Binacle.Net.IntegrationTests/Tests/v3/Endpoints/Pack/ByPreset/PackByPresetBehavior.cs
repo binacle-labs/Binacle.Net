@@ -121,6 +121,25 @@ public class PackByPresetBehavior:  Abstractions.BehaviourTestsBase
 	
 	
 	#region Response Data
+
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var urlPath = routePath.Replace("{preset}", SampleScenario.PresetKey);
+		var request = new PackByPresetRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Items = SampleScenarioItems()
+		};
+
+		await base.PackRequest_ValidateBasedOnParameters(urlPath, request, result =>
+		{
+			foreach (var binResult in result.Data)
+			{
+				SampleScenarioComesBackWhole(binResult);
+			}
+		});
+	}
 	
 	[Fact(DisplayName = $"POST {routePath}. With Default Parameters, Reports All Items")]
 	public async Task Post_WithDefaultParameters_ReportsAllItems()

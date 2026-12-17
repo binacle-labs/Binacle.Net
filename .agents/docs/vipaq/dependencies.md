@@ -1,7 +1,7 @@
 ---
 id: vipaq/dependencies
 description: ViPaq project dependency tree — who references whom, who can see internals, and the deliberate walls (UnitTests references ViPaq.Data, never Testing; no test project references a generator).
-verified: 2026-12-10
+verified: 2026-12-18
 check: ProjectReference and InternalsVisibleTo entries in vipaq/**/*.csproj match the graph and the boundary rules below; the empty-pack count matches the entries in vipaq/data/packed/**/*.json across all three families (bischoff-suite, custom-problems, demo-samples); the two pre-report gates match vipaq/measure/Binacle.ViPaq.EncodedSize/PreReportChecks/; the real-pack theories in vipaq/test/Binacle.ViPaq.UnitTests/Tests/Packed/ cover every family and the modes and codecs named below
 paths:
   - "vipaq/**"
@@ -52,7 +52,7 @@ Binacle.Geometry                    leaf — geometry types + IWith[ReadOnly]Dim
    │              │           refs: ViPaq, CompactNotation, Reporting
    │              │
    │              └────── Binacle.ViPaq.PackedDataGenerator  (no IVT)  tool exe — freezes data/packed/
-   │                          refs: Lib, Packing, ViPaq, CompactNotation, Geometry, Reporting
+   │                          refs: Lib, Packing, ViPaq, CompactNotation, Geometry, Binacle.Data, Reporting
    │
    └── lib/src/Binacle.Lib                     the packing engine — reached only by PackedDataGenerator
 ```
@@ -70,7 +70,7 @@ Binacle.Geometry                    leaf — geometry types + IWith[ReadOnly]Dim
 | `Binacle.ViPaq.EncodedSize` | exe (`vipaq/measure`) | Testing, ViPaq.Data, Reporting | yes | the curated-picks and group-coverage gates, then one file per group per algorithm per layout into `vipaq/results/measurements/encoded-size/` |
 | `Binacle.ViPaq.Benchmarks` | exe (`vipaq/bench`) | Testing, ViPaq.Data, Benchmarking | yes | BenchmarkDotNet timings |
 | `Binacle.ViPaq.VectorGenerators` | tool exe | ViPaq, CompactNotation, Reporting | yes | regenerates `test-vectors/` |
-| `Binacle.ViPaq.PackedDataGenerator` | tool exe | Lib, Packing, ViPaq, CompactNotation, Geometry, Reporting | **no** | packs problems offline, freezes `data/packed/` |
+| `Binacle.ViPaq.PackedDataGenerator` | tool exe | Lib, Packing, ViPaq, CompactNotation, Geometry, Binacle.Data, Reporting | **no** | reads the problems through `Binacle.Data`'s providers, packs them offline, freezes `data/packed/` |
 
 ## The walls (easy to break, deliberate)
 

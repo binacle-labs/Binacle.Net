@@ -1,7 +1,7 @@
 ---
 id: lib
 description: Binacle.Lib — the algorithm layer, the only project in lib/src
-verified: 2026-09-28
+verified: 2026-12-16
 check: The src project and the lib/data paths match lib/
 also_update:
   - lib/tests
@@ -19,8 +19,8 @@ One src project:
 - `lib/src/Binacle.Lib` — the algorithm code, processors and result selection. Its `Abstractions/` folder holds
   the engine interfaces; the vocabulary a caller needs is `Binacle.Packing`, in `shared/src`.
 
-Plus, in this slice: `lib/data/Binacle.Lib.Data` (the result-selection scenario project) and
-`lib/data/result-selection` (the fixtures it embeds).
+Plus, in this slice: `lib/data/Binacle.Lib.Data` (the data project the lib tests read: the generated sets, result selection, known answers), `lib/data/result-selection` and
+`lib/data/known-answers` (a generated copy of `shared/data/known-answers`; the fixtures it embeds). The data generator, `lib/tools/Binacle.Lib.DataGenerator`, writes `lib/data/bischoff-suite`, `lib/data/custom-problems` and `lib/data/demo-samples`: one JSON per source file, each entry the whole scenario plus `Results` (one string per algorithm: packing result, then fitting result), at the version its own internal `GeneratorAlgorithmFactory` builds. `just regen lib-data` runs it, and also copies `shared/data/known-answers` to `lib/data/known-answers`.
 
 ## Docs
 

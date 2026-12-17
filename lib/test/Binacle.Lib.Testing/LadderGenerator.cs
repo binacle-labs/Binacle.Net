@@ -1,3 +1,5 @@
+using Binacle.Data.Helpers;
+
 
 namespace Binacle.Lib.Testing;
 
@@ -7,22 +9,13 @@ public static class LadderGenerator
 	
 	public static Scenario GetBaseline()
 	{
-		return Scenario.Create(
-			name: "SpecializedBaseline",
-			bin: "60x40x10",
-			items: ["2x5x10 [3]", "12x15x10 [4]", "8x8x8 [6]"],
-			metrics: "10572 24000 13 44.05",
-			results: new Dictionary<string, string>
-			{
-				["FFD"] = "FullyPacked FullyPacked",
-				["WFD"] = "FullyPacked FullyPacked",
-				["BFD"] = "FullyPacked FullyPacked",
-				["AP"] = "FullyPacked FullyPacked",
-				["EPFFD"] = "FullyPacked FullyPacked",
-				["EPBFD"] = "FullyPacked FullyPacked",
-				["EBAFIT"] = "FullyPacked FullyPacked"
-			}
-		);
+		return new Scenario
+		{
+			Name = "SpecializedBaseline",
+			Bin = ScenarioBin.FromCompactString("60x40x10"),
+			Metrics = ScenarioMetricsHelper.ParseFromCompactString("10572 24000 13 44.05"),
+			Items = [ScenarioItem.FromCompactString("2x5x10 [3]"), ScenarioItem.FromCompactString("12x15x10 [4]"), ScenarioItem.FromCompactString("8x8x8 [6]")]
+		};
 	}
 	
     // Keyed by the running item count - each entry is the one before it plus the next item type,

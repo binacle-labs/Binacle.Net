@@ -1,5 +1,3 @@
-using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
-
 namespace Binacle.Lib.Testing;
 
 // Thirty of the 700, picked from lib/results/measurements/packing-efficiency.md on 2026-09-21: every outcome
@@ -47,5 +45,5 @@ public static class SampleSet
 		=> scenarios.Keys;
 
 	public static Scenario GetByName(string name)
-		=> BischoffSuite.GetByName(scenarios[name]);
+		=> BischoffSet.GetByName(scenarios[name]);
 }

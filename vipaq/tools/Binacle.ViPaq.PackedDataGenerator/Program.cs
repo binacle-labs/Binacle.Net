@@ -1,5 +1,8 @@
 using Binacle.Lib;
 using Binacle.Reporting;
+using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
+using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
+using DemoSamples = Binacle.Data.DemoSamples.DataProvider;
 
 namespace Binacle.ViPaq.PackedDataGenerator;
 
@@ -12,34 +15,12 @@ namespace Binacle.ViPaq.PackedDataGenerator;
 // side without mixing.
 internal class Program
 {
-	// Where to read the problems, the subfolder to write placed results into, and the files.
+	// The provider to read the problems from, and the subfolder to write placed results into.
 	private static readonly SourceFamily[] Families =
 	[
-		new(
-			InputDir: ["shared", "data", "custom-problems"],
-			DestinationFolder: "custom-problems",
-			Files: ["baseline.json", "complex.json", "simple.json"]),
-		new(
-			InputDir: ["shared", "data", "bischoff-suite"],
-			DestinationFolder: "bischoff-suite",
-			Files:
-			[
-				"orlib_thpack1.json", "orlib_thpack2.json", "orlib_thpack3.json", "orlib_thpack4.json",
-				"orlib_thpack5.json", "orlib_thpack6.json", "orlib_thpack7.json",
-			]),
-		new(
-			InputDir: ["shared", "data", "demo-samples"],
-			DestinationFolder: "demo-samples",
-			Files:
-			[
-				"00-two-winners.json", "01-opening-set.json", "02-packs-nowhere.json", "03-three-answers.json",
-				"04-bfd-loses.json", "05-one-of-each.json", "06-long-items.json", "07-tall-items.json",
-				"08-cube-bin.json", "09-bfd-fits-more.json", "10-six-types.json", "11-seven-types.json",
-				"12-middle-bin-wins.json", "13-twenty-four-cubes.json", "14-flat-items.json",
-				"15-same-volume-different-shape.json",
-				"16-only-bfd-fully-packs.json", "17-four-bins-bfd-ahead.json", "18-four-bins-bfd-fully-packs.json",
-				"19-five-bins.json", "20-wfd-wins.json",
-			]),
+		new(CustomProblems.Keys, CustomProblems.ByCollection, DestinationFolder: "custom-problems"),
+		new(BischoffSuite.Keys, BischoffSuite.ByCollection, DestinationFolder: "bischoff-suite"),
+		new(DemoSamples.Keys, DemoSamples.ByCollection, DestinationFolder: "demo-samples"),
 	];
 
 	// Only the algorithms the API runs: AlgorithmFactory cannot create the test-only ones.
@@ -50,6 +31,12 @@ internal class Program
 	static async Task Main(string[] args)
 	{
 		var locator = RepositoryRoot.Bind();
+
+		// Here and not per algorithm, or each algorithm would delete the files of the one before it.
+		foreach (var family in Families)
+		{
+			PackedDataGenerator.ClearDestination(family, locator);
+		}
 
 		foreach (var generator in Generators)
 		{

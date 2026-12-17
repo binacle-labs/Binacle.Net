@@ -1,7 +1,7 @@
 ---
 id: lib/algorithm-factory
 description: IAlgorithmFactory — how algorithm instances are created, DI registration, and how tests construct algorithms directly
-verified: 2026-09-29
+verified: 2026-12-16
 check: The signature, constraints and switch arms match lib/src/Binacle.Lib/AlgorithmFactory.cs and both files under AlgorithmFactories/; DI registration matches api/src/Binacle.Net/ExtensionMethods/ServiceCollectionExtensions.cs; a grep for AlgorithmFactory_v1 and AlgorithmFactory_v2 over lib/ lands only in the benchmarks
 also_update:
   - lib/algorithms
@@ -29,7 +29,7 @@ Type constraints:
 
 ## Registered Implementation
 
-`AlgorithmFactory` (public) is the DI-registered implementation. It always uses v2:
+`AlgorithmFactory` (public) is the DI-registered implementation. It builds one version of FFD, WFD and BFD:
 
 | Enum | Implementation |
 |---|---|
@@ -37,7 +37,10 @@ Type constraints:
 | `Algorithm.WFD` | `WorstFitDecreasing_v2` |
 | `Algorithm.BFD` | `BestFitDecreasing_v2` |
 
-Throws `NotSupportedException` for any other value.
+Throws `NotSupportedException` for any other value, so the shipped lib does not build the experimental algorithms.
+The data generator (`lib/tools/Binacle.Lib.DataGenerator`) has its own `internal` `GeneratorAlgorithmFactory`
+for all seven: FFD v2, WFD v2, BFD v2, AP v2, EPFFD v1, EPBFD v1 and EBAFIT v1. The lib lets it in with
+`InternalsVisibleTo`. The data it writes records these versions.
 Class files live under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/` — see `$lib/algorithms`.
 
 `AlgorithmFactory_v1` and `AlgorithmFactory_v2` (`lib/src/Binacle.Lib/AlgorithmFactories/`) are the same

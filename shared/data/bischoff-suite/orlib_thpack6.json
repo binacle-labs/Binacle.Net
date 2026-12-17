@@ -3,15 +3,6 @@
     "Name": "OrLibrary_thpack6_1",
     "Bin": "587x233x220",
     "Metrics": "30008675 30089620 129 99.73",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "108x76x30 [12]",
       "110x43x25 [12]",
@@ -34,15 +25,6 @@
     "Name": "OrLibrary_thpack6_2",
     "Bin": "587x233x220",
     "Metrics": "30041530 30089620 149 99.84",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "49x25x21 [13]",
       "60x51x41 [9]",
@@ -65,15 +47,6 @@
     "Name": "OrLibrary_thpack6_3",
     "Bin": "587x233x220",
     "Metrics": "30009225 30089620 138 99.73",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "97x81x27 [6]",
       "102x78x39 [6]",
@@ -96,15 +69,6 @@
     "Name": "OrLibrary_thpack6_4",
     "Bin": "587x233x220",
     "Metrics": "30013774 30089620 144 99.75",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "113x92x33 [8]",
       "52x37x28 [12]",
@@ -127,15 +91,6 @@
     "Name": "OrLibrary_thpack6_5",
     "Bin": "587x233x220",
     "Metrics": "29534659 30089620 145 98.16",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "88x54x39 [7]",
       "94x54x36 [5]",
@@ -158,15 +113,6 @@
     "Name": "OrLibrary_thpack6_6",
     "Bin": "587x233x220",
     "Metrics": "30000946 30089620 138 99.71",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "86x84x45 [11]",
       "81x45x34 [15]",
@@ -189,15 +135,6 @@
     "Name": "OrLibrary_thpack6_7",
     "Bin": "587x233x220",
     "Metrics": "29747366 30089620 123 98.86",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "118x79x51 [9]",
       "86x32x31 [9]",
@@ -220,15 +157,6 @@
     "Name": "OrLibrary_thpack6_8",
     "Bin": "587x233x220",
     "Metrics": "29456225 30089620 104 97.89",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "75x58x57 [6]",
       "57x37x30 [5]",
@@ -251,15 +179,6 @@
     "Name": "OrLibrary_thpack6_9",
     "Bin": "587x233x220",
     "Metrics": "29932368 30089620 124 99.48",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "90x70x63 [2]",
       "84x78x28 [6]",
@@ -282,15 +201,6 @@
     "Name": "OrLibrary_thpack6_10",
     "Bin": "587x233x220",
     "Metrics": "29880496 30089620 144 99.3",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "68x66x31 [10]",
       "120x34x26 [6]",
@@ -313,15 +223,6 @@
     "Name": "OrLibrary_thpack6_11",
     "Bin": "587x233x220",
     "Metrics": "30021952 30089620 131 99.78",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "74x63x61 [7]",
       "71x60x25 [8]",
@@ -344,15 +245,6 @@
     "Name": "OrLibrary_thpack6_12",
     "Bin": "587x233x220",
     "Metrics": "30026843 30089620 122 99.79",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "95x80x57 [7]",
       "112x87x23 [11]",
@@ -375,15 +267,6 @@
     "Name": "OrLibrary_thpack6_13",
     "Bin": "587x233x220",
     "Metrics": "29793576 30089620 203 99.02",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "52x36x25 [19]",
       "63x37x21 [18]",
@@ -406,15 +289,6 @@
     "Name": "OrLibrary_thpack6_14",
     "Bin": "587x233x220",
     "Metrics": "30071895 30089620 143 99.94",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "68x48x31 [7]",
       "104x80x63 [9]",
@@ -437,15 +311,6 @@
     "Name": "OrLibrary_thpack6_15",
     "Bin": "587x233x220",
     "Metrics": "29915075 30089620 95 99.42",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "100x44x37 [7]",
       "90x78x55 [4]",
@@ -468,15 +333,6 @@
     "Name": "OrLibrary_thpack6_16",
     "Bin": "587x233x220",
     "Metrics": "29793005 30089620 122 99.01",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "43x40x39 [10]",
       "97x76x40 [11]",
@@ -499,15 +355,6 @@
     "Name": "OrLibrary_thpack6_17",
     "Bin": "587x233x220",
     "Metrics": "29892949 30089620 121 99.35",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "72x49x35 [10]",
       "75x66x47 [9]",
@@ -530,15 +377,6 @@
     "Name": "OrLibrary_thpack6_18",
     "Bin": "587x233x220",
     "Metrics": "30077450 30089620 88 99.96",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "104x55x30 [3]",
       "92x89x73 [7]",
@@ -561,15 +399,6 @@
     "Name": "OrLibrary_thpack6_19",
     "Bin": "587x233x220",
     "Metrics": "30015663 30089620 132 99.75",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "60x45x26 [11]",
       "71x43x39 [9]",
@@ -592,15 +421,6 @@
     "Name": "OrLibrary_thpack6_20",
     "Bin": "587x233x220",
     "Metrics": "29994523 30089620 140 99.68",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "97x77x66 [6]",
       "81x69x69 [13]",
@@ -623,15 +443,6 @@
     "Name": "OrLibrary_thpack6_21",
     "Bin": "587x233x220",
     "Metrics": "29529435 30089620 129 98.14",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "109x93x72 [4]",
       "95x67x32 [6]",
@@ -654,15 +465,6 @@
     "Name": "OrLibrary_thpack6_22",
     "Bin": "587x233x220",
     "Metrics": "29875125 30089620 131 99.29",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "89x78x50 [7]",
       "73x65x46 [8]",
@@ -685,15 +487,6 @@
     "Name": "OrLibrary_thpack6_23",
     "Bin": "587x233x220",
     "Metrics": "29464414 30089620 116 97.92",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "84x81x23 [7]",
       "115x72x64 [6]",
@@ -716,15 +509,6 @@
     "Name": "OrLibrary_thpack6_24",
     "Bin": "587x233x220",
     "Metrics": "29878297 30089620 105 99.3",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "113x80x29 [7]",
       "98x65x62 [8]",
@@ -747,15 +531,6 @@
     "Name": "OrLibrary_thpack6_25",
     "Bin": "587x233x220",
     "Metrics": "29992364 30089620 138 99.68",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "75x54x35 [15]",
       "107x60x49 [9]",
@@ -778,15 +553,6 @@
     "Name": "OrLibrary_thpack6_26",
     "Bin": "587x233x220",
     "Metrics": "30058712 30089620 165 99.9",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "86x71x41 [14]",
       "75x58x58 [13]",
@@ -809,15 +575,6 @@
     "Name": "OrLibrary_thpack6_27",
     "Bin": "587x233x220",
     "Metrics": "30054362 30089620 128 99.88",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "118x66x47 [10]",
       "99x56x25 [9]",
@@ -840,15 +597,6 @@
     "Name": "OrLibrary_thpack6_28",
     "Bin": "587x233x220",
     "Metrics": "29935012 30089620 152 99.49",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "62x59x52 [14]",
       "54x52x50 [5]",
@@ -871,15 +619,6 @@
     "Name": "OrLibrary_thpack6_29",
     "Bin": "587x233x220",
     "Metrics": "30008568 30089620 138 99.73",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "91x58x57 [10]",
       "92x78x53 [9]",
@@ -902,15 +641,6 @@
     "Name": "OrLibrary_thpack6_30",
     "Bin": "587x233x220",
     "Metrics": "29991109 30089620 135 99.67",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "64x53x32 [9]",
       "51x42x28 [13]",
@@ -933,15 +663,6 @@
     "Name": "OrLibrary_thpack6_31",
     "Bin": "587x233x220",
     "Metrics": "30023965 30089620 159 99.78",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "70x63x49 [9]",
       "84x54x49 [12]",
@@ -964,15 +685,6 @@
     "Name": "OrLibrary_thpack6_32",
     "Bin": "587x233x220",
     "Metrics": "30080118 30089620 143 99.97",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "95x76x44 [7]",
       "81x47x34 [8]",
@@ -995,15 +707,6 @@
     "Name": "OrLibrary_thpack6_33",
     "Bin": "587x233x220",
     "Metrics": "29946920 30089620 141 99.53",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "40x36x21 [6]",
       "76x45x31 [9]",
@@ -1026,15 +729,6 @@
     "Name": "OrLibrary_thpack6_34",
     "Bin": "587x233x220",
     "Metrics": "29520900 30089620 113 98.11",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "68x35x27 [8]",
       "118x57x43 [7]",
@@ -1057,15 +751,6 @@
     "Name": "OrLibrary_thpack6_35",
     "Bin": "587x233x220",
     "Metrics": "29850020 30089620 152 99.2",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "100x33x31 [6]",
       "84x68x42 [9]",
@@ -1088,15 +773,6 @@
     "Name": "OrLibrary_thpack6_36",
     "Bin": "587x233x220",
     "Metrics": "30013304 30089620 113 99.75",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "41x39x26 [14]",
       "110x40x34 [8]",
@@ -1119,15 +795,6 @@
     "Name": "OrLibrary_thpack6_37",
     "Bin": "587x233x220",
     "Metrics": "29791437 30089620 106 99.01",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "98x73x44 [6]",
       "60x60x38 [7]",
@@ -1150,15 +817,6 @@
     "Name": "OrLibrary_thpack6_38",
     "Bin": "587x233x220",
     "Metrics": "29971402 30089620 131 99.61",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "104x94x50 [6]",
       "102x87x36 [10]",
@@ -1181,15 +839,6 @@
     "Name": "OrLibrary_thpack6_39",
     "Bin": "587x233x220",
     "Metrics": "29977429 30089620 183 99.63",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "89x56x45 [16]",
       "53x37x34 [11]",
@@ -1212,15 +861,6 @@
     "Name": "OrLibrary_thpack6_40",
     "Bin": "587x233x220",
     "Metrics": "29928589 30089620 102 99.46",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "85x77x62 [7]",
       "94x63x32 [4]",
@@ -1243,15 +883,6 @@
     "Name": "OrLibrary_thpack6_41",
     "Bin": "587x233x220",
     "Metrics": "30060716 30089620 131 99.9",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "109x80x68 [4]",
       "90x45x31 [10]",
@@ -1274,15 +905,6 @@
     "Name": "OrLibrary_thpack6_42",
     "Bin": "587x233x220",
     "Metrics": "30030805 30089620 125 99.8",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "76x74x50 [15]",
       "86x40x29 [5]",
@@ -1305,15 +927,6 @@
     "Name": "OrLibrary_thpack6_43",
     "Bin": "587x233x220",
     "Metrics": "30016386 30089620 108 99.76",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "82x80x71 [9]",
       "66x37x27 [6]",
@@ -1336,15 +949,6 @@
     "Name": "OrLibrary_thpack6_44",
     "Bin": "587x233x220",
     "Metrics": "29970679 30089620 140 99.6",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "114x67x25 [11]",
       "92x79x25 [14]",
@@ -1367,15 +971,6 @@
     "Name": "OrLibrary_thpack6_45",
     "Bin": "587x233x220",
     "Metrics": "29850185 30089620 157 99.2",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "63x55x31 [9]",
       "120x43x23 [10]",
@@ -1398,15 +993,6 @@
     "Name": "OrLibrary_thpack6_46",
     "Bin": "587x233x220",
     "Metrics": "29905463 30089620 111 99.39",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "86x58x36 [7]",
       "71x69x22 [4]",
@@ -1429,15 +1015,6 @@
     "Name": "OrLibrary_thpack6_47",
     "Bin": "587x233x220",
     "Metrics": "30065924 30089620 147 99.92",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "118x54x42 [11]",
       "112x95x20 [8]",
@@ -1460,15 +1037,6 @@
     "Name": "OrLibrary_thpack6_48",
     "Bin": "587x233x220",
     "Metrics": "29962952 30089620 110 99.58",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "59x49x48 [3]",
       "79x63x46 [7]",
@@ -1491,15 +1059,6 @@
     "Name": "OrLibrary_thpack6_49",
     "Bin": "587x233x220",
     "Metrics": "29559267 30089620 108 98.24",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "91x54x45 [9]",
       "105x77x72 [6]",
@@ -1522,15 +1081,6 @@
     "Name": "OrLibrary_thpack6_50",
     "Bin": "587x233x220",
     "Metrics": "30083711 30089620 145 99.98",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "60x40x32 [7]",
       "98x75x55 [9]",
@@ -1553,15 +1103,6 @@
     "Name": "OrLibrary_thpack6_51",
     "Bin": "587x233x220",
     "Metrics": "29960368 30089620 175 99.57",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "66x64x36 [8]",
       "97x73x49 [6]",
@@ -1584,15 +1125,6 @@
     "Name": "OrLibrary_thpack6_52",
     "Bin": "587x233x220",
     "Metrics": "30025524 30089620 140 99.79",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "96x72x31 [8]",
       "75x72x47 [7]",
@@ -1615,15 +1147,6 @@
     "Name": "OrLibrary_thpack6_53",
     "Bin": "587x233x220",
     "Metrics": "29858852 30089620 128 99.23",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "78x37x27 [7]",
       "89x70x25 [15]",
@@ -1646,15 +1169,6 @@
     "Name": "OrLibrary_thpack6_54",
     "Bin": "587x233x220",
     "Metrics": "30058865 30089620 165 99.9",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "99x68x23 [17]",
       "68x52x40 [12]",
@@ -1677,15 +1191,6 @@
     "Name": "OrLibrary_thpack6_55",
     "Bin": "587x233x220",
     "Metrics": "29994664 30089620 144 99.68",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "100x94x28 [11]",
       "81x78x66 [10]",
@@ -1708,15 +1213,6 @@
     "Name": "OrLibrary_thpack6_56",
     "Bin": "587x233x220",
     "Metrics": "29953010 30089620 153 99.55",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "90x41x34 [18]",
       "64x32x28 [16]",
@@ -1739,15 +1235,6 @@
     "Name": "OrLibrary_thpack6_57",
     "Bin": "587x233x220",
     "Metrics": "30077239 30089620 111 99.96",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "85x73x40 [4]",
       "73x62x54 [9]",
@@ -1770,15 +1257,6 @@
     "Name": "OrLibrary_thpack6_58",
     "Bin": "587x233x220",
     "Metrics": "30011146 30089620 116 99.74",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "105x81x46 [18]",
       "115x81x61 [6]",
@@ -1801,15 +1279,6 @@
     "Name": "OrLibrary_thpack6_59",
     "Bin": "587x233x220",
     "Metrics": "29799125 30089620 126 99.03",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "76x52x46 [9]",
       "66x59x31 [8]",
@@ -1832,15 +1301,6 @@
     "Name": "OrLibrary_thpack6_60",
     "Bin": "587x233x220",
     "Metrics": "30009064 30089620 132 99.73",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "78x72x58 [8]",
       "107x57x57 [6]",
@@ -1863,15 +1323,6 @@
     "Name": "OrLibrary_thpack6_61",
     "Bin": "587x233x220",
     "Metrics": "30009575 30089620 110 99.73",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "109x68x64 [3]",
       "84x58x55 [6]",
@@ -1894,15 +1345,6 @@
     "Name": "OrLibrary_thpack6_62",
     "Bin": "587x233x220",
     "Metrics": "29989871 30089620 123 99.67",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "70x63x50 [10]",
       "100x53x34 [7]",
@@ -1925,15 +1367,6 @@
     "Name": "OrLibrary_thpack6_63",
     "Bin": "587x233x220",
     "Metrics": "30071732 30089620 114 99.94",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "82x76x59 [6]",
       "60x51x50 [12]",
@@ -1956,15 +1389,6 @@
     "Name": "OrLibrary_thpack6_64",
     "Bin": "587x233x220",
     "Metrics": "29646544 30089620 125 98.53",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "114x54x20 [8]",
       "92x87x50 [10]",
@@ -1987,15 +1411,6 @@
     "Name": "OrLibrary_thpack6_65",
     "Bin": "587x233x220",
     "Metrics": "30051954 30089620 156 99.87",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "55x50x26 [6]",
       "48x42x37 [8]",
@@ -2018,15 +1433,6 @@
     "Name": "OrLibrary_thpack6_66",
     "Bin": "587x233x220",
     "Metrics": "29919562 30089620 116 99.43",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "87x45x32 [16]",
       "84x63x46 [9]",
@@ -2049,15 +1455,6 @@
     "Name": "OrLibrary_thpack6_67",
     "Bin": "587x233x220",
     "Metrics": "29970647 30089620 150 99.6",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "119x41x38 [9]",
       "90x44x35 [9]",
@@ -2080,15 +1477,6 @@
     "Name": "OrLibrary_thpack6_68",
     "Bin": "587x233x220",
     "Metrics": "29631222 30089620 103 98.48",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "60x44x36 [6]",
       "76x42x40 [6]",
@@ -2111,15 +1499,6 @@
     "Name": "OrLibrary_thpack6_69",
     "Bin": "587x233x220",
     "Metrics": "29806022 30089620 167 99.06",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "91x50x32 [11]",
       "118x66x40 [19]",
@@ -2142,15 +1521,6 @@
     "Name": "OrLibrary_thpack6_70",
     "Bin": "587x233x220",
     "Metrics": "30046408 30089620 106 99.86",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "56x32x28 [6]",
       "92x68x39 [6]",
@@ -2173,15 +1543,6 @@
     "Name": "OrLibrary_thpack6_71",
     "Bin": "587x233x220",
     "Metrics": "30047189 30089620 137 99.86",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "99x64x62 [15]",
       "110x43x37 [10]",
@@ -2204,15 +1565,6 @@
     "Name": "OrLibrary_thpack6_72",
     "Bin": "587x233x220",
     "Metrics": "30014616 30089620 132 99.75",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "96x95x68 [10]",
       "69x61x35 [3]",
@@ -2235,15 +1587,6 @@
     "Name": "OrLibrary_thpack6_73",
     "Bin": "587x233x220",
     "Metrics": "29882934 30089620 114 99.31",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "90x73x37 [6]",
       "102x95x33 [10]",
@@ -2266,15 +1609,6 @@
     "Name": "OrLibrary_thpack6_74",
     "Bin": "587x233x220",
     "Metrics": "29601906 30089620 100 98.38",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "86x79x69 [7]",
       "53x46x31 [4]",
@@ -2297,15 +1631,6 @@
     "Name": "OrLibrary_thpack6_75",
     "Bin": "587x233x220",
     "Metrics": "29997180 30089620 123 99.69",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "101x81x24 [7]",
       "94x72x29 [7]",
@@ -2328,15 +1653,6 @@
     "Name": "OrLibrary_thpack6_76",
     "Bin": "587x233x220",
     "Metrics": "30086702 30089620 122 99.99",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "77x42x30 [11]",
       "98x45x28 [5]",
@@ -2359,15 +1675,6 @@
     "Name": "OrLibrary_thpack6_77",
     "Bin": "587x233x220",
     "Metrics": "30011244 30089620 158 99.74",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "73x73x36 [11]",
       "87x49x26 [12]",
@@ -2390,15 +1697,6 @@
     "Name": "OrLibrary_thpack6_78",
     "Bin": "587x233x220",
     "Metrics": "30008318 30089620 155 99.73",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "105x68x42 [9]",
       "75x37x24 [12]",
@@ -2421,15 +1719,6 @@
     "Name": "OrLibrary_thpack6_79",
     "Bin": "587x233x220",
     "Metrics": "30052120 30089620 168 99.88",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "64x48x46 [10]",
       "79x25x22 [15]",
@@ -2452,15 +1741,6 @@
     "Name": "OrLibrary_thpack6_80",
     "Bin": "587x233x220",
     "Metrics": "29874224 30089620 158 99.28",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "78x59x54 [10]",
       "120x52x20 [13]",
@@ -2483,15 +1763,6 @@
     "Name": "OrLibrary_thpack6_81",
     "Bin": "587x233x220",
     "Metrics": "29915658 30089620 94 99.42",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "110x60x55 [4]",
       "80x78x71 [7]",
@@ -2514,15 +1785,6 @@
     "Name": "OrLibrary_thpack6_82",
     "Bin": "587x233x220",
     "Metrics": "29656352 30089620 139 98.56",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "65x51x50 [7]",
       "113x78x28 [10]",
@@ -2545,15 +1807,6 @@
     "Name": "OrLibrary_thpack6_83",
     "Bin": "587x233x220",
     "Metrics": "29841362 30089620 129 99.17",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "83x71x46 [13]",
       "76x63x54 [11]",
@@ -2576,15 +1829,6 @@
     "Name": "OrLibrary_thpack6_84",
     "Bin": "587x233x220",
     "Metrics": "29994665 30089620 137 99.68",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "114x77x42 [8]",
       "105x81x74 [12]",
@@ -2607,15 +1851,6 @@
     "Name": "OrLibrary_thpack6_85",
     "Bin": "587x233x220",
     "Metrics": "29822974 30089620 128 99.11",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "55x37x22 [10]",
       "72x55x31 [12]",
@@ -2638,15 +1873,6 @@
     "Name": "OrLibrary_thpack6_86",
     "Bin": "587x233x220",
     "Metrics": "30054562 30089620 138 99.88",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "87x33x28 [9]",
       "97x70x57 [11]",
@@ -2669,15 +1895,6 @@
     "Name": "OrLibrary_thpack6_87",
     "Bin": "587x233x220",
     "Metrics": "29894416 30089620 108 99.35",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "119x34x28 [8]",
       "84x69x48 [8]",
@@ -2700,15 +1917,6 @@
     "Name": "OrLibrary_thpack6_88",
     "Bin": "587x233x220",
     "Metrics": "30030110 30089620 171 99.8",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "100x60x40 [8]",
       "89x67x34 [7]",
@@ -2731,15 +1939,6 @@
     "Name": "OrLibrary_thpack6_89",
     "Bin": "587x233x220",
     "Metrics": "29709522 30089620 100 98.74",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "95x92x46 [4]",
       "65x60x40 [7]",
@@ -2762,15 +1961,6 @@
     "Name": "OrLibrary_thpack6_90",
     "Bin": "587x233x220",
     "Metrics": "30010176 30089620 85 99.74",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "91x52x33 [7]",
       "87x81x63 [5]",
@@ -2793,15 +1983,6 @@
     "Name": "OrLibrary_thpack6_91",
     "Bin": "587x233x220",
     "Metrics": "30020474 30089620 123 99.77",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "86x65x57 [6]",
       "61x37x32 [8]",
@@ -2824,15 +2005,6 @@
     "Name": "OrLibrary_thpack6_92",
     "Bin": "587x233x220",
     "Metrics": "30036537 30089620 114 99.82",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "96x82x63 [7]",
       "74x63x59 [7]",
@@ -2855,15 +2027,6 @@
     "Name": "OrLibrary_thpack6_93",
     "Bin": "587x233x220",
     "Metrics": "29831329 30089620 86 99.14",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "78x69x37 [5]",
       "115x90x58 [9]",
@@ -2886,15 +2049,6 @@
     "Name": "OrLibrary_thpack6_94",
     "Bin": "587x233x220",
     "Metrics": "29783627 30089620 138 98.98",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "75x73x69 [9]",
       "66x56x40 [8]",
@@ -2917,15 +2071,6 @@
     "Name": "OrLibrary_thpack6_95",
     "Bin": "587x233x220",
     "Metrics": "30071700 30089620 155 99.94",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "101x69x20 [9]",
       "108x66x54 [9]",
@@ -2948,15 +2093,6 @@
     "Name": "OrLibrary_thpack6_96",
     "Bin": "587x233x220",
     "Metrics": "30075790 30089620 131 99.95",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "64x42x26 [10]",
       "92x58x52 [10]",
@@ -2979,15 +2115,6 @@
     "Name": "OrLibrary_thpack6_97",
     "Bin": "587x233x220",
     "Metrics": "29802253 30089620 141 99.04",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "74x60x32 [10]",
       "100x50x43 [8]",
@@ -3010,15 +2137,6 @@
     "Name": "OrLibrary_thpack6_98",
     "Bin": "587x233x220",
     "Metrics": "30001157 30089620 147 99.71",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "106x55x38 [11]",
       "69x50x48 [18]",
@@ -3041,15 +2159,6 @@
     "Name": "OrLibrary_thpack6_99",
     "Bin": "587x233x220",
     "Metrics": "29959619 30089620 120 99.57",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "51x46x44 [14]",
       "95x92x47 [14]",
@@ -3072,15 +2181,6 @@
     "Name": "OrLibrary_thpack6_100",
     "Bin": "587x233x220",
     "Metrics": "29868845 30089620 139 99.27",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "78x49x47 [7]",
       "46x45x43 [7]",

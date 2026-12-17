@@ -1,7 +1,7 @@
 ---
 id: lib/dependencies
 description: Lib slice dependency tree — Binacle.Lib as the single src project, its own result-selection data project, who sees internals (IVT), and the composition-root rule (only Binacle.Net references the packer).
-verified: 2026-10-01
+verified: 2026-12-18
 check: ProjectReference and InternalsVisibleTo entries in lib/**/*.csproj match the graph below
 paths:
   - "lib/**"
@@ -28,7 +28,7 @@ Binacle.Packing ─────────────────────�
    │      ▲   [IVT → UnitTests, Benchmarks.ParallelAlgorithms, Benchmarks.ParallelBins, Testing]
    │      │       only Binacle.Net references the packer (composition root)
    │      │
-   │      ├── Binacle.Lib.Testing           library refs: Lib, Binacle.Data   the factories, checks, benchmark picks
+   │      ├── Binacle.Lib.Testing           library refs: Lib, Binacle.Data, Lib.Data   the factories, checks, benchmark picks
    │      ├── Binacle.Lib.UnitTests         xUnit   refs: Lib, Lib.Testing, Binacle.Data, Lib.Data
    │      ├── Binacle.Lib.Benchmarks.Algorithms       BDN exe refs: Lib, Lib.Testing, Binacle.Data, Benchmarking   (lib/bench)
    │      ├── Binacle.Lib.Benchmarks.ParallelAlgorithms BDN exe refs: Lib, Lib.Testing, Binacle.Data, Benchmarking (lib/bench, friend)
@@ -36,11 +36,14 @@ Binacle.Packing ─────────────────────�
    │      ├── Binacle.Lib.Benchmarks.ParallelOverhead BDN exe refs: Lib, Lib.Testing, Binacle.Data, Benchmarking (lib/bench)
    │      ├── Binacle.Lib.Benchmarks.ResultSelection  BDN exe refs: Lib, Lib.Data, Benchmarking   (lib/bench)
    │      ├── Binacle.Lib.Benchmarks.Scaling          BDN exe refs: Lib, Lib.Testing, Binacle.Data, Benchmarking   (lib/bench)
-   │      └── Binacle.Lib.PackingEfficiency exe     refs: Lib, Lib.Testing, Binacle.Data, Reporting   (lib/measure)
+   │      ├── Binacle.Lib.PackingEfficiency exe     refs: Lib, Lib.Testing, Lib.Data, Reporting   (lib/measure)
+   │      └── Binacle.Lib.DataGenerator     exe     refs: Lib, Packing, Binacle.Data, Reporting   (lib/tools)
    │
-   └── Binacle.Lib.Data ─────────────────┘   result-selection scenario hub (lib/data)
-          refs: Binacle.Data (the reader), Binacle.Packing, Binacle.CompactNotation
+   └── Binacle.Lib.Data ─────────────────┘   the lib's scenario hub (lib/data)
+          refs: Binacle.Data (models, Metrics parser, embedded-resource reader), Binacle.Packing, Binacle.CompactNotation
+          embeds lib/data/bischoff-suite, custom-problems and demo-samples under "BischoffSuite.", "CustomProblems.", "DemoSamples."
           embeds lib/data/result-selection under the manifest prefix "ResultSelection."
+          embeds lib/data/known-answers (copied from shared/data/known-answers) under the manifest prefix "KnownAnswers."
 ```
 
 ## Projects at a glance
@@ -48,8 +51,8 @@ Binacle.Packing ─────────────────────�
 | Project | Kind | References | Sees internals | Role |
 |---|---|---|---|---|
 | `Binacle.Lib` | library | Packing | grants IVT to `Testing`, `UnitTests`, `Benchmarks.ParallelAlgorithms`, `Benchmarks.ParallelBins` | the algorithms, processors, result selection |
-| `Binacle.Lib.Data` | library | Binacle.Data, Packing, CompactNotation | sees Packing's | result-selection scenarios + set classes |
-| `Binacle.Lib.Testing` | library | Lib, Binacle.Data | yes | the one `AlgorithmFactories`, the scenario checks, the benchmark providers |
+| `Binacle.Lib.Data` | library | Binacle.Data, Packing, CompactNotation | sees Packing's | the three scenario sets with each algorithm's result, result-selection scenarios, known-answers scenarios, and their set classes |
+| `Binacle.Lib.Testing` | library | Lib, Binacle.Data, Lib.Data | yes | the one `AlgorithmFactories`, the scenario checks, the benchmark providers |
 | `Binacle.Lib.UnitTests` | xUnit exe | Lib, Lib.Testing, Binacle.Data, Lib.Data | yes | algorithm/result unit tests |
 | `Binacle.Lib.Benchmarks.Algorithms` | exe (`lib/bench`) | Lib, Lib.Testing, Binacle.Data, Benchmarking | no | the three algorithms, v1 against v2, in three tiers |
 | `Binacle.Lib.Benchmarks.ParallelAlgorithms` | exe (`lib/bench`) | Lib, Lib.Testing, Binacle.Data, Benchmarking | yes | Loop against Parallel for `Best`'s race, on the identical bin and items, per core count |
@@ -57,7 +60,8 @@ Binacle.Packing ─────────────────────�
 | `Binacle.Lib.Benchmarks.ParallelOverhead` | exe (`lib/bench`) | Lib, Lib.Testing, Binacle.Data, Benchmarking | no | what starting a race costs, with algorithms that do no packing, per core count |
 | `Binacle.Lib.Benchmarks.ResultSelection` | exe (`lib/bench`) | Lib, Lib.Data, Benchmarking | no | the three result selectors, v1 against v2 |
 | `Binacle.Lib.Benchmarks.Scaling` | exe (`lib/bench`) | Lib, Lib.Testing, Binacle.Data, Benchmarking | no | the three algorithms, v1 against v2, over the item ladder |
-| `Binacle.Lib.PackingEfficiency` | exe (`lib/measure`) | Lib, Lib.Testing, Binacle.Data, Reporting | no | packs every scenario, writes `lib/results/measurements/` |
+| `Binacle.Lib.PackingEfficiency` | exe (`lib/measure`) | Lib, Lib.Testing, Lib.Data, Reporting | no | packs every scenario, writes `lib/results/measurements/` |
+| `Binacle.Lib.DataGenerator` | exe (`lib/tools`) | Lib, Packing, Binacle.Data, Reporting | no | reads the source scenarios through `Binacle.Data`'s providers, runs every algorithm its own factory builds, writes the lib's data into `lib/data/<suite>/` |
 
 `Binacle.Data` above is the shared scenario project in `shared/data` and `Benchmarking` is `shared/test/Binacle.Benchmarking`;
 `Lib.Data` and `Lib.Testing` are this slice's own.
@@ -72,15 +76,16 @@ Binacle.Packing ─────────────────────�
 
    The other projects that reference it are not consumers in the sense this rule is about: the `lib/test/*`
    projects, the `lib/bench/*` projects,
-   `lib/measure/Binacle.Lib.PackingEfficiency`, and `vipaq/tools/Binacle.ViPaq.PackedDataGenerator`,
+   `lib/measure/Binacle.Lib.PackingEfficiency`, `lib/tools/Binacle.Lib.DataGenerator`, and `vipaq/tools/Binacle.ViPaq.PackedDataGenerator`,
    which is a generator run by hand rather than anything that ships - the one accepted cross-slice reference,
    `$decisions#D9`.
 
-2. **Two data hubs, split by audience.** The shared `Binacle.Data` holds the algorithm scenarios, which the
-   api integration suite reads too. `Binacle.Lib.Data` holds result selection, which nothing outside this
-   slice reads — so its fixtures live in `lib/data` and it embeds them itself. It reads them with
-   `Binacle.Data`'s embedded-resource reader, passing its own assembly, which is why it references
-   `Binacle.Data` without reading any of its scenarios.
+2. **Two data hubs, split by audience.** The shared `Binacle.Data` holds the source scenarios. Its providers are
+   read by the generators and the api integration suite; nothing else in `lib` reads them. `Binacle.Lib.Data` holds what only this slice reads:
+   the generated scenario sets with each algorithm's result and the known answers (folder `Algorithms/`), and
+   result selection (`ResultSelection/`), all embedded from `lib/data`. The lib tests, benches and measure read their scenarios from it, never from `Binacle.Data`. It references
+   `Binacle.Data` for the models, the `Metrics` parser and the embedded-resource reader, and reads none
+   of its scenarios.
 
 3. **The friend grant is what lets `Binacle.Lib.Data` fabricate results.** `Binacle.Packing`'s result models
    have internal constructors; `Binacle.Lib.Data` builds them from compact strings, and uses Packing's internal

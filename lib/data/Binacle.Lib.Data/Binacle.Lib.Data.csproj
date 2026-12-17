@@ -5,9 +5,9 @@
     </PropertyGroup>
 
     <!--
-        Hand-authored result-selection fixtures, sourced from the sibling lib/data/result-selection folder, not a
-        copy. They sit in the lib slice because the lib unit tests and benchmarks are their only readers; the
-        fixture sets more than one slice reads stay in shared/data.
+        The lib/data sets, sourced from the sibling folders, not a copy. They sit in the lib slice because the lib
+        unit tests and benchmarks are their only readers; the fixture sets more than one slice reads stay in
+        shared/data.
         The LogicalName prefix names the purpose, not this assembly, so a rename does not silently break the
         manifest. One flat entry per case folder (no ** wildcard): a recursive wildcard with %(RecursiveDir)
         would inject a backslash into LogicalName and corrupt the manifest name.
@@ -24,6 +24,22 @@
         <EmbeddedResource Include="..\result-selection\SmallestBin\*.json">
             <Link>ResultSelection\SmallestBin\%(Filename)%(Extension)</Link>
             <LogicalName>ResultSelection.SmallestBin.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="..\known-answers\*.json">
+            <Link>Algorithms\KnownAnswers\%(Filename)%(Extension)</Link>
+            <LogicalName>Algorithms.KnownAnswers.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="..\bischoff-suite\*.json">
+            <Link>Algorithms\BischoffSuite\%(Filename)%(Extension)</Link>
+            <LogicalName>Algorithms.BischoffSuite.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="..\custom-problems\*.json">
+            <Link>Algorithms\CustomProblems\%(Filename)%(Extension)</Link>
+            <LogicalName>Algorithms.CustomProblems.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="..\demo-samples\*.json">
+            <Link>Algorithms\DemoSamples\%(Filename)%(Extension)</Link>
+            <LogicalName>Algorithms.DemoSamples.%(Filename)%(Extension)</LogicalName>
         </EmbeddedResource>
     </ItemGroup>
 

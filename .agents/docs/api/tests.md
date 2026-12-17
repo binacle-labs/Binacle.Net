@@ -1,8 +1,8 @@
 ---
 id: api/tests
 description: api/test integration tests — layout, v3/v4 HTTP conventions, validBinId, preset keys, special bins, base-class asserts, and test host config
-verified: 2026-09-29
-check: Test folders mirror api/src/Binacle.Net/v{3,4}/Endpoints/ exactly, and the only endpoint folders with a single file are the three Presets ones; validBinId, PresetKeys, special bins, base-class asserts, and the ServiceModule fixture's seeding helpers match api/test/ source
+verified: 2026-12-18
+check: Test folders mirror api/src/Binacle.Net/v{3,4}/Endpoints/ exactly, each holding one behaviour file and no scenario file; the sample scenario test and SampleScenario.cs match the base classes; validBinId, PresetKeys, special bins, base-class asserts, and the ServiceModule fixture's seeding helpers match api/test/ source
 also_update:
   - shared
 paths:
@@ -116,14 +116,22 @@ named after it, holding that endpoint's tests.
 ```
 api/src/Binacle.Net/v4/Endpoints/Fit/CustomBin.cs
 api/test/…/Tests/v4/Endpoints/Fit/CustomBin/FitCustomBinBehavior.cs
-                                            /FitCustomBinScenario.cs
 ```
 
-Each endpoint has up to two files. **Behavior** covers status codes, validation, and the endpoint's own rules.
-**Scenario** replays the shared fixture cases (`$shared`) through the route and asserts the algorithm's answer.
-**The three `Presets` endpoints have a behavior file only** — `v3 Presets/List`, `v4 Presets/List` and
-`v4 Presets/Get`. They run no algorithm, so there is nothing for a scenario to assert, and they are the only
-endpoint folders with one file. `Abstractions/` and `ExtensionMethods/` in each version also hold one file.
+Each endpoint has one **Behavior** file: status codes, validation, and the endpoint's own rules. There are no
+scenario files: whether an algorithm lands where it should is the lib unit tests' job (`$lib/tests`), and
+no scenario here carries a result. `Abstractions/` in each version holds the one base class.
+
+**Every endpoint that packs or fits has one sample scenario test**, `Post_WithSampleScenario_ReturnsEveryItemInTheSameBin`.
+It sends `SampleScenario` (`SampleScenario.cs` at the project root, written inline, no data file): three slabs as long and
+wide as the bin, 110, 55 and 55 high, in a 587x233x220 bin. Each can only lie flat, so every algorithm stacks
+them to the bin's height. The base class's `SampleScenarioComesBackWhole` checks the exact answer: 200, the status
+(fully packed, or fits), the bin (ID and dimensions), every item packed and none unpacked, fill 100, and each
+slab at x = 0, y = 0, resting on the one below. v3 fit returns no positions, so the position check is pack
+only there. The bin is the one bin of the `biscoff-suite` preset, so preset routes post to
+`SampleScenario.PresetKey` and every route, custom or preset, single, compare or selecting, answers in that bin.
+Custom multi-bin routes send it as a one-element list; compare routes check every entry. `SampleScenarioBin()` and
+`SampleScenarioItems()` on the base class build the request parts in each version's contract types.
 
 **Two files sit at the root of `Tests/`, outside the version folders.** `SanityTests.cs`, and
 `CorsTests.cs` - four tests over the `CoreApi` policy: a preflight and a simple GET from a configured origin
@@ -135,26 +143,8 @@ optional module switched on.
 `Tests/v4/Endpoints/Fit/CustomBin/` → `Binacle.Net.IntegrationTests.v4.Endpoints.Fit.CustomBin`. `Abstractions/`
 and `ExtensionMethods/` sit outside `Endpoints/`, at the version root, and follow the same rule.
 
-Two consequences worth knowing:
-
-- `BinacleApi` and `PresetKeys` live in the root namespace, which is an ancestor of every test namespace, so
-  they still resolve with no `using`.
-- `ScenarioResultExtensions` does **not** — it sits in `v{3,4}.ExtensionMethods`, a sibling. Every scenario
-  test that calls `EvaluateResult` needs `using Binacle.Net.IntegrationTests.v{3,4}.ExtensionMethods;`. **It is a
-  different extension from `Binacle.Data`'s**: this one takes the request parameters as well, because the
-  scenario's expected result is a map keyed by algorithm and the parameters say which algorithm ran
-  (`$shared`). A test that needs the entry itself reaches it as
-  `scenario.Result.For(request.Parameters.GetAlgorithm()!.Value)`.
-
-Scenario tests for the multi-bin endpoints send the scenario's single bin as a one-element list, so selection
-cannot change the answer and the result must match the single-bin endpoint's. The exceptions post to a whole
-preset, whose bins come from config and cannot be reduced to one:
-
-- v3 `Fit/Pack ByPreset` and v4 `Fit/Pack PresetCompare` run the `custom-problems` preset and pick the
-  scenario's bin out of the results.
-- The preset selecting endpoints (`pack/smallest-bin/{preset}`, `pack/best-bin/{preset}`,
-  `fit/smallest-bin/{preset}`) assert the selection invariant instead - if the scenario's own bin packs fully,
-  the endpoint must return a fully packed result, and for smallest, in a bin no larger.
+`BinacleApi`, `PresetKeys` and `SampleScenario` live in the root namespace, which is an ancestor of every test
+namespace, so they resolve with no `using`.
 
 ## Constants
 

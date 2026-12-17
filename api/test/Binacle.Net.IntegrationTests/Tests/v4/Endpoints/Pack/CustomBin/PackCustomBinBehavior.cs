@@ -103,6 +103,19 @@ public class PackCustomBinBehavior : BehaviourTestsBase
 
 	#region Response Data
 
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new PackCustomBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bin = SampleScenarioBin(),
+			Items = SampleScenarioItems()
+		};
+
+		await base.PackRequest_Validate(routePath, request, result => SampleScenarioComesBackWhole(result));
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. With Algorithm FFD, Returns AlgorithmUsed FFD")]
 	public async Task Post_WithAlgorithmFFD_ReturnsAlgorithmUsedFFD()
 	{

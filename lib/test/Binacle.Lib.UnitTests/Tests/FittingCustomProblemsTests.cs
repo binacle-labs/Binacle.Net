@@ -1,5 +1,4 @@
-using Binacle.Data;
-using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
+using CustomProblems = Binacle.Lib.Data.Algorithms.CustomProblems.DataProvider;
 
 namespace Binacle.Lib.UnitTests;
 
@@ -36,7 +35,7 @@ public class FittingCustomProblemsTests : IClassFixture<CommonTestingFixture>
 
 	[Theory]
 	[MemberData(nameof(CustomProblems.TheoryNames), MemberType = typeof(CustomProblems))]
-	public void CustomProblems_Packing_WFD_v1(string scenario)
+	public void CustomProblems_Fitting_WFD_v1(string scenario)
 	{
 		var testScenario = this.Fixture.GetScenarioByName(scenario);
 

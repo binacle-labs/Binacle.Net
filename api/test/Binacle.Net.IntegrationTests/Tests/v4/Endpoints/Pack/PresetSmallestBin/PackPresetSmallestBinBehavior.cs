@@ -89,6 +89,18 @@ public class PackPresetSmallestBinBehavior : BehaviourTestsBase
 
 	#region Response Data
 
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new PackPresetSmallestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Items = SampleScenarioItems()
+		};
+
+		await base.PackRequest_Validate(UrlFor(SampleScenario.PresetKey), request, result => SampleScenarioComesBackWhole(result));
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. Returns A Single Bin From The Preset")]
 	public Task Post_ReturnsSingleBinFromPreset()
 		=> base.PackRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest,

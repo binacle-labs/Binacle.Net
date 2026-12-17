@@ -1,0 +1,36 @@
+[
+  {
+    "Name": "DemoSample_07_TallItems_20x20x60",
+    "Bin": "20x20x60",
+    "Metrics": "14080 24000 4 58.67",
+    "Results": {
+      "FFD": "FullyPacked 58.67 FullyPacked 58.67",
+      "WFD": "FullyPacked 58.67 FullyPacked 58.67",
+      "BFD": "FullyPacked 58.67 FullyPacked 58.67",
+      "AP": "FullyPacked 58.67 FullyPacked 58.67",
+      "EPFFD": "FullyPacked 58.67 FullyPacked 58.67",
+      "EPBFD": "FullyPacked 58.67 FullyPacked 58.67",
+      "EBAFIT": "FullyPacked 58.67 FullyPacked 58.67"
+    },
+    "Items": [
+      "8x8x55 [4]"
+    ]
+  },
+  {
+    "Name": "DemoSample_07_TallItems_40x40x30",
+    "Bin": "40x40x30",
+    "Metrics": "14080 48000 4 29.33",
+    "Results": {
+      "FFD": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00",
+      "WFD": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00",
+      "BFD": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00",
+      "AP": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00",
+      "EPFFD": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00",
+      "EPBFD": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00",
+      "EBAFIT": "NotPacked 0.00 EarlyExit-ContainerDimensionExceeded 0.00"
+    },
+    "Items": [
+      "8x8x55 [4]"
+    ]
+  }
+]

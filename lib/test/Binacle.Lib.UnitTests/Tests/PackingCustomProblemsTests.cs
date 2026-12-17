@@ -1,5 +1,4 @@
-using Binacle.Data;
-using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
+using CustomProblems = Binacle.Lib.Data.Algorithms.CustomProblems.DataProvider;
 
 #pragma warning disable xUnit1007 
 

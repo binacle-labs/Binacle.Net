@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "DemoSample_02_PacksNowhere_30x30x30",
+    "Bin": "30x30x30",
+    "Metrics": "24000 27000 3 88.89",
+    "Results": {
+      "FFD": "PartiallyPacked 29.63 PartiallyPacked 29.63",
+      "WFD": "PartiallyPacked 29.63 PartiallyPacked 29.63",
+      "BFD": "PartiallyPacked 29.63 PartiallyPacked 29.63",
+      "AP": "PartiallyPacked 29.63 PartiallyPacked 29.63",
+      "EPFFD": "PartiallyPacked 29.63 PartiallyPacked 29.63",
+      "EPBFD": "PartiallyPacked 29.63 PartiallyPacked 29.63",
+      "EBAFIT": "PartiallyPacked 29.63 PartiallyPacked 29.63"
+    },
+    "Items": [
+      "20x20x20 [3]"
+    ]
+  }
+]

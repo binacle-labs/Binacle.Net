@@ -7,6 +7,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\src\Binacle.Lib\Binacle.Lib.csproj" />
         <ProjectReference Include="..\..\..\shared\data\Binacle.Data\Binacle.Data.csproj" />
+        <ProjectReference Include="..\..\data\Binacle.Lib.Data\Binacle.Lib.Data.csproj" />
     </ItemGroup>
 
     <ItemGroup>

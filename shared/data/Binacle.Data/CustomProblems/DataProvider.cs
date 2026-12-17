@@ -2,12 +2,8 @@ namespace Binacle.Data.CustomProblems;
 
 public static class DataProvider
 {
-	public static readonly string[] Keys =
-	[
-		"CustomProblems/baseline",
-		"CustomProblems/simple",
-		"CustomProblems/complex",
-	];
+	// "CustomProblems/<file name>", one per file in shared/data/custom-problems.
+	public static readonly string[] Keys = ScenarioCollectionsReader.KeysOf("CustomProblems");
 
 	private static readonly Dictionary<string, Scenario> scenarios;
 	private static readonly List<ScenarioBin> distinctBins;
@@ -40,6 +36,10 @@ public static class DataProvider
 
 	public static Scenario GetByName(string name)
 		=> scenarios[name];
+
+	// One file's scenarios, in file order.
+	public static IEnumerable<Scenario> ByCollection(string collectionKey)
+		=> ScenarioCollectionsReader.GetScenarios(collectionKey);
 
 	// The bins these scenarios run against, in the order the scenarios introduce them. The API test host
 	// registers exactly this set as the `custom-problems` preset, so the list is never written down twice.

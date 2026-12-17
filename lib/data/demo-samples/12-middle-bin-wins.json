@@ -1,0 +1,56 @@
+[
+  {
+    "Name": "DemoSample_12_MiddleBinWins_60x50x40",
+    "Bin": "60x50x40",
+    "Metrics": "20700 120000 10 17.25",
+    "Results": {
+      "FFD": "FullyPacked 17.25 FullyPacked 17.25",
+      "WFD": "FullyPacked 17.25 FullyPacked 17.25",
+      "BFD": "FullyPacked 17.25 FullyPacked 17.25",
+      "AP": "FullyPacked 17.25 FullyPacked 17.25",
+      "EPFFD": "FullyPacked 17.25 FullyPacked 17.25",
+      "EPBFD": "FullyPacked 17.25 FullyPacked 17.25",
+      "EBAFIT": "FullyPacked 17.25 FullyPacked 17.25"
+    },
+    "Items": [
+      "15x15x15 [4]",
+      "12x10x10 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_12_MiddleBinWins_40x35x30",
+    "Bin": "40x35x30",
+    "Metrics": "20700 42000 10 49.29",
+    "Results": {
+      "FFD": "FullyPacked 49.29 FullyPacked 49.29",
+      "WFD": "FullyPacked 49.29 FullyPacked 49.29",
+      "BFD": "FullyPacked 49.29 FullyPacked 49.29",
+      "AP": "FullyPacked 49.29 FullyPacked 49.29",
+      "EPFFD": "FullyPacked 49.29 FullyPacked 49.29",
+      "EPBFD": "FullyPacked 49.29 FullyPacked 49.29",
+      "EBAFIT": "FullyPacked 49.29 FullyPacked 49.29"
+    },
+    "Items": [
+      "15x15x15 [4]",
+      "12x10x10 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_12_MiddleBinWins_30x25x20",
+    "Bin": "30x25x20",
+    "Metrics": "20700 15000 10 138.0",
+    "Results": {
+      "FFD": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "WFD": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "BFD": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "AP": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPFFD": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPBFD": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EBAFIT": "PartiallyPacked 77.00 EarlyExit-ContainerVolumeExceeded 0.00"
+    },
+    "Items": [
+      "15x15x15 [4]",
+      "12x10x10 [6]"
+    ]
+  }
+]

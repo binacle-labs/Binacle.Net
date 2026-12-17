@@ -3,15 +3,6 @@
     "Name": "DemoSample_03_ThreeAnswers_60x40x20",
     "Bin": "60x40x20",
     "Metrics": "23400 48000 13 48.75",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "12x10x15 [5]",
       "18x10x12 [4]",

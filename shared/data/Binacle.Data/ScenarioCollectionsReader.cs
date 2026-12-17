@@ -12,7 +12,7 @@ internal static class ScenarioCollectionsReader
 	public static ReadOnlyDictionary<string, List<Scenario>> Collections => collections.AsReadOnly();
 	static ScenarioCollectionsReader()
 	{
-		collections = new Dictionary<string, List<Scenario>>();
+		collections = new Dictionary<string, List<Scenario>>(StringComparer.OrdinalIgnoreCase);
 
 		var files = EmbeddedResourceFileProvider.ByPrefix(typeof(ScenarioCollectionsReader).Assembly, ResourcePrefix);
 
@@ -25,7 +25,7 @@ internal static class ScenarioCollectionsReader
 		}
 	}
 
-	// "<Set>.<name>.json" -> "<set>/<name>"
+	// "<Set>.<name>.json" -> "<Set>/<name>". The case is kept, so a tool can write the file back under its name.
 	private static string GetCollectionKey(EmbeddedResourceFile file)
 	{
 		var parts = file.RelativeName.Split('.');
@@ -34,16 +34,20 @@ internal static class ScenarioCollectionsReader
 			throw new ArgumentException($"Resource '{file.ResourceName}' is not the expected <set>.<name>.<extension> shape.");
 		}
 
-		return $"{parts[0]}/{parts[1]}".ToLower();
+		return $"{parts[0]}/{parts[1]}";
 	}
 
 	public static List<Scenario> GetScenarios(string collectionKey)
 	{
-		var normalizedKey = collectionKey.ToLower();
-
-		if (!collections.TryGetValue(normalizedKey, out var scenarios))
-			throw new ArgumentException($"Collection with key {normalizedKey} not found.");
+		if (!collections.TryGetValue(collectionKey, out var scenarios))
+			throw new ArgumentException($"Collection with key {collectionKey} not found.");
 
 		return scenarios;
 	}
+
+	// Every embedded file of one set, so a new file is read with no other edit.
+	public static string[] KeysOf(string set)
+		=> [.. collections.Keys
+			.Where(key => key.StartsWith($"{set}/", StringComparison.Ordinal))
+			.Order(StringComparer.Ordinal)];
 }

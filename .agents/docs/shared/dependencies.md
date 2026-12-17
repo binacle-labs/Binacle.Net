@@ -1,7 +1,7 @@
 ---
 id: shared/dependencies
 description: Shared slice dependency tree — Geometry (the BCL-only leaf everything geometric bottoms out on), CompactNotation, Packing, FluxResults, Reporting, and Binacle.Data, the algorithm scenario hub; who references them and who sees internals.
-verified: 2026-10-01
+verified: 2026-12-18
 check: ProjectReference and InternalsVisibleTo entries in shared/**/*.csproj match the graph and notes below; Binacle.FluxResults carries its own MIT LICENSE and Binacle.Geometry and Binacle.CompactNotation each carry an Apache-2.0 one, and NOTICE names all three; nothing Apache-2.0 here may take a ProjectReference on anything under the repository's code licence
 paths:
   - "shared/**"
@@ -29,7 +29,7 @@ Binacle.Geometry                 leaf — BCL only, no Binacle deps
    └── Binacle.Packing ──────────┘   the packing vocabulary: results, identity, status enums
           [IVT → Binacle.Lib, Binacle.Lib.Data]
           consumers: Binacle.Lib, api DiagnosticsModule + IntegrationTests, Binacle.Data,
-                     Binacle.Lib.Data, OrLibrary.Converter, ViPaq.PackedDataGenerator
+                     Binacle.Lib.Data, OrLibrary.Converter, Lib.DataGenerator, ViPaq.PackedDataGenerator
                      (Binacle.Net reaches it transitively and imports it globally - $api/dependencies)
 
 Binacle.FluxResults              leaf — BCL only, no Binacle deps
@@ -40,9 +40,10 @@ Binacle.FluxResults              leaf — BCL only, no Binacle deps
 
 shared/data/Binacle.Data         the three scenario sets — Bischoff, custom-problems, demo-samples — and
    refs: Binacle.Packing, Binacle.CompactNotation                      the one embedded-resource reader
-   consumers: api IntegrationTests, Lib.Testing, Lib.UnitTests, Lib.PackingEfficiency,
-              Lib.Benchmarks.Algorithms, .ParallelAlgorithms, .ParallelBins, .ParallelOverhead and .Scaling,
-              and Binacle.Lib.Data and Binacle.ViPaq.Data (the reader only)
+   providers read by: Lib.DataGenerator, ViPaq.PackedDataGenerator, api IntegrationTests
+   models only: Lib.Testing, Lib.UnitTests, Lib.Benchmarks.Algorithms, .ParallelAlgorithms, .ParallelBins,
+              .ParallelOverhead and .Scaling, Binacle.Lib.Data (models, the Metrics parser, the embedded-resource reader) and
+              Binacle.ViPaq.Data (the embedded-resource reader only)
 
 Binacle.Reporting            leaf — the measure loop, markdown writer and RepositoryRoot; no Binacle deps
    consumers: Lib.PackingEfficiency, ViPaq.EncodedSize, both ViPaq generators, OrLibrary.Converter
@@ -83,7 +84,8 @@ shared/tools/Binacle.OrLibrary.Converter   exe tool
 
 3. **`Binacle.Data` holds the algorithm scenarios only.** Bischoff suite, custom-problems and demo-samples,
    embedded by link from the sibling folders under `shared/data`. It is here rather than in a slice because two slices
-   read it: the api integration suite and the lib tests. The result-selection fixtures went the other way —
+   read it: the api integration suite and the lib benches and measure. The lib unit tests read the generated
+   copies in `lib/data`, through `Binacle.Lib.Data`. The result-selection fixtures went the other way —
    one consumer, so they live in `lib/data` and are embedded by `Binacle.Lib.Data` (see
    `$lib/dependencies`). ViPaq's placed packs went the same way: `vipaq/data`, embedded by `Binacle.ViPaq.Data` -
    see `$vipaq/dependencies`.
@@ -91,8 +93,9 @@ shared/tools/Binacle.OrLibrary.Converter   exe tool
 4. **`Binacle.Data` owns the one embedded-resource reader, and the caller names the assembly.**
    `EmbeddedResourceFileProvider.ByPrefix(assembly, prefix)` reads from the assembly it is given, so any data
    project can use it by passing its own. It hands the manifest name back unsplit; how the name is shaped is
-   each project's to know. `Binacle.Lib.Data` and `Binacle.ViPaq.Data` both read through it, which is the only
-   reason either references this project.
+   each project's to know. `Binacle.Lib.Data` and `Binacle.ViPaq.Data` both read through it. That is the only
+   reason `Binacle.ViPaq.Data` references this project; `Binacle.Lib.Data` also takes the scenario models
+   and the `Metrics` parser.
 
 5. **An `InternalsVisibleTo` grant is not a dependency edge.** It annotates one the grantee's `ProjectReference`
    already declares — `Binacle.Packing` granting to `Binacle.Lib.Data` records that the data project leans on

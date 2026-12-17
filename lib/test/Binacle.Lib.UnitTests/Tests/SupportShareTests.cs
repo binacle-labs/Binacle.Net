@@ -1,4 +1,4 @@
-using Binacle.Data;
+using All = Binacle.Lib.Data.Algorithms.All;
 
 namespace Binacle.Lib.UnitTests;
 

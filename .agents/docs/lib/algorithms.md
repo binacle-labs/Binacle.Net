@@ -1,7 +1,7 @@
 ---
 id: lib/algorithms
 description: Packing heuristics (FFD/WFD/BFD) — versions, operation types, trade-offs, and the fit/pack guarantee
-verified: 2026-12-14
+verified: 2026-12-16
 check: The version directories and their shared file layout match lib/src/Binacle.Lib/Algorithms/; v2 default confirmed in AlgorithmFactory.cs; both early-exit paths still read AlgorithmOperation.Fitting in every heuristic's AlgorithmOperation.cs
 also_update:
   - lib/algorithm-factory
@@ -14,18 +14,18 @@ paths:
 
 ## Heuristics
 
-Three heuristics, each with v1 and v2. BFD and WFD also have a test-only v3. A fourth, Anchor Point (AP), is
-experimental and test-only:
+Three heuristics, each with v1 and v2. BFD and WFD also have a test-only v3. Four more are experimental.
+`AlgorithmFactory` builds FFD, WFD and BFD at v2. The data generator's internal `GeneratorAlgorithmFactory` builds all seven, and the API offers only the first three:
 
 | Heuristic | Versions |
 |---|---|
 | First Fit Decreasing (FFD) | v1, v2 |
 | Best Fit Decreasing (BFD) | v1, v2, v3 (test only) |
 | Worst Fit Decreasing (WFD) | v1, v2, v3 (test only) |
-| Anchor Point (AP) | v1, v2, v3 (test only, experimental) |
-| Extreme Point First Fit Decreasing (EPFFD) | v1 (test only, experimental) |
-| Extreme Point Best Fit Decreasing (EPBFD) | v1 (test only, experimental) |
-| EB-AFIT (EBAFIT) | v1 (test only, experimental) |
+| Anchor Point (AP) | v1 (test only), v2, v3 (test only), all experimental |
+| Extreme Point First Fit Decreasing (EPFFD) | v1 (experimental) |
+| Extreme Point Best Fit Decreasing (EPBFD) | v1 (experimental) |
+| EB-AFIT (EBAFIT) | v1 (experimental) |
 
 Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
 files:
@@ -40,9 +40,10 @@ The class is split across the first two on purpose: construction validates and f
 does the work, and a version's loop can be read without the setup around it.
 See Algorithm Factory (`$lib/algorithm-factory`) for the concrete class names (`FirstFitDecreasing_v2`, etc.).
 
-All versions of a heuristic produce the same results, and that is held up by the test suite rather than by
-convention: `CommonTestingFixture` puts every factory in `AlgorithmsUnderTest[]` and asserts each against
-the same scenario expectations (`$lib/tests`). v2 is faster than v1 and allocates less. v3 allocates the same as v2
+Each algorithm has one recorded result per scenario, from one version. `CommonTestingFixture` puts every
+factory in `AlgorithmsUnderTest[]` and holds each version to that result, fill included (`$lib/tests`). A version
+that packs differently on purpose is listed in `KnownFailing` with its reason - BFD v1 on `OrLibrary_thpack7_45`,
+where a tie in item order splits it from v2 and v3. v2 is faster than v1 and allocates less. v3 allocates the same as v2
 and was faster on the smoke run (`$lib/findings#F5`).
 The API currently uses **v2 for all three heuristics** — this is set in `lib/src/Binacle.Lib/AlgorithmFactory.cs`.
 When writing new code, always use the latest shipped version (currently v2).
@@ -51,8 +52,9 @@ When writing new code, always use the latest shipped version (currently v2).
 measure reach it through `AlgorithmFactories` in `lib/test/Binacle.Lib.Testing`. It differs from v2 in
 one method: `FindAvailableSpace` scans the free spaces once for the smallest (BFD) or largest (WFD) that fits,
 where v2 sorts the list first. A tie goes to the earliest space in the list, as in v1.
-**AP is test-only too**, reached the same way, and the `Algorithm` enum carries `AP` so its results can be
-looked up. It places items on corner points of the items already packed, not in split free spaces, so it packs
+**AP v1 and v3 are test-only too**, reached the same way. The public `AlgorithmFactory` does not build AP, EPFFD, EPBFD or
+EB-AFIT; only the data generator's internal `GeneratorAlgorithmFactory` does, so the API cannot run them.
+AP places items on corner points of the items already packed, not in split free spaces, so it packs
 differently from the other three. Items above the floor must rest on other items' tops; the share of the base
 that must rest is an internal constructor value, default `DefaultMinimumSupportPercent` in its `Algorithm.cs`,
 so the measure can run stricter shares. The other three need no such rule: every space

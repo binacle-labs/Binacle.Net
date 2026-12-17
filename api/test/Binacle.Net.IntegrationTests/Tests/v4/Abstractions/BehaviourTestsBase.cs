@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using Binacle.Net.v4.Contracts;
 using Binacle.Net.v4.Contracts.Fit;
 using Binacle.Net.v4.Contracts.Pack;
 
@@ -193,5 +194,60 @@ public abstract partial class BehaviourTestsBase
 			value,
 			propertyPath
 		);
+	}
+
+	protected static Bin SampleScenarioBin()
+		=> new()
+		{
+			ID = SampleScenario.BinId,
+			Length = SampleScenario.Length,
+			Width = SampleScenario.Width,
+			Height = SampleScenario.Height
+		};
+
+	protected static List<Box> SampleScenarioItems()
+		=> SampleScenario.Slabs.Select(x => new Box
+		{
+			ID = x.ID,
+			Quantity = x.Quantity,
+			Length = SampleScenario.Length,
+			Width = SampleScenario.Width,
+			Height = x.Height
+		}).ToList();
+
+	protected static void SampleScenarioComesBackWhole(FitBinResponse result)
+	{
+		result.Status.ShouldBe(BinFitResultStatus.Fits);
+		SampleScenarioComesBackWhole((BinResponseBase)result);
+	}
+
+	protected static void SampleScenarioComesBackWhole(PackBinResponse result)
+	{
+		result.Status.ShouldBe(BinPackResultStatus.FullyPacked);
+		SampleScenarioComesBackWhole((BinResponseBase)result);
+	}
+
+	// Every item is placed, in the problem's bin, and fills it, stacked from the floor.
+	private static void SampleScenarioComesBackWhole(BinResponseBase result)
+	{
+		result.Bin.ID.ShouldBe(SampleScenario.BinId);
+		result.Bin.Length.ShouldBe(SampleScenario.Length);
+		result.Bin.Width.ShouldBe(SampleScenario.Width);
+		result.Bin.Height.ShouldBe(SampleScenario.Height);
+
+		result.PackedItems.ShouldNotBeNull();
+		result.PackedItems.Count.ShouldBe(SampleScenario.ItemsCount);
+		result.UnpackedItems.ShouldBeNullOrEmpty();
+		result.PackedBinVolumePercentage.ShouldBe(100m);
+
+		var top = 0;
+		foreach (var item in result.PackedItems.OrderBy(x => x.Z))
+		{
+			item.X.ShouldBe(0);
+			item.Y.ShouldBe(0);
+			item.Z.ShouldBe(top);
+			top += item.Height;
+		}
+		top.ShouldBe(SampleScenario.Height);
 	}
 }

@@ -8,7 +8,6 @@ interface ScenarioEntry {
 	Name: string;
 	Bin: string;
 	Metrics: string;
-	Result: Record<string, string>;
 	Items: string[];
 }
 

@@ -1,12 +1,10 @@
-using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
-
 namespace Binacle.Lib.Benchmarks.Algorithms;
 
 public abstract class FullBase : BenchmarkBase
 {
-	[ParamsSource(typeof(BischoffSuite), nameof(BischoffSuite.Names))]
+	[ParamsSource(typeof(BischoffSet), nameof(BischoffSet.Names))]
 	public string? ScenarioName { get; set; }
 
 	protected override Scenario Load()
-		=> BischoffSuite.GetByName(this.ScenarioName!);
+		=> BischoffSet.GetByName(this.ScenarioName!);
 }

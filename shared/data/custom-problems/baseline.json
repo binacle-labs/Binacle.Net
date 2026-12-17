@@ -3,15 +3,6 @@
     "Name": "Baseline_5x5x5-1_FitsIn_60x40x10",
     "Bin": "60x40x10",
     "Metrics": "125 24000 1 0.5",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "5x5x5 [1]"
     ]
@@ -20,15 +11,6 @@
     "Name": "Baseline_15x15x15-1_FitsIn_60x40x20",
     "Bin": "60x40x20",
     "Metrics": "3375 48000 1 7.0",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "15x15x15 [1]"
     ]
@@ -37,15 +19,6 @@
     "Name": "Baseline_25x25x25-1_FitsIn_60x40x30",
     "Bin": "60x40x30",
     "Metrics": "15625 72000 1 21.7",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "25x25x25 [1]"
     ]
@@ -54,15 +27,6 @@
     "Name": "Baseline_40x40x40-1_DoesNotFit_60x40x30",
     "Bin": "60x40x30",
     "Metrics": "64000 72000 1 88.9",
-    "Result": {
-      "FFD": "NotPacked NotPacked",
-      "WFD": "NotPacked NotPacked",
-      "BFD": "NotPacked NotPacked",
-      "AP": "NotPacked NotPacked",
-      "EPFFD": "NotPacked NotPacked",
-      "EPBFD": "NotPacked NotPacked",
-      "EBAFIT": "NotPacked NotPacked"
-    },
     "Items": [
       "40x40x40 [1]"
     ]
@@ -71,15 +35,6 @@
     "Name": "Baseline_5x5x80_TooLong_60x40x30",
     "Bin": "60x40x30",
     "Metrics": "2000 72000 1 2.8",
-    "Result": {
-      "FFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "WFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "BFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "AP": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "EPFFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "EPBFD": "NotPacked EarlyExit-ContainerDimensionExceeded",
-      "EBAFIT": "NotPacked EarlyExit-ContainerDimensionExceeded"
-    },
     "Items": [
       "5x5x80 [1]"
     ]

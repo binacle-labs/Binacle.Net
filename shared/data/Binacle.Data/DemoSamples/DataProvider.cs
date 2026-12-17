@@ -2,30 +2,8 @@ namespace Binacle.Data.DemoSamples;
 
 public static class DataProvider
 {
-	public static readonly string[] Keys =
-	[
-		"DemoSamples/00-two-winners",
-		"DemoSamples/01-opening-set",
-		"DemoSamples/02-packs-nowhere",
-		"DemoSamples/03-three-answers",
-		"DemoSamples/04-bfd-loses",
-		"DemoSamples/05-one-of-each",
-		"DemoSamples/06-long-items",
-		"DemoSamples/07-tall-items",
-		"DemoSamples/08-cube-bin",
-		"DemoSamples/09-bfd-fits-more",
-		"DemoSamples/10-six-types",
-		"DemoSamples/11-seven-types",
-		"DemoSamples/12-middle-bin-wins",
-		"DemoSamples/13-twenty-four-cubes",
-		"DemoSamples/14-flat-items",
-		"DemoSamples/15-same-volume-different-shape",
-		"DemoSamples/16-only-bfd-fully-packs",
-		"DemoSamples/17-four-bins-bfd-ahead",
-		"DemoSamples/18-four-bins-bfd-fully-packs",
-		"DemoSamples/19-five-bins",
-		"DemoSamples/20-wfd-wins",
-	];
+	// "DemoSamples/<file name>", one per file in shared/data/demo-samples.
+	public static readonly string[] Keys = ScenarioCollectionsReader.KeysOf("DemoSamples");
 
 	private static readonly Dictionary<string, Scenario> scenarios;
 
@@ -52,4 +30,8 @@ public static class DataProvider
 
 	public static Scenario GetByName(string name)
 		=> scenarios[name];
+
+	// One file's scenarios, in file order.
+	public static IEnumerable<Scenario> ByCollection(string collectionKey)
+		=> ScenarioCollectionsReader.GetScenarios(collectionKey);
 }

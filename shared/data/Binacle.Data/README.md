@@ -8,16 +8,20 @@ names no packing result - the checks live with the lib tests.
 
 | Path | What it is |
 |---|---|
-| `BischoffSuite/`, `CustomProblems/`, `DemoSamples/` | One `DataProvider` per set - its keys and every scenario by name; the first two also answer for their distinct bins |
-| `All.cs` | Every scenario of every set, by name |
-| `Scenario.cs`, `ScenarioBin.cs`, `ScenarioItem.cs`, `ScenarioMetrics.cs`, `ScenarioResult.cs`, `AlgorithmResult.cs` | The models a scenario reads into |
-| `Helpers/` | The parsers for the compact `Metrics` and `Result` strings |
+| `BischoffSuite/`, `CustomProblems/`, `DemoSamples/` | One `DataProvider` per set - its keys, one file's scenarios, and every scenario by name; the first two also answer for their distinct bins |
+| `Scenario.cs`, `ScenarioBin.cs`, `ScenarioItem.cs`, `ScenarioMetrics.cs` | The models a scenario reads into: name, bin, metrics and items. No result |
+| `ScenarioReader.cs` | Reads one scenario file into scenarios |
+| `Helpers/` | The parser for the compact `Metrics` string |
 | `Files/` | The embedded-resource reader. It takes the assembly to read from, so other data projects use it too |
 | `PercentageComparer.cs` | The 0.1% tolerance the lib and api suites compare fill percentages with |
 
+The providers are for whatever needs the source problems as they are: the lib and ViPaq data generators, and
+the api integration tests. Everything else reads its own slice's data. `Binacle.Lib.Data` uses the models, the
+helpers and the embedded-resource reader.
+
 The set folders you see in the IDE are not on disk. The JSON lives in the sibling folders (`../bischoff-suite`,
 `../custom-problems`, `../demo-samples`) and is linked in by the csproj; edit it there. A new file is embedded
-on its own, but is not read until its key is in that set's `Keys`.
+and read on its own: each set's `Keys` lists every embedded file of that set.
 
 ## 🛠️ How you use it
 
@@ -27,7 +31,6 @@ using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
 foreach (var scenario in BischoffSuite.All) { ... }
 BischoffSuite.GetByName("OrLibrary_thpack1_1");
 BischoffSuite.ByCollection("BischoffSuite/orlib_thpack1");   // one thpack
-All.GetByName("Complex_FitsInSmall_1");                      // any set
 ```
 
 **Alias the set at the top of the file.** Each set's class is `DataProvider`, one per namespace, so a bare

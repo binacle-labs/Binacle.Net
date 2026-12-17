@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "TooBig_11x10x10-1_DoesNotFit_10x10x10",
+    "Bin": "10x10x10",
+    "Metrics": "1100 1000 1 110.00",
+    "ExpectedResult": "NotPacked 0.00",
+    "Items": [
+      "11x10x10 [1]"
+    ]
+  }
+]

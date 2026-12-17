@@ -1,0 +1,21 @@
+[
+  {
+    "Name": "DemoSample_20_OrLibraryThpack1_58_587x233x220",
+    "Bin": "587x233x220",
+    "Metrics": "30070062 30089620 92 99.94",
+    "Results": {
+      "FFD": "PartiallyPacked 80.43 PartiallyPacked 71.45",
+      "WFD": "PartiallyPacked 84.33 PartiallyPacked 75.35",
+      "BFD": "PartiallyPacked 77.83 PartiallyPacked 68.85",
+      "AP": "PartiallyPacked 86.93 PartiallyPacked 77.95",
+      "EPFFD": "PartiallyPacked 85.63 PartiallyPacked 76.65",
+      "EPBFD": "PartiallyPacked 81.45 PartiallyPacked 72.75",
+      "EBAFIT": "PartiallyPacked 92.85 PartiallyPacked 48.76"
+    },
+    "Items": [
+      "105x81x46 [38]",
+      "115x81x61 [22]",
+      "72x51x23 [32]"
+    ]
+  }
+]

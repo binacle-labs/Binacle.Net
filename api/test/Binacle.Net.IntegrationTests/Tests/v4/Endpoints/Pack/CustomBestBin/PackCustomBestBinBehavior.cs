@@ -94,6 +94,19 @@ public class PackCustomBestBinBehavior : BehaviourTestsBase
 
 	#region Response Data
 
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new PackCustomBestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins = [SampleScenarioBin()],
+			Items = SampleScenarioItems()
+		};
+
+		await base.PackRequest_Validate(routePath, request, result => SampleScenarioComesBackWhole(result));
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. Returns A Single Bin From The Request")]
 	public Task Post_ReturnsSingleBinResult()
 		=> base.PackRequest_Validate(routePath, this.sampleRequest,

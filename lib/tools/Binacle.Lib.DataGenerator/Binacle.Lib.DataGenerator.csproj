@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Binacle.Lib\Binacle.Lib.csproj" />
+		<ProjectReference Include="..\..\..\shared\src\Binacle.Packing\Binacle.Packing.csproj" />
+		<ProjectReference Include="..\..\..\shared\data\Binacle.Data\Binacle.Data.csproj" />
+		<ProjectReference Include="..\..\..\shared\test\Binacle.Reporting\Binacle.Reporting.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Binacle.Packing" />
+	</ItemGroup>
+
+</Project>

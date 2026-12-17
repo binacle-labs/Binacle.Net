@@ -149,4 +149,62 @@ public abstract partial class BehaviourTestsBase
 			propertyPath
 		);
 	}
+
+	protected static Bin SampleScenarioBin()
+		=> new()
+		{
+			ID = SampleScenario.BinId,
+			Length = SampleScenario.Length,
+			Width = SampleScenario.Width,
+			Height = SampleScenario.Height
+		};
+
+	protected static List<Box> SampleScenarioItems()
+		=> SampleScenario.Slabs.Select(x => new Box
+		{
+			ID = x.ID,
+			Quantity = x.Quantity,
+			Length = SampleScenario.Length,
+			Width = SampleScenario.Width,
+			Height = x.Height
+		}).ToList();
+
+	// Every item fits, in the problem's bin, and fills it. v3 fit returns no positions.
+	protected static void SampleScenarioComesBackWhole(BinFitResult result)
+	{
+		result.Result.ShouldBe(BinFitResultStatus.AllItemsFit);
+		SampleScenarioBinComesBack(result.Bin);
+		(result.FittedItems?.Count ?? 0).ShouldBe(SampleScenario.ItemsCount);
+		result.UnfittedItems.ShouldBeNullOrEmpty();
+		result.FittedBinVolumePercentage.ShouldBe(100m);
+	}
+
+	// Every item is packed, in the problem's bin, and fills it, stacked from the floor.
+	protected static void SampleScenarioComesBackWhole(BinPackResult result)
+	{
+		result.Result.ShouldBe(BinPackResultStatus.FullyPacked);
+		SampleScenarioBinComesBack(result.Bin);
+		result.PackedItems.ShouldNotBeNull();
+		result.PackedItems.Count.ShouldBe(SampleScenario.ItemsCount);
+		result.UnpackedItems.ShouldBeNullOrEmpty();
+		result.PackedBinVolumePercentage.ShouldBe(100m);
+
+		var top = 0;
+		foreach (var item in result.PackedItems.OrderBy(x => x.Z))
+		{
+			item.X.ShouldBe(0);
+			item.Y.ShouldBe(0);
+			item.Z.ShouldBe(top);
+			top += item.Height;
+		}
+		top.ShouldBe(SampleScenario.Height);
+	}
+
+	private static void SampleScenarioBinComesBack(Bin bin)
+	{
+		bin.ID.ShouldBe(SampleScenario.BinId);
+		bin.Length.ShouldBe(SampleScenario.Length);
+		bin.Width.ShouldBe(SampleScenario.Width);
+		bin.Height.ShouldBe(SampleScenario.Height);
+	}
 }

@@ -10,10 +10,6 @@ conventions, decisions, gotchas. See [README.md](README.md) for when and how to 
 ## General
 
 ```yaml
-- file: a-new-demo-sample-needs-two-edits.md
-  description: "A new file in shared/data/demo-samples reaches the demo on its own, but the ViPaq packed data and the lib tests only if you also add it to two hand-kept lists - both fail silently"
-  when: "adding or renaming a file in shared/data/demo-samples"
-  paths: ["shared/data/demo-samples/**", "vipaq/tools/Binacle.ViPaq.PackedDataGenerator/**", "vipaq/data/packed/**"]
 - file: algorithm-identifier-is-a-format.md
   description: "The FFD_v2 / BFD_v1 string is a parsed data format, not a naming style - never tidy the underscore out of it"
   when: "renaming an algorithm class, enum member or identifier string"

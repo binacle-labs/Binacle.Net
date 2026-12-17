@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Binacle.CompactNotation;
+using Binacle.Data;
 using Binacle.Lib;
 using Binacle.Reporting;
 using LibModels = Binacle.Lib.Models;
@@ -14,13 +15,6 @@ namespace Binacle.ViPaq.PackedDataGenerator;
 // One generator is one algorithm, fixed for the run. The output is pure geometry and carries no ViPaq bytes.
 internal sealed class PackedDataGenerator
 {
-	private static readonly JsonSerializerOptions ReadOptions = new()
-	{
-		// Source keys and POCO properties are both PascalCase, so no case-insensitive matching is needed.
-		PropertyNameCaseInsensitive = false,
-		ReadCommentHandling = JsonCommentHandling.Skip,
-	};
-
 	private static readonly JsonSerializerOptions WriteOptions = new()
 	{
 		WriteIndented = true,
@@ -47,20 +41,19 @@ internal sealed class PackedDataGenerator
 	public async Task<GenerationResult> GenerateAsync(SourceFamily family, RepositoryRootLocator locator)
 	{
 		var suffix = this.Algorithm.ToString().ToLowerInvariant();
-		var inputDir = locator.Find(family.InputDir);
-		var destinationDir = locator.Find([.. OutputRoot, family.DestinationFolder]);
+		var destinationDir = DestinationDir(family, locator);
 		Directory.CreateDirectory(destinationDir);
 
 		var totalSamples = 0;
 		var totalItems = 0;
 
-		foreach (var file in family.Files)
+		foreach (var key in family.Keys)
 		{
-			var scenarios = JsonSerializer.Deserialize<SourceScenario[]>(
-				await File.ReadAllTextAsync(Path.Combine(inputDir, file)), ReadOptions)
-				?? throw new InvalidOperationException($"{file} deserialized to null.");
+			// "<Set>/<file name>" -> "<file name>"
+			var file = key[(key.IndexOf('/') + 1)..];
+			var scenarios = family.Read(key).ToList();
 
-			var samples = new List<PackedSample>(scenarios.Length);
+			var samples = new List<PackedSample>(scenarios.Count);
 			var fileItems = 0;
 			foreach (var scenario in scenarios)
 			{
@@ -69,7 +62,7 @@ internal sealed class PackedDataGenerator
 				fileItems += sample.Items.Length;
 			}
 
-			var outputFile = $"{Path.GetFileNameWithoutExtension(file)}.{suffix}.json";
+			var outputFile = $"{file}.{suffix}.json";
 			await File.WriteAllTextAsync(
 				Path.Combine(destinationDir, outputFile), JsonSerializer.Serialize(samples, WriteOptions) + "\n");
 
@@ -81,17 +74,29 @@ internal sealed class PackedDataGenerator
 		return new GenerationResult(totalSamples, totalItems);
 	}
 
-	private PackedSample PackScenario(SourceScenario scenario)
+	// Only the .json: the folder keeps its README. A deleted source leaves no output behind.
+	public static void ClearDestination(SourceFamily family, RepositoryRootLocator locator)
 	{
-		var binDims = CompactNotationParser.ParseDimensions<int>(scenario.Bin);
-		var bin = new LibModels.Bin("bin", binDims.Length, binDims.Width, binDims.Height);
+		var destinationDir = DestinationDir(family, locator);
+		Directory.CreateDirectory(destinationDir);
+		foreach (var path in Directory.GetFiles(destinationDir, "*.json"))
+		{
+			File.Delete(path);
+		}
+	}
+
+	private static string DestinationDir(SourceFamily family, RepositoryRootLocator locator)
+		=> locator.Find([.. OutputRoot, family.DestinationFolder]);
+
+	private PackedSample PackScenario(Scenario scenario)
+	{
+		var bin = new LibModels.Bin("bin", scenario.Bin.Length, scenario.Bin.Width, scenario.Bin.Height);
 
 		var items = new List<LibModels.Item>();
 		var index = 0;
-		foreach (var itemString in scenario.Items)
+		// Item types with a quantity: the algorithm expands it.
+		foreach (var itemType in scenario.Items)
 		{
-			// Item types with a quantity: the algorithm expands it.
-			var itemType = CompactNotationParser.ParseDimensionsAndQuantity<int>(itemString);
 			items.Add(
 				new LibModels.Item(
 					$"item-{index++}",

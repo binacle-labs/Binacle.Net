@@ -10,6 +10,7 @@
 		<ProjectReference Include="..\..\..\shared\src\Binacle.Packing\Binacle.Packing.csproj" />
 		<ProjectReference Include="..\..\src\Binacle.ViPaq\Binacle.ViPaq.csproj" />
 		<ProjectReference Include="..\..\..\shared\src\Binacle.CompactNotation\Binacle.CompactNotation.csproj" />
+		<ProjectReference Include="..\..\..\shared\data\Binacle.Data\Binacle.Data.csproj" />
 		<ProjectReference Include="..\..\..\shared\src\Binacle.Geometry\Binacle.Geometry.csproj" />
 		<ProjectReference Include="..\..\..\shared\test\Binacle.Reporting\Binacle.Reporting.csproj" />
 	</ItemGroup>

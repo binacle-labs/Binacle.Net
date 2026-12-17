@@ -94,6 +94,19 @@ public class FitCustomSmallestBinBehavior : BehaviourTestsBase
 
 	#region Response Data
 
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new FitCustomSmallestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins = [SampleScenarioBin()],
+			Items = SampleScenarioItems()
+		};
+
+		await base.FitRequest_Validate(routePath, request, result => SampleScenarioComesBackWhole(result));
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. Returns A Single Bin From The Request")]
 	public Task Post_ReturnsSingleBinResult()
 		=> base.FitRequest_Validate(routePath, this.sampleRequest,

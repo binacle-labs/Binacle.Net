@@ -1,8 +1,8 @@
 ---
 id: shared
 description: Shared slice — Binacle.Data (algorithm scenario data, compact-string formats, the set classes, the one embedded-resource reader) and shared/data (the fixture corpus more than one slice reads)
-verified: 2026-11-09
-check: Key arrays, compact-string parsers (Result is a per-algorithm map, not a bare string), and the set class names and methods match shared/data/Binacle.Data; the embedded-resource folders in Binacle.Data.csproj match the folders under shared/data and the Keys arrays in the three DataProvider.cs files, DemoSamples listing every file in shared/data/demo-samples; OR-Library files match shared/data
+verified: 2026-12-18
+check: The Metrics parser and the set class names and methods match shared/data/Binacle.Data; the embedded-resource folders in Binacle.Data.csproj match the folders under shared/data, and each DataProvider takes its Keys from the embedded files; OR-Library files match shared/data
 also_update:
   - lib/tests
   - api/tests
@@ -34,11 +34,11 @@ consumers is in `$shared/dependencies`.
 
 ## One area
 
-This project holds the algorithm scenarios only. **Result selection lives in `lib/data/Binacle.Lib.Data`**,
-because nothing outside the lib slice reads it — see `$lib/dependencies`.
+This project holds the source scenarios only. **What only the lib reads lives in `lib/data/Binacle.Lib.Data`**:
+the generated scenario sets with each algorithm's result, result selection and known answers - see
+`$lib/dependencies`. The lib unit tests read their scenarios there, not here.
 
-The project root also holds what both audiences share: `ScenarioBin`, `ScenarioItem`, `PercentageComparer`
-and the `Files/` reader. Nothing here names a packing result type or a test: the checks, the factories and
+The project root also holds what every data project shares: `ScenarioBin`, `ScenarioItem`, `ScenarioMetrics`, `PercentageComparer`, the `Metrics` parser in `Helpers/` and the `Files/` reader. Nothing here names a packing result type or a test: the checks, the factories and
 the benchmark picks are lib's, in `Binacle.Lib.Testing` (`$lib/tests`).
 
 ## Scenario sets
@@ -61,9 +61,11 @@ copies differ in two lines, the namespace and the prefix. A merge into one was b
 for now - the maintainer, 2026-09-23, asked whether to keep two or merge: "for now 2 ... 2 thats why we
 undoed it".
 
-**Demo-samples is a regression baseline, not an independent check.** Its `Result` was written by running the
-packer, so `CustomSizesSamplesTests` proves the algorithms still land where they did, not that they are
-right. A new file under `shared/data/demo-samples/` is embedded on its own but is not read until its key is
+The lib's generated sets in `Binacle.Lib.Data` have no key list and use neither copy: `ScenarioFileReader` there
+reads every file under the set's prefix, the way the known-answers set always has.
+
+**No set here carries a result.** The lib tests read the generated `lib/data/<suite>`; the api tests send one
+demo sample and check only that it comes back whole. A new file under `shared/data/demo-samples/` is embedded on its own but is not read until its key is
 added to `DemoSamples.DataProvider.Keys`. `just regen demo-samples` also writes the set into the demo's samples
 in `shared/packages/apps` (`$shared/apps`). ViPaq reads the *packed* form, from `vipaq/data/packed/demo-samples/`
 through `Binacle.ViPaq.Data`.
@@ -75,8 +77,9 @@ the manifest name stays what the reader expects, one flat entry per folder — a
 
 **Why these three sets are here and result-selection is not.** A fixture set lives in `shared/data` when more
 than one slice reads it. Bischoff and custom-problems qualify twice over: the api integration suite and the lib
-tests both read them through this project, and the ViPaq packed-data generator reads the same files by path at
-run time. Demo-samples is read by the lib tests, the apps package's sample generator and ViPaq. Result-selection had one
+benches and measure read them through this project, and the lib data generator and the ViPaq packed-data
+generator read the same files by path at run time. Demo-samples is read by the api tests, the lib data
+generator, the apps package's sample generator and ViPaq. Result-selection had one
 consumer, so it lives in `lib/data`.
 
 ## The embedded-resource reader
@@ -95,16 +98,12 @@ Scenario JSON keeps values terse. Each field has its own parser. Verify against 
 |---|---|---|---|
 | Dimensions | `ScenarioBin.FromCompactString` / `ScenarioItem.FromCompactString` via the shared `Binacle.CompactNotation` parser | `"LxWxH"` or `"LxWxH [Q]"` — `ScenarioBin` calls `CompactNotationParser.ParseDimensions<int>` (3 ints L,W,H); `ScenarioItem` calls `CompactNotationParser.ParseDimensionsAndQuantity<int>`, which splits off the optional `[Q]` (quantity, default 1) | `"108x76x30 [40]"`, `"60x40x10"` |
 | Metrics (4) | `Helpers/ScenarioMetricsHelper.cs` | exactly 4 space-separated: `ItemsVolume BinVolume ItemsCount Percentage` (first 3 int, last decimal, trailing `%` trimmed) | `"29736390 30089620 112 98.83"` |
-| Result (a map) | `Helpers/ScenarioResultHelper.cs` | a JSON object keyed by algorithm name, and **it must name every one** — `FFD`, `WFD`, `BFD`. Each value is 2 space-separated statuses: **`parts[0]` = packing, `parts[1]` = fitting** | `{"FFD": "PartiallyPacked PartiallyPacked", "WFD": …, "BFD": …}` |
 
 The result-selection formats (the 5-part `OperationResult` and the `"Name_vN"` `AlgorithmInfo`) live with their
 parsers in `lib/data/Binacle.Lib.Data/ResultSelection/Helpers/`.
 
-**Keyed by algorithm, never by version.** Every version of an algorithm must produce the same result, so
-there is deliberately no way to name `FFD_v1` and `FFD_v2` apart. `ParseFromMap` rejects an unknown name, a
-name given twice, and a map missing any algorithm — the round trip through `Enum.TryParse` is what rejects
-`"0"` and `"ffd"`. **A bare string is rejected**: a scenario whose algorithms all agree repeats the same pair
-under each key rather than collapsing.
+The `Results` map and the `Status[-EarlyExitReason]` strings are `lib/data`'s. Their parsers are in
+`lib/data/Binacle.Lib.Data/Algorithms/Helpers/`.
 
 Both halves of each **result** string parse as the `Binacle.Packing` enum `OperationResultStatus`
 (`Unknown=-1, FullyPacked, PartiallyPacked, NotPacked, EarlyExit`) — not the API fit/pack enums, so there is no
@@ -127,8 +126,6 @@ Every one exposes `Names`, `All`, `GetByName(name)` and `TheoryNames` (`IEnumera
 
 - `BischoffSuite.DataProvider` - `ByCollection(key)`, one thpack at a time, and `GetDistinctBins()`.
 - `CustomProblems.DataProvider` - `GetDistinctBins()`, `GetDistinctBinIds()` and `GetSmallestBin()`.
-- `Binacle.Data.All` - every set together, the by-name lookup. Same members, except that the values are
-  `All.Scenarios`: the class is already called `All`.
 
 The result-selection sets in `lib/data/Binacle.Lib.Data` are the same shape: a `DataProvider` per set, under
 `ResultSelection.BestBin`, `.BestAlgorithm` and `.SmallestBin`. The ViPaq packed sets in `vipaq/data/Binacle.ViPaq.Data` follow it too:
@@ -154,14 +151,9 @@ the missing pair to Bischoff when a caller needs it, not to even the two up.
 
 Models: `ScenarioBin` (`IWithID, IWithDimensions`), `ScenarioItem` (`IWithID, IWithDimensions, IWithQuantity`).
 `ScenarioBin`/`ScenarioItem` each expose a `FromCompactString` factory (and a
-`Binacle.Geometry.IWithDimensions<int>` ctor) that parse via the shared notation. `Scenario` carries `Name` +
-bin + items + `ScenarioMetrics` + `ScenarioResult`, and `Scenario.Create` is what parses all three from their
-compact forms.
-
-**`ScenarioResult` is a map, and `AlgorithmResult` is one entry in it.** `scenario.Result.For(algorithm)`
-returns the `AlgorithmResult` for that algorithm and throws if the scenario does not name it.
-`AlgorithmResult` carries `PackingStatus`, `PackingEarlyExitReason`, `FittingStatus` and
-`FittingEarlyExitReason`.
+`Binacle.Geometry.IWithDimensions<int>` ctor) that parse via the shared notation. `Scenario` carries `Name`,
+bin, items and `ScenarioMetrics`, nothing else. No base class: `Binacle.Lib.Data`'s `Scenario` and
+`KnownAnswerScenario` list the same four fields plus their result, and each reader parses its own row.
 
 The project defines **no xUnit fixtures and no checks** — those live in the test projects and in
 `Binacle.Lib.Testing` (see lib tests (`$lib/tests`)). What it does provide is `PercentageComparer`
@@ -175,9 +167,8 @@ The project defines **no xUnit fixtures and no checks** — those live in the te
 embedded `BischoffSuite/orlib_thpack1..7.json`. Only `thpack1–7` map to `BischoffSuite`; `thpack8/9` are not in
 the embedded suite. `thpack9-fixed.txt` patches a missing indicator in thpack9 problems 18–20.
 
-**The converter carries the published result as a fixed baseline, so it never runs the packer.** That is why
-`Binacle.OrLibrary.Converter` needs no dependency on `lib` - it reads and writes `shared/` and nothing else.
-Recomputing the baseline instead of copying it would put the packer in the bottom slice.
+**The converter writes no result, so it never runs the packer.** That is why `Binacle.OrLibrary.Converter`
+needs no dependency on `lib` - it reads and writes `shared/` and nothing else.
 
 ## Dependencies
 

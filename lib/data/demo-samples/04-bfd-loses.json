@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "DemoSample_04_BfdLoses_60x35x25",
+    "Bin": "60x35x25",
+    "Metrics": "46000 52500 10 87.62",
+    "Results": {
+      "FFD": "FullyPacked 87.62 FullyPacked 87.62",
+      "WFD": "FullyPacked 87.62 FullyPacked 87.62",
+      "BFD": "PartiallyPacked 80.00 PartiallyPacked 80.00",
+      "AP": "PartiallyPacked 80.00 PartiallyPacked 80.00",
+      "EPFFD": "PartiallyPacked 59.05 PartiallyPacked 59.05",
+      "EPBFD": "PartiallyPacked 78.10 PartiallyPacked 78.10",
+      "EBAFIT": "FullyPacked 87.62 FullyPacked 87.62"
+    },
+    "Items": [
+      "16x25x10 [4]",
+      "25x8x25 [6]"
+    ]
+  }
+]

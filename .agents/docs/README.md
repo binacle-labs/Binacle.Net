@@ -1,7 +1,7 @@
 ---
 id: docs
 description: Repo overview and index of agent documentation
-verified: 2026-11-26
+verified: 2026-12-16
 check: The repo layout table matches `ls -d */` at the root plus the subpaths it names; the workflow list matches .github/workflows/; the just module list matches tooling/*.just. The root-directory set itself is deliberately not in `paths:` — see below.
 paths:
   - ".github/workflows/**"
@@ -39,7 +39,8 @@ Built with ASP.NET Core (.NET 10) Minimal APIs. Main code is C#.
 | `lib/src/Binacle.Lib` | Core bin-packing algorithms and processors |
 | `shared/src/Binacle.Packing` | The packing vocabulary shared between `Binacle.Lib` and the API layer |
 | `lib/test/` | Lib unit tests and `Binacle.Lib.Testing` |
-| `lib/data/` | The result-selection fixtures and `Binacle.Lib.Data`, which reads them |
+| `lib/data/` | The result-selection fixtures, the generated suites and known-answers copy, and `Binacle.Lib.Data`, which reads them |
+| `lib/tools/` | `Binacle.Lib.DataGenerator` - records what every algorithm returns, at the version the lib's factory builds, for every scenario, into `lib/data/<suite>/` (whole problem plus `Results`), and copies `shared/data/known-answers` to `lib/data/known-answers` |
 | `lib/measure/` | `Binacle.Lib.PackingEfficiency` - packs every scenario and writes `lib/results/measurements/` |
 | `lib/bench/` | The lib benchmarks, one BenchmarkDotNet project per question |
 | `vipaq/src/Binacle.ViPaq` | Compact binary format for encoding packing results |

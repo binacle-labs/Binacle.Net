@@ -1,5 +1,4 @@
-using Binacle.Data;
-using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
+using BischoffSuite = Binacle.Lib.Data.Algorithms.BischoffSuite.DataProvider;
 
 namespace Binacle.Lib.UnitTests;
 

@@ -3,15 +3,6 @@
     "Name": "DemoSample_17_FourBinsBfdAhead_55x45x40",
     "Bin": "55x45x40",
     "Metrics": "30270 99000 14 30.58",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "18x18x18 [3]",
       "14x12x10 [5]",
@@ -22,15 +13,6 @@
     "Name": "DemoSample_17_FourBinsBfdAhead_45x40x35",
     "Bin": "45x40x35",
     "Metrics": "30270 63000 14 48.05",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "18x18x18 [3]",
       "14x12x10 [5]",
@@ -41,15 +23,6 @@
     "Name": "DemoSample_17_FourBinsBfdAhead_40x30x30",
     "Bin": "40x30x30",
     "Metrics": "30270 36000 14 84.08",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "18x18x18 [3]",
       "14x12x10 [5]",
@@ -60,15 +33,6 @@
     "Name": "DemoSample_17_FourBinsBfdAhead_30x30x25",
     "Bin": "30x30x25",
     "Metrics": "30270 22500 14 134.53",
-    "Result": {
-      "FFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "WFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "BFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "AP": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "EPFFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "EPBFD": "PartiallyPacked EarlyExit-ContainerVolumeExceeded",
-      "EBAFIT": "PartiallyPacked EarlyExit-ContainerVolumeExceeded"
-    },
     "Items": [
       "18x18x18 [3]",
       "14x12x10 [5]",

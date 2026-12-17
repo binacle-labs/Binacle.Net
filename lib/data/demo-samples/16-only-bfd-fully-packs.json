@@ -1,0 +1,59 @@
+[
+  {
+    "Name": "DemoSample_16_OnlyBfdFullyPacks_60x55x50",
+    "Bin": "60x55x50",
+    "Metrics": "96868 165000 14 58.71",
+    "Results": {
+      "FFD": "PartiallyPacked 53.47 PartiallyPacked 53.47",
+      "WFD": "PartiallyPacked 52.42 PartiallyPacked 52.42",
+      "BFD": "FullyPacked 58.71 FullyPacked 58.71",
+      "AP": "FullyPacked 58.71 FullyPacked 58.71",
+      "EPFFD": "FullyPacked 58.71 FullyPacked 58.71",
+      "EPBFD": "FullyPacked 58.71 FullyPacked 58.71",
+      "EBAFIT": "FullyPacked 58.71 FullyPacked 58.71"
+    },
+    "Items": [
+      "25x25x25 [4]",
+      "20x20x15 [4]",
+      "12x12x12 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_16_OnlyBfdFullyPacks_35x30x30",
+    "Bin": "35x30x30",
+    "Metrics": "96868 31500 14 307.52",
+    "Results": {
+      "FFD": "PartiallyPacked 49.60 EarlyExit-ContainerVolumeExceeded 0.00",
+      "WFD": "PartiallyPacked 49.60 EarlyExit-ContainerVolumeExceeded 0.00",
+      "BFD": "PartiallyPacked 49.60 EarlyExit-ContainerVolumeExceeded 0.00",
+      "AP": "PartiallyPacked 49.60 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPFFD": "PartiallyPacked 49.60 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPBFD": "PartiallyPacked 49.60 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EBAFIT": "PartiallyPacked 60.04 EarlyExit-ContainerVolumeExceeded 0.00"
+    },
+    "Items": [
+      "25x25x25 [4]",
+      "20x20x15 [4]",
+      "12x12x12 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_16_OnlyBfdFullyPacks_30x25x25",
+    "Bin": "30x25x25",
+    "Metrics": "96868 18750 14 516.63",
+    "Results": {
+      "FFD": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00",
+      "WFD": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00",
+      "BFD": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00",
+      "AP": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPFFD": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPBFD": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EBAFIT": "PartiallyPacked 83.33 EarlyExit-ContainerVolumeExceeded 0.00"
+    },
+    "Items": [
+      "25x25x25 [4]",
+      "20x20x15 [4]",
+      "12x12x12 [6]"
+    ]
+  }
+]

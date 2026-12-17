@@ -1,6 +1,5 @@
-using Binacle.Data;
 using Microsoft.Extensions.Logging;
-using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
+using BischoffSuite = Binacle.Lib.Data.Algorithms.BischoffSuite.DataProvider;
 
 namespace Binacle.Lib.PackingEfficiency;
 
@@ -18,10 +17,10 @@ internal sealed class PackingRunner : IRunner
 
 	public void Run()
 	{
-		foreach (var collectionKey in BischoffSuite.Keys)
+		foreach (var collection in BischoffSuite.All.GroupBy(x => SetLabel(x.Name)))
 		{
-			var set = SetLabel(collectionKey);
-			foreach (var scenario in BischoffSuite.ByCollection(collectionKey))
+			var set = collection.Key;
+			foreach (var scenario in collection)
 			{
 				var fills = new Dictionary<string, decimal>();
 				foreach (var measured in Algorithms.All)
@@ -46,6 +45,7 @@ internal sealed class PackingRunner : IRunner
 		}
 	}
 
-	// "BischoffSuite/orlib_thpack3" -> "BR3"
-	private static string SetLabel(string collectionKey) => $"BR{collectionKey[^1]}";
+	// "OrLibrary_thpack3_12" -> "BR3"
+	private static string SetLabel(string scenarioName)
+		=> $"BR{scenarioName[scenarioName.IndexOf("thpack", StringComparison.Ordinal) + "thpack".Length]}";
 }

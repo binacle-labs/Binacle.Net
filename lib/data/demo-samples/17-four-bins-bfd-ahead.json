@@ -1,0 +1,78 @@
+[
+  {
+    "Name": "DemoSample_17_FourBinsBfdAhead_55x45x40",
+    "Bin": "55x45x40",
+    "Metrics": "30270 99000 14 30.58",
+    "Results": {
+      "FFD": "FullyPacked 30.58 FullyPacked 30.58",
+      "WFD": "FullyPacked 30.58 FullyPacked 30.58",
+      "BFD": "FullyPacked 30.58 FullyPacked 30.58",
+      "AP": "FullyPacked 30.58 FullyPacked 30.58",
+      "EPFFD": "FullyPacked 30.58 FullyPacked 30.58",
+      "EPBFD": "FullyPacked 30.58 FullyPacked 30.58",
+      "EBAFIT": "FullyPacked 30.58 FullyPacked 30.58"
+    },
+    "Items": [
+      "18x18x18 [3]",
+      "14x12x10 [5]",
+      "9x9x9 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_17_FourBinsBfdAhead_45x40x35",
+    "Bin": "45x40x35",
+    "Metrics": "30270 63000 14 48.05",
+    "Results": {
+      "FFD": "FullyPacked 48.05 FullyPacked 48.05",
+      "WFD": "FullyPacked 48.05 FullyPacked 48.05",
+      "BFD": "FullyPacked 48.05 FullyPacked 48.05",
+      "AP": "FullyPacked 48.05 FullyPacked 48.05",
+      "EPFFD": "FullyPacked 48.05 FullyPacked 48.05",
+      "EPBFD": "FullyPacked 48.05 FullyPacked 48.05",
+      "EBAFIT": "FullyPacked 48.05 FullyPacked 48.05"
+    },
+    "Items": [
+      "18x18x18 [3]",
+      "14x12x10 [5]",
+      "9x9x9 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_17_FourBinsBfdAhead_40x30x30",
+    "Bin": "40x30x30",
+    "Metrics": "30270 36000 14 84.08",
+    "Results": {
+      "FFD": "PartiallyPacked 61.81 PartiallyPacked 32.40",
+      "WFD": "PartiallyPacked 61.81 PartiallyPacked 32.40",
+      "BFD": "PartiallyPacked 67.88 PartiallyPacked 32.40",
+      "AP": "PartiallyPacked 67.88 PartiallyPacked 32.40",
+      "EPFFD": "PartiallyPacked 67.88 PartiallyPacked 32.40",
+      "EPBFD": "PartiallyPacked 67.88 PartiallyPacked 32.40",
+      "EBAFIT": "PartiallyPacked 67.88 PartiallyPacked 67.88"
+    },
+    "Items": [
+      "18x18x18 [3]",
+      "14x12x10 [5]",
+      "9x9x9 [6]"
+    ]
+  },
+  {
+    "Name": "DemoSample_17_FourBinsBfdAhead_30x30x25",
+    "Bin": "30x30x25",
+    "Metrics": "30270 22500 14 134.53",
+    "Results": {
+      "FFD": "PartiallyPacked 66.49 EarlyExit-ContainerVolumeExceeded 0.00",
+      "WFD": "PartiallyPacked 66.49 EarlyExit-ContainerVolumeExceeded 0.00",
+      "BFD": "PartiallyPacked 66.49 EarlyExit-ContainerVolumeExceeded 0.00",
+      "AP": "PartiallyPacked 69.73 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPFFD": "PartiallyPacked 69.73 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPBFD": "PartiallyPacked 69.73 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EBAFIT": "PartiallyPacked 60.29 EarlyExit-ContainerVolumeExceeded 0.00"
+    },
+    "Items": [
+      "18x18x18 [3]",
+      "14x12x10 [5]",
+      "9x9x9 [6]"
+    ]
+  }
+]

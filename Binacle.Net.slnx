@@ -53,6 +53,9 @@
   <Folder Name="/lib/measure/">
     <Project Path="lib/measure/Binacle.Lib.PackingEfficiency/Binacle.Lib.PackingEfficiency.csproj" />
   </Folder>
+  <Folder Name="/lib/tools/">
+    <Project Path="lib/tools/Binacle.Lib.DataGenerator/Binacle.Lib.DataGenerator.csproj" />
+  </Folder>
   <Folder Name="/lib/bench/">
     <Project Path="lib/bench/Binacle.Lib.Benchmarks.Algorithms/Binacle.Lib.Benchmarks.Algorithms.csproj" />
     <Project Path="lib/bench/Binacle.Lib.Benchmarks.ParallelAlgorithms/Binacle.Lib.Benchmarks.ParallelAlgorithms.csproj" />

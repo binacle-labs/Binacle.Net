@@ -13,17 +13,10 @@ namespace Binacle.OrLibrary.Converter;
 // bischoff-suite JSON, one file per thpack. thpack8 and thpack9 are NOT part of the Bischoff suite - different
 // sources, a different problem class - so they are left out.
 //
-// Metrics is pure arithmetic over the bin and box types, and Result is a fixed baseline, so the tool never runs
+// Metrics is pure arithmetic over the bin and box types, so the tool never runs
 // the packer. Output is deterministic, so a no-change re-run is byte-identical.
 public sealed class BischoffSuiteConverter : IConverter
 {
-	// Every Bischoff & Ratcliff instance fills the container to ~98% but never tessellates perfectly, so the
-	// outcome is always PartiallyPacked, and the same for every algorithm.
-	private const string ExpectedStatuses = "PartiallyPacked PartiallyPacked";
-
-	private static readonly IReadOnlyDictionary<string, string> ExpectedResult =
-		Enum.GetValues<Algorithm>().ToDictionary(algorithm => algorithm.ToString(), _ => ExpectedStatuses);
-
 	public void Convert()
 	{
 		var outputDir = RepositoryRoot.Bind().Find("shared", "data", "bischoff-suite");
@@ -77,7 +70,6 @@ public sealed class BischoffSuiteConverter : IConverter
 			Name = $"OrLibrary_{thpackName}_{problem.Index}",
 			Bin = CompactNotationFormatter.FormatDimensions(bin),
 			Metrics = BuildMetrics(bin, problem.BoxTypes),
-			Result = ExpectedResult,
 			Items = problem.BoxTypes.Select(CompactNotationFormatter.FormatDimensionsAndQuantity).ToArray(),
 		};
 	}

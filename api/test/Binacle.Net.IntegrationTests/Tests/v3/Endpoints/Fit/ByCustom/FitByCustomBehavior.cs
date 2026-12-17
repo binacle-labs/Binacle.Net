@@ -124,6 +124,25 @@ public class FitByCustomBehavior : BehaviourTestsBase
 	#endregion Response Statuses
 
 	#region Response Data
+
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new FitByCustomRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins = [SampleScenarioBin()],
+			Items = SampleScenarioItems()
+		};
+
+		await base.FitRequest_ValidateBasedOnParameters(routePath, request, result =>
+		{
+			foreach (var binResult in result.Data)
+			{
+				SampleScenarioComesBackWhole(binResult);
+			}
+		});
+	}
 	
 	[Fact(DisplayName = $"POST {routePath}. With Large Volume, Returns With Early Fail Total Volume Exceeded")]
 	public async Task Post_WithLargeVolume_ReturnsWithEarlyFail_TotalVolumeExceeded()

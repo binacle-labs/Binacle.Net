@@ -96,6 +96,24 @@ public class PackPresetCompareBehavior : BehaviourTestsBase
 
 	#region Response Data
 
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new PackPresetCompareRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Items = SampleScenarioItems()
+		};
+
+		await base.PackCompareRequest_Validate(UrlFor(SampleScenario.PresetKey), request, result =>
+		{
+			foreach (var binResult in result.Results)
+			{
+				SampleScenarioComesBackWhole(binResult);
+			}
+		});
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. Returns One Result Per Bin In The Preset")]
 	public Task Post_ReturnsOneResultPerPresetBin()
 		=> base.PackCompareRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest, result =>

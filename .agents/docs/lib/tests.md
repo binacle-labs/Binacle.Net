@@ -1,8 +1,8 @@
 ---
 id: lib/tests
 description: lib/test projects — Binacle.Lib.Testing (the one AlgorithmFactories, the scenario checks, the benchmark providers), unit tests, the bench projects in lib/bench with their tiers, and the measure project in lib/measure; CommonTestingFixture, ResultSelectionTestingFixture, and run aliases
-verified: 2026-12-14
-check: Project list, AlgorithmFactories/CommonTestingFixture/ResultSelectionTestingFixture and what AssertResult calls, and the aliases, match lib/test/, lib/measure/, lib/bench/ and tooling/tests.just + tooling/measure.just + tooling/bench.just
+verified: 2026-12-18
+check: Project list, AlgorithmFactories/CommonTestingFixture/ResultSelectionTestingFixture, what AssertResult calls and KnownFailing, and the aliases, match lib/test/, lib/measure/, lib/bench/ and tooling/tests.just + tooling/measure.just + tooling/bench.just
 also_update:
   - shared
   - lib/algorithm-factory
@@ -18,12 +18,13 @@ paths:
 # Lib Tests
 
 Two projects under `lib/test/`, one of them a support library rather than a suite, plus the measure project
-in `lib/measure/` and the bench projects in `lib/bench/`. Algorithm scenario data
-comes from the shared `Binacle.Data` project — see shared (`$shared`); the harness code every lib suite
-shares comes from `Binacle.Lib.Testing`, below. The **result-selection** fixtures come from this
-slice's own `lib/data/Binacle.Lib.Data`, which embeds `lib/data/result-selection` under the manifest prefix
-`ResultSelection.` — it is here rather than in `shared` because nothing outside this slice reads it
-(`$lib/dependencies`).
+in `lib/measure/` and the bench projects in `lib/bench/`. **The unit tests read every scenario from this
+slice's own `lib/data/Binacle.Lib.Data`**, never from `Binacle.Data`'s sets. It embeds the generated
+`lib/data/bischoff-suite`, `custom-problems` and `demo-samples` (prefixes `Algorithms.BischoffSuite.`,
+`Algorithms.CustomProblems.`, `Algorithms.DemoSamples.`), `lib/data/known-answers` (`Algorithms.KnownAnswers.`) and
+`lib/data/result-selection` (`ResultSelection.`), and reuses `Binacle.Data`'s models and `Metrics` parser (`$lib/dependencies`). The benches and the measure read
+it too: the Bischoff problems through `Binacle.Lib.Testing`'s `BischoffSet`, the measure directly. The harness code every
+lib suite shares comes from `Binacle.Lib.Testing`, below.
 
 | Project | Kind | Run |
 |---|---|---|
@@ -55,10 +56,12 @@ it constructs the internal algorithm classes.
   least the share given (any contact when 0, no check when null). `MinimumSupportPercent(Algorithm)` gives the share: 100 for FFD,
   WFD and BFD, whose spaces always sit fully on the floor or one item's top; for AP, EPFFD and EPBFD, each one's internal
   `DefaultMinimumSupportPercent`; null for EBAFIT, which lets an item stand over air. Throws on the first fault.
-- `ScenarioChecks` — the two `EvaluateResult` extensions, on `ScenarioMetrics` and on `AlgorithmResult`
-  (**not** on `ScenarioResult`, which is the map). The `AlgorithmResult` one picks the packing or the fitting
-  expected status by `result.AlgorithmOperation`, then throws on mismatch. `OperationResultExtensions` holds
-  the volume and count totals they compare against.
+- `ScenarioChecks` — `EvaluateResult` on `ScenarioMetrics`: items volume, bin volume and item count match, and
+  the fill is at most the metrics' ceiling. `OperationResultExtensions` holds the totals it compares against.
+- `IntegrityChecks` — `EvaluateIntegrity(input)` on an `OperationResult`: every packed item is an input item (same
+  ID, dimensions a rotation of the input's), every input item shows up once per unit of its quantity across packed
+  and unpacked, and `PackedBinVolumePercentage` matches the packed volume over the bin volume (`PercentageComparer`).
+  Holds for fitting results too: an early exit packs nothing and reports 0.
 - The benchmark picks, at the project root, each answering `Names` and `GetByName(name)`: `SmokeSet` (the
   smoke scenarios by name: `full bin, one type`, `small order`, `typical container`, `many item types`),
   `SampleSet` (picked Bischoff problems, name `<category> (<id>)`).
@@ -77,25 +80,33 @@ rather than handing them to one helper.
 `CommonTestingFixture` holds every factory in `AlgorithmsUnderTest[]` and exposes:
 
 ```csharp
-Scenario GetScenarioByName(string scenarioName)
+Scenario GetScenarioByName(string scenarioName)        // Binacle.Lib.Data.Algorithms.Scenario
 OperationResult Run(TestAlgorithmFactory<IPackingAlgorithm> factory, Scenario scenario, AlgorithmOperation operation)
 void AssertResult(Scenario scenario, OperationResult result)
 ```
 
-`GetScenarioByName` resolves from `Binacle.Data.All.GetByName`. `Run` builds the algorithm
-and calls `Execute(parameters)`, checking nothing. `AssertResult` does three checks — `Metrics` pins how the
-algorithm got there, `Result` pins where it landed, `EvaluateGeometry` that every item sits where it can — and is marked
-`[AssertionMethod]` so the analyser knows where the assertion lives:
+`GetScenarioByName` resolves from `Binacle.Lib.Data.Algorithms.All.GetByName`. The fixture names `Scenario` through a
+using-alias, because `Binacle.Data` has a `Scenario` too. `Run` has one overload for the lib's `Scenario` and one for
+`KnownAnswerScenario`; each builds the algorithm and calls `Execute(parameters)`,
+checking nothing. `AssertResult` is marked `[AssertionMethod]` so the analyser knows where the assertion lives:
 
 ```csharp
 var algorithm = result.AlgorithmInfo.Algorithm;
 scenario.Metrics.EvaluateResult(result);
-scenario.Result.For(algorithm).EvaluateResult(result);
 result.EvaluateGeometry(GeometryChecks.MinimumSupportPercent(algorithm));
+result.EvaluateIntegrity(scenario.Items);
+SkipIfKnownFailing(scenario.Name, result);
+AssertExpectedResult(scenario.ResultFor(algorithm, result.AlgorithmOperation), result);
 ```
 
-**`scenario.Result` is a map keyed by algorithm**, so the assert picks the entry for whichever algorithm ran
-(`$shared`). A test reads:
+`Metrics` pins how the algorithm got there, geometry that every item sits where it can, integrity that the result
+is built from the input, and the expected result where it landed: status, early-exit reason and fill, the fill
+through `PercentageComparer`. **`scenario.Results` is keyed by algorithm, never by version**: the data
+generator runs one version per algorithm, and every version is held to that one result.
+
+**Known skips are `KnownFailing`**, a static class at the project root: a map from scenario, algorithm,
+version and operation to the reason. `SkipIfKnownFailing` runs after the other checks, so a listed run must still pass
+metrics, geometry and integrity, then calls xUnit v3's `Assert.Skip(reason)`. A test reads:
 
 ```csharp
 var testScenario = this.Fixture.GetScenarioByName(scenario);
@@ -105,11 +116,17 @@ var result = this.Fixture.Run(AlgorithmFactories.FFD_v1, testScenario, Algorithm
 this.Fixture.AssertResult(testScenario, result);
 ```
 
-Test classes: `FittingBischoffSuiteTests`, `FittingCustomProblemsTests`, `PackingBischoffSuiteTests`,
-`PackingCustomProblemsTests`, `CustomSizesSamplesTests` (each a `[Theory]` × `[MemberData]` over every version),
+Test classes: `FittingBischoffSuiteTests`, `FittingCustomProblemsTests`, `FittingDemoSamplesTests`,
+`PackingBischoffSuiteTests`, `PackingCustomProblemsTests`, `PackingDemoSamplesTests` (each a `[Theory]` ×
+`[MemberData]` over every version, the names from the set's `Binacle.Lib.Data` `DataProvider`),
 `SupportShareTests` (AP v1, v2 and v3 through `AP_v1_WithSupport`, `AP_v2_WithSupport` and `AP_v3_WithSupport` at the measure's stricter shares, every scenario, checked
-by `AssertGeometry`: metrics and geometry, as no expected status exists for those runs), plus `CreationTests`,
+by `AssertGeometry`: metrics, geometry and integrity, as no expected result exists for those runs), plus `CreationTests`,
 `SanityTests`, `ResultSelectionTests`, `BinProcessingCancellationTests`.
+
+`KnownAnswersTests` is a `[Theory]` × `[MemberData]` over every version, packing only, on the `lib/data/known-answers` problems (a generated copy of `shared/data/known-answers`):
+small cases whose status and fill (`ExpectedResult`) are known by arithmetic. `CommonTestingFixture.AssertKnownAnswer`
+checks geometry and integrity, honours `KnownFailing`, then checks the `KnownAnswerScenario`'s `ExpectedResult`
+the same way `AssertResult` does.
 
 `ResultSelectionTestingFixture`:
 

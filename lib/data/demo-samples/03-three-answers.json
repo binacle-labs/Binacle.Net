@@ -1,0 +1,21 @@
+[
+  {
+    "Name": "DemoSample_03_ThreeAnswers_60x40x20",
+    "Bin": "60x40x20",
+    "Metrics": "23400 48000 13 48.75",
+    "Results": {
+      "FFD": "PartiallyPacked 42.75 PartiallyPacked 42.75",
+      "WFD": "PartiallyPacked 45.75 PartiallyPacked 45.75",
+      "BFD": "FullyPacked 48.75 FullyPacked 48.75",
+      "AP": "FullyPacked 48.75 FullyPacked 48.75",
+      "EPFFD": "FullyPacked 48.75 FullyPacked 48.75",
+      "EPBFD": "FullyPacked 48.75 FullyPacked 48.75",
+      "EBAFIT": "FullyPacked 48.75 FullyPacked 48.75"
+    },
+    "Items": [
+      "12x10x15 [5]",
+      "18x10x12 [4]",
+      "8x15x12 [4]"
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "Name": "Single_10x10x10-1_FillsBin_10x10x10",
+    "Bin": "10x10x10",
+    "Metrics": "1000 1000 1 100.00",
+    "ExpectedResult": "FullyPacked 100.00",
+    "Items": [
+      "10x10x10 [1]"
+    ]
+  },
+  {
+    "Name": "Cubes_5x5x5-8_FillBin_10x10x10",
+    "Bin": "10x10x10",
+    "Metrics": "1000 1000 8 100.00",
+    "ExpectedResult": "FullyPacked 100.00",
+    "Items": [
+      "5x5x5 [8]"
+    ]
+  },
+  {
+    "Name": "Cubes_5x5x5-9_OneTooMany_10x10x10",
+    "Bin": "10x10x10",
+    "Metrics": "1125 1000 9 112.50",
+    "ExpectedResult": "PartiallyPacked 100.00",
+    "Items": [
+      "5x5x5 [9]"
+    ]
+  },
+  {
+    "Name": "Tiling_20x20x10-18_TilesBin_60x40x30",
+    "Bin": "60x40x30",
+    "Metrics": "72000 72000 18 100.00",
+    "ExpectedResult": "FullyPacked 100.00",
+    "Items": [
+      "20x20x10 [18]"
+    ]
+  },
+  {
+    "Name": "Column_10x10x10-5_StackInBin_10x10x50",
+    "Bin": "10x10x50",
+    "Metrics": "5000 5000 5 100.00",
+    "ExpectedResult": "FullyPacked 100.00",
+    "Items": [
+      "10x10x10 [5]"
+    ]
+  },
+  {
+    "Name": "Turn_10x20x30-1_FitsTurned_30x20x10",
+    "Bin": "30x20x10",
+    "Metrics": "6000 6000 1 100.00",
+    "ExpectedResult": "FullyPacked 100.00",
+    "Items": [
+      "10x20x30 [1]"
+    ]
+  }
+]

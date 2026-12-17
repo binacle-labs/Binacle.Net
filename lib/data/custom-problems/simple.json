@@ -1,0 +1,242 @@
+[
+  {
+    "Name": "Simple_2Same_FitIn_60x40x10",
+    "Bin": "60x40x10",
+    "Metrics": "12500 24000 2 52.1",
+    "Results": {
+      "FFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "WFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "BFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "AP": "FullyPacked 52.08 FullyPacked 52.08",
+      "EPFFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "EPBFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "EBAFIT": "FullyPacked 52.08 FullyPacked 52.08"
+    },
+    "Items": [
+      "25x25x10 [2]"
+    ]
+  },
+  {
+    "Name": "Simple_2Same_FitIn_60x40x20",
+    "Bin": "60x40x20",
+    "Metrics": "9900 48000 2 20.6",
+    "Results": {
+      "FFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "WFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "BFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "AP": "FullyPacked 20.62 FullyPacked 20.62",
+      "EPFFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "EPBFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "EBAFIT": "FullyPacked 20.62 FullyPacked 20.62"
+    },
+    "Items": [
+      "15x22x15 [2]"
+    ]
+  },
+  {
+    "Name": "Simple_2Same_1Rotated_FitIn_60x40x10",
+    "Bin": "60x40x10",
+    "Metrics": "12500 24000 2 52.1",
+    "Results": {
+      "FFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "WFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "BFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "AP": "FullyPacked 52.08 FullyPacked 52.08",
+      "EPFFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "EPBFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "EBAFIT": "FullyPacked 52.08 FullyPacked 52.08"
+    },
+    "Items": [
+      "25x25x10 [1]",
+      "10x25x25 [1]"
+    ]
+  },
+  {
+    "Name": "Simple_2Same_1Rotated_FitIn_60x40x20",
+    "Bin": "60x40x20",
+    "Metrics": "9900 48000 2 20.6",
+    "Results": {
+      "FFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "WFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "BFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "AP": "FullyPacked 20.62 FullyPacked 20.62",
+      "EPFFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "EPBFD": "FullyPacked 20.62 FullyPacked 20.62",
+      "EBAFIT": "FullyPacked 20.62 FullyPacked 20.62"
+    },
+    "Items": [
+      "15x22x15 [1]",
+      "15x15x22 [1]"
+    ]
+  },
+  {
+    "Name": "Simple_5x5x5-100_FitIn_60x40x10",
+    "Bin": "60x40x10",
+    "Metrics": "12500 24000 100 52.1",
+    "Results": {
+      "FFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "WFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "BFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "AP": "FullyPacked 52.08 FullyPacked 52.08",
+      "EPFFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "EPBFD": "FullyPacked 52.08 FullyPacked 52.08",
+      "EBAFIT": "FullyPacked 52.08 FullyPacked 52.08"
+    },
+    "Items": [
+      "5x5x5 [100]"
+    ]
+  },
+  {
+    "Name": "Simple_15x15x15-8_FitIn_60x40x20",
+    "Bin": "60x40x20",
+    "Metrics": "27000 48000 8 56.2",
+    "Results": {
+      "FFD": "FullyPacked 56.25 FullyPacked 56.25",
+      "WFD": "FullyPacked 56.25 FullyPacked 56.25",
+      "BFD": "FullyPacked 56.25 FullyPacked 56.25",
+      "AP": "FullyPacked 56.25 FullyPacked 56.25",
+      "EPFFD": "FullyPacked 56.25 FullyPacked 56.25",
+      "EPBFD": "FullyPacked 56.25 FullyPacked 56.25",
+      "EBAFIT": "FullyPacked 56.25 FullyPacked 56.25"
+    },
+    "Items": [
+      "15x15x15 [8]"
+    ]
+  },
+  {
+    "Name": "Simple_30x30x30-2_FitIn_60x40x30",
+    "Bin": "60x40x30",
+    "Metrics": "54000 72000 2 75.0",
+    "Results": {
+      "FFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "WFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "BFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "AP": "FullyPacked 75.00 FullyPacked 75.00",
+      "EPFFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "EPBFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "EBAFIT": "FullyPacked 75.00 FullyPacked 75.00"
+    },
+    "Items": [
+      "30x30x30 [2]"
+    ]
+  },
+  {
+    "Name": "Simple_30x30x30-3_DoesNotFitIn_60x40x30",
+    "Bin": "60x40x30",
+    "Metrics": "81000 72000 3 112.5",
+    "Results": {
+      "FFD": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "WFD": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "BFD": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "AP": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPFFD": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EPBFD": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00",
+      "EBAFIT": "PartiallyPacked 75.00 EarlyExit-ContainerVolumeExceeded 0.00"
+    },
+    "Items": [
+      "30x30x30 [3]"
+    ]
+  },
+  {
+    "Name": "Simple_15x15x15-16_FitIn_60x40x30",
+    "Bin": "60x40x30",
+    "Metrics": "54000 72000 16 75.0",
+    "Results": {
+      "FFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "WFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "BFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "AP": "FullyPacked 75.00 FullyPacked 75.00",
+      "EPFFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "EPBFD": "FullyPacked 75.00 FullyPacked 75.00",
+      "EBAFIT": "FullyPacked 75.00 FullyPacked 75.00"
+    },
+    "Items": [
+      "15x15x15 [16]"
+    ]
+  },
+  {
+    "Name": "Simple_5x5x5-5_FitIn_50x50x50",
+    "Bin": "50x50x50",
+    "Metrics": "625 125000 5 0.5",
+    "Results": {
+      "FFD": "FullyPacked 0.50 FullyPacked 0.50",
+      "WFD": "FullyPacked 0.50 FullyPacked 0.50",
+      "BFD": "FullyPacked 0.50 FullyPacked 0.50",
+      "AP": "FullyPacked 0.50 FullyPacked 0.50",
+      "EPFFD": "FullyPacked 0.50 FullyPacked 0.50",
+      "EPBFD": "FullyPacked 0.50 FullyPacked 0.50",
+      "EBAFIT": "FullyPacked 0.50 FullyPacked 0.50"
+    },
+    "Items": [
+      "5x5x5 [5]"
+    ]
+  },
+  {
+    "Name": "Simple_5x5x5-13_FitIn_50x50x50",
+    "Bin": "50x50x50",
+    "Metrics": "1625 125000 13 1.3",
+    "Results": {
+      "FFD": "FullyPacked 1.30 FullyPacked 1.30",
+      "WFD": "FullyPacked 1.30 FullyPacked 1.30",
+      "BFD": "FullyPacked 1.30 FullyPacked 1.30",
+      "AP": "FullyPacked 1.30 FullyPacked 1.30",
+      "EPFFD": "FullyPacked 1.30 FullyPacked 1.30",
+      "EPBFD": "FullyPacked 1.30 FullyPacked 1.30",
+      "EBAFIT": "FullyPacked 1.30 FullyPacked 1.30"
+    },
+    "Items": [
+      "5x5x5 [13]"
+    ]
+  },
+  {
+    "Name": "Simple_5x5x5-50_FitIn_50x50x50",
+    "Bin": "50x50x50",
+    "Metrics": "6250 125000 50 5",
+    "Results": {
+      "FFD": "FullyPacked 5.00 FullyPacked 5.00",
+      "WFD": "FullyPacked 5.00 FullyPacked 5.00",
+      "BFD": "FullyPacked 5.00 FullyPacked 5.00",
+      "AP": "FullyPacked 5.00 FullyPacked 5.00",
+      "EPFFD": "FullyPacked 5.00 FullyPacked 5.00",
+      "EPBFD": "FullyPacked 5.00 FullyPacked 5.00",
+      "EBAFIT": "FullyPacked 5.00 FullyPacked 5.00"
+    },
+    "Items": [
+      "5x5x5 [50]"
+    ]
+  },
+  {
+    "Name": "Simple_5x5x5-200_FitIn_50x50x50",
+    "Bin": "50x50x50",
+    "Metrics": "25000 125000 200 20",
+    "Results": {
+      "FFD": "FullyPacked 20.00 FullyPacked 20.00",
+      "WFD": "FullyPacked 20.00 FullyPacked 20.00",
+      "BFD": "FullyPacked 20.00 FullyPacked 20.00",
+      "AP": "FullyPacked 20.00 FullyPacked 20.00",
+      "EPFFD": "FullyPacked 20.00 FullyPacked 20.00",
+      "EPBFD": "FullyPacked 20.00 FullyPacked 20.00",
+      "EBAFIT": "FullyPacked 20.00 FullyPacked 20.00"
+    },
+    "Items": [
+      "5x5x5 [200]"
+    ]
+  },
+  {
+    "Name": "Simple_16bit-4_FitIn_600x400x300",
+    "Bin": "600x400x300",
+    "Metrics": "24000000 72000000 4 33.34",
+    "Results": {
+      "FFD": "FullyPacked 33.33 FullyPacked 33.33",
+      "WFD": "FullyPacked 33.33 FullyPacked 33.33",
+      "BFD": "FullyPacked 33.33 FullyPacked 33.33",
+      "AP": "FullyPacked 33.33 FullyPacked 33.33",
+      "EPFFD": "FullyPacked 33.33 FullyPacked 33.33",
+      "EPBFD": "FullyPacked 33.33 FullyPacked 33.33",
+      "EBAFIT": "FullyPacked 33.33 FullyPacked 33.33"
+    },
+    "Items": [
+      "300x200x100 [4]"
+    ]
+  }
+]

@@ -3,15 +3,6 @@
     "Name": "DemoSample_15_SameVolumeDifferentShape_40x40x25",
     "Bin": "40x40x25",
     "Metrics": "27648 40000 16 69.12",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "12x12x12 [16]"
     ]
@@ -20,15 +11,6 @@
     "Name": "DemoSample_15_SameVolumeDifferentShape_50x25x32",
     "Bin": "50x25x32",
     "Metrics": "27648 40000 16 69.12",
-    "Result": {
-      "FFD": "FullyPacked FullyPacked",
-      "WFD": "FullyPacked FullyPacked",
-      "BFD": "FullyPacked FullyPacked",
-      "AP": "FullyPacked FullyPacked",
-      "EPFFD": "FullyPacked FullyPacked",
-      "EPBFD": "FullyPacked FullyPacked",
-      "EBAFIT": "FullyPacked FullyPacked"
-    },
     "Items": [
       "12x12x12 [16]"
     ]
@@ -37,15 +19,6 @@
     "Name": "DemoSample_15_SameVolumeDifferentShape_100x20x20",
     "Bin": "100x20x20",
     "Metrics": "27648 40000 16 69.12",
-    "Result": {
-      "FFD": "PartiallyPacked PartiallyPacked",
-      "WFD": "PartiallyPacked PartiallyPacked",
-      "BFD": "PartiallyPacked PartiallyPacked",
-      "AP": "PartiallyPacked PartiallyPacked",
-      "EPFFD": "PartiallyPacked PartiallyPacked",
-      "EPBFD": "PartiallyPacked PartiallyPacked",
-      "EBAFIT": "PartiallyPacked PartiallyPacked"
-    },
     "Items": [
       "12x12x12 [16]"
     ]

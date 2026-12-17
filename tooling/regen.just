@@ -3,6 +3,7 @@
 #   just regen all                     every generator, in order
 #   just regen or-lib-scenarios        OR-Library text -> shared/data/bischoff-suite
 #   just regen vipaq-packed-data       those + custom-problems, packed -> vipaq/data/packed
+#   just regen lib-data                every scenario x every algorithm, and known-answers copy -> lib/data
 #   just regen vipaq-interop-vectors   the interop pair -> vipaq/test-vectors
 #   just regen demo-samples            shared/data/demo-samples -> the demo's sample set
 #   just regen check                   regenerate, then fail if any of it changed
@@ -24,10 +25,10 @@ apps_package := "shared/packages/apps"
 default:
     @just --list regen
 
-# or-lib-scenarios writes what vipaq-packed-data reads, so the order is the recipe.
+# or-lib-scenarios writes what vipaq-packed-data and lib-data read, so the order is the recipe.
 
 # Run every generator
-all: or-lib-scenarios vipaq-packed-data vipaq-interop-vectors demo-samples
+all: or-lib-scenarios vipaq-packed-data lib-data vipaq-interop-vectors demo-samples
 
 # OR-Library text -> the scenario JSON in shared/data/bischoff-suite
 or-lib-scenarios:
@@ -36,6 +37,10 @@ or-lib-scenarios:
 # Pack those + custom-problems -> the placed results in vipaq/data/packed
 vipaq-packed-data:
     dotnet run --project vipaq/tools/Binacle.ViPaq.PackedDataGenerator
+
+# One version per algorithm (the lib's factory builds it), for those + custom-problems and demo-samples; copies known-answers -> lib/data
+lib-data:
+    dotnet run --project lib/tools/Binacle.Lib.DataGenerator
 
 # The two halves write cs/ and ts/ of the same matrix from one input.json. Running one alone is the drift
 # InteropIntegrityTests exists to catch, so they are one recipe.
@@ -62,6 +67,10 @@ check: all
     generated=(
         ':(glob)shared/data/bischoff-suite/**/*.json'
         ':(glob)vipaq/data/packed/**/*.json'
+        ':(glob)lib/data/bischoff-suite/**/*.json'
+        ':(glob)lib/data/custom-problems/**/*.json'
+        ':(glob)lib/data/demo-samples/**/*.json'
+        ':(glob)lib/data/known-answers/**/*.json'
         ':(glob)vipaq/test-vectors/header/**/*.json'
         ':(glob)vipaq/test-vectors/interop/cs/**/*.json'
         ':(glob)vipaq/test-vectors/interop/ts/**/*.json'

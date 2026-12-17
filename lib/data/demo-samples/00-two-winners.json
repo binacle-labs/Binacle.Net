@@ -1,0 +1,40 @@
+[
+  {
+    "Name": "DemoSample_00_TwoWinners_45x30x25",
+    "Bin": "45x30x25",
+    "Metrics": "23400 33750 13 69.33",
+    "Results": {
+      "FFD": "FullyPacked 69.33 FullyPacked 69.33",
+      "WFD": "FullyPacked 69.33 FullyPacked 69.33",
+      "BFD": "PartiallyPacked 60.80 PartiallyPacked 60.80",
+      "AP": "FullyPacked 69.33 FullyPacked 69.33",
+      "EPFFD": "FullyPacked 69.33 FullyPacked 69.33",
+      "EPBFD": "FullyPacked 69.33 FullyPacked 69.33",
+      "EBAFIT": "FullyPacked 69.33 FullyPacked 69.33"
+    },
+    "Items": [
+      "12x10x15 [5]",
+      "18x10x12 [4]",
+      "8x15x12 [4]"
+    ]
+  },
+  {
+    "Name": "DemoSample_00_TwoWinners_40x30x30",
+    "Bin": "40x30x30",
+    "Metrics": "23400 36000 13 65.0",
+    "Results": {
+      "FFD": "PartiallyPacked 61.00 PartiallyPacked 61.00",
+      "WFD": "PartiallyPacked 61.00 PartiallyPacked 61.00",
+      "BFD": "FullyPacked 65.00 FullyPacked 65.00",
+      "AP": "FullyPacked 65.00 FullyPacked 65.00",
+      "EPFFD": "FullyPacked 65.00 FullyPacked 65.00",
+      "EPBFD": "PartiallyPacked 57.00 PartiallyPacked 57.00",
+      "EBAFIT": "FullyPacked 65.00 FullyPacked 65.00"
+    },
+    "Items": [
+      "12x10x15 [5]",
+      "18x10x12 [4]",
+      "8x15x12 [4]"
+    ]
+  }
+]

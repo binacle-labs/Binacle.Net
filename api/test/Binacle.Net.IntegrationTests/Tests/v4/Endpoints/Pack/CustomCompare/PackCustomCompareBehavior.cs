@@ -116,6 +116,25 @@ public class PackCustomCompareBehavior : BehaviourTestsBase
 
 	#region Response Data
 
+	[Fact(DisplayName = $"POST {routePath}. With Sample Scenario, Returns Every Item In The Same Bin")]
+	public async Task Post_WithSampleScenario_ReturnsEveryItemInTheSameBin()
+	{
+		var request = new PackCustomCompareRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins = [SampleScenarioBin()],
+			Items = SampleScenarioItems()
+		};
+
+		await base.PackCompareRequest_Validate(routePath, request, result =>
+		{
+			foreach (var binResult in result.Results)
+			{
+				SampleScenarioComesBackWhole(binResult);
+			}
+		});
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. Returns One Result Per Requested Bin")]
 	public Task Post_ReturnsOneResultPerBin()
 		=> base.PackCompareRequest_Validate(routePath, this.sampleRequest,
