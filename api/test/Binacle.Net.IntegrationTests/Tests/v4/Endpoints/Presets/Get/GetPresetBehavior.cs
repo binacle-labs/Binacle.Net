@@ -1,8 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using Binacle.Net.v4.Contracts.Presets;
-using Binacle.Data;
-using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
 
 namespace Binacle.Net.IntegrationTests.v4.Endpoints.Presets.Get;
 
@@ -26,7 +24,7 @@ public class GetPresetBehavior
 	public async Task Get_WithExistingPreset_Returns_200Ok()
 	{
 		var response = await this.sut.Client.GetAsync(
-			UrlFor(PresetKeys.CustomProblems),
+			UrlFor(PresetKeys.Sample),
 			TestContext.Current.CancellationToken
 		);
 		response.StatusCode.ShouldBe(HttpStatusCode.OK);
@@ -45,15 +43,15 @@ public class GetPresetBehavior
 	[Fact(DisplayName = $"GET {routePath}. Returns The Requested Preset Name")]
 	public async Task Get_ReturnsRequestedPresetName()
 	{
-		var preset = await GetPreset(PresetKeys.CustomProblems);
-		preset.Name.ShouldBe(PresetKeys.CustomProblems);
+		var preset = await GetPreset(PresetKeys.Sample);
+		preset.Name.ShouldBe(PresetKeys.Sample);
 	}
 
 	[Fact(DisplayName = $"GET {routePath}. Returns The Bins Configured For The Preset")]
 	public async Task Get_ReturnsConfiguredBins()
 	{
-		var preset = await GetPreset(PresetKeys.CustomProblems);
-		preset.Bins.Select(x => x.ID).ShouldBe(CustomProblems.GetDistinctBinIds());
+		var preset = await GetPreset(PresetKeys.Sample);
+		preset.Bins.Select(x => x.ID).ShouldBe(SamplePreset.BinIds);
 	}
 
 	[Fact(DisplayName = $"GET {routePath}. Returns The Same Bins As The List Endpoint")]
@@ -75,7 +73,7 @@ public class GetPresetBehavior
 	[Fact(DisplayName = $"GET {routePath}. Preset Bins Have Non-Zero Dimensions")]
 	public async Task Get_PresetBins_HaveDimensions()
 	{
-		var preset = await GetPreset(PresetKeys.CustomProblems);
+		var preset = await GetPreset(PresetKeys.Sample);
 		foreach (var bin in preset.Bins)
 		{
 			bin.Length.ShouldBeGreaterThan(0);

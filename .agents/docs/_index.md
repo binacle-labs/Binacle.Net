@@ -161,13 +161,13 @@ table of [README.md](README.md).
 
 ```yaml
 - file: shared/README.md
-  description: "Shared slice — Binacle.Data (algorithm scenario data, compact-string formats, the set classes, the one embedded-resource reader) and shared/data (the fixture corpus more than one slice reads)"
+  description: "Shared slice — Binacle.Data (the scenario models, compact-string formats, the one embedded-resource reader), Binacle.Data.Providers (the embedded scenario sets and their set classes) and shared/data (the fixture corpus more than one slice reads)"
   paths: ["shared/**"]
 - file: shared/apps.md
   description: "shared/packages/apps (@binacle/apps) - the Alpine.js apps behind Everyday Items, Custom Sizes and the ViPaq decoder. The names the hosts write by hand, the events, the call seam, and what each host build must set."
   paths: ["shared/packages/apps/**"]
 - file: shared/dependencies.md
-  description: "Shared slice dependency tree — Geometry (the BCL-only leaf everything geometric bottoms out on), CompactNotation, Packing, FluxResults, Reporting, and Binacle.Data, the algorithm scenario hub; who references them and who sees internals."
+  description: "Shared slice dependency tree — Geometry (the BCL-only leaf everything geometric bottoms out on), CompactNotation, Packing, FluxResults, Reporting, Binacle.Data, the scenario models, and Binacle.Data.Providers, the source scenario sets; who references them and who sees internals."
   paths: ["shared/**"]
 ```
 

@@ -110,6 +110,7 @@
   </Folder>
   <Folder Name="/shared/data/">
     <Project Path="shared/data/Binacle.Data/Binacle.Data.csproj" />
+    <Project Path="shared/data/Binacle.Data.Providers/Binacle.Data.Providers.csproj" />
   </Folder>
   <Folder Name="/shared/src/">
     <Project Path="shared/src/Binacle.CompactNotation/Binacle.CompactNotation.csproj" />

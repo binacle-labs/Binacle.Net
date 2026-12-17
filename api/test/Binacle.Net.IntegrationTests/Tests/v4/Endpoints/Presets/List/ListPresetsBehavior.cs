@@ -30,16 +30,16 @@ public class ListPresetsBehavior
 	{
 		var presets = await GetPresets();
 		presets.Presets.Count.ShouldBe(3);
-		presets.Presets.ContainsKey(PresetKeys.CustomProblems).ShouldBeTrue();
-		presets.Presets.ContainsKey(PresetKeys.BiscoffSuite).ShouldBeTrue();
+		presets.Presets.ContainsKey(PresetKeys.Sample).ShouldBeTrue();
+		presets.Presets.ContainsKey(PresetKeys.SingleBin).ShouldBeTrue();
 		presets.Presets.ContainsKey(PresetKeys.SpecialSet).ShouldBeTrue();
 	}
 
-	[Fact(DisplayName = $"GET {routePath}. CustomProblems Preset Contains Expected Bins")]
-	public async Task Get_CustomProblemsPreset_ContainsExpectedBins()
+	[Fact(DisplayName = $"GET {routePath}. Sample Preset Contains Expected Bins")]
+	public async Task Get_SamplePreset_ContainsExpectedBins()
 	{
 		var presets = await GetPresets();
-		var bins = presets.Presets[PresetKeys.CustomProblems].Select(b => b.ID).ToList();
+		var bins = presets.Presets[PresetKeys.Sample].Select(b => b.ID).ToList();
 		bins.ShouldContain("60x40x10");
 		bins.ShouldContain("60x40x20");
 		bins.ShouldContain("60x40x30");

@@ -26,8 +26,8 @@ public class SanityTests
 		var presetOptions = sut.Services.GetRequiredService<IOptions<BinPresetOptions>>();
 		presetOptions.Value.Presets.ShouldNotBeEmpty();
 		presetOptions.Value.Presets.ShouldHaveCount(3);
-		presetOptions.Value.Presets.ShouldContainKey(PresetKeys.CustomProblems);
-		presetOptions.Value.Presets.ShouldContainKey(PresetKeys.BiscoffSuite);
+		presetOptions.Value.Presets.ShouldContainKey(PresetKeys.Sample);
+		presetOptions.Value.Presets.ShouldContainKey(PresetKeys.SingleBin);
 		presetOptions.Value.Presets.ShouldContainKey(PresetKeys.SpecialSet);
 	}
 }

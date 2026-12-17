@@ -15,16 +15,13 @@ just test cs_binacle-net_integration   # from the repo root
 api/src/Binacle.Net/v4/Endpoints/Fit/CustomBin.cs  ->  Tests/v4/Endpoints/Fit/CustomBin/
 ```
 
-Each of those folders holds up to **two** files, and the split is the point (a preset lookup has nothing to pack, so it has only the first):
+Each of those folders holds one `...Behavior.cs`: how the endpoint answers - status codes, validation, bad
+input - marked `[Trait("Behavioral Tests", ...)]`. Requests are built inline. Each packing endpoint has one test
+that sends the small problem in `SampleScenario.cs` and checks it comes back whole. How well the algorithms pack
+is tested in the lib, not here.
 
-| File | What it covers | Marked with |
-|---|---|---|
-| `...Behavior.cs` | How the endpoint answers - status codes, validation, bad input | `[Trait("Behavioral Tests", ...)]` |
-| `...Scenario.cs` | What the packer actually returns, run against the shared fixture corpus | `[Trait("Scenario Tests", ...)]` |
-
-Behaviour tests build their request inline and assert the response code. Scenario tests take their cases from
-the shared scenario project in [`shared/data/Binacle.Data`](../../../shared/data/Binacle.Data) as
-xUnit `[MemberData]`, so the API and the lib are graded against the same problems.
+The test presets' bins are written in the tests: `SamplePreset.cs`, `SampleScenario.cs`, and `special`
+in `BinacleApi.cs`.
 
 The shared behaviour assertions - `Request_Returns_200Ok`, `Request_Returns_422UnprocessableContent` and the
 rest - live in `Tests/<version>/Abstractions/BehaviourTestsBase.cs`, one per version.

@@ -2,12 +2,11 @@ namespace Binacle.Net.IntegrationTests;
 
 // The problem each endpoint's behaviour tests send. Every slab is as long and wide as the bin, so it can only
 // lie flat, and the slabs stack to the bin's height: every algorithm packs all of them and fills the bin.
-// Its bin is the one bin of the biscoff-suite preset, so every route, custom or preset, answers in that bin.
+// Its bin is the one bin of the single-bin preset, so every route, custom or preset, answers in that bin.
 public static class SampleScenario
 {
-	public const string PresetKey = PresetKeys.BiscoffSuite;
+	public const string PresetKey = PresetKeys.SingleBin;
 
-	// The preset names its bin by its dimensions.
 	public const string BinId = "587x233x220";
 	public const int Length = 587;
 	public const int Width = 233;

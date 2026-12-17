@@ -2,8 +2,8 @@ namespace Binacle.Net.IntegrationTests;
 
 public static class PresetKeys
 {
-	public const string BiscoffSuite = "biscoff-suite";
-	public const string CustomProblems = "custom-problems";
+	public const string SingleBin = "single-bin";
+	public const string Sample = "sample-preset";
 	public const string SpecialSet = "special";
 
 }

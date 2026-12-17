@@ -1,7 +1,8 @@
 # Bischoff Suite
 
-Converted **Bischoff & Ratcliff (BR)** container-loading instances, read through `Binacle.Data` by the lib
-tests, measure and bench projects and the api integration tests, and by the ViPaq packed-data generator, which
+Converted **Bischoff & Ratcliff (BR)** container-loading instances, read through `Binacle.Data.Providers` by the
+lib data generator, which writes `lib/data/bischoff-suite`, and by the ViPaq
+packed-data generator, which
 packs them into `vipaq/data/packed/bischoff-suite/`.
 
 - **Source:** [`../or-library/`](../or-library/README.md) raw `thpack1..7.txt`.
@@ -30,7 +31,7 @@ One file per `thpack`, a JSON array of scenarios in the compact scenario format:
 `Metrics` is pure arithmetic over `Bin` + `Items`, so the converter needs no packer and has no dependency on
 the packing algorithms.
 
-This folder is the single source. The converter writes **here**, and `Binacle.Data` embeds these files directly
-(via `Link`/`LogicalName` in `Binacle.Data.csproj`) under the manifest name
-`Binacle.Data.BischoffSuite.<file>`. There is no separate copy. The tests therefore
+This folder is the single source. The converter writes **here**, and `Binacle.Data.Providers` embeds these files
+directly (via `Link`/`LogicalName` in its csproj) under the manifest name
+`Binacle.Data.Providers.BischoffSuite.<file>`. There is no separate copy. The tests therefore
 run on the converter's 2-decimal `Metrics` % normalization for thpack5-7.

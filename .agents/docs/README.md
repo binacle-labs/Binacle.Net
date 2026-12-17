@@ -52,7 +52,8 @@ Built with ASP.NET Core (.NET 10) Minimal APIs. Main code is C#.
 | `shared/src/Binacle.Geometry` | Shared geometry leaf — generic `IWith*` interfaces + concrete `Dimensions<T>`/`Coordinates<T>` (BCL-only, referenced by Packing, ViPaq and CompactNotation, and through Packing by lib) |
 | `shared/src/Binacle.CompactNotation` | Shared compact-string parser/formatter (`LxWxH (X,Y,Z) [Q]`) |
 | `shared/src/Binacle.FluxResults` | Result and union types the service module returns instead of throwing |
-| `shared/data/Binacle.Data` | Shared scenario data and the code that reads it |
+| `shared/data/Binacle.Data` | Shared scenario models and the readers |
+| `shared/data/Binacle.Data.Providers` | The shared scenario sets, for the generators and the API tests |
 | `shared/test/Binacle.CompactNotation.UnitTests` | Tests for the shared compact notation |
 | `shared/test/Binacle.FluxResults.UnitTests` | Tests for the shared result and union types |
 | `shared/test/Binacle.Reporting` | The runner-and-reporter loop and the markdown writer the measure projects use; the data tools use only its `RepositoryRoot` |
@@ -113,7 +114,7 @@ benchmarks, and build the Docker image.
 - API (`$api`) — endpoints, contracts, service, kernel, modules (Diagnostics, ServiceModule, UIModule)
 - Configuration (`$api/configuration`) — config file layout, env-var conventions, feature flags
 - Lib (`$lib`) — algorithms, processors, result building and selection; lib tests
-- Shared (`$shared`) — Binacle.Data scenario data & compact formats; OR-Library data
+- Shared (`$shared`) — Binacle.Data scenario models, Binacle.Data.Providers scenario sets, compact formats; OR-Library data
 - ViPaq (`$vipaq`) — `Binacle.ViPaq` binary format and TypeScript mirror
 - Packages (`$packages`) — TypeScript npm packages
 - Ruby (`$ruby`) — the generic Ruby/Jekyll plugins

@@ -164,8 +164,8 @@ In `lib/bench/`. Three tiers, the tier in the class name. `BenchmarkBase` holds 
   `[ParamsSource]` over `SmokeSet.Names`. `short` job by default.
 - `Sample_<Alg>_<Packing|Fitting>` (`SampleBase`): one row per version, `v1` the baseline, the column over
   `SampleSet.Names`. Default job by default.
-- `Full_<Alg>_<Op>` (`FullBase`): the same rows, the column over `Binacle.Data.BischoffSuite.DataProvider.Names`,
-  every Bischoff problem. `short` job by default.
+- `Full_<Alg>_<Op>` (`FullBase`): the same rows, the column over `BischoffSet.Names`,
+  every Bischoff problem, read from `lib/data`. `short` job by default.
 
 Every recipe takes `dry`, `quick` or `precise`: the dry job, the short job, the default job.
 Every class is `[MemoryDiagnoser]`. The recipe picks a tier with `--filter '*.<Tier>_*'`. Every `v1` method carries the deleted-with-v1 comment.

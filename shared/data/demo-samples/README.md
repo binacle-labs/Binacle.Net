@@ -1,7 +1,8 @@
 # Demo Samples
 
 The demo site's sample set, converted to the compact scenario format. One entry per bin per
-sample. Read by the lib packing tests through `Binacle.Data`, and by ViPaq, which packs them into placed
+sample. Read through `Binacle.Data.Providers` by the lib data generator, which writes
+`lib/data/demo-samples`, and by ViPaq, which packs them into placed
 results under `vipaq/data/packed/demo-samples/`.
 
 **This folder is the source. The demo reads from it, not the other way round.** Each file is one sample: its

@@ -8,7 +8,7 @@ it, it belongs in that slice instead.
 | Folder | What it is |
 |---|---|
 | `src/` | Small libraries the whole repo compiles against - geometry, packing vocabulary, compact notation, result types |
-| `data/` | The scenario corpus more than one slice reads, and `Binacle.Data`, which reads it - see [`data/README.md`](data/README.md) |
+| `data/` | The scenario corpus more than one slice reads, `Binacle.Data` with its types and `Binacle.Data.Providers`, which serves it - see [`data/README.md`](data/README.md) |
 | `packages/` | The TypeScript packages more than one slice reads: compact notation, the design system and the apps - see [its README](packages/README.md) |
 | `test/` | Test infrastructure shared by several suites - the report writer, the benchmark config every bench project runs with, the unit tests of the libraries |
 | `tools/` | The OR-Library converter, which writes `data/bischoff-suite` |
@@ -30,8 +30,8 @@ rather than each defining their own.
 
 ## 🧪 Test infrastructure
 
-The scenario data and the code that reads it are `data/Binacle.Data` - see
-[`data/Binacle.Data/README.md`](data/Binacle.Data/README.md).
+The scenario types are `data/Binacle.Data`, and the sets are served by `data/Binacle.Data.Providers` - see
+[`data/README.md`](data/README.md).
 
 ### 🎯 `Binacle.FluxResults.UnitTests`
 

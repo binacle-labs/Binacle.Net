@@ -128,7 +128,7 @@ wide as the bin, 110, 55 and 55 high, in a 587x233x220 bin. Each can only lie fl
 them to the bin's height. The base class's `SampleScenarioComesBackWhole` checks the exact answer: 200, the status
 (fully packed, or fits), the bin (ID and dimensions), every item packed and none unpacked, fill 100, and each
 slab at x = 0, y = 0, resting on the one below. v3 fit returns no positions, so the position check is pack
-only there. The bin is the one bin of the `biscoff-suite` preset, so preset routes post to
+only there. The bin is the one bin of the `single-bin` preset, so preset routes post to
 `SampleScenario.PresetKey` and every route, custom or preset, single, compare or selecting, answers in that bin.
 Custom multi-bin routes send it as a one-element list; compare routes check every entry. `SampleScenarioBin()` and
 `SampleScenarioItems()` on the base class build the request parts in each version's contract types.
@@ -151,29 +151,20 @@ namespace, so they resolve with no `using`.
 - `validBinId = "60x40x10"` — declared in **v4 only**: `Tests/v4/Endpoints/Fit/PresetBin/FitPresetBinBehavior.cs`
   and `Tests/v4/Endpoints/Pack/PresetBin/PackPresetBinBehavior.cs`. v3 preset tests don't substitute a bin id
   into the route.
-- `PresetKeys` (`PresetKeys.cs`): `BiscoffSuite = "biscoff-suite"` (note the misspelling, in both the C# symbol
-  and the value), `CustomProblems = "custom-problems"`, `SpecialSet = "special"`.
+- `PresetKeys` (`PresetKeys.cs`): `Sample = "sample-preset"`, `SingleBin = "single-bin"`,
+  `SpecialSet = "special"`.
 
-## Preset bins come from the scenario providers
+## Preset bins are written in the tests
 
-The `custom-problems` and `biscoff-suite` presets are **not written down anywhere** — `BinacleApi` registers
-whatever bins the scenarios use. That set is owned by the scenario data (`$shared`) and grows whenever a
-scenario introduces a new bin, so the providers answer for it:
+The API tests reference no data project. The maintainer, 2026-12-18: *"remove"*, of the presets built from the
+scenario providers.
 
-Each set is aliased at the top of the file, `using CustomProblems = Binacle.Data.CustomProblems.DataProvider;`.
-
-| Call | Gives |
-|---|---|
-| `CustomProblems.GetDistinctBins()` | The bins, one per ID, in the order scenarios introduce them |
-| `CustomProblems.GetDistinctBinIds()` | Just the IDs — for asserting a preset's contents |
-| `CustomProblems.GetSmallestBin()` | The least roomy bin; an item that fits it fits them all |
-| `BischoffSuite.GetDistinctBins()` | Same, for `biscoff-suite` |
-
-`BinacleApi` builds both presets from `GetDistinctBins()`, so a test asserting on a preset reads the same
-source it was registered from and the two cannot drift.
-
-**Never write the bin list into a test.** `custom-problems` holds five bins: the three `60x40x…`, `600x400x300` and
-`50x50x50` - which is easy to get wrong.
+- `sample-preset` - `SamplePreset.cs`: five bins (the three `60x40x…`, `50x50x50`, `600x400x300`), `BinIds` for
+  asserting a preset's contents, and `SmallestBinId` (`60x40x10`) for the smallest-bin and best-bin tests.
+  `BinacleApi` registers `SamplePreset.Bins()`, so the registered list and the asserted list are one list. The
+  maintainer, 2026-12-18: *"the samplepreset i wantes that to be the one holding"*.
+- `single-bin` - one bin, `SampleScenario`'s `587x233x220`. Every preset route sends the sample problem to it.
+  The name is the agent's pick.
 
 ## Special bins
 
@@ -259,9 +250,9 @@ covered the day it is added; nobody has to remember.
 
 ## Test host config
 
-- `BinacleApi.cs` — `ConfigureTestServices` clears `BinPresetOptions.Presets`, then registers `custom-problems`
-  (bins from `Binacle.Data.CustomProblems.DataProvider`), `biscoff-suite` (from `Binacle.Data.BischoffSuite.DataProvider`),
-  and `special` (the three special bins). Presets come from `Binacle.Data` — see shared (`$shared`).
+- `BinacleApi.cs` — `ConfigureTestServices` clears `BinPresetOptions.Presets`, then registers `sample-preset`
+  (`SamplePreset.Bins()`), `single-bin` (the sample problem's one bin) and `special` (the three special
+  bins).
   Runs with default modules (ServiceModule off), carrying a `// TODO: Run the tests with all modules enabled`.
 - `BinacleApiWithoutPresets.cs` — same shape but only clears presets (no registration); tests the no-presets path.
 - `Binacle.Net.ServiceModule.IntegrationTests/BinacleApi.cs` — `IAsyncLifetime`; enables ServiceModule via

@@ -38,7 +38,7 @@ Kernel  → Binacle.CompactNotation                                shared API fl
 
 Tests  (all xUnit v3, all OutputType Exe)
    UnitTests                       → Binacle.Net
-   IntegrationTests                → Binacle.Net, Binacle.Packing, Binacle.Data
+   IntegrationTests                → Binacle.Net, Binacle.Packing
    Kernel.UnitTests                → Kernel
    DiagnosticsModule.UnitTests     → DiagnosticsModule
    DiagnosticsModule.IntegrationTests → Binacle.Net
@@ -60,7 +60,7 @@ Tests  (all xUnit v3, all OutputType Exe)
 | `Binacle.Net.ServiceModule.Infrastructure` | library | Kernel, Domain | — | DB providers |
 | `Binacle.Net.UIModule` | Razor library | Kernel | — | Razor Pages demo host |
 | `Binacle.Net.UnitTests` | xUnit exe | Binacle.Net | Binacle.Net | entry-point units |
-| `Binacle.Net.IntegrationTests` | xUnit exe | Binacle.Net, Packing, Binacle.Data | Binacle.Net | v3/v4 HTTP tests |
+| `Binacle.Net.IntegrationTests` | xUnit exe | Binacle.Net, Packing | Binacle.Net | v3/v4 HTTP tests |
 | `Binacle.Net.Kernel.UnitTests` | xUnit exe | Kernel | Kernel | Kernel units |
 | `Binacle.Net.DiagnosticsModule.UnitTests` | xUnit exe | DiagnosticsModule | DiagnosticsModule | log/telemetry units |
 | `Binacle.Net.DiagnosticsModule.IntegrationTests` | xUnit exe | Binacle.Net | — | what the OpenTelemetry pipeline exports |

@@ -2,8 +2,6 @@ using System.Text.Json.Nodes;
 using Binacle.Net.IntegrationTests.v4.Abstractions;
 using Binacle.Net.v4.Contracts;
 using Binacle.Net.v4.Contracts.Pack;
-using Binacle.Data;
-using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
 
 namespace Binacle.Net.IntegrationTests.v4.Endpoints.Pack.PresetBestBin;
 
@@ -33,7 +31,7 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 
 	[Fact(DisplayName = $"POST {routePath}. With Existing Preset, Returns 200 OK")]
 	public Task Post_WithExistingPreset_Returns_200Ok()
-		=> base.Request_Returns_200Ok(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		=> base.Request_Returns_200Ok(UrlFor(PresetKeys.Sample), this.sampleRequest);
 
 	[Fact(DisplayName = $"POST {routePath}. With Non-Existing Preset, Returns 404 NotFound")]
 	public Task Post_WithNonExistingPreset_Returns_404NotFound()
@@ -43,14 +41,14 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 	public async Task Post_WithoutAlgorithm_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Parameters!.Algorithm = null;
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Unknown Algorithm, Returns 422 UnprocessableContent")]
 	public async Task Post_WithUnknownAlgorithm_Returns_422UnprocessableContent()
 	{
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
-			UrlFor(PresetKeys.CustomProblems),
+			UrlFor(PresetKeys.Sample),
 			this.sampleRequest,
 			JsonValue.Create("invalid"),
 			nameof(PackPresetBestBinRequest.Parameters),
@@ -62,7 +60,7 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 	public async Task Post_WithNumericAlgorithm_Returns_422UnprocessableContent()
 	{
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
-			UrlFor(PresetKeys.CustomProblems),
+			UrlFor(PresetKeys.Sample),
 			this.sampleRequest,
 			JsonValue.Create(1),
 			nameof(PackPresetBestBinRequest.Parameters),
@@ -74,7 +72,7 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Items = [];
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Duplicate Item IDs, Returns 422 UnprocessableContent")]
@@ -82,7 +80,7 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 	{
 		foreach (var item in this.sampleRequest.Items!)
 			item.ID = "box_1";
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	#endregion
@@ -103,8 +101,8 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 
 	[Fact(DisplayName = $"POST {routePath}. Returns A Single Bin From The Preset")]
 	public Task Post_ReturnsSingleBinFromPreset()
-		=> base.PackRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest,
-			result => CustomProblems.GetDistinctBinIds().ShouldContain(result.Bin.ID));
+		=> base.PackRequest_Validate(UrlFor(PresetKeys.Sample), this.sampleRequest,
+			result => SamplePreset.BinIds.ShouldContain(result.Bin.ID));
 
 	[Fact(DisplayName = $"POST {routePath}. With Algorithm FFD, Returns AlgorithmUsed FFD")]
 	public async Task Post_WithAlgorithmFFD_ReturnsAlgorithmUsedFFD()
@@ -114,7 +112,7 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 			Parameters = new() { Algorithm = Algorithm.FFD },
 			Items = this.sampleRequest.Items
 		};
-		await base.PackRequest_Validate(UrlFor(PresetKeys.CustomProblems), request,
+		await base.PackRequest_Validate(UrlFor(PresetKeys.Sample), request,
 			result => result.AlgorithmUsed.ShouldBe("FFD"));
 	}
 
@@ -128,16 +126,16 @@ public class PackPresetBestBinBehavior : BehaviourTestsBase
 			Parameters = new() { Algorithm = Algorithm.FFD },
 			Items = [new() { ID = "tiny_box", Quantity = 1, Length = 1, Width = 1, Height = 1 }]
 		};
-		await base.PackRequest_Validate(UrlFor(PresetKeys.CustomProblems), request, result =>
+		await base.PackRequest_Validate(UrlFor(PresetKeys.Sample), request, result =>
 		{
-			result.Bin.ID.ShouldBe(CustomProblems.GetSmallestBin().ID);
+			result.Bin.ID.ShouldBe(SamplePreset.SmallestBinId);
 			result.Status.ShouldBe(BinPackResultStatus.FullyPacked);
 		});
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. Without IncludeViPaqData, Returns No ViPaqData")]
 	public Task Post_WithoutIncludeViPaqData_Returns_NoViPaqData()
-		=> base.PackRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest,
+		=> base.PackRequest_Validate(UrlFor(PresetKeys.Sample), this.sampleRequest,
 			result => result.ViPaqData.ShouldBeNull());
 
 	#endregion

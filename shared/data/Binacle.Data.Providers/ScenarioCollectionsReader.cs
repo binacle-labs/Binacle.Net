@@ -1,11 +1,11 @@
 using System.Collections.ObjectModel;
 using Binacle.Data.Files;
 
-namespace Binacle.Data;
+namespace Binacle.Data.Providers;
 
 internal static class ScenarioCollectionsReader
 {
-	private const string ResourcePrefix = "Binacle.Data.";
+	private const string ResourcePrefix = "Binacle.Data.Providers.";
 
 	private static Dictionary<string, List<Scenario>> collections;
 

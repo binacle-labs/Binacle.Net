@@ -1,8 +1,8 @@
 ---
 id: shared
-description: Shared slice — Binacle.Data (algorithm scenario data, compact-string formats, the set classes, the one embedded-resource reader) and shared/data (the fixture corpus more than one slice reads)
+description: Shared slice — Binacle.Data (the scenario models, compact-string formats, the one embedded-resource reader), Binacle.Data.Providers (the embedded scenario sets and their set classes) and shared/data (the fixture corpus more than one slice reads)
 verified: 2026-12-18
-check: The Metrics parser and the set class names and methods match shared/data/Binacle.Data; the embedded-resource folders in Binacle.Data.csproj match the folders under shared/data, and each DataProvider takes its Keys from the embedded files; OR-Library files match shared/data
+check: The Metrics parser matches shared/data/Binacle.Data; the set class names and methods match shared/data/Binacle.Data.Providers; the embedded-resource folders in Binacle.Data.Providers.csproj match the folders under shared/data, and each DataProvider takes its Keys from the embedded files; OR-Library files match shared/data
 also_update:
   - lib/tests
   - api/tests
@@ -19,14 +19,19 @@ is `$shared/apps`.
 
 This page covers the scenario data:
 
-- `shared/data/Binacle.Data` — the scenario data and the code that reads it (reader, parsers, models, set classes)
+- `shared/data/Binacle.Data` — the scenario models, the reader and the parsers. No data
+- `shared/data/Binacle.Data.Providers` — the three sets, embedded, and the set classes that serve them
 - `shared/data` — the scenario JSON that more than one slice reads (`bischoff-suite/`, `custom-problems/`,
   `demo-samples/`), plus the raw OR-Library benchmark data
 
-## Who uses Binacle.Data
+## Who uses them
 
-Only support, test, bench and measure projects; nothing in `src` references it, in any slice. The list of
+Only support, test, bench and measure projects; nothing in `src` references either, in any slice. The list of
 consumers is in `$shared/dependencies`.
+
+**`Binacle.Data.Providers` is for the source problems as they are**: the lib and ViPaq data generators, nothing
+else. The maintainer, 2026-12-18: *"ok two projects"*. Every other project takes
+only `Binacle.Data`, so the build stops a lib test from reading the source sets.
 
 `Binacle.Net.ServiceModule.IntegrationTests` does **not** use it - its fixtures are its own.
 `vipaq/test/Binacle.ViPaq.UnitTests` has no direct reference either: it reads the real packs through
@@ -34,30 +39,30 @@ consumers is in `$shared/dependencies`.
 
 ## One area
 
-This project holds the source scenarios only. **What only the lib reads lives in `lib/data/Binacle.Lib.Data`**:
+These projects hold the source scenarios only. **What only the lib reads lives in `lib/data/Binacle.Lib.Data`**:
 the generated scenario sets with each algorithm's result, result selection and known answers - see
 `$lib/dependencies`. The lib unit tests read their scenarios there, not here.
 
-The project root also holds what every data project shares: `ScenarioBin`, `ScenarioItem`, `ScenarioMetrics`, `PercentageComparer`, the `Metrics` parser in `Helpers/` and the `Files/` reader. Nothing here names a packing result type or a test: the checks, the factories and
+`Binacle.Data` holds what every data project shares: `ScenarioBin`, `ScenarioItem`, `ScenarioMetrics`, `PercentageComparer`, the `Metrics` parser in `Helpers/` and the `Files/` reader. Nothing here names a packing result type or a test: the checks, the factories and
 the benchmark picks are lib's, in `Binacle.Lib.Testing` (`$lib/tests`).
 
 ## Scenario sets
 
-One namespace per set, one static `DataProvider` class in each, and the set's keys are on that class:
+In `Binacle.Data.Providers`. One namespace per set, one static `DataProvider` class in each, and the set's keys
+are on that class:
 
 | Class | `Keys` |
 |---|---|
-| `Binacle.Data.BischoffSuite.DataProvider` | `BischoffSuite/orlib_thpack1` … `orlib_thpack7` |
-| `Binacle.Data.CustomProblems.DataProvider` | `CustomProblems/baseline`, `/simple`, `/complex` |
-| `Binacle.Data.DemoSamples.DataProvider` | `DemoSamples/00-two-winners` … `20-wfd-wins`, one per file |
+| `Binacle.Data.Providers.BischoffSuite.DataProvider` | `BischoffSuite/orlib_thpack1` … `orlib_thpack7` |
+| `Binacle.Data.Providers.CustomProblems.DataProvider` | `CustomProblems/baseline`, `/simple`, `/complex` |
+| `Binacle.Data.Providers.DemoSamples.DataProvider` | `DemoSamples/00-two-winners` … `20-wfd-wins`, one per file |
 
-Data is embedded JSON, loaded by resource prefix. The manifest name is `Binacle.Data.<Set>.<name>.json`, and
-`ScenarioCollectionsReader` splits it into the collection key `<set>/<name>` lowercased. It and
-`MultipleScenarioCollectionsReader` beside it are `internal`: nothing outside the project reads them, since a
-set that needs one collection at a time asks its own class (`BischoffSuite.DataProvider.ByCollection`).
+Data is embedded JSON, loaded by resource prefix. The manifest name is `Binacle.Data.Providers.<Set>.<name>.json`, and
+`ScenarioCollectionsReader` splits it into the collection key `<Set>/<name>`, the file name's case kept. It is
+`internal`: a caller asks the set's own class (`BischoffSuite.DataProvider.ByCollection`).
 
-`Binacle.Lib.Data` has its own copy of both, under the same names, for the result-selection files. The
-copies differ in two lines, the namespace and the prefix. A merge into one was built and undone. They stay two,
+`Binacle.Lib.Data` has its own `ScenarioCollectionsReader` and `MultipleScenarioCollectionsReader` for the
+result-selection files. The reader there and the one here differ in two lines, the namespace and the prefix. A merge into one was built and undone. They stay two,
 for now - the maintainer, 2026-09-23, asked whether to keep two or merge: "for now 2 ... 2 thats why we
 undoed it".
 
@@ -76,10 +81,8 @@ scenario, open `shared/data/bischoff-suite/` or `shared/data/custom-problems/`. 
 the manifest name stays what the reader expects, one flat entry per folder — a `**` wildcard corrupts that name.
 
 **Why these three sets are here and result-selection is not.** A fixture set lives in `shared/data` when more
-than one slice reads it. Bischoff and custom-problems qualify twice over: the api integration suite and the lib
-benches and measure read them through this project, and the lib data generator and the ViPaq packed-data
-generator read the same files by path at run time. Demo-samples is read by the api tests, the lib data
-generator, the apps package's sample generator and ViPaq. Result-selection had one
+than one slice reads it. All three are read by the lib data generator and the ViPaq packed-data generator;
+demo-samples by the apps package's sample generator too. Result-selection had one
 consumer, so it lives in `lib/data`.
 
 ## The embedded-resource reader
@@ -116,36 +119,13 @@ the actual `PackedBinVolumePercentage` must be ≤ expected, within a 0.1% toler
 
 ## The set classes
 
-Static, lazily built, keyed by scenario `Name`. One class per set, called `DataProvider`, aliased at the top
-of each caller so every line says the set:
-`using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;` then `BischoffSuite.GetByName(name)`. The
-alias is required: a using directive imports a namespace's types, not its nested namespaces.
+Static. One class per set, called `DataProvider`, aliased at the top of each caller so every line says the set:
+`using BischoffSuite = Binacle.Data.Providers.BischoffSuite.DataProvider;` then `BischoffSuite.ByCollection(key)`.
+The alias is required: a using directive imports a namespace's types, not its nested namespaces.
 
-Every one exposes `Names`, `All`, `GetByName(name)` and `TheoryNames` (`IEnumerable<object[]>`, for xUnit
-`[MemberData]`). On top of that:
-
-- `BischoffSuite.DataProvider` - `ByCollection(key)`, one thpack at a time, and `GetDistinctBins()`.
-- `CustomProblems.DataProvider` - `GetDistinctBins()`, `GetDistinctBinIds()` and `GetSmallestBin()`.
-
-The result-selection sets in `lib/data/Binacle.Lib.Data` are the same shape: a `DataProvider` per set, under
-`ResultSelection.BestBin`, `.BestAlgorithm` and `.SmallestBin`. The ViPaq packed sets in `vipaq/data/Binacle.ViPaq.Data` follow it too:
-`Packed.BischoffSuite.DataProvider` and its two siblings, with `Names`, `All` and `GetByName` - they were the
-shape the rule came from.
-
-### The bins a set runs against
-
-The Bischoff and custom-problems classes also answer for their **bins**, because the API tests register exactly those as a preset
-and must not restate the list (see `$api/tests`):
-
-- `BischoffSuite.DataProvider.GetDistinctBins()` and `CustomProblems.DataProvider.GetDistinctBins()` — one
-  `ScenarioBin` per ID, in the order the scenarios introduce them.
-- `CustomProblems.DataProvider` adds `GetDistinctBinIds()` and `GetSmallestBin()` (least volume).
-
-Add a scenario with a new bin and the set grows on its own — nothing else needs editing.
-
-**The two classes do not match, on purpose.** Each carries only what something calls: both presets are
-registered from `GetDistinctBins()`, but only `custom-problems` tests ask for the ids or the smallest bin. Add
-the missing pair to Bischoff when a caller needs it, not to even the two up.
+Each has two members, the two the generators call: `Keys`, one per file, and `ByCollection(key)`, one file's
+scenarios in file order. Nothing reads a scenario by name, so there is no by-name lookup. The maintainer,
+2026-12-18, asked whether to delete the unused members: *"y"*.
 
 ## Models and helpers
 
@@ -173,5 +153,5 @@ needs no dependency on `lib` - it reads and writes `shared/` and nothing else.
 ## Dependencies
 
 How the shared projects reference each other and who sees internals — `Geometry` the leaf, `Binacle.Packing` the
-result vocabulary, `Binacle.Data` the scenario hub — is in `$shared/dependencies`. Nothing in this slice
+result vocabulary, `Binacle.Data` the scenario models, `Binacle.Data.Providers` the source sets — is in `$shared/dependencies`. Nothing in this slice
 references `lib`, `api` or `vipaq`.

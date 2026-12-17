@@ -2,8 +2,6 @@ using System.Text.Json.Nodes;
 using Binacle.Net.IntegrationTests.v4.Abstractions;
 using Binacle.Net.v4.Contracts;
 using Binacle.Net.v4.Contracts.Fit;
-using Binacle.Data;
-using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
 
 namespace Binacle.Net.IntegrationTests.v4.Endpoints.Fit.PresetCompare;
 
@@ -33,7 +31,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 
 	[Fact(DisplayName = $"POST {routePath}. With Existing Preset, Returns 200 OK")]
 	public Task Post_WithExistingPreset_Returns_200Ok()
-		=> base.Request_Returns_200Ok(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		=> base.Request_Returns_200Ok(UrlFor(PresetKeys.Sample), this.sampleRequest);
 
 	[Fact(DisplayName = $"POST {routePath}. With Non-Existing Preset, Returns 404 NotFound")]
 	public Task Post_WithNonExistingPreset_Returns_404NotFound()
@@ -43,14 +41,14 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 	public async Task Post_WithoutAlgorithm_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Parameters!.Algorithm = null;
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Unknown Algorithm, Returns 422 UnprocessableContent")]
 	public async Task Post_WithUnknownAlgorithm_Returns_422UnprocessableContent()
 	{
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
-			UrlFor(PresetKeys.CustomProblems),
+			UrlFor(PresetKeys.Sample),
 			this.sampleRequest,
 			JsonValue.Create("invalid"),
 			nameof(FitPresetCompareRequest.Parameters),
@@ -62,7 +60,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 	public async Task Post_WithNumericAlgorithm_Returns_422UnprocessableContent()
 	{
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
-			UrlFor(PresetKeys.CustomProblems),
+			UrlFor(PresetKeys.Sample),
 			this.sampleRequest,
 			JsonValue.Create(1),
 			nameof(FitPresetCompareRequest.Parameters),
@@ -74,14 +72,14 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Items = [];
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Zero Dimension On Item, Returns 422 UnprocessableContent")]
 	public async Task Post_WithZeroDimensionOnItem_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Items!.First(x => x.ID == "box_2").Length = 0;
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Duplicate Item IDs, Returns 422 UnprocessableContent")]
@@ -89,7 +87,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 	{
 		foreach (var item in this.sampleRequest.Items!)
 			item.ID = "box_1";
-		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.CustomProblems), this.sampleRequest);
+		await base.Request_Returns_422UnprocessableContent(UrlFor(PresetKeys.Sample), this.sampleRequest);
 	}
 
 	#endregion
@@ -116,9 +114,9 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 
 	[Fact(DisplayName = $"POST {routePath}. Returns One Result Per Bin In The Preset")]
 	public Task Post_ReturnsOneResultPerPresetBin()
-		=> base.FitCompareRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest, result =>
+		=> base.FitCompareRequest_Validate(UrlFor(PresetKeys.Sample), this.sampleRequest, result =>
 			result.Results.Select(x => x.Bin.ID)
-				.ShouldBe(CustomProblems.GetDistinctBinIds()));
+				.ShouldBe(SamplePreset.BinIds));
 
 	[Fact(DisplayName = $"POST {routePath}. With Algorithm FFD, Returns AlgorithmUsed FFD For Every Bin")]
 	public async Task Post_WithAlgorithmFFD_ReturnsAlgorithmUsedFFD()
@@ -128,7 +126,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 			Parameters = new() { Algorithm = Algorithm.FFD },
 			Items = this.sampleRequest.Items
 		};
-		await base.FitCompareRequest_Validate(UrlFor(PresetKeys.CustomProblems), request, result =>
+		await base.FitCompareRequest_Validate(UrlFor(PresetKeys.Sample), request, result =>
 		{
 			foreach (var binResult in result.Results)
 				binResult.AlgorithmUsed.ShouldBe("FFD");
@@ -137,7 +135,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 
 	[Fact(DisplayName = $"POST {routePath}. When All Items Fit Every Bin, Returns Fits For Every Bin")]
 	public Task Post_WhenAllItemsFit_Returns_Fits()
-		=> base.FitCompareRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest, result =>
+		=> base.FitCompareRequest_Validate(UrlFor(PresetKeys.Sample), this.sampleRequest, result =>
 		{
 			foreach (var binResult in result.Results)
 			{
@@ -148,7 +146,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 
 	[Fact(DisplayName = $"POST {routePath}. Without IncludeViPaqData, Returns No ViPaqData")]
 	public Task Post_WithoutIncludeViPaqData_Returns_NoViPaqData()
-		=> base.FitCompareRequest_Validate(UrlFor(PresetKeys.CustomProblems), this.sampleRequest, result =>
+		=> base.FitCompareRequest_Validate(UrlFor(PresetKeys.Sample), this.sampleRequest, result =>
 		{
 			foreach (var binResult in result.Results)
 				binResult.ViPaqData.ShouldBeNull();
@@ -162,7 +160,7 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 			Parameters = new() { Algorithm = Algorithm.FFD, IncludeViPaqData = true },
 			Items = this.sampleRequest.Items
 		};
-		await base.FitCompareRequest_Validate(UrlFor(PresetKeys.CustomProblems), request, result =>
+		await base.FitCompareRequest_Validate(UrlFor(PresetKeys.Sample), request, result =>
 		{
 			foreach (var binResult in result.Results.Where(x => x.PackedItems?.Count > 0))
 				binResult.ViPaqData.ShouldNotBeNullOrEmpty();

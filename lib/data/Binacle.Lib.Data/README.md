@@ -44,7 +44,7 @@ var scenario = BischoffSuite.GetByName("OrLibrary_thpack1_1");
 var expected = scenario.ResultFor(Algorithm.BFD, AlgorithmOperation.Packing);
 ```
 
-A file that reads one set gives it an alias, as above. `Binacle.Data` has a `Scenario` and an `All` too: a
+A file that reads one set gives it an alias, as above. `Binacle.Data` has a `Scenario` too: a
 file that imports both namespaces names the one it means with an alias,
 `using Scenario = Binacle.Lib.Data.Algorithms.Scenario;`.
 

@@ -37,7 +37,7 @@ Binacle.Packing ─────────────────────�
    │      ├── Binacle.Lib.Benchmarks.ResultSelection  BDN exe refs: Lib, Lib.Data, Benchmarking   (lib/bench)
    │      ├── Binacle.Lib.Benchmarks.Scaling          BDN exe refs: Lib, Lib.Testing, Binacle.Data, Benchmarking   (lib/bench)
    │      ├── Binacle.Lib.PackingEfficiency exe     refs: Lib, Lib.Testing, Lib.Data, Reporting   (lib/measure)
-   │      └── Binacle.Lib.DataGenerator     exe     refs: Lib, Packing, Binacle.Data, Reporting   (lib/tools)
+   │      └── Binacle.Lib.DataGenerator     exe     refs: Lib, Packing, Binacle.Data.Providers, Reporting   (lib/tools)
    │
    └── Binacle.Lib.Data ─────────────────┘   the lib's scenario hub (lib/data)
           refs: Binacle.Data (models, Metrics parser, embedded-resource reader), Binacle.Packing, Binacle.CompactNotation
@@ -61,9 +61,9 @@ Binacle.Packing ─────────────────────�
 | `Binacle.Lib.Benchmarks.ResultSelection` | exe (`lib/bench`) | Lib, Lib.Data, Benchmarking | no | the three result selectors, v1 against v2 |
 | `Binacle.Lib.Benchmarks.Scaling` | exe (`lib/bench`) | Lib, Lib.Testing, Binacle.Data, Benchmarking | no | the three algorithms, v1 against v2, over the item ladder |
 | `Binacle.Lib.PackingEfficiency` | exe (`lib/measure`) | Lib, Lib.Testing, Lib.Data, Reporting | no | packs every scenario, writes `lib/results/measurements/` |
-| `Binacle.Lib.DataGenerator` | exe (`lib/tools`) | Lib, Packing, Binacle.Data, Reporting | no | reads the source scenarios through `Binacle.Data`'s providers, runs every algorithm its own factory builds, writes the lib's data into `lib/data/<suite>/` |
+| `Binacle.Lib.DataGenerator` | exe (`lib/tools`) | Lib, Packing, Binacle.Data.Providers, Reporting | no | reads the source scenarios through `Binacle.Data.Providers`, runs every algorithm its own factory builds, writes the lib's data into `lib/data/<suite>/` |
 
-`Binacle.Data` above is the shared scenario project in `shared/data` and `Benchmarking` is `shared/test/Binacle.Benchmarking`;
+`Binacle.Data` above is the shared scenario models project in `shared/data`, `Binacle.Data.Providers` its source sets, and `Benchmarking` is `shared/test/Binacle.Benchmarking`;
 `Lib.Data` and `Lib.Testing` are this slice's own.
 `Lib.Testing` needs the friend grant because `AlgorithmFactories` constructs the internal algorithm classes.
 
@@ -80,10 +80,10 @@ Binacle.Packing ─────────────────────�
    which is a generator run by hand rather than anything that ships - the one accepted cross-slice reference,
    `$decisions#D9`.
 
-2. **Two data hubs, split by audience.** The shared `Binacle.Data` holds the source scenarios. Its providers are
-   read by the generators and the api integration suite; nothing else in `lib` reads them. `Binacle.Lib.Data` holds what only this slice reads:
+2. **Two data hubs, split by audience.** The shared `Binacle.Data.Providers` holds the source scenarios. Only the
+   lib and ViPaq generators reference it; no other `lib` project can reach it. `Binacle.Lib.Data` holds what only this slice reads:
    the generated scenario sets with each algorithm's result and the known answers (folder `Algorithms/`), and
-   result selection (`ResultSelection/`), all embedded from `lib/data`. The lib tests, benches and measure read their scenarios from it, never from `Binacle.Data`. It references
+   result selection (`ResultSelection/`), all embedded from `lib/data`. The lib tests, benches and measure read their scenarios from it. It references
    `Binacle.Data` for the models, the `Metrics` parser and the embedded-resource reader, and reads none
    of its scenarios.
 

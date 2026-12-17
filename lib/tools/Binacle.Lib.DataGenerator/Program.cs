@@ -1,7 +1,7 @@
 using Binacle.Reporting;
-using BischoffSuite = Binacle.Data.BischoffSuite.DataProvider;
-using CustomProblems = Binacle.Data.CustomProblems.DataProvider;
-using DemoSamples = Binacle.Data.DemoSamples.DataProvider;
+using BischoffSuite = Binacle.Data.Providers.BischoffSuite.DataProvider;
+using CustomProblems = Binacle.Data.Providers.CustomProblems.DataProvider;
+using DemoSamples = Binacle.Data.Providers.DemoSamples.DataProvider;
 
 namespace Binacle.Lib.DataGenerator;
 

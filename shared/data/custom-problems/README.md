@@ -1,7 +1,7 @@
 # Custom Problems
 
-Hand-authored packing problems, read through `Binacle.Data` by the lib tests, measure and bench projects and the
-api integration tests, and by the ViPaq packed-data generator, which packs them into
+Hand-authored packing problems, read through `Binacle.Data.Providers` by the lib data
+generator, which writes `lib/data/custom-problems`, and by the ViPaq packed-data generator, which packs them into
 `vipaq/data/packed/custom-problems/`.
 
 Unlike the Bischoff suite these have no OR-Library origin. They are small, deliberately-shaped cases we
@@ -29,5 +29,5 @@ Same compact scenario format as the [Bischoff suite](../bischoff-suite/README.md
 
 `Metrics` is pure arithmetic over `Bin` + `Items`. These problems are authored, not converted from a source.
 This folder is the single source:
-`Binacle.Data` embeds these files directly (via `Link`/`LogicalName` in `Binacle.Data.csproj`) under the
-manifest name `Binacle.Data.CustomProblems.<file>`, so there is no separate copy.
+`Binacle.Data.Providers` embeds these files directly (via `Link`/`LogicalName` in its csproj) under the
+manifest name `Binacle.Data.Providers.CustomProblems.<file>`, so there is no separate copy.

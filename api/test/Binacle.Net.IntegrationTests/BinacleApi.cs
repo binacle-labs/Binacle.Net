@@ -2,7 +2,6 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Binacle.Net;
 using Binacle.Net.IntegrationTests;
-using Binacle.Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -59,14 +58,22 @@ public class BinacleApi : WebApplicationFactory<IApiMarker>
 
 				options.Presets.Clear();
 				
-				options.Presets.Add(PresetKeys.CustomProblems, new BinPresetOption()
+				options.Presets.Add(PresetKeys.Sample, new BinPresetOption()
 				{
-					Bins = ToBinOptions(Binacle.Data.CustomProblems.DataProvider.GetDistinctBins())
+					Bins = SamplePreset.Bins()
 				});
 
-				options.Presets.Add(PresetKeys.BiscoffSuite, new BinPresetOption()
+				options.Presets.Add(PresetKeys.SingleBin, new BinPresetOption()
 				{
-					Bins = ToBinOptions(Binacle.Data.BischoffSuite.DataProvider.GetDistinctBins())
+					Bins = [
+						new BinOption
+						{
+							ID = SampleScenario.BinId,
+							Length = SampleScenario.Length,
+							Width = SampleScenario.Width,
+							Height = SampleScenario.Height
+						}
+					]
 				});
 
 				options.Presets.Add(PresetKeys.SpecialSet, new BinPresetOption()
@@ -99,14 +106,6 @@ public class BinacleApi : WebApplicationFactory<IApiMarker>
 		});
 	}
 
-	private static List<BinOption> ToBinOptions(IReadOnlyList<ScenarioBin> bins)
-		=> bins.Select(bin => new BinOption
-		{
-			ID = bin.ID,
-			Length = bin.Length,
-			Width = bin.Width,
-			Height = bin.Height
-		}).ToList();
 
 	public HttpClient Client { get; init; }
 	public JsonSerializerOptions JsonSerializerOptions { get; init; }

@@ -2,8 +2,8 @@
 
 Records what every algorithm returns, so tests can compare against it later.
 
-It reads `bischoff-suite`, `custom-problems` and `demo-samples` from `shared/data` through `Binacle.Data`'s
-providers, never the files themselves. It runs every algorithm for packing and for fitting, and writes one file
+It reads `bischoff-suite`, `custom-problems` and `demo-samples` from `shared/data` through the providers in
+`Binacle.Data.Providers`, never the files themselves. It runs every algorithm for packing and for fitting, and writes one file
 per source file into `lib/data/<suite>/`, with the same file name as in `shared/data/<suite>/`. It also copies `shared/data/known-answers/` to
 `lib/data/known-answers/` byte for byte.
 

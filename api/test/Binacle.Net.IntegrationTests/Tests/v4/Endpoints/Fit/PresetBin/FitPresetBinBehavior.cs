@@ -30,7 +30,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WithExistingPresetAndBin_Returns_200Ok()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.Request_Returns_200Ok(url, this.sampleRequest);
 	}
@@ -48,7 +48,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WithNonExistingBinInPreset_Returns_404NotFound()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", "non-existing-bin");
 		await base.Request_Returns_404NotFound(url, this.sampleRequest);
 	}
@@ -58,7 +58,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	{
 		this.sampleRequest.Parameters!.Algorithm = null;
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.Request_Returns_422UnprocessableContent(url, this.sampleRequest);
 	}
@@ -67,7 +67,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WithUnknownAlgorithm_Returns_422UnprocessableContent()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
 			url,
@@ -82,7 +82,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WithNumericAlgorithm_Returns_422UnprocessableContent()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
 			url,
@@ -98,7 +98,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	{
 		this.sampleRequest.Items = [];
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.Request_Returns_422UnprocessableContent(url, this.sampleRequest);
 	}
@@ -108,7 +108,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	{
 		this.sampleRequest.Items!.First(x => x.ID == "box_2").Length = 0;
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.Request_Returns_422UnprocessableContent(url, this.sampleRequest);
 	}
@@ -118,7 +118,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	{
 		this.sampleRequest.Items!.First().Length = 65536;
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.Request_Returns_422UnprocessableContent(url, this.sampleRequest);
 	}
@@ -129,7 +129,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 		foreach (var item in this.sampleRequest.Items!)
 			item.ID = "box_1";
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.Request_Returns_422UnprocessableContent(url, this.sampleRequest);
 	}
@@ -162,7 +162,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 			Items = this.sampleRequest.Items
 		};
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, request, result => result.AlgorithmUsed.ShouldBe("FFD"));
 	}
@@ -176,7 +176,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 			Items = this.sampleRequest.Items
 		};
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, request, result => result.AlgorithmUsed.ShouldBe("WFD"));
 	}
@@ -190,7 +190,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 			Items = this.sampleRequest.Items
 		};
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, request, result => result.AlgorithmUsed.ShouldBe("BFD"));
 	}
@@ -199,7 +199,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WithAlgorithmBest_ReturnsAlgorithmUsed()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, this.sampleRequest,
 			result => result.AlgorithmUsed.ShouldNotBeNullOrEmpty());
@@ -209,7 +209,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WhenAllItemsFit_Returns_Fits()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, this.sampleRequest, result =>
 		{
@@ -222,7 +222,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_PackedItems_IncludeCoordinates()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, this.sampleRequest, result =>
 		{
@@ -239,7 +239,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_WithoutIncludeViPaqData_Returns_NoViPaqData()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, this.sampleRequest,
 			result => result.ViPaqData.ShouldBeNull());
@@ -254,7 +254,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 			Items = this.sampleRequest.Items
 		};
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, request, result =>
 		{
@@ -304,7 +304,7 @@ public class FitPresetBinBehavior : BehaviourTestsBase
 	public async Task Post_ResponseBinMatchesPresetBin()
 	{
 		var url = routePath
-			.Replace("{preset}", PresetKeys.CustomProblems)
+			.Replace("{preset}", PresetKeys.Sample)
 			.Replace("{bin}", validBinId);
 		await base.FitRequest_Validate(url, this.sampleRequest,
 			result => result.Bin.ID.ShouldBe(validBinId));

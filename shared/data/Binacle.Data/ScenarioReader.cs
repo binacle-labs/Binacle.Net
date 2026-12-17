@@ -3,7 +3,7 @@ using Binacle.Data.Helpers;
 
 namespace Binacle.Data;
 
-internal static class ScenarioReader
+public static class ScenarioReader
 {
 	private class ReadScenario
 	{

@@ -38,7 +38,7 @@ public class FitByPresetBehavior :  BehaviourTestsBase
 	[Fact(DisplayName = $"POST {routePath}. With Existing Preset And Valid Request, Returns 200 OK")]
 	public async Task Post_WithExistingPresetAndValidRequest_Returns200Ok()
 	{
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		await base.Request_Returns_200Ok(urlPath, this.sampleRequest);
 	}
 	
@@ -53,14 +53,14 @@ public class FitByPresetBehavior :  BehaviourTestsBase
 	public async Task Post_WithZeroDimensions_Returns422UnprocessableContent()
 	{
 		this.sampleRequest!.Items!.FirstOrDefault(x => x.ID == "box_2")!.Length = 0;
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		await base.Request_Returns_422UnprocessableContent(urlPath, this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Same Id On Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithSameId_Returns422UnprocessableContent()
 	{
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		foreach (var bin in this.sampleRequest!.Items!)
 		{
 			bin.ID = "box_1";
@@ -72,14 +72,14 @@ public class FitByPresetBehavior :  BehaviourTestsBase
 	public async Task Post_WithoutAlgorithm_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Parameters!.Algorithm = null;
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		await base.Request_Returns_422UnprocessableContent(urlPath, this.sampleRequest);
 	}
 
 	[Fact(DisplayName = $"POST {routePath}. With Unknown Algorithm, Returns 422 UnprocessableContent")]
 	public async Task Post_WithUnknownAlgorithm_Returns_422UnprocessableContent()
 	{
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
 			urlPath,
 			this.sampleRequest,
@@ -92,7 +92,7 @@ public class FitByPresetBehavior :  BehaviourTestsBase
 	[Fact(DisplayName = $"POST {routePath}. With Numeric Algorithm, Returns 422 UnprocessableContent")]
 	public async Task Post_WithNumericAlgorithm_Returns_422UnprocessableContent()
 	{
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		await base.RequestWithFieldValue_Returns_422UnprocessableContent(
 			urlPath,
 			this.sampleRequest,
@@ -106,7 +106,7 @@ public class FitByPresetBehavior :  BehaviourTestsBase
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{
 		this.sampleRequest.Items = new();
-		var urlPath = routePath.Replace("{preset}", PresetKeys.CustomProblems);
+		var urlPath = routePath.Replace("{preset}", PresetKeys.Sample);
 		await base.Request_Returns_422UnprocessableContent(urlPath, this.sampleRequest);
 	}
 
