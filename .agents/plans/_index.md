@@ -65,12 +65,6 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nobody - it is an idea. horizon: near - chosen by an agent, strike it if wrong"
   horizon: near
   paths: ["api/**"]
-- file: api/pack-first-bin-endpoint.md
-  description: "pack/first-bin endpoint"
-  state: idea
-  waits-on: "nobody - it is an idea"
-  horizon: near
-  paths: ["api/**"]
 - file: api/packing-only-image.md
   description: "The public image becomes packing-only and the Service Module moves to its own image"
   state: proposed
@@ -83,12 +77,6 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nothing. The tag landed 2026-09-01. It is answered together with the packing-only image split, and still needs a yes, which is what `proposed` means"
   horizon: undecided
   paths: ["api/src/Binacle.Net.ServiceModule/**", "api/src/Binacle.Net.ServiceModule.Domain/**", "api/src/Binacle.Net.ServiceModule.Infrastructure/**"]
-- file: api/v4-stable.md
-  description: "v4 - flip from experimental to stable"
-  state: idea
-  waits-on: "an endpoint added to v4 that reshapes no existing contract - none has been chosen"
-  horizon: near
-  paths: ["api/**"]
 ```
 
 ## CI/CD
