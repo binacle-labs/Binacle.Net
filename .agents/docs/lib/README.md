@@ -29,7 +29,7 @@ Plus, in this slice: `lib/data/Binacle.Lib.Data` (the data project the lib tests
 - Algorithm Factory (`$lib/algorithm-factory`) — IAlgorithmFactory, DI registration, how tests construct algorithms
 - Processors (`$lib/processors`) — IAlgorithmProcessor, bin processors, factories, algorithm sets per path
 - Result Building (`$lib/result-building`) — OperationResultBuilder, status rules, volume percentages
-- Result Selection (`$lib/result-selection`) — BestAlgorithm, SmallestBin, BestBin strategies and scoring
+- Result Selection (`$lib/result-selection`) — BestAlgorithm, SmallestBin, BestBin, CheapestBin strategies and scoring
 - Lib Tests (`$lib/tests`) — unit, measure and benchmark projects, AlgorithmFactories, fixtures
 
 ## Related Tests

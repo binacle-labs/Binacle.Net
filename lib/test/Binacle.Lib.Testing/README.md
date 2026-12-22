@@ -11,6 +11,7 @@ project: nothing in it asserts on its own, and no test SDK is referenced. Every 
 |---|---|
 | `AlgorithmFactories.cs` | One `TestAlgorithmFactory` static per algorithm version, each constructing the algorithm directly |
 | `TestAlgorithmFactory.cs`, `TestOperationParameters.cs` | The delegate the factories are, and the parameters a test hands to `Execute` |
+| `TestCostedBin.cs` | A bin with an ID and a cost, for the cheapest-bin selectors |
 | `ScenarioChecks.cs` | `EvaluateResult` on a scenario's metrics and on its expected result - throws on mismatch |
 | `GeometryChecks.cs` | `EvaluateGeometry` on a result - every packed item inside the bin, no two overlapping, and each item above the floor resting on others by at least the share given. `MinimumSupportPercent` gives that share per algorithm. Throws on the first fault |
 | `OperationResultExtensions.cs` | Volume and count totals over an `OperationResult` |

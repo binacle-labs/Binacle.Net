@@ -22,7 +22,8 @@ internal static class ServiceCollectionExtensions
 			return new ResultSelector(
 				bestBin: new BestBin_v2(),
 				smallestBin: new SmallestBin_v2(),
-				bestAlgorithm: new BestAlgorithm_v2()
+				bestAlgorithm: new BestAlgorithm_v2(),
+				cheapestBin: new CheapestBin_v2()
 			);
 		});
 		services.AddSingleton<PackingMetrics>();

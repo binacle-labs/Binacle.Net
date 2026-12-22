@@ -32,9 +32,9 @@ new format.
 
 ## 🧪 Version 4
 
-Version 4 covers everything V3 does across 16 endpoints, and splits a request by the answer you want: one bin,
-the smallest bin that works, the bin the items fill most, or a result for every bin. It also adds the `Best`
-algorithm and single-preset lookups.
+Version 4 covers everything V3 does across 17 endpoints, and splits a request by the answer you want: one bin,
+the smallest bin that works, the cheapest one, the bin the items fill most, or a result for every bin. It also adds
+the `Best` algorithm and single-preset lookups.
 
 V4 is **experimental and can change at any time** - a minor release may change it. Use V3 for anything you keep.
 

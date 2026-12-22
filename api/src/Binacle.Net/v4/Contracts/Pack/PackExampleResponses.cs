@@ -10,13 +10,16 @@ internal static class PackExampleResponses
 		);
 
 	internal static PackBinResponse FullyPacked(Bin bin)
+		=> FullyPacked(bin, ExampleData.AllItemsPacked());
+
+	internal static PackBinResponse FullyPacked(Bin bin, List<PackedBox> packedItems)
 	{
 		var response = new PackBinResponse
 		{
 			Status = BinPackResultStatus.FullyPacked,
 			Bin = bin,
 			AlgorithmUsed = "FFD",
-			PackedItems = ExampleData.AllItemsPacked(),
+			PackedItems = packedItems,
 			UnpackedItems = [],
 		};
 

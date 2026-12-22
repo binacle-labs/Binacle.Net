@@ -27,4 +27,19 @@ public sealed class ResultSelectionTestingFixture : IDisposable
 
 		return resultSelector(selected);
 	}
+
+	public string Select(
+		Scenario scenario,
+		ICostedResultSelectionStrategy selectionStrategy,
+		Func<OperationResult, string> resultSelector
+		)
+	{
+		var bins = scenario.Costs!
+			.Select(x => new TestCostedBin { ID = x.Key, Cost = x.Value })
+			.ToList();
+
+		var selected = selectionStrategy.Select(scenario.Results, bins);
+
+		return resultSelector(selected);
+	}
 }

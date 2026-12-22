@@ -5,5 +5,6 @@ internal enum PackingMode
 	SingleBin,
 	MultipleBins,
 	SmallestBin,
-	BestBin
+	BestBin,
+	CheapestBin
 }

@@ -46,7 +46,7 @@ and the `xunit.v3.mtp-v2` pin in `Directory.Packages.props` bites both.
 
 ### Date not recorded - what growing result selection would add
 
-A single `baseline.json` per case today (BestAlgorithm, BestBin, SmallestBin).
+A single `baseline.json` per case today (BestAlgorithm, BestBin, SmallestBin, CheapestBin).
 
 - Add scenarios that exercise the tie-breaks and edge picks each selector is meant to make: equal-fit bins
   where the smallest wins; algorithms that tie on fit but differ on efficiency; a bin that only one algorithm

@@ -1,7 +1,7 @@
 ---
 id: api/service
-description: IBinacleService — method reference for SingleBinAsync, MultipleBinsAsync, SmallestBinAsync, BestBinAsync; return types, call pattern, and algorithm selection
-verified: 2026-12-22
+description: IBinacleService — method reference for SingleBinAsync, MultipleBinsAsync, SmallestBinAsync, BestBinAsync, CheapestBinAsync; return types, call pattern, and algorithm selection
+verified: 2026-12-23
 check: The Telemetry section matches api/src/Binacle.Net/Telemetry/ - names, tags, units and buckets - and the wrapping order in AddBinacleServices(); Method signatures, including the trailing CancellationToken, match api/src/Binacle.Net/Services/IBinacleService.cs; the call pattern matches a v4 endpoint handler; GetAlgorithm and ForFittingOperation/ForPackingOperation match api/src/Binacle.Net/v4/Contracts/OperationParameters.cs
 paths:
   - "api/src/Binacle.Net/Services/**"
@@ -41,12 +41,14 @@ themselves into the log. All three exist so the service output can flow into the
 | `MultipleBinsAsync(algorithm, bins, items, params)` | `ValueTask<IDictionary<string, OperationResult>>` | Packs each bin, returns all results keyed by bin ID |
 | `SmallestBinAsync(algorithm, bins, items, params)` | `ValueTask<OperationResult>` | Packs each bin, picks `SmallestBin` |
 | `BestBinAsync(algorithm, bins, items, params)` | `ValueTask<OperationResult>` | Packs each bin, picks `BestBin` |
+| `CheapestBinAsync(algorithm, bins, items, params)` | `ValueTask<OperationResult>` | Packs each bin, picks `CheapestBin` |
 
 `algorithm` is an `Algorithm?`. With a value, that one algorithm runs. With `null`, all of them run and
 `BestAlgorithm` picks the best result for each bin. It has no default, so a caller cannot leave it out by mistake.
 
 `SmallestBinAsync` and `BestBinAsync` are the same method with a different selector — every bin is run either
-way, and only the winner differs (`$lib/result-selection`).
+way, and only the winner differs (`$lib/result-selection`). `CheapestBinAsync` is too, but its `TBin` must also be
+`IWithReadOnlyCost`. The cost is not logged and is not on the span.
 
 ## Choosing the right method
 
@@ -56,6 +58,7 @@ way, and only the winner differs (`$lib/result-selection`).
 | All bins, return all results | `MultipleBinsAsync` |
 | Many bins, return smallest that fits | `SmallestBinAsync` |
 | Many bins, return the one the items fill most | `BestBinAsync` |
+| Many bins with a cost, return the cheapest that fits | `CheapestBinAsync` |
 
 ## Calling it
 
@@ -80,7 +83,7 @@ This sets the `AlgorithmOperation` that the algorithm uses — it is not in the 
 > the second call will overwrite the first. Each endpoint should call exactly one.
 
 See Processors (`$lib/processors`) for how the service uses factories internally.
-See Result Selection (`$lib/result-selection`) for how `BestAlgorithm`, `SmallestBin`, and `BestBin` strategies are scored.
+See Result Selection (`$lib/result-selection`) for how the `BestAlgorithm`, `SmallestBin`, `BestBin` and `CheapestBin` strategies are scored.
 
 ## Telemetry
 
@@ -119,7 +122,7 @@ The duration buckets are `HistogramBuckets.Seconds` from the Kernel (`$api/kerne
 
 Tag keys and values are in `PackingTags` (`Telemetry/PackingTags.cs`), each key under `binacle.packing.`:
 - `operation`: `fit`, `pack`.
-- `mode`: `single_bin`, `multiple_bins`, `smallest_bin`, `best_bin`.
+- `mode`: `single_bin`, `multiple_bins`, `smallest_bin`, `best_bin`, `cheapest_bin`.
 - `request.algorithm`: `ffd`, `wfd`, `bfd`, or `best` when none is given. Every method without an algorithm picks one
   result. `MultipleBinsAsync` picks the best algorithm for each bin, so it returns one result per bin, not one per
   algorithm.

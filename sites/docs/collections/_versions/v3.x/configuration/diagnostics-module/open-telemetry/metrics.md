@@ -35,7 +35,7 @@ Each attribute key is under `binacle.packing.`, such as `binacle.packing.mode`:
 | Attribute | Values |
 |---|---|
 | `operation` | `fit`, `pack` |
-| `mode` | `single_bin`, `multiple_bins`, `smallest_bin`, `best_bin` |
+| `mode` | `single_bin`, `multiple_bins`, `smallest_bin`, `best_bin`, `cheapest_bin` |
 | `request.algorithm` | `ffd`, `wfd`, `bfd`, or `best` when none is given |
 | `result.algorithm` | `ffd`, `wfd`, `bfd` - under `best`, the one that was picked |
 | `result.status` | `fully_packed`, `partially_packed`, `not_packed`, `early_exit` |

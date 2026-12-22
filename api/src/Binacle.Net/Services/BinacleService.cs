@@ -91,6 +91,21 @@ internal class BinacleService : IBinacleService
 		return ValueTask.FromResult(this.resultSelector.BestBin(results));
 	}
 
+	public ValueTask<OperationResult> CheapestBinAsync<TBin, TBox, TParams>(
+		Algorithm? algorithm,
+		List<TBin> bins,
+		List<TBox> items,
+		TParams parameters,
+		CancellationToken cancellationToken = default
+	)
+		where TBin : class, IWithID, IIdentifiableBin, IWithReadOnlyCost
+		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
+		where TParams : class, IOperationParameters, ILogParametersProvider
+	{
+		var results = this.ProcessBins(algorithm, bins, items, parameters, cancellationToken);
+		return ValueTask.FromResult(this.resultSelector.CheapestBin(results, bins));
+	}
+
 	private IDictionary<string, OperationResult> ProcessBins<TBin, TBox, TParams>(
 		Algorithm? algorithm,
 		List<TBin> bins,

@@ -77,6 +77,12 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
   waits-on: "nothing. The tag landed 2026-09-01. It is answered together with the packing-only image split, and still needs a yes, which is what `proposed` means"
   horizon: undecided
   paths: ["api/src/Binacle.Net.ServiceModule/**", "api/src/Binacle.Net.ServiceModule.Domain/**", "api/src/Binacle.Net.ServiceModule.Infrastructure/**"]
+- file: api/test-wire-types.md
+  description: "Find a clean way to test what the API answers when a request field is missing, null or the wrong type on the wire"
+  state: idea
+  waits-on: "a better way to write these tests (horizon chosen by an agent, strike it if wrong)"
+  horizon: undecided
+  paths: ["api/test/**"]
 ```
 
 ## CI/CD

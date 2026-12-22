@@ -5,12 +5,14 @@ namespace Binacle.Net.v4.Contracts;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
-public interface IWithBins
+public interface IWithBins<TBin>
+	where TBin : class, IWithID, IWithDimensions
 {
-	List<Bin> Bins { get; set; }
+	List<TBin> Bins { get; set; }
 }
 
-internal class BinsValidator : AbstractValidator<IWithBins>
+internal class BinsValidator<TBin> : AbstractValidator<IWithBins<TBin>>
+	where TBin : class, IWithID, IWithDimensions
 {
 	public BinsValidator()
 	{

@@ -25,6 +25,10 @@
             <Link>ResultSelection\SmallestBin\%(Filename)%(Extension)</Link>
             <LogicalName>ResultSelection.SmallestBin.%(Filename)%(Extension)</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="..\result-selection\CheapestBin\*.json">
+            <Link>ResultSelection\CheapestBin\%(Filename)%(Extension)</Link>
+            <LogicalName>ResultSelection.CheapestBin.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
         <EmbeddedResource Include="..\known-answers\*.json">
             <Link>Algorithms\KnownAnswers\%(Filename)%(Extension)</Link>
             <LogicalName>Algorithms.KnownAnswers.%(Filename)%(Extension)</LogicalName>

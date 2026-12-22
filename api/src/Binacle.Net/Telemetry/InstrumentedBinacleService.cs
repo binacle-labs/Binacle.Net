@@ -97,6 +97,25 @@ internal class InstrumentedBinacleService : IBinacleService
 		return result;
 	}
 
+	public async ValueTask<OperationResult> CheapestBinAsync<TBin, TBox, TParams>(
+		Algorithm? algorithm,
+		List<TBin> bins,
+		List<TBox> items,
+		TParams parameters,
+		CancellationToken cancellationToken = default
+	)
+		where TBin : class, IWithID, IIdentifiableBin, IWithReadOnlyCost
+		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
+		where TParams : class, IOperationParameters, ILogParametersProvider
+	{
+		using var scope = this.Start(PackingMode.CheapestBin, algorithm, bins.Count, items, parameters);
+		var result = await scope.RunAsync(() =>
+			this.inner.CheapestBinAsync(algorithm, bins, items, parameters, cancellationToken)
+		);
+		scope.Record(result);
+		return result;
+	}
+
 	private PackingScope Start(
 		PackingMode mode,
 		Algorithm? algorithm,

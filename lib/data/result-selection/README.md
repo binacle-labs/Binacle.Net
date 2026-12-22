@@ -10,6 +10,7 @@ of already-computed results and the one the selector is expected to choose. One 
 - `BestAlgorithm/` - pick the best result across algorithms.
 - `BestBin/` - pick the best bin.
 - `SmallestBin/` - pick the smallest bin that packs everything, or else the one that packs the most.
+- `CheapestBin/` - pick the cheapest bin that packs everything, or else the one that packs the most.
 
 A new JSON file is embedded on its own, but is not read until its key is added to that set's
 `DataProvider.Keys` in `Binacle.Lib.Data`.
@@ -35,6 +36,7 @@ A JSON array of scenarios. Each scenario names the expected winner and the candi
 - `ExpectedResult` - the bin key the selector under test must choose.
 - `Results` - candidate results keyed by bin; each value is a compact operation result
   `Bin Algorithm PackingStatus <metric> <metric>`.
+- `Costs` - in `CheapestBin/` only: the cost of each bin, one for every key in `Results`.
 
 This set uses its **own** reader and model (`ResultSelection/ScenarioCollectionsReader.cs`, its own
 `Scenario` model and the set classes), a different shape from the algorithm fixtures; the two are kept separate.

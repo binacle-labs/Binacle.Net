@@ -26,6 +26,7 @@ internal static class PackingTags
 		PackingMode.MultipleBins => "multiple_bins",
 		PackingMode.SmallestBin => "smallest_bin",
 		PackingMode.BestBin => "best_bin",
+		PackingMode.CheapestBin => "cheapest_bin",
 		_ => "unknown"
 	};
 

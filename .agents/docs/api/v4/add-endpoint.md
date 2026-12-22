@@ -134,7 +134,7 @@ See `PresetBin.cs` in the existing v4 endpoints for a working example.
 
 See `$api/service` for the full method reference and call pattern.
 Quick reference: single bin → `SingleBinAsync`, multiple bins → `MultipleBinsAsync`, smallest bin → `SmallestBinAsync`,
-fullest bin → `BestBinAsync`.
+fullest bin → `BestBinAsync`, cheapest bin → `CheapestBinAsync`.
 Each takes an `Algorithm?`: pass `request.Parameters.GetAlgorithm()`. `null` runs every algorithm and keeps the best.
 
 To understand how the service runs algorithms and picks results, see `$lib/processors`

@@ -1,6 +1,7 @@
 using Binacle.Lib.ResultSelection;
 using BestAlgorithm = Binacle.Lib.Data.ResultSelection.BestAlgorithm.DataProvider;
 using BestBin = Binacle.Lib.Data.ResultSelection.BestBin.DataProvider;
+using CheapestBin = Binacle.Lib.Data.ResultSelection.CheapestBin.DataProvider;
 using SmallestBin = Binacle.Lib.Data.ResultSelection.SmallestBin.DataProvider;
 
 namespace Binacle.Lib.UnitTests;
@@ -77,6 +78,28 @@ public class ResultSelectionTests : IClassFixture<ResultSelectionTestingFixture>
 		var scenario = SmallestBin.GetByName(scenarioName);
 
 		var selected = this.fixture.Select(scenario, new SmallestBin_v2(), x=> x.Bin.ID);
+
+		selected.ShouldBe(scenario.ExpectedResult);
+	}
+
+	[Theory]
+	[MemberData(nameof(CheapestBin.TheoryNames), MemberType = typeof(CheapestBin))]
+	public void CheapestBin_v1(string scenarioName)
+	{
+		var scenario = CheapestBin.GetByName(scenarioName);
+
+		var selected = this.fixture.Select(scenario, new CheapestBin_v1(), x=> x.Bin.ID);
+
+		selected.ShouldBe(scenario.ExpectedResult);
+	}
+
+	[Theory]
+	[MemberData(nameof(CheapestBin.TheoryNames), MemberType = typeof(CheapestBin))]
+	public void CheapestBin_v2(string scenarioName)
+	{
+		var scenario = CheapestBin.GetByName(scenarioName);
+
+		var selected = this.fixture.Select(scenario, new CheapestBin_v2(), x=> x.Bin.ID);
 
 		selected.ShouldBe(scenario.ExpectedResult);
 	}

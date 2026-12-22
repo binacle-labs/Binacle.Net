@@ -21,9 +21,13 @@ These compose request types. Each one carries a validator in the same file.
 | Interface | Property | Validator checks |
 |---|---|---|
 | `IWithBin` | `Bin Bin` | not null, not empty, valid dimensions and ID |
-| `IWithBins` | `List<Bin> Bins` | not null, not empty, all IDs unique, valid dimensions and ID per bin |
+| `IWithBins<TBin>` | `List<TBin> Bins`, `TBin` being `Bin` or `CostedBin` | not null, not empty, all IDs unique, valid dimensions and ID per bin |
 | `IWithItems` | `List<Box> Items` | not null, not empty, all IDs unique, valid dimensions/quantity per item, no volume overflow |
 | `IWithOperationParameters` | `OperationParameters Parameters` | not null, algorithm value valid |
+
+`CostedBin` is a `Bin` with a `required decimal Cost`. Only the `pack/cheapest-bin` request takes it, and the response
+returns a plain `Bin`. A cost below 0 is a 422 (`CostValidator`, in `api/src/Binacle.Net/Validators/`), and a missing,
+null or non-numeric one is a 400.
 
 ### Nulls are refused before the validators
 
@@ -32,7 +36,7 @@ never see one. It goes on the class that declares the property, not on the inter
 
 | Version | Properties that carry it |
 |---|---|
-| v4 | `Parameters`, `Bin`, `Bins`, `Items` on the request base classes; `ID` on `Bin` and `Box` |
+| v4 | `Parameters`, `Bin`, `Bins`, `Items` on the request base classes; the same on `PackCustomCheapestBinRequest`; `ID` on `Bin`, `CostedBin` and `Box` |
 | v3 | `Bins`, `Items` only. A null `Parameters` or `ID` stays a 422, because v3 is frozen |
 
 **Every list in a request needs it.** The validators read the list without a null check, so a null that gets
@@ -46,8 +50,11 @@ Concrete request types extend these. They compose the `IWith*` interfaces and ch
 |---|---|---|
 | `CustomBinRequestBase` | `IWithOperationParameters`, `IWithBin`, `IWithItems` | `FitCustomBinRequest`, `PackCustomBinRequest` |
 | `PresetBinRequestBase` | `IWithOperationParameters`, `IWithItems` | `FitPresetBinRequest`, `PackPresetBinRequest` |
-| `CustomBinsRequestBase` | `IWithOperationParameters`, `IWithBins`, `IWithItems` | `PackCustomSmallestBinRequest`, `PackCustomCompareRequest`, `PackCustomBestBinRequest`, `FitCustomCompareRequest`, `FitCustomSmallestBinRequest` |
+| `CustomBinsRequestBase` | `IWithOperationParameters`, `IWithBins<Bin>`, `IWithItems` | `PackCustomSmallestBinRequest`, `PackCustomCompareRequest`, `PackCustomBestBinRequest`, `FitCustomCompareRequest`, `FitCustomSmallestBinRequest` |
 | `PresetBinsRequestBase` | `IWithOperationParameters`, `IWithItems` | `PackPresetCompareRequest`, `PackPresetSmallestBinRequest`, `PackPresetBestBinRequest`, `FitPresetCompareRequest`, `FitPresetSmallestBinRequest` |
+
+`PackCustomCheapestBinRequest` extends none of them. It is the only request with `CostedBin`s, so it implements
+`IWithBins<CostedBin>` and the other interfaces itself.
 
 `PresetBinRequestBase` and `PresetBinsRequestBase` carry identical members — the bins come from the route
 either way. They stay separate because the singular one names one bin and the plural one names the whole

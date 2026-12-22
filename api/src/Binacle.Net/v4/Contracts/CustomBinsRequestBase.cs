@@ -9,7 +9,7 @@ namespace Binacle.Net.v4.Contracts;
 
 #pragma warning disable CS1591
 
-public abstract class CustomBinsRequestBase : IWithOperationParameters, IWithBins, IWithItems
+public abstract class CustomBinsRequestBase : IWithOperationParameters, IWithBins<Bin>, IWithItems
 {
 	[JsonNotNull]
 	[Description(SchemaDescriptions.Parameters)]
@@ -29,7 +29,7 @@ internal class CustomBinsRequestBaseValidator : AbstractValidator<CustomBinsRequ
 	public CustomBinsRequestBaseValidator()
 	{
 		Include(new OperationParametersValidator());
-		Include(new BinsValidator());
+		Include(new BinsValidator<Bin>());
 		Include(new ItemsValidator());
 	}
 }

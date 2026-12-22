@@ -30,12 +30,29 @@ internal static class ExampleData
 		Bin.From($"{idPrefix}_3", 30, binWidth, binHeight),
 	];
 
+	// The same three bins. A larger bin costs more, but the second is on promotion.
+	internal static List<CostedBin> CostedBins(string idPrefix) =>
+	[
+		CostedBin.From($"{idPrefix}_1", 10, binWidth, binHeight, 1.20m),
+		CostedBin.From($"{idPrefix}_2", 20, binWidth, binHeight, 0.95m),
+		CostedBin.From($"{idPrefix}_3", 30, binWidth, binHeight, 2.50m),
+	];
+
 	internal static List<PackedBox> AllItemsPacked() =>
 	[
 		PackedBox.From("box_2", 10, 12, 15, 0, 0, 0),
 		PackedBox.From("box_3", 10, 12, 15, 0, 12, 0),
 		PackedBox.From("box_1", 2, 5, 10, 0, 0, 15),
 		PackedBox.From("box_1", 2, 5, 10, 0, 24, 0),
+	];
+
+	// The same items in the second of Bins, 20x40x60.
+	internal static List<PackedBox> AllItemsPackedInSecondBin() =>
+	[
+		PackedBox.From("box_2", 12, 15, 10, 0, 0, 0),
+		PackedBox.From("box_3", 12, 10, 15, 0, 15, 0),
+		PackedBox.From("box_1", 2, 5, 10, 12, 0, 0),
+		PackedBox.From("box_1", 2, 5, 10, 0, 0, 10),
 	];
 
 	// The two large items placed, both box_1 left over.

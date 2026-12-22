@@ -10,6 +10,8 @@ internal static class SchemaDescriptions
 	public const string Length = "Length of the bin or item, in the same unit as the other dimensions.";
 	public const string Width = "Width of the bin or item, in the same unit as the other dimensions.";
 	public const string Height = "Height of the bin or item, in the same unit as the other dimensions.";
+	public const string Cost =
+		"What using the bin costs, in any unit, as long as every bin uses the same one. 0 is allowed.";
 	public const string Quantity = "Number of identical items of this type.";
 	public const string CoordinateX = "Placement of the item along the length axis, measured from the bin origin.";
 	public const string CoordinateY = "Placement of the item along the width axis, measured from the bin origin.";
@@ -21,6 +23,7 @@ internal static class SchemaDescriptions
 
 	public const string Items = "The items to fit or pack.";
 	public const string Bins = "The custom bins to consider.";
+	public const string CostedBins = "The custom bins to consider, each with its cost.";
 	public const string Bin = "The bin these results are for.";
 	public const string Parameters = "Options controlling the operation, such as the algorithm to use.";
 	// Best does not run the same set everywhere: the single-bin routes run all three heuristics, the multi-bin

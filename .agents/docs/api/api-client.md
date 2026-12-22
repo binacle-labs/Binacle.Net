@@ -83,6 +83,9 @@ sets no `additionalProperties: false`.
 `pack/smallest-bin` and `pack/best-bin` take the same request this package already has and answer a bare
 `PackBinResponse`, which is also one entry of `PackCompareResponse`. So each is a method and no new type.
 
+`pack/cheapest-bin` answers the same `PackBinResponse`, but its bins carry a `cost`, so it needs a request type of its
+own.
+
 **The document has one schema per route, and the routes of a family share a shape.** The three custom pack
 routes (`PackCustomCompareRequest`, `PackCustomSmallestBinRequest`, `PackCustomBestBinRequest`) are one
 `PackCustomRequest` here, and the four preset pack routes (`PackPresetBinRequest`, `PackPresetCompareRequest`,

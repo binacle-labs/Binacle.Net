@@ -789,6 +789,341 @@
         }
       }
     },
+    "/api/v4/pack/cheapest-bin": {
+      "post": {
+        "tags": [
+          "Pack"
+        ],
+        "summary": "Pack the cheapest custom bin",
+        "description": "Pack every custom bin and return the result for the cheapest bin that can fit the items. Each bin carries its own cost, and on a tie the smallest of the cheapest bins is returned. When no bin fits them all, return the bin that packs the most of the items by volume, even if it costs the most. Cost then decides only between bins that pack the same amount.",
+        "operationId": "pack.customCheapestBin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackCustomCheapestBinRequest"
+              },
+              "example": {
+                "parameters": {
+                  "algorithm": "Best",
+                  "includeViPaqData": true
+                },
+                "bins": [
+                  {
+                    "id": "custom_bin_1",
+                    "length": 10,
+                    "width": 40,
+                    "height": 60,
+                    "cost": 1.20
+                  },
+                  {
+                    "id": "custom_bin_2",
+                    "length": 20,
+                    "width": 40,
+                    "height": 60,
+                    "cost": 0.95
+                  },
+                  {
+                    "id": "custom_bin_3",
+                    "length": 30,
+                    "width": 40,
+                    "height": 60,
+                    "cost": 2.50
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "box_1",
+                    "quantity": 2,
+                    "length": 2,
+                    "width": 5,
+                    "height": 10
+                  },
+                  {
+                    "id": "box_2",
+                    "quantity": 1,
+                    "length": 12,
+                    "width": 15,
+                    "height": 10
+                  },
+                  {
+                    "id": "box_3",
+                    "quantity": 1,
+                    "length": 12,
+                    "width": 10,
+                    "height": 15
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error. An unexpected error occurred. Exception details are shown only in a development environment.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "type": "https://tools.ietf.org/html/rfc9110#section-15.6.1",
+                  "title": "Unexpected Server Error",
+                  "status": 500,
+                  "detail": "An unexpected error occurred while processing your request. Please try again later or contact support."
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK. Returns the result of the packing operation for the cheapest custom bin that can fit the items, or for the custom bin that packs the most of them when none fits them all. The bin comes back without its cost, so match it by its ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackBinResponse"
+                },
+                "examples": {
+                  "fullyPackedResponse": {
+                    "summary": "Fully Packed Response",
+                    "description": "Example response for the cheapest bin that fits every item. It is on promotion, so it is not the smallest.",
+                    "value": {
+                      "status": "FullyPacked",
+                      "bin": {
+                        "id": "custom_bin_2",
+                        "length": 20,
+                        "width": 40,
+                        "height": 60
+                      },
+                      "algorithmUsed": "FFD",
+                      "packedItems": [
+                        {
+                          "id": "box_2",
+                          "length": 12,
+                          "width": 15,
+                          "height": 10,
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        {
+                          "id": "box_3",
+                          "length": 12,
+                          "width": 10,
+                          "height": 15,
+                          "x": 0,
+                          "y": 15,
+                          "z": 0
+                        },
+                        {
+                          "id": "box_1",
+                          "length": 2,
+                          "width": 5,
+                          "height": 10,
+                          "x": 12,
+                          "y": 0,
+                          "z": 0
+                        },
+                        {
+                          "id": "box_1",
+                          "length": 2,
+                          "width": 5,
+                          "height": 10,
+                          "x": 0,
+                          "y": 0,
+                          "z": 10
+                        }
+                      ],
+                      "unpackedItems": [ ],
+                      "packedItemsVolumePercentage": 100,
+                      "packedBinVolumePercentage": 7.92,
+                      "viPaqData": "AAAEABQoPAwPCgAAAAwKDwAPAAIFCgwAAAIFCgAACg=="
+                    }
+                  },
+                  "partiallyPackedResponse": {
+                    "summary": "Partially Packed Response",
+                    "description": "Example response when no bin fits every item, so the one that packs the most of them is returned, whatever it costs.",
+                    "value": {
+                      "status": "PartiallyPacked",
+                      "bin": {
+                        "id": "custom_bin_3",
+                        "length": 30,
+                        "width": 40,
+                        "height": 60
+                      },
+                      "algorithmUsed": "FFD",
+                      "packedItems": [
+                        {
+                          "id": "box_2",
+                          "length": 10,
+                          "width": 12,
+                          "height": 15,
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        {
+                          "id": "box_3",
+                          "length": 10,
+                          "width": 12,
+                          "height": 15,
+                          "x": 0,
+                          "y": 12,
+                          "z": 0
+                        }
+                      ],
+                      "unpackedItems": [
+                        {
+                          "id": "box_1",
+                          "quantity": 2
+                        }
+                      ],
+                      "packedItemsVolumePercentage": 94.74,
+                      "packedBinVolumePercentage": 5.00,
+                      "viPaqData": "AAACAB4oPAoMDwAAAAoMDwAMAA=="
+                    }
+                  },
+                  "unpackedResponse": {
+                    "summary": "Unpacked Response",
+                    "description": "Example response when none of the bins can fit any item.",
+                    "value": {
+                      "status": "NotPacked",
+                      "bin": {
+                        "id": "custom_bin_2",
+                        "length": 20,
+                        "width": 40,
+                        "height": 60
+                      },
+                      "algorithmUsed": "FFD",
+                      "packedItems": [ ],
+                      "unpackedItems": [
+                        {
+                          "id": "box_2",
+                          "quantity": 1
+                        },
+                        {
+                          "id": "box_3",
+                          "quantity": 1
+                        },
+                        {
+                          "id": "box_1",
+                          "quantity": 2
+                        }
+                      ],
+                      "packedItemsVolumePercentage": 0,
+                      "packedBinVolumePercentage": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request. The request is invalid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "examples": {
+                  "invalidJson": {
+                    "summary": "Invalid JSON",
+                    "description": "Example response when JSON is invalid",
+                    "value": {
+                      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+                      "title": "Invalid JSON Format",
+                      "status": 400,
+                      "detail": "'p' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 1 | BytePositionInLine: 2."
+                    }
+                  },
+                  "malformedRequest": {
+                    "summary": "Malformed Request",
+                    "description": "Example response when the server could not read the request",
+                    "value": {
+                      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+                      "title": "Malformed Request",
+                      "status": 400,
+                      "detail": "The server could not process the request because it is malformed or contains invalid data. Please verify the request format and try again."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content. The request is invalid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                },
+                "examples": {
+                  "invalidAlgorithm": {
+                    "summary": "Invalid Algorithm",
+                    "description": "Example response when you provide invalid algorithm",
+                    "value": {
+                      "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+                      "title": "One or more validation errors occurred.",
+                      "status": 422,
+                      "errors": {
+                        "Parameters.Algorithm": [
+                          "'Algorithm' is required and must be one of the following values: FFD, WFD, BFD, Best"
+                        ]
+                      }
+                    }
+                  },
+                  "invalidBinData": {
+                    "summary": "Invalid Bin Data",
+                    "description": "Example response when you provide invalid Bin data",
+                    "value": {
+                      "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+                      "title": "One or more validation errors occurred.",
+                      "status": 422,
+                      "errors": {
+                        "Bins": [
+                          "IDs in `Bins` must be unique"
+                        ],
+                        "Bins[0].Length": [
+                          "'Length' must be greater than '0'."
+                        ]
+                      }
+                    }
+                  },
+                  "invalidItemData": {
+                    "summary": "Invalid Item Data",
+                    "description": "Example response when you provide invalid Item data",
+                    "value": {
+                      "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+                      "title": "One or more validation errors occurred.",
+                      "status": 422,
+                      "errors": {
+                        "Items[1].Length": [
+                          "'Length' must be less than or equal to '65535'."
+                        ]
+                      }
+                    }
+                  },
+                  "invalidBinCost": {
+                    "summary": "Invalid Bin Cost",
+                    "description": "Example response when a bin has a cost below 0",
+                    "value": {
+                      "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+                      "title": "One or more validation errors occurred.",
+                      "status": 422,
+                      "errors": {
+                        "Bins[0].Cost": [
+                          "'Cost' must be greater than or equal to '0'."
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v4/pack/compare-bins": {
       "post": {
         "tags": [
@@ -4636,6 +4971,47 @@
         },
         "description": "An item to pack or fit, with its dimensions and quantity."
       },
+      "CostedBin": {
+        "required": [
+          "id",
+          "length",
+          "width",
+          "height",
+          "cost"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Caller-supplied identifier, echoed back on the matching result so requests and responses can be correlated."
+          },
+          "length": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Length of the bin or item, in the same unit as the other dimensions.",
+            "format": "int32"
+          },
+          "width": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Width of the bin or item, in the same unit as the other dimensions.",
+            "format": "int32"
+          },
+          "height": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Height of the bin or item, in the same unit as the other dimensions.",
+            "format": "int32"
+          },
+          "cost": {
+            "minimum": 0,
+            "type": "number",
+            "description": "What using the bin costs, in any unit, as long as every bin uses the same one. 0 is allowed.",
+            "format": "double"
+          }
+        },
+        "description": "A bin (container) to pack items into, with what it costs to use."
+      },
       "FitBinResponse": {
         "required": [
           "status",
@@ -5075,6 +5451,35 @@
           }
         },
         "description": "A request to pack items into a custom bin."
+      },
+      "PackCustomCheapestBinRequest": {
+        "required": [
+          "parameters",
+          "bins",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "parameters": {
+            "description": "Options controlling the operation, such as the algorithm to use.",
+            "$ref": "#/components/schemas/OperationParameters"
+          },
+          "bins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CostedBin"
+            },
+            "description": "The custom bins to consider, each with its cost."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Box"
+            },
+            "description": "The items to fit or pack."
+          }
+        },
+        "description": "A request to pack items into the cheapest fitting custom bin."
       },
       "PackCustomCompareRequest": {
         "required": [

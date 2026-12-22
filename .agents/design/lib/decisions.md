@@ -1,6 +1,6 @@
 ---
 id: lib/decisions
-description: Lib decisions ledger — why Algorithm.Best races a different set per path, where the packing vocabulary lives, why there are two data hubs, why old algorithm versions are kept, the parallel bench shape (a class per thing raced, one grid per scenario kind, why the line classes measure an expected nothing), how a kept baseline run is removed or replaced rather than dated and what a skip mark carries, which bin smallest-bin returns when nothing fits, and the open parallelization question.
+description: Lib decisions ledger — why Algorithm.Best races a different set per path, where the packing vocabulary lives, why there are two data hubs, why old algorithm versions are kept, the parallel bench shape (a class per thing raced, one grid per scenario kind, why the line classes measure an expected nothing), how a kept baseline run is removed or replaced rather than dated and what a skip mark carries, which bin smallest-bin returns when nothing fits, how cheapest-bin picks and where the cost lives, and the open parallelization question.
 verified: 2026-10-03
 check: Algorithm sets match AlgorithmProcessorFactory.Create and BinProcessorFactory.CreateMultiAlgorithm; the project and fixture layout matches lib/ and shared/, and the folders embedded by shared/data/Binacle.Data/Binacle.Data.csproj match the Keys arrays in its BischoffSuite/DataProvider.cs and CustomProblems/DataProvider.cs
 also_update:
@@ -26,7 +26,7 @@ without asking him. The same parameter value means two things:
 | `Best` on | Path | Races |
 |---|---|---|
 | `fit/bin`, `pack/bin` | `SingleBinAsync` → `AlgorithmProcessorFactory.Create` | FFD, WFD, BFD |
-| `compare-bins`, `smallest-bin`, `best-bin` | `BinProcessorFactory.CreateMultiAlgorithm` | **FFD, BFD** |
+| `compare-bins`, `smallest-bin`, `best-bin`, `cheapest-bin` | `BinProcessorFactory.CreateMultiAlgorithm` | **FFD, BFD** |
 
 **Why:** WFD is not worth choosing for auto **across many bins**. Adding it to FFD+BFD costs **+131% to +373%**
 — roughly 2.3× to 4.7× the run time (`$lib/findings#F1`) — for an algorithm that rarely produces the winner.
@@ -175,6 +175,26 @@ different question.
 **Fit shares the rule on purpose** - "id hate to differentiate them now so id really like lean design". Only the
 bin beside a "no" can change, and that bin means nothing in fit (`$api/v4`). No work was done for fit: "on the
 fit dont bother chaning for fit".
+
+### D10 — `CheapestBin` reads the cost from the bins, and cost never beats what was packed
+
+**Decided (the maintainer, 2026-12-22):** when the order fits in no bin, the bin that holds the most of it comes back
+even if it costs the most - "yes thats correct what u pointed out and we need to note it". Cost decides only between
+bins that hold the same amount.
+
+**The cost is on a type of its own, `CostedBin`** - "in a new type inside the bin", not on the shared `Bin`, where it
+would reach every other request, the results and the presets. The word is cost, not price - "on the api too". It is any
+unit the caller likes, and 0 is a bin already in stock.
+
+**The selector takes the bins beside the results** because a result has no cost. The other way is to carry the cost
+through every algorithm version, none of which reads it. The results come first, as in every other selector.
+
+**Pack only, no presets** - "poack only", and on presets "no later". A preset would need a cost in each self-hoster's
+`Presets.json`.
+
+**v1 is LINQ and v2 is the raw loop (the maintainer, 2026-12-23):** "v1 anmd v2 of the seelction esxist to show case
+linq vs raw". So the versions share no helper. One was tried, a ranking struct used by `SmallestBin_v2` and
+`CheapestBin`, and taken out: v2 was no longer the raw loop.
 
 ## Pending
 

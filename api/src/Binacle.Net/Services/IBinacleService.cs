@@ -1,3 +1,4 @@
+using Binacle.Lib.Abstractions;
 using Binacle.Net.Kernel.Logs.Models;
 
 namespace Binacle.Net.Services;
@@ -45,6 +46,17 @@ internal interface IBinacleService
 		CancellationToken cancellationToken = default
 	)
 		where TBin : class, IWithID, IIdentifiableBin
+		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
+		where TParams : class, IOperationParameters, ILogParametersProvider;
+
+	ValueTask<OperationResult> CheapestBinAsync<TBin, TBox, TParams>(
+		Algorithm? algorithm,
+		List<TBin> bins,
+		List<TBox> items,
+		TParams parameters,
+		CancellationToken cancellationToken = default
+	)
+		where TBin : class, IWithID, IIdentifiableBin, IWithReadOnlyCost
 		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
 		where TParams : class, IOperationParameters, ILogParametersProvider;
 }

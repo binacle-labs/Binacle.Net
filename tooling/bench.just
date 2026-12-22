@@ -75,7 +75,7 @@ lib-parallel-bins-identical algorithm mode='' launches='':
 lib-parallel-overhead mode='' launches='':
     just bench _bench_run 'lib/bench/Binacle.Lib.Benchmarks.ParallelOverhead' '*' default "{{ mode }}" "{{ launches }}"
 
-# BestAlgorithm, BestBin, SmallestBin - v1 against v2: about 3 minutes. Its one tier; default: quick
+# BestAlgorithm, BestBin, SmallestBin, CheapestBin - v1 against v2: about 6 minutes. Its one tier; default: quick
 [arg('mode', pattern='|dry|quick|precise')]
 [arg('launches', pattern='|[1-9][0-9]*')]
 lib-result-selection mode='' launches='':

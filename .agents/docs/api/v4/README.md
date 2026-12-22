@@ -39,6 +39,7 @@ See Fit vs Pack (`$concepts`) for the underlying concept.
 | POST | `/api/v4/pack/smallest-bin/{preset}` | Preset bins → smallest successful pack |
 | POST | `/api/v4/pack/best-bin` | Custom bins → highest utilization |
 | POST | `/api/v4/pack/best-bin/{preset}` | Preset bins → highest utilization |
+| POST | `/api/v4/pack/cheapest-bin` | Custom bins, each with a cost → cheapest successful pack |
 | GET | `/api/v4/presets` | List all presets with their bins |
 | GET | `/api/v4/presets/{preset}` | Get bin definitions for a preset |
 
@@ -52,25 +53,28 @@ also returns `404` for an unknown bin within a known preset.
 
 ## Selecting Endpoints — which one picks what
 
-Six endpoints run every bin and return one answer. They differ only in the selection strategy applied to the
+These endpoints run every bin and return one answer. They differ only in the selection strategy applied to the
 results (`$lib/result-selection`):
 
 | Route | Strategy | Picks |
 |---|---|---|
 | `pack/smallest-bin`, `pack/smallest-bin/{preset}`, `fit/smallest-bin`, `fit/smallest-bin/{preset}` | `SmallestBin_v2` | Fully-packed first, then highest `PackedItemsVolumePercentage`, then least bin volume |
 | `pack/best-bin`, `pack/best-bin/{preset}` | `BestBin_v2` | Highest `PackedBinVolumePercentage`, fully-packed first |
+| `pack/cheapest-bin` | `CheapestBin_v2` | Fully-packed first, then highest `PackedItemsVolumePercentage`, then lowest cost, then least bin volume |
 
-The two agree whenever some bin packs fully — for a fully-packed result the smallest bin is also the most
+`smallest-bin` and `best-bin` agree whenever some bin packs fully — for a fully-packed result the smallest bin is also the most
 filled. They only diverge when nothing packs fully: `smallest-bin` takes the bin that packs the most of the
 order, `best-bin` takes the one the items fill most.
+
+`cheapest-bin` has no fit route and no preset route. `Presets.json` holds no cost. Why: `$lib/decisions#D10`.
 
 ### Route names say which bin comes back
 
 Every fit/pack route ends in `bin` or `bins`, and the plural is load-bearing: `compare-bins` returns a result
-for every bin, `smallest-bin` / `best-bin` / `bin` return exactly one. The name tells you the response shape.
+for every bin, `smallest-bin` / `best-bin` / `cheapest-bin` / `bin` return exactly one. The name tells you the response shape.
 
 The selecting routes are named after their strategy class — `SmallestBin_v2` → `smallest-bin`, `BestBin_v2` →
-`best-bin`. **Never name a route after a packing algorithm.** `BFD` in the `Algorithm` enum *is* Best Fit
+`best-bin`, `CheapestBin_v2` → `cheapest-bin`. **Never name a route after a packing algorithm.** `BFD` in the `Algorithm` enum *is* Best Fit
 Decreasing, so a route called `best-fit` taking `{"algorithm": "FFD"}` would use two senses of "fit" in one call
 and name neither of the things it did. The route
 picks a bin; `Parameters.Algorithm` picks a packing algorithm. Keep those vocabularies apart. `best` alone is

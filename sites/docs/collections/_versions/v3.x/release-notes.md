@@ -27,6 +27,13 @@ Nothing after it does.
 *Released DATE - [release on GitHub](https://github.com/binacle-labs/Binacle.Net/releases/tag/v3.3.0)*
 
 ### ⚙️ Core Changes
+- **New on V4: `pack/cheapest-bin` returns the cheapest bin that fits the items.** The request is the same as for
+  `pack/smallest-bin`, with a `cost` on each bin, in any unit. When two bins cost the same, the smaller one wins. When
+  no bin packs everything, it returns the bin that packs the most of the items by volume, even if it costs the most,
+  and cost decides only between bins that pack the same amount. A `cost` of 0 is allowed, below 0 is a `422`, and a
+  missing one is a `400`. The bin comes back without its cost, so match it by its `id`. There is no fit route and no
+  preset route. In traces and metrics its mode is `cheapest_bin`. See
+  [choosing an endpoint]({% vlink /api/v4.md %}#choosing-an-endpoint).
 - **A null `bins` or `items` now returns a `400` that names the field, on V3 and V4.** So does a null inside either
   list. Before, they returned a `500`. The message is such as `'items[1]' must not be null.`
 - **On V4, a null `id`, `parameters` or `bin` is now a `400` instead of a `422`.** A null counts as a missing value,

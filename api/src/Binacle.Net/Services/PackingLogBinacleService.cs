@@ -88,4 +88,20 @@ internal class PackingLogBinacleService : IBinacleService
 		await this.logChannel.WriteToChannelAsync(bins, items, parameters, (result.Bin.ID, result), this.logger);
 		return result;
 	}
+
+	public async ValueTask<OperationResult> CheapestBinAsync<TBin, TBox, TParams>(
+		Algorithm? algorithm,
+		List<TBin> bins,
+		List<TBox> items,
+		TParams parameters,
+		CancellationToken cancellationToken = default
+	)
+		where TBin : class, IWithID, IIdentifiableBin, IWithReadOnlyCost
+		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
+		where TParams : class, IOperationParameters, ILogParametersProvider
+	{
+		var result = await this.inner.CheapestBinAsync(algorithm, bins, items, parameters, cancellationToken);
+		await this.logChannel.WriteToChannelAsync(bins, items, parameters, (result.Bin.ID, result), this.logger);
+		return result;
+	}
 }

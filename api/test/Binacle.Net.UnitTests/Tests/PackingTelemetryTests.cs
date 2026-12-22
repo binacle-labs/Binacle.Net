@@ -99,6 +99,12 @@ public class PackingTelemetryTests : IDisposable
 		new() { ID = "large", Length = 50, Width = 50, Height = 50 }
 	];
 
+	private static List<CostedBin> CostedBins() =>
+	[
+		new() { ID = "small", Length = 10, Width = 10, Height = 10, Cost = 0.40m },
+		new() { ID = "large", Length = 50, Width = 50, Height = 50, Cost = 2.50m }
+	];
+
 	private static List<Box> Items() =>
 	[
 		Box.From("a", 5, 5, 5, 3),
@@ -134,6 +140,9 @@ public class PackingTelemetryTests : IDisposable
 			case "best_bin":
 				await service.BestBinAsync(algorithm, Bins(), Items(), parameters, cancellationToken);
 				break;
+			case "cheapest_bin":
+				await service.CheapestBinAsync(algorithm, CostedBins(), Items(), parameters, cancellationToken);
+				break;
 		}
 	}
 
@@ -146,6 +155,8 @@ public class PackingTelemetryTests : IDisposable
 	[InlineData("smallest_bin", false)]
 	[InlineData("best_bin", true)]
 	[InlineData("best_bin", false)]
+	[InlineData("cheapest_bin", true)]
+	[InlineData("cheapest_bin", false)]
 	public async Task Each_operation_names_its_span_operation_then_mode(string mode, bool withAlgorithm)
 	{
 		var service = this.services.GetRequiredService<IBinacleService>();
@@ -249,6 +260,7 @@ public class PackingTelemetryTests : IDisposable
 	[InlineData("multiple_bins")]
 	[InlineData("smallest_bin")]
 	[InlineData("best_bin")]
+	[InlineData("cheapest_bin")]
 	public async Task With_no_algorithm_given_the_request_algorithm_is_best(string mode)
 	{
 		var service = this.services.GetRequiredService<IBinacleService>();

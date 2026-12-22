@@ -17,9 +17,9 @@ referenced. Nothing outside the lib slice reads it.
 | `Algorithms/ScenarioReader.cs`, `ScenarioSet.cs`, `ScenarioFileReader.cs` | Read the generated sets: every embedded file under the set's prefix, no key list |
 | `Algorithms/Helpers/` | The parsers for the `Results` map, which must name every algorithm once, and one `Status[-EarlyExitReason]` |
 | `Algorithms/KnownAnswers/` | The known-answers set: `DataProvider` (`Names`, `All`, `GetByName`), `KnownAnswerScenario` (name, bin, metrics, items plus its `ExpectedResult`) and the reader |
-| `ResultSelection/BestAlgorithm/`, `BestBin/`, `SmallestBin/` | One `DataProvider` class per set - its `Keys`, its `Names`, and every scenario by name |
+| `ResultSelection/BestAlgorithm/`, `BestBin/`, `SmallestBin/`, `CheapestBin/` | One `DataProvider` class per set - its `Keys`, its `Names`, and every scenario by name |
 | `ResultSelection/ScenarioReader.cs`, `ScenarioCollectionsReader.cs`, `MultipleScenarioCollectionsReader.cs` | Read the embedded JSON of a result-selection set into scenarios, keyed by file |
-| `ResultSelection/Scenario.cs` | A named case: the candidate results and which one should win |
+| `ResultSelection/Scenario.cs` | A named case: the candidate results and which one should win, plus each bin's cost in the `CheapestBin` set |
 | `ResultSelection/Helpers/` | The parsers for the compact `OperationResult` and `AlgorithmInfo` strings |
 
 A generated set's `Results` value is `"<packing status> <fill> <fitting status> <fill>"`, and a status may carry an

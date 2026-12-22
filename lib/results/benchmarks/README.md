@@ -12,7 +12,7 @@ Every file is a BenchmarkDotNet report, copied unchanged and renamed to the clas
 | [baseline/](baseline) | Every bench class at the shape the code has now. [Its README](baseline/README.md) says which recipe writes each report, at which job, and on which machine. |
 | [2026-12-14/](2026-12-14) | The `Smoke_` and `Sample_` reports for AP, EPFFD, EPBFD and EBAFIT, at the same jobs as the baseline's. Same machine, .NET 10.0.16 (SDK 10.0.116), so their times do not compare with the baseline's. |
 | [2026-12-15/](2026-12-15) | The `Full_` packing reports for AP, EPFFD, EPBFD and EBAFIT, short job. Same machine and .NET as 2026-12-14. |
-| [2026-12-23/](2026-12-23) | The three result selection reports, default job, after the smallest-bin rule changed. Same machine and .NET as 2026-12-14. |
+| [2026-12-23/](2026-12-23) | The result selection reports, default job, after the smallest-bin rule changed and with cheapest-bin added. Same machine and .NET as 2026-12-14. |
 
 A report sits under its family:
 

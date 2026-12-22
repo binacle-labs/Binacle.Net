@@ -17,7 +17,7 @@ Every number here is quoted from the file beside it. Nothing on this page is com
 | How does time grow with size? | Doubling the items multiplies the time by about 2.5 for FFD, 3.5 for WFD and 2.4 for BFD. | `packing-time-by-size.md` |
 | When is racing algorithms in parallel faster? | FFD and BFD in parallel beats one after the other from 16 pieces, 32 on 8 cores. | `parallel-algorithms.md` |
 | When is packing bins in parallel faster? | From 1 to 32 pieces per bin, depending on bins and cores. The best is 0.25 of the time, WFD on 12 cores; FFD and BFD stay near 0.5. | `parallel-bins.md` |
-| What does picking the result cost? | v2 takes 0.10 to 0.45 of v1's time to pick a bin. Picking the best algorithm is about 2 ns slower in v2 in two cases. | `result-selection.md` |
+| What does picking the result cost? | v2 takes 0.10 to 0.69 of v1's time to pick a bin. Picking the best algorithm is about 2 ns slower in v2 in two cases. | `result-selection.md` |
 
 ## 🛠️ How you use it
 

@@ -142,6 +142,7 @@ After processors produce results, `IResultSelector` picks one. Quick reference:
 | `BestAlgorithm` | `SingleBinAsync` auto-select; `LoopMultiAlgorithmBinProcessor` per bin |
 | `SmallestBin` | `SmallestBinAsync` — picks smallest successful bin |
 | `BestBin` | `BestBinAsync` — the v4 `pack/best-bin` routes |
+| `CheapestBin` | `CheapestBinAsync` — the v4 `pack/cheapest-bin` route |
 
 See `$lib/result-selection` for scoring rules and how tests verify each strategy.
 

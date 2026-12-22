@@ -51,6 +51,7 @@ it constructs the internal algorithm classes.
   This keeps every version (including v1) under test without coupling it to the production factory.
 - `TestAlgorithmFactory<TAlgorithm>` — `delegate TAlgorithm (ScenarioBin bin, List<ScenarioItem> items)` — and
   `TestOperationParameters`, the `IOperationParameters` a test hands to `Execute`.
+- `TestCostedBin` is a bin with an ID and a cost, for the `CheapestBin` tests and bench.
 - `GeometryChecks` — `EvaluateGeometry(minimumSupportPercent)` on an `OperationResult`: every packed item inside
   the bin, no two overlapping, and every item above the floor resting on items whose tops meet its base, by at
   least the share given (any contact when 0, no check when null). `MinimumSupportPercent(Algorithm)` gives the share: 100 for FFD,
@@ -139,7 +140,7 @@ the set's `DataProvider` aliased to the set name; the short names repeat across 
 `Select` calls `strategy.Select(scenario.Results)` and applies `resultSelector`. There is no assert member here — the check
 is a single comparison, so the test makes it itself with `selected.ShouldBe(scenario.ExpectedResult)`.
 `ResultSelectionTests` runs both strategy versions: `BestAlgorithm_v1/v2` (selector
-`x => x.AlgorithmInfo.GetAlgorithmIdentifierName()`), `BestBin_v1/v2` and `SmallestBin_v1/v2` (selector
+`x => x.AlgorithmInfo.GetAlgorithmIdentifierName()`), `BestBin_v1/v2`, `SmallestBin_v1/v2` and `CheapestBin_v1/v2` (selector
 `x => x.Bin.ID`). See `$lib/result-selection`.
 
 ## Binacle.Lib.PackingEfficiency
@@ -264,10 +265,10 @@ work to a worker, which then waits for the caller to come off the single CPU.
 
 ## Binacle.Lib.Benchmarks.ResultSelection
 
-In `lib/bench/`. `BestAlgorithm`, `BestBin`, `SmallestBin` — one class per selector, `[MemoryDiagnoser]`, rows
+In `lib/bench/`. `BestAlgorithm`, `BestBin`, `SmallestBin`, `CheapestBin` — one class per selector, `[MemoryDiagnoser]`, rows
 `v1` (baseline) and `v2`, the scenario name as the column from `[ParamsSource]` over the set's
 `DataProvider.Names`, aliased as `<Set>Data` because the bench class already carries the set's name. `BenchmarkBase` holds the name, loads the scenario in `[GlobalSetup]` through the
-abstract `Load`, which each class points at its own set, and `Run(strategy)`. `short` job by default.
+abstract `Load`, which each class points at its own set, and `Run(strategy)`. `CheapestBin` does not extend it: it also builds the bins with their costs before the run. `short` job by default.
 
 ## Binacle.Lib.Benchmarks.Scaling
 

@@ -39,7 +39,7 @@ or across bins.
 | `BinProcessing/` | Runs algorithms across many bins |
 | `Abstractions/` | The engine interfaces - algorithm, processors, result selection |
 | `AlgorithmFactory.cs`, `AlgorithmFactories/` | Create algorithm instances. The API uses `AlgorithmFactory` (v2); the folder holds versions pinned for the benchmarks |
-| `ResultSelection/` | Picks the best result (best algorithm, smallest bin, best bin) |
+| `ResultSelection/` | Picks the best result (best algorithm, smallest bin, best bin, cheapest bin) |
 | `Models/` | `Bin`, `Item` and the result builder. The result types are in `shared/src/Binacle.Packing` |
 | `GuardClauses/` | Input checks - null, dimensions, volume, quantity |
 | `Exceptions/` | `DimensionException` |

@@ -62,7 +62,7 @@ table of [README.md](README.md).
   description: "What presets are, where they're configured, how route params map to bins, and how to add one for tests"
   paths: ["api/src/Binacle.Net/Configuration/BinPresetOptions.cs", "api/src/Binacle.Net/Config_Files/Presets.json"]
 - file: api/service.md
-  description: "IBinacleService — method reference for SingleBinAsync, MultipleBinsAsync, SmallestBinAsync, BestBinAsync; return types, call pattern, and algorithm selection"
+  description: "IBinacleService — method reference for SingleBinAsync, MultipleBinsAsync, SmallestBinAsync, BestBinAsync, CheapestBinAsync; return types, call pattern, and algorithm selection"
   paths: ["api/src/Binacle.Net/Services/**", "api/src/Binacle.Net/Telemetry/**"]
 - file: api/tests.md
   description: "api/test integration tests — layout, v3/v4 HTTP conventions, validBinId, preset keys, special bins, base-class asserts, and test host config"
@@ -123,7 +123,7 @@ table of [README.md](README.md).
   description: "OperationResultBuilder — how OperationResult is constructed, status rules, volume percentages, and integrity checks"
   paths: ["lib/src/Binacle.Lib/Models/OperationResultBuilder.cs", "shared/src/Binacle.Packing/Models/**"]
 - file: lib/result-selection.md
-  description: "IResultSelector, IResultSelectionStrategy, and the three selection strategies — scoring rules, tie-breaking, and how tests verify them"
+  description: "IResultSelector, IResultSelectionStrategy, ICostedResultSelectionStrategy, and the four selection strategies — scoring rules, tie-breaking, and how tests verify them"
   paths: ["lib/src/Binacle.Lib/ResultSelection/**"]
 - file: lib/tests.md
   description: "lib/test projects — Binacle.Lib.Testing (the one AlgorithmFactories, the scenario checks, the benchmark providers), unit tests, the bench projects in lib/bench with their tiers, and the measure project in lib/measure; CommonTestingFixture, ResultSelectionTestingFixture, and run aliases"
