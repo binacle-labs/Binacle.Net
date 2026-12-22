@@ -17,14 +17,18 @@ internal class CustomSmallestBin : IGroupedEndpoint<ApiV4EndpointGroup>
 			.WithOperationId("pack.customSmallestBin")
 			.WithTags("Pack")
 			.WithSummary("Pack the smallest custom bin")
-			.WithDescription("Pack every custom bin and return the result for the smallest bin that can fit the items.")
+			.WithDescription(
+				"Pack every custom bin and return the result for the smallest bin that can fit the items. " +
+				"When no bin fits them all, return the bin that packs the most of the items by volume, " +
+				"and on a tie the smallest of those.")
 			
 			.Accepts<PackCustomSmallestBinRequest>(MediaTypeNames.Application.Json)
 			.RequestExample<PackCustomSmallestBinRequestExample>(MediaTypeNames.Application.Json)
 			
 			.Produces<PackBinResponse>(StatusCodes.Status200OK, MediaTypeNames.Application.Json)
 			.ResponseDescription(StatusCodes.Status200OK, 
-				"Returns the result of the packing operation for the smallest custom bin that can fit the items.")
+				"Returns the result of the packing operation for the smallest custom bin that can fit the items, " +
+				"or for the custom bin that packs the most of them when none fits them all.")
 			.ResponseExamples<PackCustomSmallestBinResponseExamples>(StatusCodes.Status200OK, MediaTypeNames.Application.Json)
 			
 			.ProducesProblem(StatusCodes.Status400BadRequest)

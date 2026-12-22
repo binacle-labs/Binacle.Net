@@ -18,12 +18,39 @@
     }
   },
   {
-    "Name": "all partial, tie on volume",
-    "ExpectedResult": "40x30x20",
+    "Name": "all partial, most wins",
+    "ExpectedResult": "60x40x30",
     "Results": {
       "60x40x10": "60x40x10 FFD_v2 PartiallyPacked 80 70",
       "40x30x20": "40x30x20 FFD_v2 PartiallyPacked 75 80",
       "60x40x30": "60x40x30 FFD_v2 PartiallyPacked 60 90"
+    }
+  },
+  {
+    "Name": "all partial, tie on most",
+    "ExpectedResult": "60x40x20",
+    "Results": {
+      "60x40x30": "60x40x30 FFD_v2 PartiallyPacked 60 90",
+      "60x40x20": "60x40x20 FFD_v2 PartiallyPacked 90 90",
+      "60x40x10": "60x40x10 FFD_v2 PartiallyPacked 95 50"
+    }
+  },
+  {
+    "Name": "partial reads 100",
+    "ExpectedResult": "60x40x30",
+    "Results": {
+      "60x40x20": "60x40x20 FFD_v2 PartiallyPacked 90 100",
+      "60x40x30": "60x40x30 FFD_v2 FullyPacked 60 100",
+      "60x40x10": "60x40x10 FFD_v2 PartiallyPacked 95 100"
+    }
+  },
+  {
+    "Name": "none packed, smallest wins",
+    "ExpectedResult": "60x40x10",
+    "Results": {
+      "60x40x20": "60x40x20 FFD_v2 NotPacked 0 0",
+      "60x40x10": "60x40x10 FFD_v2 NotPacked 0 0",
+      "60x40x30": "60x40x30 FFD_v2 NotPacked 0 0"
     }
   },
   {

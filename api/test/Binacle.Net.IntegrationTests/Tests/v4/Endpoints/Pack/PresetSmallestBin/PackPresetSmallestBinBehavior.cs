@@ -144,6 +144,26 @@ public class PackPresetSmallestBinBehavior : BehaviourTestsBase
 		});
 	}
 
+	// The 100 cube only goes in the largest bin, and the 700 cube goes in none.
+	[Fact(DisplayName = $"POST {routePath}. When Nothing Fully Packs, Returns The Bin That Packs The Most")]
+	public async Task Post_WhenNothingFullyPacks_ReturnsBinThatPacksTheMost()
+	{
+		var request = new PackPresetSmallestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Items =
+			[
+				new() { ID = "medium_cube", Quantity = 1, Length = 100, Width = 100, Height = 100 },
+				new() { ID = "huge_cube", Quantity = 1, Length = 700, Width = 700, Height = 700 },
+			]
+		};
+		await base.PackRequest_Validate(UrlFor(PresetKeys.Sample), request, result =>
+		{
+			result.Status.ShouldBe(BinPackResultStatus.PartiallyPacked);
+			result.Bin.ID.ShouldBe("600x400x300");
+		});
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. Without IncludeViPaqData, Returns No ViPaqData")]
 	public Task Post_WithoutIncludeViPaqData_Returns_NoViPaqData()
 		=> base.PackRequest_Validate(UrlFor(PresetKeys.Sample), this.sampleRequest,

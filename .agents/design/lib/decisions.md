@@ -1,6 +1,6 @@
 ---
 id: lib/decisions
-description: Lib decisions ledger — why Algorithm.Best races a different set per path, where the packing vocabulary lives, why there are two data hubs, why old algorithm versions are kept, the parallel bench shape (a class per thing raced, one grid per scenario kind, why the line classes measure an expected nothing), how a kept baseline run is removed or replaced rather than dated and what a skip mark carries, and the open parallelization question.
+description: Lib decisions ledger — why Algorithm.Best races a different set per path, where the packing vocabulary lives, why there are two data hubs, why old algorithm versions are kept, the parallel bench shape (a class per thing raced, one grid per scenario kind, why the line classes measure an expected nothing), how a kept baseline run is removed or replaced rather than dated and what a skip mark carries, which bin smallest-bin returns when nothing fits, and the open parallelization question.
 verified: 2026-10-03
 check: Algorithm sets match AlgorithmProcessorFactory.Create and BinProcessorFactory.CreateMultiAlgorithm; the project and fixture layout matches lib/ and shared/, and the folders embedded by shared/data/Binacle.Data/Binacle.Data.csproj match the Keys arrays in its BischoffSuite/DataProvider.cs and CustomProblems/DataProvider.cs
 also_update:
@@ -161,6 +161,20 @@ walking memory, which made no-work one value of a sweep rather than the case).
 **Why the project exists at all:** the cost of parallelising used to be read as the gap between two packing
 rows, and subtracting two numbers of similar size is the least reliable way to get one. Here it is measured
 straight. What it found is in `$lib/findings`.
+
+### D9 — `SmallestBin` returns the bin that took the most when nothing packs fully
+
+**Decided (the maintainer, 2026-12-22):** "smallest = the smallest by total volume that can hold the most of the
+order". A bin that holds everything took 100%, so it wins, and nothing changes when the order fits.
+
+**Why:** the old rule took the smallest bin when nothing packed fully, even when that bin was empty.
+
+**`BestBin` stays as it is** - "we only change the smallest". It ranks on how full the bin is, which is a
+different question.
+
+**Fit shares the rule on purpose** - "id hate to differentiate them now so id really like lean design". Only the
+bin beside a "no" can change, and that bin means nothing in fit (`$api/v4`). No work was done for fit: "on the
+fit dont bother chaning for fit".
 
 ## Pending
 

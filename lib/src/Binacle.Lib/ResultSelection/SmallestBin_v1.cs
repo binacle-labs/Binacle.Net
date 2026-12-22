@@ -15,10 +15,10 @@ public class SmallestBin_v1 : IResultSelectionStrategy
         if (fullyPacked != null)
             return fullyPacked;
 
-        // Nothing packed fully - smallest bin still wins, ties go to whichever packed the most.
+        // Nothing packed fully - take the bin that got the most of the order in, ties go to the smallest.
         return results.Values
-            .OrderBy(r => r.Bin.Volume)
-            .ThenByDescending(r => r.PackedItemsVolumePercentage)
+            .OrderByDescending(r => r.PackedItemsVolumePercentage)
+            .ThenBy(r => r.Bin.Volume)
             .First();
     }
 }

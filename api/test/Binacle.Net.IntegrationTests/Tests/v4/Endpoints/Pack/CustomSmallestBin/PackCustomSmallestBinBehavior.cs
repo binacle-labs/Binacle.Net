@@ -210,6 +210,53 @@ public class PackCustomSmallestBinBehavior : BehaviourTestsBase
 		});
 	}
 
+	// bin_tight packs 1 cube and is 72.90% full, bin_roomy packs 8 and is 37.32% full.
+	[Fact(DisplayName = $"POST {routePath}. When Nothing Fully Packs, Returns The Bin That Packs The Most")]
+	public async Task Post_WhenNothingFullyPacks_ReturnsBinThatPacksTheMost()
+	{
+		var request = new PackCustomSmallestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins =
+			[
+				new() { ID = "bin_tight", Length = 10, Width = 10, Height = 10 },
+				new() { ID = "bin_roomy", Length = 25, Width = 25, Height = 25 },
+			],
+			Items =
+			[
+				new() { ID = "cube", Quantity = 9, Length = 9, Width = 9, Height = 9 },
+				new() { ID = "huge", Quantity = 1, Length = 50, Width = 50, Height = 50 },
+			]
+		};
+		await base.PackRequest_Validate(routePath, request, result =>
+		{
+			result.Status.ShouldBe(BinPackResultStatus.PartiallyPacked);
+			result.Bin.ID.ShouldBe("bin_roomy");
+			result.PackedItems!.Count.ShouldBe(8);
+		});
+	}
+
+	// Each bin packs 1 cube.
+	[Fact(DisplayName = $"POST {routePath}. When Two Bins Pack The Same Amount, Returns The Smaller Bin")]
+	public async Task Post_WhenTwoBinsPackTheSameAmount_ReturnsSmallerBin()
+	{
+		var request = new PackCustomSmallestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins =
+			[
+				new() { ID = "bin_larger", Length = 12, Width = 12, Height = 12 },
+				new() { ID = "bin_smaller", Length = 10, Width = 10, Height = 10 },
+			],
+			Items = [new() { ID = "cube", Quantity = 2, Length = 9, Width = 9, Height = 9 }]
+		};
+		await base.PackRequest_Validate(routePath, request, result =>
+		{
+			result.Status.ShouldBe(BinPackResultStatus.PartiallyPacked);
+			result.Bin.ID.ShouldBe("bin_smaller");
+		});
+	}
+
 	[Fact(DisplayName = $"POST {routePath}. With All Bins Too Small, Returns NotPacked")]
 	public async Task Post_WithAllBinsTooSmall_Returns_NotPacked()
 	{

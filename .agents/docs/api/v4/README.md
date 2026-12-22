@@ -1,7 +1,7 @@
 ---
 id: api/v4
 description: v4 API — active development. Endpoints, algorithm selection, parameters, contracts, and response shape.
-verified: 2026-12-10
+verified: 2026-12-23
 check: Endpoint table matches files in api/src/Binacle.Net/v4/Endpoints/; IsExperimental in ApiV4Document.cs matches what this says
 also_update:
   - api/v4/contracts
@@ -57,12 +57,12 @@ results (`$lib/result-selection`):
 
 | Route | Strategy | Picks |
 |---|---|---|
-| `pack/smallest-bin`, `pack/smallest-bin/{preset}`, `fit/smallest-bin`, `fit/smallest-bin/{preset}` | `SmallestBin_v2` | Least bin volume, fully-packed first |
+| `pack/smallest-bin`, `pack/smallest-bin/{preset}`, `fit/smallest-bin`, `fit/smallest-bin/{preset}` | `SmallestBin_v2` | Fully-packed first, then highest `PackedItemsVolumePercentage`, then least bin volume |
 | `pack/best-bin`, `pack/best-bin/{preset}` | `BestBin_v2` | Highest `PackedBinVolumePercentage`, fully-packed first |
 
 The two agree whenever some bin packs fully — for a fully-packed result the smallest bin is also the most
-filled. They only diverge when nothing packs fully: `smallest-bin` takes the least roomy bin, `best-bin` takes
-the one the items fill most.
+filled. They only diverge when nothing packs fully: `smallest-bin` takes the bin that packs the most of the
+order, `best-bin` takes the one the items fill most.
 
 ### Route names say which bin comes back
 
@@ -86,8 +86,9 @@ everything that is not fully packed on exactly that number.
 
 And when a fit succeeds, `best-bin` and `smallest-bin` give the same answer anyway: every bin packs the same
 item volume, so the fullest bin is always the smallest one. `fit/best-bin` would therefore be redundant when it
-works and misleading when it does not. `fit/smallest-bin` is safe because `SmallestBin_v2` ranks on bin volume
-with fully-packed first — geometry, not how far the run got.
+works and misleading when it does not. `fit/smallest-bin` answers "do they fit, and in which
+smallest bin" correctly, because `SmallestBin_v2` puts fully-packed first. When nothing fits it ranks on
+`PackedItemsVolumePercentage`, which also records only how far the run got, so the bin beside a "no" means nothing.
 
 `FitBinResponse` still carries `PackedBinVolumePercentage`, inherited from the shared base. On anything that
 early-exited, that number is not a fill measurement. Do not rank on it.

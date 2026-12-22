@@ -20,14 +20,18 @@ internal class PresetSmallestBin : IGroupedEndpoint<ApiV4EndpointGroup>
 			.WithOperationId("pack.presetSmallestBin")
 			.WithTags("Pack")
 			.WithSummary("Pack the smallest bin in a preset")
-			.WithDescription("Pack every bin in a preset and return the result for the smallest bin that can fit the items.")
+			.WithDescription(
+				"Pack every bin in a preset and return the result for the smallest bin that can fit the items. " +
+				"When no bin fits them all, return the bin that packs the most of the items by volume, " +
+				"and on a tie the smallest of those.")
 
 			.Accepts<PackPresetSmallestBinRequest>(MediaTypeNames.Application.Json)
 			.RequestExample<PackPresetSmallestBinRequestExample>(MediaTypeNames.Application.Json)
 
 			.Produces<PackBinResponse>(StatusCodes.Status200OK, MediaTypeNames.Application.Json)
 			.ResponseDescription(StatusCodes.Status200OK,
-				"Returns the result of the packing operation for the smallest bin in the preset that can fit the items.")
+				"Returns the result of the packing operation for the smallest bin in the preset that can fit the items, " +
+				"or for the bin in the preset that packs the most of them when none fits them all.")
 			.ResponseExamples<PackPresetSmallestBinResponseExamples>(StatusCodes.Status200OK, MediaTypeNames.Application.Json)
 
 			.ProducesProblem(StatusCodes.Status400BadRequest)

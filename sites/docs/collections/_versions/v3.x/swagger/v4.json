@@ -1147,7 +1147,7 @@
           "Pack"
         ],
         "summary": "Pack the smallest custom bin",
-        "description": "Pack every custom bin and return the result for the smallest bin that can fit the items.",
+        "description": "Pack every custom bin and return the result for the smallest bin that can fit the items. When no bin fits them all, return the bin that packs the most of the items by volume, and on a tie the smallest of those.",
         "operationId": "pack.customSmallestBin",
         "requestBody": {
           "content": {
@@ -1226,7 +1226,7 @@
             }
           },
           "200": {
-            "description": "OK. Returns the result of the packing operation for the smallest custom bin that can fit the items.",
+            "description": "OK. Returns the result of the packing operation for the smallest custom bin that can fit the items, or for the custom bin that packs the most of them when none fits them all.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2393,7 +2393,7 @@
           "Pack"
         ],
         "summary": "Pack the smallest bin in a preset",
-        "description": "Pack every bin in a preset and return the result for the smallest bin that can fit the items.",
+        "description": "Pack every bin in a preset and return the result for the smallest bin that can fit the items. When no bin fits them all, return the bin that packs the most of the items by volume, and on a tie the smallest of those.",
         "operationId": "pack.presetSmallestBin",
         "parameters": [
           {
@@ -2463,7 +2463,7 @@
             }
           },
           "200": {
-            "description": "OK. Returns the result of the packing operation for the smallest bin in the preset that can fit the items.",
+            "description": "OK. Returns the result of the packing operation for the smallest bin in the preset that can fit the items, or for the bin in the preset that packs the most of them when none fits them all.",
             "content": {
               "application/json": {
                 "schema": {

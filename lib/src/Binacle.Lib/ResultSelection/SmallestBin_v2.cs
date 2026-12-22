@@ -13,31 +13,32 @@ public class SmallestBin_v2 : IResultSelectionStrategy
             return results.Values.First();
         
         OperationResult? best = null;
+        double bestPackedPercentage = -1;
         int bestVolume = -1;
-        double bestTiebreaker = -1;
         
         foreach(var (_, result) in results)
         {
             bool isFullyPacked = result.Status == OperationResultStatus.FullyPacked;
             bool bestIsFullyPacked = best?.Status == OperationResultStatus.FullyPacked;
+            double packedPercentage = (double)result.PackedItemsVolumePercentage;
             int volume = result.Bin.Volume;
-            double tiebreaker = (double)result.PackedItemsVolumePercentage;
 
+            // The percentage is rounded, so a bin that left a tiny item out can read 100. The status is checked first.
             var isBetter =
                 best == null
                 || (!bestIsFullyPacked && isFullyPacked)
                 || (
                     isFullyPacked == bestIsFullyPacked && (
-                        volume < bestVolume ||
-                        (volume == bestVolume && tiebreaker > bestTiebreaker)
+                        packedPercentage > bestPackedPercentage ||
+                        (packedPercentage == bestPackedPercentage && volume < bestVolume)
                     )
                 );
             
             if (isBetter)
             {
                 best = result;
+                bestPackedPercentage = packedPercentage;
                 bestVolume = volume;
-                bestTiebreaker = tiebreaker;
             }
         }
 

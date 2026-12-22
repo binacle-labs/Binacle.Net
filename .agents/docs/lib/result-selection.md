@@ -1,7 +1,7 @@
 ---
 id: lib/result-selection
 description: IResultSelector, IResultSelectionStrategy, and the three selection strategies — scoring rules, tie-breaking, and how tests verify them
-verified: 2026-09-28
+verified: 2026-12-23
 check: Strategy class names, scoring rules and the strict > comparison match lib/src/Binacle.Lib/ResultSelection/; the DI registration matches api/src/Binacle.Net/ExtensionMethods/ServiceCollectionExtensions.cs; the fixture signature and Scenario members match lib/test/Binacle.Lib.UnitTests/ResultSelectionTestingFixture.cs and lib/data/Binacle.Lib.Data/ResultSelection/Scenario.cs
 also_update:
   - api/service
@@ -75,8 +75,16 @@ Used by: `BinacleService.SmallestBinAsync`.
 
 Priority order:
 1. FullyPacked beats non-FullyPacked
-2. Among same status: smaller bin volume wins
-3. Tie on volume: higher `PackedItemsVolumePercentage` wins
+2. Among same status: higher `PackedItemsVolumePercentage` wins - the bin that took the most of the order
+3. Tie on that: smaller bin volume wins
+
+Among fully-packed results step 2 always ties at 100, so the smallest bin wins.
+
+**Do not drop step 1 as redundant.** The percentage is rounded to two decimals, so a bin that left one tiny item
+out can read 100 and would beat a larger bin that took everything.
+
+`fit/smallest-bin` runs this strategy too. For a bin that failed a fit the percentage only says how far the run
+got (`$api/v4`), so the bin that comes back with a "no" carries no meaning.
 
 ### BestBin_v2
 
@@ -86,7 +94,7 @@ Used by: `BinacleService.BestBinAsync`, behind `pack/best-bin` and `pack/best-bi
 
 It agrees with `SmallestBin_v2` whenever some bin packs fully: the +1000 bonus puts fully-packed results first
 in both, and among those the least roomy bin is also the most filled. They diverge only when nothing packs
-fully — this one then takes the highest utilization, `SmallestBin_v2` the least volume.
+fully — this one then takes the highest utilization, `SmallestBin_v2` the bin that took the most of the order.
 
 ## How tests verify selection
 

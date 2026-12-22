@@ -5,6 +5,7 @@
 ### ⚙️ Core Changes
 - **A null `bins` or `items` now returns a 400 that names the field, on V3 and V4.** So does a null inside either list. Before, they returned a 500. The message is such as `'items[1]' must not be null.`  
 - **On V4, a null `id`, `parameters` or `bin` is now a 400 instead of a 422.** A null counts as a missing value, and a missing field is already a 400. On V3 a null `id` or `parameters` is still a 422. A null `algorithm` is still a 422 on both.  
+- **On V4, `pack/smallest-bin` now returns the bin that packs the most of the items when no bin packs them all.** The most is counted by volume, and on a tie the smaller bin wins. Before, it returned the smallest bin, even with nothing packed in it. When a bin packs everything, the answer is the same as before. `fit/smallest-bin` uses the same rule, so when the items fit in no bin, the bin it returns can be a different one. Whether they fit does not change. `pack/best-bin` is unchanged.  
 
 ## [3.2.0] - 2026-11-22
 

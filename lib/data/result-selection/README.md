@@ -9,7 +9,7 @@ of already-computed results and the one the selector is expected to choose. One 
 
 - `BestAlgorithm/` - pick the best result across algorithms.
 - `BestBin/` - pick the best bin.
-- `SmallestBin/` - pick the smallest bin that still fits.
+- `SmallestBin/` - pick the smallest bin that packs everything, or else the one that packs the most.
 
 A new JSON file is embedded on its own, but is not read until its key is added to that set's
 `DataProvider.Keys` in `Binacle.Lib.Data`.

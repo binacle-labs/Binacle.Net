@@ -139,8 +139,7 @@ public class PackCustomBestBinBehavior : BehaviourTestsBase
 		await base.PackRequest_Validate(routePath, request, result => result.AlgorithmUsed.ShouldBe("FFD"));
 	}
 
-	// The distinguishing behaviour: when nothing packs fully, best-bin takes the highest utilization while
-	// smallest-bin would take the smaller bin. bin_dense packs 8 cubes (85.03%), bin_small only 1 (72.90%).
+	// bin_dense packs 8 cubes and is 85.03% full, bin_small packs 1 and is 72.90% full.
 	[Fact(DisplayName = $"POST {routePath}. When Nothing Fully Packs, Returns The Highest Utilization Bin")]
 	public async Task Post_WhenNothingFullyPacks_ReturnsHighestUtilizationBin()
 	{
@@ -162,6 +161,32 @@ public class PackCustomBestBinBehavior : BehaviourTestsBase
 		{
 			result.Status.ShouldBe(BinPackResultStatus.PartiallyPacked);
 			result.Bin.ID.ShouldBe("bin_dense");
+		});
+	}
+
+	// Where best-bin and smallest-bin differ: bin_tight packs 1 cube and is 72.90% full, bin_roomy packs 8 and
+	// is 37.32% full. smallest-bin returns bin_roomy.
+	[Fact(DisplayName = $"POST {routePath}. When Nothing Fully Packs, Returns The Fullest Bin Over The One That Packs The Most")]
+	public async Task Post_WhenNothingFullyPacks_ReturnsFullestBinOverTheOneThatPacksTheMost()
+	{
+		var request = new PackCustomBestBinRequest
+		{
+			Parameters = new() { Algorithm = Algorithm.FFD },
+			Bins =
+			[
+				new() { ID = "bin_tight", Length = 10, Width = 10, Height = 10 },
+				new() { ID = "bin_roomy", Length = 25, Width = 25, Height = 25 },
+			],
+			Items =
+			[
+				new() { ID = "cube", Quantity = 9, Length = 9, Width = 9, Height = 9 },
+				new() { ID = "huge", Quantity = 1, Length = 50, Width = 50, Height = 50 },
+			]
+		};
+		await base.PackRequest_Validate(routePath, request, result =>
+		{
+			result.Status.ShouldBe(BinPackResultStatus.PartiallyPacked);
+			result.Bin.ID.ShouldBe("bin_tight");
 		});
 	}
 
