@@ -25,6 +25,7 @@ Add request/response types under `api/src/Binacle.Net/v4/Contracts/`.
 
 Request types should use the relevant `IWith*` interfaces (`IWithBin`, `IWithBins`, `IWithItems`, `IWithOperationParameters`).
 See `$api/v4/contracts` for the full interface table and a concrete example request class.
+Put `[JsonNotNull]` on every list, class and ID the request declares.
 Add a FluentValidation validator in the same file.
 Add OpenAPI examples next to the contract types — see `$api/v4/contracts` for the pattern.
 Example classes use `RequestExample<T>`, `ResponseExamples<T>` from `OpenApiExamples.ExtensionMethods`.

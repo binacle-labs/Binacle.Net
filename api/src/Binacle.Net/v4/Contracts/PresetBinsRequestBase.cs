@@ -1,4 +1,5 @@
 using Binacle.Net.Kernel.OpenApi.Helpers;
+using Binacle.Net.Kernel.Serialization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using OpenApiExamples.Abstractions;
@@ -9,9 +10,11 @@ namespace Binacle.Net.v4.Contracts;
 #pragma warning disable CS1591
 public abstract class PresetBinsRequestBase : IWithOperationParameters, IWithItems
 {
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Parameters)]
 	public required OperationParameters Parameters { get; set; }
 	
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Items)]
 	public required List<Box> Items { get; set; }
 }

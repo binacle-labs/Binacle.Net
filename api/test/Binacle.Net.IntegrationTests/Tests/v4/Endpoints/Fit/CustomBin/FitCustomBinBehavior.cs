@@ -63,6 +63,20 @@ public class FitCustomBinBehavior : BehaviourTestsBase
 		);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null Field, Returns 400 BadRequest")]
+	[InlineData(nameof(FitCustomBinRequest.Bin))]
+	[InlineData(nameof(FitCustomBinRequest.Items))]
+	[InlineData($"{nameof(FitCustomBinRequest.Items)}[1]")]
+	[InlineData(nameof(FitCustomBinRequest.Parameters))]
+	[InlineData($"{nameof(FitCustomBinRequest.Bin)}.{nameof(Bin.ID)}")]
+	[InlineData($"{nameof(FitCustomBinRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullField_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath,
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{

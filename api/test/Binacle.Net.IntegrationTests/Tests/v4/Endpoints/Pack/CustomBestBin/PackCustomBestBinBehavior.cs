@@ -75,6 +75,21 @@ public class PackCustomBestBinBehavior : BehaviourTestsBase
 		await base.Request_Returns_422UnprocessableContent(routePath, this.sampleRequest);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null Field, Returns 400 BadRequest")]
+	[InlineData(nameof(PackCustomBestBinRequest.Bins))]
+	[InlineData($"{nameof(PackCustomBestBinRequest.Bins)}[1]")]
+	[InlineData(nameof(PackCustomBestBinRequest.Items))]
+	[InlineData($"{nameof(PackCustomBestBinRequest.Items)}[1]")]
+	[InlineData(nameof(PackCustomBestBinRequest.Parameters))]
+	[InlineData($"{nameof(PackCustomBestBinRequest.Bins)}[1].{nameof(Bin.ID)}")]
+	[InlineData($"{nameof(PackCustomBestBinRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullField_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath,
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{

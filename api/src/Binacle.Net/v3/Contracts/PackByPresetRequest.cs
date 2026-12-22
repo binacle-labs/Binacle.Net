@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Binacle.Net.Kernel.OpenApi.Helpers;
+using Binacle.Net.Kernel.Serialization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using OpenApiExamples;
@@ -14,6 +15,7 @@ public class PackByPresetRequest : IWithPackingParameters, IWithItems
 	[Description(SchemaDescriptions.Parameters)]
 	public required PackRequestParameters Parameters { get; set; } 
 	
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Items)]
 	public required List<Box> Items { get; set; } 
 }

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Binacle.Net;
 using Binacle.Net.DiagnosticsModule;
 using Binacle.Net.ExtensionMethods;
@@ -7,6 +8,7 @@ using Binacle.Net.Kernel.Cors;
 using Binacle.Net.Kernel.Features;
 using Binacle.Net.Kernel.Instance;
 using Binacle.Net.Kernel.OpenApi.ExtensionsMethods;
+using Binacle.Net.Kernel.Serialization;
 using Binacle.Net.ServiceModule;
 using Binacle.Net.Services;
 using Binacle.Net.UIModule;
@@ -90,6 +92,8 @@ public static class Program
 		{
 			options.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
 			options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+			options.SerializerOptions.TypeInfoResolver = options.SerializerOptions.TypeInfoResolver!
+				.WithAddedModifier(JsonNotNullAttribute.Modifier);
 		});
 		builder.Services.Configure<JsonOptions>(options =>
 		{

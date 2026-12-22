@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### ⚙️ Core Changes
+- **A null `bins` or `items` now returns a 400 that names the field, on V3 and V4.** So does a null inside either list. Before, they returned a 500. The message is such as `'items[1]' must not be null.`  
+- **On V4, a null `id`, `parameters` or `bin` is now a 400 instead of a 422.** A null counts as a missing value, and a missing field is already a 400. On V3 a null `id` or `parameters` is still a 422. A null `algorithm` is still a 422 on both.  
+
 ## [3.2.0] - 2026-11-22
 
 ### ⚙️ Core Changes

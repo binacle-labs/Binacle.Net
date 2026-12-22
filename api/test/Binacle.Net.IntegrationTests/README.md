@@ -29,7 +29,8 @@ rest - live in `Tests/<version>/Abstractions/BehaviourTestsBase.cs`, one per ver
 `NegativeRequest.cs` sits beside them at the project root, shared by both versions. It sends a valid typed
 request with one field replaced by raw JSON, which is how a value the C# type cannot hold - an unknown enum,
 an ordinal - reaches the endpoint. The field is named with `nameof`, so a renamed property is a build error
-rather than a test that quietly passes on nothing.
+rather than a test that quietly passes on nothing. It also sends a null in a named field and checks that the
+answer names that field.
 
 ## 🧩 Fixtures
 

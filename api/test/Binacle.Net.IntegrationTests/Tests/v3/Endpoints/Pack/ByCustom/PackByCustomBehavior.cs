@@ -105,6 +105,29 @@ public class PackByCustomBehavior : Abstractions.BehaviourTestsBase
 		);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null List Or Null In List, Returns 400 BadRequest")]
+	[InlineData(nameof(PackByCustomRequest.Bins))]
+	[InlineData($"{nameof(PackByCustomRequest.Bins)}[1]")]
+	[InlineData(nameof(PackByCustomRequest.Items))]
+	[InlineData($"{nameof(PackByCustomRequest.Items)}[1]")]
+	public Task Post_WithNullListOrNullInList_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath,
+			this.sampleRequest,
+			field
+		);
+
+	[Theory(DisplayName = $"POST {routePath}. With Null Parameters Or ID, Returns 422 UnprocessableContent")]
+	[InlineData(nameof(PackByCustomRequest.Parameters))]
+	[InlineData($"{nameof(PackByCustomRequest.Bins)}[1].{nameof(Bin.ID)}")]
+	[InlineData($"{nameof(PackByCustomRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullParametersOrID_Returns_422UnprocessableContent(string field)
+		=> base.RequestWithNullField_Returns_422UnprocessableContent(
+			routePath,
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{

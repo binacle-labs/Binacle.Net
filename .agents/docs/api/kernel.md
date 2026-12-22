@@ -1,8 +1,8 @@
 ---
 id: api/kernel
 description: Binacle.Net.Kernel — shared patterns used by all API projects and modules
-verified: 2026-11-20
-check: IApiMarker and the registration helpers match api/src/Binacle.Net.Kernel/; the endpoint interface and convention tables match Endpoints/EndpointDefinitions.cs, Endpoints/EndpointConventions.cs and the registrar in Endpoints/ExtensionMethods/; both AddHealthCheck overloads still live in HealthChecks/ExtensionMethods/HealthCheckServiceCollectionExtensions.cs and grep for `AddHealthChecks()` across api/src still hits only DiagnosticsModule/ModuleDefinition.cs; Serialization/ still holds JsonStringNullableEnumConverter.cs (the factory, the internal NullableEnumConverter<T>, the internal EnumValueReader) and JsonEnumValueException.cs, and OpenApi/Transformers/EnumStringsSchemaTransformer.cs still matches on JsonStringEnumConverter and JsonStringNullableEnumConverter and only lists member names for the second; every section here names a type that still exists under Kernel/, and every folder under Kernel/ has a section
+verified: 2026-12-23
+check: IApiMarker and the registration helpers match api/src/Binacle.Net.Kernel/; the endpoint interface and convention tables match Endpoints/EndpointDefinitions.cs, Endpoints/EndpointConventions.cs and the registrar in Endpoints/ExtensionMethods/; both AddHealthCheck overloads still live in HealthChecks/ExtensionMethods/HealthCheckServiceCollectionExtensions.cs and grep for `AddHealthChecks()` across api/src still hits only DiagnosticsModule/ModuleDefinition.cs; Serialization/ still holds JsonStringNullableEnumConverter.cs (the factory, the internal NullableEnumConverter<T>, the internal EnumValueReader) and JsonEnumValueException.cs, plus JsonNotNullAttribute.cs (whose Modifier Program.cs adds to the TypeInfoResolver) and JsonNullValueException.cs, and OpenApi/Transformers/EnumStringsSchemaTransformer.cs still matches on JsonStringEnumConverter and JsonStringNullableEnumConverter and only lists member names for the second; every section here names a type that still exists under Kernel/, and every folder under Kernel/ has a section
 also_update:
   - api/endpoints
 paths:
@@ -34,7 +34,8 @@ What `ValidateAsync()` returns before calling your handler:
 
 | Condition | Response |
 |---|---|
-| JSON parse error | `400` with `"Invalid JSON Format"` problem details |
+| JSON parse error, missing field or wrong type | `400` with `"Invalid JSON Format"` problem details |
+| Null in a `[JsonNotNull]` property (`JsonNullValueException`) | the same `400`; the detail names the field - see Serialization below |
 | Null body | `400` with `"Malformed Request"` problem details |
 | Unknown enum value (`JsonEnumValueException`) | `422`, keyed and worded like a missing value — see Serialization below |
 | Validation failure | `422` with FluentValidation field errors |
@@ -367,9 +368,13 @@ Sqlite, Npgsql) registers its own. The registered names, tags and the endpoint a
 
 ## Serialization
 
-`Kernel/Serialization/` holds two files — `JsonStringNullableEnumConverter.cs` and `JsonEnumValueException.cs`
-— for a **nullable enum** written as a string. Namespace `Binacle.Net.Kernel.Serialization`. Nothing here is
-registered in DI or added to `JsonSerializerOptions`; the converter is placed per property with
+`Kernel/Serialization/`, namespace `Binacle.Net.Kernel.Serialization`, holds two features: nullable enums and
+refused nulls.
+
+### Nullable enums
+
+`JsonStringNullableEnumConverter.cs` and `JsonEnumValueException.cs`, for a **nullable enum** written as a string.
+Neither is registered in DI or added to `JsonSerializerOptions`; the converter is placed per property with
 `[JsonConverter]`.
 
 ```csharp
@@ -398,3 +403,15 @@ converter leaves the schema alone. See `$api/openapi`.
 
 Placed on v3 `PackRequestParameters` and `FitRequestParameters`, v4 `OperationParameters`, and the ServiceModule
 admin account and subscription contracts.
+
+### Refused nulls
+
+`[JsonNotNull]` on a property refuses a JSON null for it and, when it is a list, a null inside it. System.Text.Json
+lets both through whatever the C# type says. It throws `JsonNullValueException`, a `JsonException` whose message
+names the field as the client wrote it: `'items[1].id' must not be null.`
+
+The attribute works through `JsonNotNullAttribute.Modifier`, which `Program.cs` adds to the `TypeInfoResolver` of
+the HTTP JSON options. Options without the modifier ignore the attribute.
+
+Which contract properties carry it is in `$api/v4/contracts`. Why it is not the app-wide .NET setting is
+`$api/decisions#D8`.

@@ -101,6 +101,26 @@ public class PackByPresetBehavior:  Abstractions.BehaviourTestsBase
 		);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null List Or Null In List, Returns 400 BadRequest")]
+	[InlineData(nameof(PackByPresetRequest.Items))]
+	[InlineData($"{nameof(PackByPresetRequest.Items)}[1]")]
+	public Task Post_WithNullListOrNullInList_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath.Replace("{preset}", PresetKeys.Sample),
+			this.sampleRequest,
+			field
+		);
+
+	[Theory(DisplayName = $"POST {routePath}. With Null Parameters Or ID, Returns 422 UnprocessableContent")]
+	[InlineData(nameof(PackByPresetRequest.Parameters))]
+	[InlineData($"{nameof(PackByPresetRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullParametersOrID_Returns_422UnprocessableContent(string field)
+		=> base.RequestWithNullField_Returns_422UnprocessableContent(
+			routePath.Replace("{preset}", PresetKeys.Sample),
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{

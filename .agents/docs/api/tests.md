@@ -1,7 +1,7 @@
 ---
 id: api/tests
 description: api/test integration tests — layout, v3/v4 HTTP conventions, validBinId, preset keys, special bins, base-class asserts, and test host config
-verified: 2026-12-18
+verified: 2026-12-23
 check: Test folders mirror api/src/Binacle.Net/v{3,4}/Endpoints/ exactly, each holding one behaviour file and no scenario file; the sample scenario test and SampleScenario.cs match the base classes; validBinId, PresetKeys, special bins, base-class asserts, and the ServiceModule fixture's seeding helpers match api/test/ source
 also_update:
   - shared
@@ -226,6 +226,10 @@ naming policy, and assert the key is on the payload before replacing it:
 |---|---|---|
 | core, `NegativeRequest.cs` at the project root | `Post_WithFieldValue_Returns_422UnprocessableContent`, reached through each base class's `RequestWithFieldValue_Returns_422UnprocessableContent` | the base class takes `params string[]` of `nameof` segments and passes the array on, so any depth works - `nameof(FitPresetBinRequest.Parameters), nameof(OperationParameters.Algorithm)` |
 | ServiceModule, `Endpoints/Admin/AdminEndpointsTestsBase.cs` | `SendWithFieldValueAsync` | one `nameof` and the HTTP verb; the contracts there are flat |
+
+`NegativeRequest` also has `Post_WithNullField_Returns_400BadRequest` and, for v3, `..._422UnprocessableContent`.
+They take the field as one string built with `nameof`, such as `$"{nameof(PackCustomBinRequest.Items)}[1].{nameof(Box.ID)}"`,
+set it to null, and check that the response names it. Every fit and pack route runs them.
 
 Each version's `BehaviourTestsBase` forwards to `NegativeRequest` rather than holding its own copy, because v3
 and v4 differ in the request shape and not in how a field is broken.

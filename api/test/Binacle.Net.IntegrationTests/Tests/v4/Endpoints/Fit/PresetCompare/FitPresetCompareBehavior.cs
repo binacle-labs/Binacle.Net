@@ -68,6 +68,18 @@ public class FitPresetCompareBehavior : BehaviourTestsBase
 		);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null Field, Returns 400 BadRequest")]
+	[InlineData(nameof(FitPresetCompareRequest.Items))]
+	[InlineData($"{nameof(FitPresetCompareRequest.Items)}[1]")]
+	[InlineData(nameof(FitPresetCompareRequest.Parameters))]
+	[InlineData($"{nameof(FitPresetCompareRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullField_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath.Replace("{preset}", PresetKeys.Sample),
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{

@@ -1,4 +1,5 @@
 using Binacle.Net.Kernel.OpenApi.Helpers;
+using Binacle.Net.Kernel.Serialization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using OpenApiExamples;
@@ -15,9 +16,11 @@ public class FitByCustomRequest : IWithFittingParameters, IWithBins, IWithItems
 	[Description(SchemaDescriptions.Parameters)]
 	public required FitRequestParameters Parameters { get; set; } 
 	
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Bins)]
 	public required List<Bin> Bins { get; set; }
 	
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Items)]
 	public required List<Box> Items { get; set; } 
 }

@@ -150,6 +150,12 @@ public abstract partial class BehaviourTestsBase
 		);
 	}
 
+	protected Task RequestWithNullField_Returns_400BadRequest<TRequest>(string url, TRequest request, string field)
+		=> NegativeRequest.Post_WithNullField_Returns_400BadRequest(this.Sut, url, request, field);
+
+	protected Task RequestWithNullField_Returns_422UnprocessableContent<TRequest>(string url, TRequest request, string field)
+		=> NegativeRequest.Post_WithNullField_Returns_422UnprocessableContent(this.Sut, url, request, field);
+
 	protected static Bin SampleScenarioBin()
 		=> new()
 		{

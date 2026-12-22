@@ -1,4 +1,5 @@
 using Binacle.Net.Kernel.OpenApi.Helpers;
+using Binacle.Net.Kernel.Serialization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using OpenApiExamples.Abstractions;
@@ -10,12 +11,15 @@ namespace Binacle.Net.v4.Contracts;
 
 public abstract class CustomBinsRequestBase : IWithOperationParameters, IWithBins, IWithItems
 {
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Parameters)]
 	public required OperationParameters Parameters { get; set; }
 	
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Bins)]
 	public required List<Bin> Bins { get; set; }
 	
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Items)]
 	public required List<Box> Items { get; set; }
 }

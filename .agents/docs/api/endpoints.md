@@ -1,7 +1,7 @@
 ---
 id: api/endpoints
 description: Endpoint pattern, registration, request validation flow, and route groups for v3 and v4
-verified: 2026-09-29
+verified: 2026-12-23
 check: IGroupedEndpoint hierarchy matches api/src/Binacle.Net.Kernel/Endpoints/
 also_update:
   - api/kernel
@@ -102,6 +102,8 @@ It handles JSON binding and FluentValidation:
 |---|---|
 | Malformed JSON | `400 Bad Request` |
 | Null body | `400 Bad Request` |
+| Missing field or wrong type | `400 Bad Request` |
+| Null in a `[JsonNotNull]` property | `400 Bad Request` |
 | Unknown enum value in the body | `422 UnprocessableEntity` |
 | Validation failure | `422 UnprocessableEntity` |
 | Any other exception while binding | `500 Internal Server Error` |

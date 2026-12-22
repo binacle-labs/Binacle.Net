@@ -12,4 +12,4 @@ module, so a feature's tests stay next to that feature and nothing reaches acros
 | `Network/` | `IPEntry` - how a configured IP entry is read, and what each spelling admits |
 | `OpenApi/` | The document, operation and schema transformers - what each one writes into the generated document |
 | `Paths/` | `ReservedPathOptions` - which paths modules reserve, and what each prefix matches |
-| `Serialization/` | `JsonStringNullableEnumConverter` - how a request enum value is read, and what an unknown one does |
+| `Serialization/` | `JsonStringNullableEnumConverter` - how a request enum value is read, and what an unknown one does - and `JsonNotNullAttribute` - which nulls are refused, and what the message says |

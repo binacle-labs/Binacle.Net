@@ -68,6 +68,21 @@ public class PackCustomSmallestBinBehavior : BehaviourTestsBase
 		);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null Field, Returns 400 BadRequest")]
+	[InlineData(nameof(PackCustomSmallestBinRequest.Bins))]
+	[InlineData($"{nameof(PackCustomSmallestBinRequest.Bins)}[1]")]
+	[InlineData(nameof(PackCustomSmallestBinRequest.Items))]
+	[InlineData($"{nameof(PackCustomSmallestBinRequest.Items)}[1]")]
+	[InlineData(nameof(PackCustomSmallestBinRequest.Parameters))]
+	[InlineData($"{nameof(PackCustomSmallestBinRequest.Bins)}[1].{nameof(Bin.ID)}")]
+	[InlineData($"{nameof(PackCustomSmallestBinRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullField_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath,
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{

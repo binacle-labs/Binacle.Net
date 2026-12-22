@@ -1,7 +1,7 @@
 ---
 id: api/v4/contracts
 description: Request/response contract types, validators, and OpenAPI examples for v4 (v3 follows the same shape)
-verified: 2026-09-29
+verified: 2026-12-23
 check: Types and validators match api/src/Binacle.Net/v4/Contracts/; mappers match v4/ExtensionMethods/; every enum named here resolves to the assembly it is attributed to, and the BinResponseBase.From body matches field for field
 also_update:
   - api/v4
@@ -24,6 +24,19 @@ These compose request types. Each one carries a validator in the same file.
 | `IWithBins` | `List<Bin> Bins` | not null, not empty, all IDs unique, valid dimensions and ID per bin |
 | `IWithItems` | `List<Box> Items` | not null, not empty, all IDs unique, valid dimensions/quantity per item, no volume overflow |
 | `IWithOperationParameters` | `OperationParameters Parameters` | not null, algorithm value valid |
+
+### Nulls are refused before the validators
+
+`[JsonNotNull]` (`$api/kernel`, Serialization) turns a null into a 400 while the body is read, so the validators
+never see one. It goes on the class that declares the property, not on the interface.
+
+| Version | Properties that carry it |
+|---|---|
+| v4 | `Parameters`, `Bin`, `Bins`, `Items` on the request base classes; `ID` on `Bin` and `Box` |
+| v3 | `Bins`, `Items` only. A null `Parameters` or `ID` stays a 422, because v3 is frozen |
+
+**Every list in a request needs it.** The validators read the list without a null check, so a null that gets
+through is a 500. `RequestNotNullTests` in `Binacle.Net.UnitTests` fails on a list without it.
 
 ## Request Base Classes
 

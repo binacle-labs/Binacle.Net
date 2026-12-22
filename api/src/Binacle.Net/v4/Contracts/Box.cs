@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Binacle.Net.Kernel.OpenApi.Attributes;
+using Binacle.Net.Kernel.Serialization;
 
 namespace Binacle.Net.v4.Contracts;
 
@@ -8,6 +9,7 @@ namespace Binacle.Net.v4.Contracts;
 [Description("An item to pack or fit, with its dimensions and quantity.")]
 public class Box : IWithID, IWithDimensions, IWithQuantity, IIdentifiableItem
 {
+	[JsonNotNull]
 	[Description(SchemaDescriptions.Id)]
 	public required string ID { get; set; } 
 	

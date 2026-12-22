@@ -68,6 +68,21 @@ public class FitCustomCompareBehavior : BehaviourTestsBase
 		);
 	}
 
+	[Theory(DisplayName = $"POST {routePath}. With Null Field, Returns 400 BadRequest")]
+	[InlineData(nameof(FitCustomCompareRequest.Bins))]
+	[InlineData($"{nameof(FitCustomCompareRequest.Bins)}[1]")]
+	[InlineData(nameof(FitCustomCompareRequest.Items))]
+	[InlineData($"{nameof(FitCustomCompareRequest.Items)}[1]")]
+	[InlineData(nameof(FitCustomCompareRequest.Parameters))]
+	[InlineData($"{nameof(FitCustomCompareRequest.Bins)}[1].{nameof(Bin.ID)}")]
+	[InlineData($"{nameof(FitCustomCompareRequest.Items)}[1].{nameof(Box.ID)}")]
+	public Task Post_WithNullField_Returns_400BadRequest(string field)
+		=> base.RequestWithNullField_Returns_400BadRequest(
+			routePath,
+			this.sampleRequest,
+			field
+		);
+
 	[Fact(DisplayName = $"POST {routePath}. Without Items, Returns 422 UnprocessableContent")]
 	public async Task Post_WithoutItems_Returns_422UnprocessableContent()
 	{
