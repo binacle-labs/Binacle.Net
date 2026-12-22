@@ -55,7 +55,6 @@ internal class PresetCompare : IGroupedEndpoint<ApiV4EndpointGroup>
 		BindingResult<FitPresetCompareRequest> bindingResult,
 		IOptions<BinPresetOptions> presetOptions,
 		IBinacleService binacleService,
-		ILogger<PresetCompare> logger,
 		CancellationToken cancellationToken = default
 	)
 	{
@@ -66,28 +65,13 @@ internal class PresetCompare : IGroupedEndpoint<ApiV4EndpointGroup>
 				return Results.NotFound(null);
 			}
 
-			var algorithm = request.Parameters.GetAlgorithm();
-
-			IDictionary<string, OperationResult> results = null!;
-			if (algorithm.HasValue)
-			{
-				results = await binacleService.MultipleBinsAsync(
-					algorithm.Value,
-					presetOption.Bins,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
-			else
-			{
-				results = await binacleService.MultipleBinsAsync(
-					presetOption.Bins,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
+			var results = await binacleService.MultipleBinsAsync(
+				request.Parameters.GetAlgorithm(),
+				presetOption.Bins,
+				request.Items,
+				request.Parameters.ForFittingOperation(),
+				cancellationToken
+			);
 
 			using (var responseActivity = Diagnostics.ActivitySource.StartActivity("create response"))
 			{

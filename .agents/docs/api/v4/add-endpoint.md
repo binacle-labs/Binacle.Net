@@ -67,7 +67,6 @@ internal class MyEndpoint : IGroupedEndpoint<ApiV4EndpointGroup>
     internal static async Task<IResult> HandleAsync(
         BindingResult<MyRequest> bindingResult,
         IBinacleService binacleService,
-        ILogger<MyEndpoint> logger,
         CancellationToken cancellationToken = default
     )
     {
@@ -135,7 +134,7 @@ See `PresetBin.cs` in the existing v4 endpoints for a working example.
 See `$api/service` for the full method reference and call pattern.
 Quick reference: single bin → `SingleBinAsync`, multiple bins → `MultipleBinsAsync`, smallest bin → `SmallestBinAsync`,
 fullest bin → `BestBinAsync`.
-Each has an explicit-algorithm overload and an auto-select overload.
+Each takes an `Algorithm?`: pass `request.Parameters.GetAlgorithm()`. `null` runs every algorithm and keeps the best.
 
 To understand how the service runs algorithms and picks results, see `$lib/processors`
 and `$lib/result-selection`.

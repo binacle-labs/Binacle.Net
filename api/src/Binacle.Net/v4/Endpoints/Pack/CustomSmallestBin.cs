@@ -47,34 +47,18 @@ internal class CustomSmallestBin : IGroupedEndpoint<ApiV4EndpointGroup>
 	internal static async Task<IResult> HandleAsync(
 		BindingResult<PackCustomSmallestBinRequest> bindingResult,
 		IBinacleService binacleService,
-		ILogger<CustomSmallestBin> logger,
 		CancellationToken cancellationToken = default
 	)
 	{
 		return await bindingResult.ValidateAsync(async request =>
 		{
-			var algorithm = request.Parameters.GetAlgorithm();
-			
-			OperationResult result = null!;
-			if (algorithm.HasValue)
-			{
-				result = await binacleService.SmallestBinAsync(
-					algorithm.Value,
-					request.Bins,
-					request.Items,
-					request.Parameters.ForPackingOperation(),
-					cancellationToken
-				);
-			}
-			else
-			{
-				result = await binacleService.SmallestBinAsync(
-					request.Bins,
-					request.Items,
-					request.Parameters.ForPackingOperation(),
-					cancellationToken
-				);
-			}
+			var result = await binacleService.SmallestBinAsync(
+				request.Parameters.GetAlgorithm(),
+				request.Bins,
+				request.Items,
+				request.Parameters.ForPackingOperation(),
+				cancellationToken
+			);
 			
 			using (var responseActivity = Diagnostics.ActivitySource.StartActivity("create response"))
 			{

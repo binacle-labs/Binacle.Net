@@ -55,7 +55,6 @@ internal class PresetSmallestBin : IGroupedEndpoint<ApiV4EndpointGroup>
 		BindingResult<FitPresetSmallestBinRequest> bindingResult,
 		IOptions<BinPresetOptions> presetOptions,
 		IBinacleService binacleService,
-		ILogger<PresetSmallestBin> logger,
 		CancellationToken cancellationToken = default
 	)
 	{
@@ -66,28 +65,13 @@ internal class PresetSmallestBin : IGroupedEndpoint<ApiV4EndpointGroup>
 				return Results.NotFound(null);
 			}
 
-			var algorithm = request.Parameters.GetAlgorithm();
-
-			OperationResult result = null!;
-			if (algorithm.HasValue)
-			{
-				result = await binacleService.SmallestBinAsync(
-					algorithm.Value,
-					presetOption.Bins,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
-			else
-			{
-				result = await binacleService.SmallestBinAsync(
-					presetOption.Bins,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
+			var result = await binacleService.SmallestBinAsync(
+				request.Parameters.GetAlgorithm(),
+				presetOption.Bins,
+				request.Items,
+				request.Parameters.ForFittingOperation(),
+				cancellationToken
+			);
 
 			using (var responseActivity = Diagnostics.ActivitySource.StartActivity("create response"))
 			{

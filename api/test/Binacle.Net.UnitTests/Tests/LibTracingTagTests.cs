@@ -73,7 +73,7 @@ public class LibTracingTagTests : IDisposable
 		using (var root = this.testSource.StartActivity("test")!)
 		{
 			this.traceId = root.TraceId;
-			result = await service.SingleBinAsync(SmallBin(), Items(), parameters, TestContext.Current.CancellationToken);
+			result = await service.SingleBinAsync(null, SmallBin(), Items(), parameters, TestContext.Current.CancellationToken);
 		}
 
 		var lib = this.activities
@@ -85,7 +85,7 @@ public class LibTracingTagTests : IDisposable
 
 		var built = lib.Where(x => x.DisplayName == "build result").ToList();
 		built.Select(x => (string?)x.GetTagItem(PackingTags.ResultAlgorithm)).ShouldBe(
-			Enum.GetValues<Binacle.Packing.Algorithm>().Select(PackingTags.ToTag),
+			new[] { "ffd", "wfd", "bfd" },
 			ignoreOrder: true
 		);
 

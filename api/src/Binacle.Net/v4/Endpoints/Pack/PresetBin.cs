@@ -59,7 +59,6 @@ internal class PresetBin : IGroupedEndpoint<ApiV4EndpointGroup>
 		BindingResult<PackPresetBinRequest> bindingResult,
 		IOptions<BinPresetOptions> presetOptions,
 		IBinacleService binacleService,
-		ILogger<PresetBin> logger,
 		CancellationToken cancellationToken = default
 	)
 	{
@@ -70,28 +69,13 @@ internal class PresetBin : IGroupedEndpoint<ApiV4EndpointGroup>
 				return Results.NotFound(null);
 			}
 			
-			var algorithm = request.Parameters.GetAlgorithm();
-			
-			OperationResult result = null!;
-			if (algorithm.HasValue)
-			{
-				result = await binacleService.SingleBinAsync(
-					algorithm.Value,
-					binOption,
-					request.Items,
-					request.Parameters.ForPackingOperation(),
-					cancellationToken
-				);
-			}
-			else
-			{
-				result = await binacleService.SingleBinAsync(
-					binOption,
-					request.Items,
-					request.Parameters.ForPackingOperation(),
-					cancellationToken
-				);
-			}
+			var result = await binacleService.SingleBinAsync(
+				request.Parameters.GetAlgorithm(),
+				binOption,
+				request.Items,
+				request.Parameters.ForPackingOperation(),
+				cancellationToken
+			);
 			
 			using (var responseActivity = Diagnostics.ActivitySource.StartActivity("create response"))
 			{

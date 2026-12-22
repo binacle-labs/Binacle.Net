@@ -48,6 +48,13 @@ both sides with no transaction, and one-subscription-per-account is enforced in 
 **One `// TODO` rides with this:** `ApiUsageRateLimitingPolicy.cs:32`. There were two; the one in
 `AccountBindingResult.cs` went with `d0ba7823`.
 
+**One way to check a request.** The maintainer, 2026-12-22, on cleaning this up now or with this plan: "later".
+Suggested (agent, 2026-12-22): one helper that checks the account id, loads the account and hands it over. Get and
+delete, for account and subscription, do that by hand today. `AccountBindingResult` would use it too, with a
+`BindingResult` inside in place of its own copy of the body check. The two lists get a small helper for the page query.
+
+**Email case.** Creating an account saves the email in lowercase. Update and patch save it as typed.
+
 **Goes with the packing-only image split.** One answer places both.
 
 ## Done when

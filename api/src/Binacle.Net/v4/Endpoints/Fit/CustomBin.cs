@@ -47,34 +47,18 @@ internal class CustomBin : IGroupedEndpoint<ApiV4EndpointGroup>
 	internal static async Task<IResult> HandleAsync(
 		BindingResult<FitCustomBinRequest> bindingResult,
 		IBinacleService binacleService,
-		ILogger<CustomBin> logger,
 		CancellationToken cancellationToken = default
 	)
 	{
 		return await bindingResult.ValidateAsync(async request =>
 		{
-			var algorithm = request.Parameters.GetAlgorithm();
-			
-			OperationResult result = null!;
-			if (algorithm.HasValue)
-			{
-				result = await binacleService.SingleBinAsync(
-					algorithm.Value,
-					request.Bin,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
-			else
-			{
-				result = await binacleService.SingleBinAsync(
-					request.Bin,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
+			var result = await binacleService.SingleBinAsync(
+				request.Parameters.GetAlgorithm(),
+				request.Bin,
+				request.Items,
+				request.Parameters.ForFittingOperation(),
+				cancellationToken
+			);
 			
 			using (var responseActivity = Diagnostics.ActivitySource.StartActivity("create response"))
 			{

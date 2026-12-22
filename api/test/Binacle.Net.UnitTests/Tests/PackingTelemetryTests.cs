@@ -118,33 +118,21 @@ public class PackingTelemetryTests : IDisposable
 	)
 	{
 		var cancellationToken = TestContext.Current.CancellationToken;
-		var algorithm = Binacle.Packing.Algorithm.FFD;
+		Binacle.Packing.Algorithm? algorithm = withAlgorithm ? Binacle.Packing.Algorithm.FFD : null;
 
-		switch (mode, withAlgorithm)
+		switch (mode)
 		{
-			case ("single_bin", true):
+			case "single_bin":
 				await service.SingleBinAsync(algorithm, Bins()[1], Items(), parameters, cancellationToken);
 				break;
-			case ("single_bin", false):
-				await service.SingleBinAsync(Bins()[1], Items(), parameters, cancellationToken);
-				break;
-			case ("multiple_bins", true):
+			case "multiple_bins":
 				await service.MultipleBinsAsync(algorithm, Bins(), Items(), parameters, cancellationToken);
 				break;
-			case ("multiple_bins", false):
-				await service.MultipleBinsAsync(Bins(), Items(), parameters, cancellationToken);
-				break;
-			case ("smallest_bin", true):
+			case "smallest_bin":
 				await service.SmallestBinAsync(algorithm, Bins(), Items(), parameters, cancellationToken);
 				break;
-			case ("smallest_bin", false):
-				await service.SmallestBinAsync(Bins(), Items(), parameters, cancellationToken);
-				break;
-			case ("best_bin", true):
+			case "best_bin":
 				await service.BestBinAsync(algorithm, Bins(), Items(), parameters, cancellationToken);
-				break;
-			case ("best_bin", false):
-				await service.BestBinAsync(Bins(), Items(), parameters, cancellationToken);
 				break;
 		}
 	}
@@ -185,7 +173,7 @@ public class PackingTelemetryTests : IDisposable
 	{
 		var service = this.services.GetRequiredService<IBinacleService>();
 
-		var result = await service.BestBinAsync(Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
+		var result = await service.BestBinAsync(null, Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
 
 		var span = this.activities.Single(x => x.DisplayName == "pack best_bin");
 		span.GetTagItem(PackingTags.Operation).ShouldBe("pack");
@@ -204,7 +192,7 @@ public class PackingTelemetryTests : IDisposable
 	{
 		var service = this.services.GetRequiredService<IBinacleService>();
 
-		var result = await service.BestBinAsync(Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
+		var result = await service.BestBinAsync(null, Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
 
 		var duration = this.Measured(PackingMetrics.DurationName).ShouldHaveSingleItem();
 		duration.Value.ShouldBeGreaterThanOrEqualTo(0);
@@ -231,7 +219,7 @@ public class PackingTelemetryTests : IDisposable
 	{
 		var service = this.services.GetRequiredService<IBinacleService>();
 
-		await service.BestBinAsync(Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
+		await service.BestBinAsync(null, Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
 
 		var span = this.activities.Single(x => x.DisplayName == "pack best_bin");
 		span.Source.Version.ShouldNotBeNullOrEmpty();
@@ -283,7 +271,7 @@ public class PackingTelemetryTests : IDisposable
 	{
 		var service = this.services.GetRequiredService<IBinacleService>();
 
-		await service.BestBinAsync(Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
+		await service.BestBinAsync(null, Bins(), Items(), PackParameters(), TestContext.Current.CancellationToken);
 
 		var operation = this.activities.Single(x => x.DisplayName == "pack best_bin");
 		var channel = this.activities.Single(x => x.DisplayName == "queue packing_log");

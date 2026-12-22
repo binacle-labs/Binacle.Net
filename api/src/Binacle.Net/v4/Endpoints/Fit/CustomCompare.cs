@@ -47,34 +47,18 @@ internal class CustomCompare : IGroupedEndpoint<ApiV4EndpointGroup>
 	internal static async Task<IResult> HandleAsync(
 		BindingResult<FitCustomCompareRequest> bindingResult,
 		IBinacleService binacleService,
-		ILogger<CustomCompare> logger,
 		CancellationToken cancellationToken = default
 	)
 	{
 		return await bindingResult.ValidateAsync(async request =>
 		{
-			var algorithm = request.Parameters.GetAlgorithm();
-
-			IDictionary<string, OperationResult> results = null!;
-			if (algorithm.HasValue)
-			{
-				results = await binacleService.MultipleBinsAsync(
-					algorithm.Value,
-					request.Bins,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
-			else
-			{
-				results = await binacleService.MultipleBinsAsync(
-					request.Bins,
-					request.Items,
-					request.Parameters.ForFittingOperation(),
-					cancellationToken
-				);
-			}
+			var results = await binacleService.MultipleBinsAsync(
+				request.Parameters.GetAlgorithm(),
+				request.Bins,
+				request.Items,
+				request.Parameters.ForFittingOperation(),
+				cancellationToken
+			);
 
 			using (var responseActivity = Diagnostics.ActivitySource.StartActivity("create response"))
 			{

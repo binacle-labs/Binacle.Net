@@ -24,7 +24,7 @@ internal class BinacleService : IBinacleService
 	}
 
 	public ValueTask<OperationResult> SingleBinAsync<TBin, TBox, TParams>(
-		Algorithm algorithm,
+		Algorithm? algorithm,
 		TBin bin,
 		List<TBox> items,
 		TParams parameters,
@@ -34,20 +34,12 @@ internal class BinacleService : IBinacleService
 		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
 		where TParams : class, IOperationParameters, ILogParametersProvider
 	{
-		var result = this.algorithmFactory.Create(algorithm, bin, items).Execute(parameters);
-		return ValueTask.FromResult(result);
-	}
+		if (algorithm.HasValue)
+		{
+			var result = this.algorithmFactory.Create(algorithm.Value, bin, items).Execute(parameters);
+			return ValueTask.FromResult(result);
+		}
 
-	public ValueTask<OperationResult> SingleBinAsync<TBin, TBox, TParams>(
-		TBin bin,
-		List<TBox> items,
-		TParams parameters,
-		CancellationToken cancellationToken = default
-	)
-		where TBin : class, IWithID, IIdentifiableBin
-		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
-		where TParams : class, IOperationParameters, ILogParametersProvider
-	{
 		var results = this.algorithmProcessorFactory
 			.Create(items.Count)
 			.Process(bin, items, parameters, cancellationToken);
@@ -55,7 +47,7 @@ internal class BinacleService : IBinacleService
 	}
 
 	public ValueTask<IDictionary<string, OperationResult>> MultipleBinsAsync<TBin, TBox, TParams>(
-		Algorithm algorithm,
+		Algorithm? algorithm,
 		List<TBin> bins,
 		List<TBox> items,
 		TParams parameters,
@@ -65,30 +57,12 @@ internal class BinacleService : IBinacleService
 		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
 		where TParams : class, IOperationParameters, ILogParametersProvider
 	{
-		var results = this.binProcessorFactory
-			.Create(bins.Count, items.Count)
-			.Process(algorithm, bins, items, parameters, cancellationToken);
-		return ValueTask.FromResult(results);
-	}
-
-	public ValueTask<IDictionary<string, OperationResult>> MultipleBinsAsync<TBin, TBox, TParams>(
-		List<TBin> bins,
-		List<TBox> items,
-		TParams parameters,
-		CancellationToken cancellationToken = default
-	)
-		where TBin : class, IWithID, IIdentifiableBin
-		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
-		where TParams : class, IOperationParameters, ILogParametersProvider
-	{
-		var results = this.binProcessorFactory
-			.CreateMultiAlgorithm(bins.Count, items.Count)
-			.Process(bins, items, parameters, cancellationToken);
+		var results = this.ProcessBins(algorithm, bins, items, parameters, cancellationToken);
 		return ValueTask.FromResult(results);
 	}
 
 	public ValueTask<OperationResult> SmallestBinAsync<TBin, TBox, TParams>(
-		Algorithm algorithm,
+		Algorithm? algorithm,
 		List<TBin> bins,
 		List<TBox> items,
 		TParams parameters,
@@ -98,30 +72,12 @@ internal class BinacleService : IBinacleService
 		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
 		where TParams : class, IOperationParameters, ILogParametersProvider
 	{
-		var results = this.binProcessorFactory
-			.Create(bins.Count, items.Count)
-			.Process(algorithm, bins, items, parameters, cancellationToken);
-		return ValueTask.FromResult(this.resultSelector.SmallestBin(results));
-	}
-
-	public ValueTask<OperationResult> SmallestBinAsync<TBin, TBox, TParams>(
-		List<TBin> bins,
-		List<TBox> items,
-		TParams parameters,
-		CancellationToken cancellationToken = default
-	)
-		where TBin : class, IWithID, IIdentifiableBin
-		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
-		where TParams : class, IOperationParameters, ILogParametersProvider
-	{
-		var results = this.binProcessorFactory
-			.CreateMultiAlgorithm(bins.Count, items.Count)
-			.Process(bins, items, parameters, cancellationToken);
+		var results = this.ProcessBins(algorithm, bins, items, parameters, cancellationToken);
 		return ValueTask.FromResult(this.resultSelector.SmallestBin(results));
 	}
 
 	public ValueTask<OperationResult> BestBinAsync<TBin, TBox, TParams>(
-		Algorithm algorithm,
+		Algorithm? algorithm,
 		List<TBin> bins,
 		List<TBox> items,
 		TParams parameters,
@@ -131,25 +87,30 @@ internal class BinacleService : IBinacleService
 		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
 		where TParams : class, IOperationParameters, ILogParametersProvider
 	{
-		var results = this.binProcessorFactory
-			.Create(bins.Count, items.Count)
-			.Process(algorithm, bins, items, parameters, cancellationToken);
+		var results = this.ProcessBins(algorithm, bins, items, parameters, cancellationToken);
 		return ValueTask.FromResult(this.resultSelector.BestBin(results));
 	}
 
-	public ValueTask<OperationResult> BestBinAsync<TBin, TBox, TParams>(
+	private IDictionary<string, OperationResult> ProcessBins<TBin, TBox, TParams>(
+		Algorithm? algorithm,
 		List<TBin> bins,
 		List<TBox> items,
 		TParams parameters,
-		CancellationToken cancellationToken = default
+		CancellationToken cancellationToken
 	)
 		where TBin : class, IWithID, IIdentifiableBin
 		where TBox : class, IWithID, IWithQuantity, IIdentifiableItem
 		where TParams : class, IOperationParameters, ILogParametersProvider
 	{
-		var results = this.binProcessorFactory
+		if (algorithm.HasValue)
+		{
+			return this.binProcessorFactory
+				.Create(bins.Count, items.Count)
+				.Process(algorithm.Value, bins, items, parameters, cancellationToken);
+		}
+
+		return this.binProcessorFactory
 			.CreateMultiAlgorithm(bins.Count, items.Count)
 			.Process(bins, items, parameters, cancellationToken);
-		return ValueTask.FromResult(this.resultSelector.BestBin(results));
 	}
 }
