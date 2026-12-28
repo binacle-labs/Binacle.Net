@@ -8,6 +8,11 @@
 - **On V4, a null `id`, `parameters` or `bin` is now a 400 instead of a 422.** A null counts as a missing value, and a missing field is already a 400. On V3 a null `id` or `parameters` is still a 422. A null `algorithm` is still a 422 on both.  
 - **On V4, `pack/smallest-bin` now returns the bin that packs the most of the items when no bin packs them all.** The most is counted by volume, and on a tie the smaller bin wins. Before, it returned the smallest bin, even with nothing packed in it. When a bin packs everything, the answer is the same as before. `fit/smallest-bin` uses the same rule, so when the items fit in no bin, the bin it returns can be a different one. Whether they fit does not change. `pack/best-bin` is unchanged.  
 
+### 🏗️ Internal Work
+- **Patched a high-severity advisory in `Microsoft.Bcl.Cryptography`**, a denial of service. It comes in through the JWT package, and is now lifted to 10.0.16.  
+- **Minor and patch updates to the packages inside the image**: ASP.NET Core, Microsoft.Extensions and Microsoft.Data.Sqlite 10.0.16, OpenTelemetry 1.22.0, Serilog 4.4.2, Npgsql 10.0.4, Dapper 2.1.100 and Alpine.js 3.17.6.  
+- **Test and build dependencies updated**: Grpc.Tools 2.86.0, Google.Protobuf 3.37.1, the npm dev tools and the Ruby gems the Jekyll plugins are tested with.  
+
 ## [3.2.0] - 2026-11-22
 
 ### ⚙️ Core Changes

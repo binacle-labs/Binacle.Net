@@ -15,6 +15,9 @@ gem 'rubocop-rspec', require: false
 
 gem 'rspec', '~> 3.0'
 
+# Liquid 4 needs it but does not list it, so Jekyll fails to load without it.
+gem 'bigdecimal'
+
 # One bundle for every gem here. Bundler walks up from a gem's own directory and finds this file, so
 # `bundle exec rspec` works from inside any of them.
 gemspec path: 'jekyll-breadcrumb-trail'
