@@ -215,10 +215,25 @@ describe("clearing the stored choice", () => {
 });
 
 describe("merging settings over the defaults", () => {
-	test("a cookie domain on its own keeps the year-long expiry", () => {
-		const options = mergeOptions({ cookie: { domain: ".binacle.net" } });
+	test("a cookie domain on its own still writes a session cookie", () => {
+		const written = jest.spyOn(document, "cookie", "set");
 
-		expect(options.cookie.expires).toBe(365);
+		createStorage(mergeOptions({ cookie: { domain: ".binacle.net" } })).write("dark");
+
+		const last = written.mock.lastCall?.[0];
+		written.mockRestore();
+		expect(last).toContain("theme=dark");
+		expect(last).not.toContain("expires");
+	});
+
+	test("a number of days from the host is how long the cookie lasts", () => {
+		const written = jest.spyOn(document, "cookie", "set");
+
+		createStorage(mergeOptions({ cookie: { expires: 30 } })).write("dark");
+
+		const last = written.mock.lastCall?.[0];
+		written.mockRestore();
+		expect(last).toContain("expires=");
 	});
 
 	test("and keeps the domain", () => {
@@ -227,9 +242,15 @@ describe("merging settings over the defaults", () => {
 		expect(options.cookie.domain).toBe(".binacle.net");
 	});
 
-	test("the settings read off the document keep it too", () => {
+	test("the settings read off the document do too", () => {
 		document.documentElement.dataset.themeDomain = ".binacle.net";
+		const written = jest.spyOn(document, "cookie", "set");
 
-		expect(optionsFromDocument().cookie.expires).toBe(365);
+		createStorage(optionsFromDocument()).write("dark");
+
+		const last = written.mock.lastCall?.[0];
+		written.mockRestore();
+		expect(last).toContain("theme=dark");
+		expect(last).not.toContain("expires");
 	});
 });

@@ -142,7 +142,9 @@ the thing worth avoiding. It does not URI-decode, because only the two theme nam
 neither changes when encoded.
 
 **`mergeOptions` merges `cookie` rather than replacing it.** A caller passing only a domain would otherwise
-drop `expires` and silently get the cookies package's 90 days instead of a year.
+drop `expires` and silently get the cookies package's 90 days. The default is a session cookie: `expires` is
+`undefined`, so it goes when the browser closes. The design system's `initThemeButton` passes that explicitly,
+once for the three sites and the UI module.
 
 **A host declares its settings once, as `data-` attributes on `<html>`**, and `optionsFromDocument()`
 reads them: `data-default-theme` (`light`, `dark` or `system`), `data-theme-storage`

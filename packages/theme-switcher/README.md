@@ -29,6 +29,9 @@ same ones:
 
 `data-theme-domain` adds a cookie domain, for sites that share a parent domain.
 
+The cookie lasts until the browser closes. To keep it longer, pass `configure` a number of days as
+`cookie.expires`.
+
 The pre-paint script is its own bundle, loaded in `<head>`:
 
 ```ts

@@ -23,7 +23,8 @@ export const DEFAULT_OPTIONS: ThemeSwitcherOptions = {
 	defaultTheme: "system",
 	storage: "cookie",
 	storageKey: "theme",
-	cookie: { expires: 365 },
+	// Undefined makes it a session cookie. Leave the key out and the cookies package's 90 days apply.
+	cookie: { expires: undefined },
 };
 
 function asDefaultTheme(value: string | undefined): DefaultTheme {
@@ -35,7 +36,7 @@ function asStorageKind(value: string | undefined): StorageKind {
 }
 
 // cookie is merged rather than replaced: a caller passing only a domain would otherwise drop expires and
-// get js-cookie's 90 days instead of a year.
+// get the cookies package's 90 days instead of the session.
 export function mergeOptions(over: Partial<ThemeSwitcherOptions>): ThemeSwitcherOptions {
 	return { ...DEFAULT_OPTIONS, ...over, cookie: { ...DEFAULT_OPTIONS.cookie, ...over.cookie } };
 }
