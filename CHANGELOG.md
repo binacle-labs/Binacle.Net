@@ -2,13 +2,33 @@
 
 ## [Unreleased]
 
+### 🔎 Overview
+- **The web UI has a new look, and so do the website, the documentation and the demo site.** All four now share one design.  
+- **V4 gained `pack/cheapest-bin`**, for when each bin has its own cost. V4 remains experimental.  
+- **The web UI needs no change on upgrade.** Its page addresses and the `UI_MODULE` switch are the same.  
+
 ### ⚙️ Core Changes
 - **New on V4: `pack/cheapest-bin` returns the cheapest bin that fits the items.** The request is the same as for `pack/smallest-bin`, with a `cost` on each bin, in any unit. When two bins cost the same, the smaller one wins. When no bin packs everything, it returns the bin that packs the most of the items by volume, even if it costs the most, and cost decides only between bins that pack the same amount. A `cost` of 0 is allowed, below 0 is a 422, and a missing one is a 400. The bin comes back without its cost, so match it by its `id`. There is no fit route and no preset route. In traces and metrics its mode is `cheapest_bin`.  
 - **A null `bins` or `items` now returns a 400 that names the field, on V3 and V4.** So does a null inside either list. Before, they returned a 500. The message is such as `'items[1]' must not be null.`  
 - **On V4, a null `id`, `parameters` or `bin` is now a 400 instead of a 422.** A null counts as a missing value, and a missing field is already a 400. On V3 a null `id` or `parameters` is still a 422. A null `algorithm` is still a 422 on both.  
 - **On V4, `pack/smallest-bin` now returns the bin that packs the most of the items when no bin packs them all.** The most is counted by volume, and on a tie the smaller bin wins. Before, it returned the smallest bin, even with nothing packed in it. When a bin packs everything, the answer is the same as before. `fit/smallest-bin` uses the same rule, so when the items fit in no bin, the bin it returns can be a different one. Whether they fit does not change. `pack/best-bin` is unchanged.  
 
+### 🎨 UI Module
+- **Every page is redesigned.** As before, nothing on a page is fetched from the internet, so it works on a closed network.  
+- **The Packing Demo is now called Custom Sizes.** It is still at `/packing`.  
+- **The home page now shows the state of the instance**: the version, which of Swagger UI, Scalar UI, the health checks and the debug endpoint are on, and how many presets are loaded.  
+- **The instance page now draws the boxes of each preset.** Press a preset to see every box with its size.  
+- **Editing the form on Custom Sizes now clears the results.** Before, the old results stayed next to the new numbers.  
+- **`Add bin` and `Add item` now add an empty row.** Before, they filled in a copy of the last bin and an item of random size.  
+- **Two rows with the same numbers now work on Custom Sizes.** Before, the API refused the request, because the page gave both rows the same id.  
+- **The items that did not fit are now listed under the result, with their sizes.** They were in a tooltip.  
+- **The ViPaq Decoder draws every string you add.** Before, only the first one was drawn until you picked another. Each sample now has a `Use` button that adds it, and a string that cannot be read is reported next to the box instead of in a dialog.  
+- **The mouse wheel now scrolls the page over the 3D view.** To zoom, hold Ctrl or Cmd and use the wheel. On a phone, two fingers zoom, and a swipe up or down scrolls the page.  
+- **The 3D view now works from the keyboard.** The arrow keys step through the items, Space plays them, Shift and the arrows turn the view, and plus and minus zoom.  
+- **The theme button now has three settings: auto, light and dark.** Auto follows the system. A choice of light or dark is now forgotten when the browser closes, instead of after a year.  
+
 ### 🏗️ Internal Work
+- **Some licences changed. Nothing changes for running the image.** The TypeScript API client, now in `api/packages/api-client`, went from AGPL-3.0 to Apache-2.0. The Ruby gems that only the Binacle sites use moved to `sites/ruby/` and went from MIT to AGPL-3.0. The gems left in `ruby/` stay MIT. `NOTICE` lists all of it, and the two fonts that now ship in the image.  
 - **Patched a high-severity advisory in `Microsoft.Bcl.Cryptography`**, a denial of service. It comes in through the JWT package, and is now lifted to 10.0.16.  
 - **Minor and patch updates to the packages inside the image**: ASP.NET Core, Microsoft.Extensions and Microsoft.Data.Sqlite 10.0.16, OpenTelemetry 1.22.0, Serilog 4.4.2, Npgsql 10.0.4, Dapper 2.1.100 and Alpine.js 3.17.6.  
 - **Test and build dependencies updated**: Grpc.Tools 2.86.0, Google.Protobuf 3.37.1, the npm dev tools and the Ruby gems the Jekyll plugins are tested with.  

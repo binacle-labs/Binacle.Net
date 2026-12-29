@@ -44,6 +44,7 @@ data_dir            : _data
 safe                : false
 include             :
   - ".htaccess"
+  - "_headers"
 exclude             :
   - "Gemfile"
   - "Gemfile.lock"

@@ -37,6 +37,9 @@ Use the recipes rather than calling `jekyll` yourself.
 
 Output goes to `artifacts/<site>` at the repo root, which is what gets deployed.
 
+**`_headers` holds the response headers Cloudflare adds to every page**, the same file in all three. Each
+`_config.yml` names it under `include:`, because Jekyll drops an underscore file it is not told to keep.
+
 ## ☁️ Deploying
 
 All three go to Cloudflare from one workflow, `Deploy Site`, with the site picked at dispatch - `docs`, `demo`

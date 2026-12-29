@@ -1,7 +1,7 @@
 ---
 id: sites
 description: Every site lives under sites/, one directory each - three published, one experimental and local only. What they share, and what is per-site.
-verified: 2026-11-26
+verified: 2026-12-29
 check: The directory list matches sites/, admin and ruby included; the three published sites still build through `just build <site>` into artifacts/<site>; the shared list below still matches each site's Gemfile, package.json and webpack.config.js, and none of the three published sites' _config.yml has a `sass:` block
 also_update:
   - commands
@@ -43,6 +43,9 @@ Read this once, then the per-site doc for what differs.
   localhost. A build passes both, in that order.
 - **Output goes to `artifacts/<site>`**, set as `destination` in `_config.yml` — two levels up from the site.
   `artifacts/` does not sit under `sites/` and does not move with it.
+- **`_headers` sets `X-Content-Type-Options` and `Referrer-Policy` on every page.** Cloudflare reads it from the
+  output root. The file is the same in all three, and each `_config.yml` names it under `include:`. It has no
+  `Content-Security-Policy`: a script list that misses one silently stops the analytics.
 - **`just build <site>` and `just serve <site>`** are the pair: built once, or served with the sass and webpack
   watches beside it. Three steps in a fixed order — asset copy, `npm run build` (sass, then webpack), jekyll —
   and skipping one builds a site that looks finished. See `$commands`.

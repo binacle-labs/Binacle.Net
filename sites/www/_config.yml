@@ -50,6 +50,7 @@ safe                : false
 include             :
   - ".htaccess"
   - "_redirects"
+  - "_headers"
 exclude             :
   - "Gemfile"
   - "Gemfile.lock"
