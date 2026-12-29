@@ -19,6 +19,10 @@ public sealed class BinacleApi : WebApplicationFactory<IApiMarker>
 {
 	public const string HealthCheckPath = "/_health";
 
+	// Outside the content root, where a local run of the app keeps its own packing logs.
+	private static readonly string PackingLogsPath =
+		Path.Combine(Path.GetTempPath(), $"binacle-packing-logs-{Guid.NewGuid():N}");
+
 	private static readonly Dictionary<string, string?> ConfigurationValues = new()
 	{
 		// OpenTelemetry is set up only when an exporter is on. All three signals off: nothing leaves the process.
@@ -27,6 +31,7 @@ public sealed class BinacleApi : WebApplicationFactory<IApiMarker>
 		{ "OpenTelemetry:Otlp:Tracing", bool.FalseString },
 		{ "OpenTelemetry:Otlp:Logging", bool.FalseString },
 		{ "PackingLogs:Enabled", bool.TrueString },
+		{ "PackingLogs:Path", PackingLogsPath },
 		{ "HealthChecks:Enabled", bool.TrueString },
 		{ "HealthChecks:Path", HealthCheckPath },
 		// The packing call logs at Debug.
@@ -43,6 +48,7 @@ public sealed class BinacleApi : WebApplicationFactory<IApiMarker>
 	public ExportedItems<Activity> Spans { get; } = new();
 	public ExportedItems<MetricSnapshot> Metrics { get; } = new();
 	public ExportedItems<LogRecord> Logs { get; } = new();
+	public PackingLogFiles PackingLogs { get; } = new(PackingLogsPath);
 
 	protected override void ConfigureWebHost(IWebHostBuilder builder)
 	{
@@ -61,6 +67,17 @@ public sealed class BinacleApi : WebApplicationFactory<IApiMarker>
 			services.ConfigureOpenTelemetryMeterProvider(metrics => metrics.AddInMemoryExporter(this.Metrics));
 			services.ConfigureOpenTelemetryLoggerProvider(logging => logging.AddInMemoryExporter(this.Logs));
 		});
+	}
+
+	public override async ValueTask DisposeAsync()
+	{
+		// First, because stopping the host still writes what is queued.
+		await base.DisposeAsync();
+
+		if (Directory.Exists(PackingLogsPath))
+		{
+			Directory.Delete(PackingLogsPath, recursive: true);
+		}
 	}
 
 	public void FlushMetrics()

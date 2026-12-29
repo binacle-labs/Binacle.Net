@@ -64,6 +64,35 @@ public class ApiUsageRateLimited
 		}
 	}
 
+	// Without the header a browser hides the response, so the page cannot say the limit was reached.
+	[Fact(DisplayName = "A 429 keeps its Access-Control-Allow-Origin header")]
+	public async Task A_429TooManyRequests_Keeps_TheCorsHeader()
+	{
+		await using var api = new RateLimitedBinacleApi();
+		var client = api.CreateClient();
+		client.DefaultRequestHeaders.Add("Origin", RateLimitedBinacleApi.AllowedCorsOrigin);
+		var routes = ApiUsageEndpoints.RoutesOf(api);
+
+		for (var request = 1; request <= RateLimitedBinacleApi.ApiUsagePermitLimit; request++)
+		{
+			await client.PostAsync(
+				routes[0],
+				ApiUsageEndpoints.RejectedBody(),
+				TestContext.Current.CancellationToken
+			);
+		}
+
+		var response = await client.PostAsync(
+			routes[0],
+			ApiUsageEndpoints.RejectedBody(),
+			TestContext.Current.CancellationToken
+		);
+
+		response.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
+		response.Headers.TryGetValues("Access-Control-Allow-Origin", out var origins).ShouldBeTrue();
+		origins.ShouldBe([RateLimitedBinacleApi.AllowedCorsOrigin]);
+	}
+
 	// The preset lists read config and run no algorithm, so they carry no marker and must answer whatever the
 	// packing endpoints have spent. Same bucket, same host - if one ever picked up rate limiting, it answers 429
 	// here while the limited endpoints do too, and the two tests disagree about the same run.

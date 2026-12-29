@@ -77,12 +77,47 @@ public class ErrorPageRoutingTests : IClassFixture<UIModuleBinacleApi>
 	[InlineData("/swagger/nope")]
 	[InlineData("/scalar/nope")]
 	[InlineData("/_content/nope.js")]
+	[InlineData("/_health")]
+	[InlineData("/_debug")]
 	public async Task A_Reserved_Path_Answers_Without_A_Web_Page(string path)
 	{
 		var response = await this.client.GetAsync(path, TestContext.Current.CancellationToken);
 		var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
 		response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+		response.Content.Headers.ContentType?.MediaType.ShouldNotBe("text/html");
+		body.ShouldNotContain("<html");
+	}
+
+	// The endpoint answers 404 here, with an empty body. An unknown path never reaches an endpoint.
+	[Theory]
+	[InlineData("/api/v3/pack/by-preset/nope")]
+	[InlineData("/api/v4/pack/compare-bins/nope")]
+	public async Task A_Missing_Preset_Answers_Without_A_Web_Page(string path)
+	{
+		var request = new
+		{
+			Parameters = new { Algorithm = "FFD" },
+			Items = new[] { new { ID = "box_1", Quantity = 1, Length = 2, Width = 5, Height = 10 } }
+		};
+
+		var response = await this.client.PostAsJsonAsync(path, request, TestContext.Current.CancellationToken);
+		var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+
+		response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+		response.Content.Headers.ContentType?.MediaType.ShouldNotBe("text/html");
+		body.ShouldNotContain("<html");
+	}
+
+	[Theory]
+	[InlineData("/api/v3/pack/by-custom")]
+	[InlineData("/api/v4/pack/bin")]
+	public async Task A_Wrong_Method_On_An_Api_Route_Answers_Without_A_Web_Page(string path)
+	{
+		var response = await this.client.GetAsync(path, TestContext.Current.CancellationToken);
+		var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+
+		response.StatusCode.ShouldBe(HttpStatusCode.MethodNotAllowed);
 		response.Content.Headers.ContentType?.MediaType.ShouldNotBe("text/html");
 		body.ShouldNotContain("<html");
 	}

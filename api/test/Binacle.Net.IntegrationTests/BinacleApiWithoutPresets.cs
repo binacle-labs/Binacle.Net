@@ -30,7 +30,6 @@ public class BinacleApiWithoutPresets : WebApplicationFactory<IApiMarker>
 
 	protected override void ConfigureWebHost(IWebHostBuilder builder)
 	{
-		// TODO: Run the tests with all modules enabled
 		var preBuildConfigurationValues = new Dictionary<string, string?>
 		{
 		};

@@ -1,11 +1,12 @@
 # Binacle.Net.DiagnosticsModule integration tests
 
-Boots the API with OpenTelemetry, health checks and packing logs on, and reads what the OpenTelemetry pipeline
-would export: the resource, the spans, the metrics and the logs. The unit tests read spans and metrics with .NET
+Boots the API with OpenTelemetry, health checks and packing logs on. It reads what the OpenTelemetry pipeline
+would export - the resource, the spans, the metrics and the logs - and the packing log files. The unit tests read spans and metrics with .NET
 listeners, which skip the OpenTelemetry setup. This is where that setup is proved.
 
 | Folder | What it is |
 |---|---|
+| `PackingLogs/` | that every multi-bin route logs its request |
 | `Telemetry/` | the pipeline tests |
 
 ```bash

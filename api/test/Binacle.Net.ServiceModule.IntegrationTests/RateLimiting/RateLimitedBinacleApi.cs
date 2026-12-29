@@ -16,6 +16,8 @@ public sealed class RateLimitedBinacleApi : WebApplicationFactory<IApiMarker>
 	// Has to clear the number of rate limited endpoints, so one request to each still sits below the limit.
 	public const int ApiUsagePermitLimit = 100;
 	public const int AuthTokenPermitLimit = 3;
+	public const int DemoSubscriptionPermitLimit = 5;
+	public const string AllowedCorsOrigin = "https://allowed.example.com";
 
 	protected override void ConfigureWebHost(IWebHostBuilder builder)
 	{
@@ -24,6 +26,8 @@ public sealed class RateLimitedBinacleApi : WebApplicationFactory<IApiMarker>
 			{ "Features:SERVICE_MODULE", bool.TrueString },
 			{ "RateLimiter:ApiUsageAnonymous", $"FixedWindow::{ApiUsagePermitLimit}/60" },
 			{ "RateLimiter:AuthToken", $"FixedWindow::{AuthTokenPermitLimit}/60" },
+			{ "RateLimiter:ApiUsageDemoSubscription", $"FixedWindow::{DemoSubscriptionPermitLimit}/60" },
+			{ "Cors:CoreApi:AllowedOrigins:0", AllowedCorsOrigin },
 			// Pinned to its own SQLite file on every leg. The shared harness owns binacle-net-service.test.db,
 			// and on Postgres or Azure both would land on one database with two default-admin startup tasks
 			// racing.

@@ -59,12 +59,6 @@ you need, and trim or delete it once the work lands. `state:` and `waits-on:` sa
 ## API
 
 ```yaml
-- file: api/integration-tests-cover-shipped-modules.md
-  description: "Integration tests that exercise the module set the image ships, not core modules only"
-  state: idea
-  waits-on: "nobody - it is an idea. horizon: near - chosen by an agent, strike it if wrong"
-  horizon: near
-  paths: ["api/**"]
 - file: api/packing-only-image.md
   description: "The public image becomes packing-only and the Service Module moves to its own image"
   state: proposed

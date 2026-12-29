@@ -102,7 +102,7 @@ public class OpenTelemetryPipeline
 		await this.SendAsync(HttpMethod.Post, FitRoute, SampleRequest);
 
 		// The packing log is written in the background.
-		await WaitUntil(() =>
+		await Wait.Until(() =>
 		{
 			this.sut.FlushMetrics();
 			return this.LatestPoints("binacle.packing_log.processed").Length > 0;
@@ -125,7 +125,9 @@ public class OpenTelemetryPipeline
 
 		exported.ShouldBe(expected, ignoreOrder: true);
 
+		// The packing log tests share this host and record the other modes.
 		this.LatestPoints("binacle.packing.operation.duration")
+			.Where(point => Equals(Tag(point, "binacle.packing.mode"), "single_bin"))
 			.Select(point => Tag(point, "binacle.packing.operation"))
 			.ShouldBe(["fit", "pack"], ignoreOrder: true);
 	}
@@ -192,7 +194,7 @@ public class OpenTelemetryPipeline
 	private async Task<Activity> WaitForServerSpan(ActivityTraceId traceId)
 	{
 		Activity? server = null;
-		await WaitUntil(() =>
+		await Wait.Until(() =>
 		{
 			server = this.SpansOf(traceId).FirstOrDefault(span => span.Kind == ActivityKind.Server);
 			return server is not null;
@@ -217,16 +219,5 @@ public class OpenTelemetryPipeline
 		}
 
 		return null;
-	}
-
-	private static async Task WaitUntil(Func<bool> condition)
-	{
-		var timeout = TimeSpan.FromSeconds(10);
-		var stopwatch = Stopwatch.StartNew();
-		while (!condition())
-		{
-			stopwatch.Elapsed.ShouldBeLessThan(timeout, "The telemetry never arrived.");
-			await Task.Delay(50, TestContext.Current.CancellationToken);
-		}
 	}
 }

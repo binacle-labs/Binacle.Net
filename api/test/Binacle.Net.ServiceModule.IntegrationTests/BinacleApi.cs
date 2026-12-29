@@ -48,8 +48,6 @@ public sealed class BinacleApi : WebApplicationFactory<IApiMarker>, IAsyncLifeti
 
 	protected override void ConfigureWebHost(IWebHostBuilder builder)
 	{
-		// TODO: Run the tests with all modules enabled
-
 		var infra = ResolveTestInfrastructure();
 
 		var preBuildConfigurationValues = new Dictionary<string, string?>

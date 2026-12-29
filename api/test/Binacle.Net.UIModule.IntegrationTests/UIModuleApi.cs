@@ -18,7 +18,10 @@ public abstract class UIModuleApi : WebApplicationFactory<IApiMarker>
 	{
 		this.featureValues = new Dictionary<string, string?>
 		{
-			{ "Features:UI_MODULE", uiModuleEnabled ? bool.TrueString : bool.FalseString }
+			{ "Features:UI_MODULE", uiModuleEnabled ? bool.TrueString : bool.FalseString },
+			// As in the published image. Otherwise ASP.NET adds a catch-all GET route, and a wrong method on an
+			// API route is a 404, not a 405.
+			{ "ReloadStaticAssetsAtRuntime", bool.FalseString }
 		};
 	}
 

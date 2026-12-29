@@ -1,7 +1,7 @@
 ---
 id: api/tests
 description: api/test integration tests — layout, v3/v4 HTTP conventions, validBinId, preset keys, special bins, base-class asserts, and test host config
-verified: 2026-12-23
+verified: 2026-12-29
 check: Test folders mirror api/src/Binacle.Net/v{3,4}/Endpoints/ exactly, each holding one behaviour file and no scenario file; the sample scenario test and SampleScenario.cs match the base classes; validBinId, PresetKeys, special bins, base-class asserts, and the ServiceModule fixture's seeding helpers match api/test/ source
 also_update:
   - shared
@@ -18,8 +18,8 @@ The projects under `api/test/` — the integration suites, which this doc is abo
 |---|---|---|
 | `Binacle.Net.IntegrationTests` | v3 + v4 HTTP endpoints (fit, pack, presets), and the CORS policy | `just test cs_binacle-net_integration` |
 | `Binacle.Net.ServiceModule.IntegrationTests` | auth token, admin account/subscription (ServiceModule on), rate limiting both ways | `just test cs_binacle-net-service-module_integration` |
-| `Binacle.Net.UIModule.IntegrationTests` | which routes answer with a web page, with the demo on and off | `just test cs_binacle-net-ui-module_integration` |
-| `Binacle.Net.DiagnosticsModule.IntegrationTests` | what the OpenTelemetry pipeline exports: resource, health-check filter, span tree, metric names, scope versions, log trace ids | `just test cs_binacle-net-diagnostics-module_integration` |
+| `Binacle.Net.UIModule.IntegrationTests` | which routes answer with a web page, with the demo on and off, and that no API error becomes one | `just test cs_binacle-net-ui-module_integration` |
+| `Binacle.Net.DiagnosticsModule.IntegrationTests` | what the OpenTelemetry pipeline exports: resource, health-check filter, span tree, metric names, scope versions, log trace ids. Also the packing log entry of every multi-bin operation | `just test cs_binacle-net-diagnostics-module_integration` |
 | `Binacle.Net.UnitTests` | `Binacle.Net`'s own options validators, and the forwarded-headers middleware over the options they produce | `just test cs_binacle-net_unit` |
 | `Binacle.Net.Kernel.UnitTests` | Kernel features, one folder each (`Cors/`, `Instance/`, `Logs/`, `Network/`, `OpenApi/`, `Paths/`, `Serialization/`) | `just test cs_binacle-net-kernel_unit` |
 | `Binacle.Net.DiagnosticsModule.UnitTests` | health check allow-list, the three middlewares including `/_debug`, config validators | `just test cs_binacle-net-diagnostics-module_unit` |
@@ -40,6 +40,10 @@ The OpenAPI transformers are tested against a hand-built context rather than a g
 so `OpenApi/TransformerContexts.cs` builds them. A failure then names one transformer. The transformers are
 `internal`, so the Kernel carries `InternalsVisibleTo`.
 
+**What a module changes about the core API is tested in that module's own suite, not by running the core suite
+again with the modules on.** A module cannot change what the packing returns, only what is around it: errors,
+auth, limits and logs. That everything starts together is the `full` smoke profile's job.
+
 `Binacle.Net.UIModule.UnitTests` reaches internal types, because Razor generates internal page classes and the
 whole module follows them. The module carries `InternalsVisibleTo`, the same as `Binacle.Net`, the
 ServiceModule and the DiagnosticsModule. `FakeWebHostEnvironment` is the one helper: the page models read
@@ -58,6 +62,10 @@ a host builds, so two hosts that disagree about a flag cannot be alive at once: 
 both. Every class sits in one collection with `DisableParallelization = true`. The ServiceModule's
 `RateLimiting/` suite is the same arrangement for a different reason, and both are worth reading together
 before adding a third module harness.
+
+**`UIModuleApi` sets `ReloadStaticAssetsAtRuntime` to false, to match the published image.** With a build
+manifest, which is what a test host has, `MapStaticAssets` adds a `{**path:file}` fallback for every GET. It
+turns a wrong method on an API route from a 405 into a 404. A published manifest does not add it.
 
 **Those tests never fetch a bundle or a stylesheet.** `wwwroot/` is generated and gitignored, so a clone that
 has not run the javascript build has nothing to serve and every such assertion would be red for the wrong
@@ -82,9 +90,10 @@ and a null logger factory.
 
 `RateLimiting/` in the ServiceModule suite is the exception to both fixtures. Each test builds and disposes its
 own `WebApplicationFactory` — `RateLimitedBinacleApi` with the module on and small limits, or
-`ServiceModuleOffBinacleApi` with it off — and the three classes share a `RateLimiterCollection` that runs
-non-parallel. The routes under test are derived from the route table — the POSTs under `/api/v3` and `/api/v4`,
-which must all be limited, and the GETs, which are the preset lists and must not be — with `{preset}` and
+`ServiceModuleOffBinacleApi` with it off — and the classes share a `RateLimiterCollection` that runs
+non-parallel. Which caller gets which limit is unit tested, in `ApiUsageRateLimitingPolicyTests`;
+`ApiUsageWithToken.cs` only proves that a real token reaches that policy, and that a bad one is not a 401.
+The routes under test are derived from the route table — the POSTs under `/api/v3` and `/api/v4`, which must all be limited, and the GETs, which are the preset lists and must not be — with `{preset}` and
 `{bin}` filled from the host's own preset options. That factory pins SQLite with its own `DataSource` on every
 backend leg.
 
@@ -257,14 +266,17 @@ covered the day it is added; nobody has to remember.
 - `BinacleApi.cs` — `ConfigureTestServices` clears `BinPresetOptions.Presets`, then registers `sample-preset`
   (`SamplePreset.Bins()`), `single-bin` (the sample problem's one bin) and `special` (the three special
   bins).
-  Runs with default modules (ServiceModule off), carrying a `// TODO: Run the tests with all modules enabled`.
+  Runs with default modules (ServiceModule off).
 - `BinacleApiWithoutPresets.cs` — same shape but only clears presets (no registration); tests the no-presets path.
+- `Binacle.Net.DiagnosticsModule.IntegrationTests/BinacleApi.cs` — one host for the whole suite, so its metrics
+  hold every test's requests. Packing logs go to a temp folder that is deleted at the end; a test
+  reads them through `PackingLogs.Snapshot()`.
 - `Binacle.Net.ServiceModule.IntegrationTests/BinacleApi.cs` — `IAsyncLifetime`; enables ServiceModule via
   in-memory config (`Features:SERVICE_MODULE=True`, an `AuthToken=NoLimiter::0` rate-limit rule, a connection string
   chosen by `ResolveTestInfrastructure()` from `BINACLE_TEST_INFRA`, JWT issuer and audience `"ForTestsOnly"`
   with a separate 70-plus-character `TokenSecret`). `DefaultAdminAccount`, set in
   `ConfigureTestServices`, makes the app seed an admin; `InitializeAsync` looks it up and creates a known user; `NonExistentId = EF81C267-A003-44B8-AD89-4B48661C4AA5` is hard-coded.
-  Carries the same all-modules TODO. Tests that need their own account seed it per class through
+  Tests that need their own account seed it per class through
   `EnsureAccountExists`, which takes an optional `AccountStatus` (default `Active`) so a suspended or inactive
   account can be seeded, or `EnsureAccountExistsWithSubscription` when the test needs one, and drop it again
   through `EnsureAccountDoesNotExist`, `EnsureAccountWithSubscriptionDoesNotExist`, or
