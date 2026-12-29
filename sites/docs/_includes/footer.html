@@ -7,7 +7,7 @@
       {%- endfor %}
     </p>
     <p class="site-footer__line label">
-      {%- for link in site.data.header.nav %}
+      {%- for link in site.data.footer.links %}
       <a class="site-footer__link{% if link.external %} site-footer__link--external{% endif %}" href="{{ link.url }}">{{ link.title }}</a>
       {%- endfor %}
     </p>

@@ -53,6 +53,7 @@ wins.
 | `/how-it-works/` | fit and pack, the three algorithms, what a yes and a no mean |
 | `/self-hosting/` | running the image: the setups, `Presets.json`, changing a setting |
 | `/verify/` | checking an image is the one the release workflow built |
+| `/privacy/` | what the three sites collect, who receives it, the cookies. All three footers link to it |
 | `/404.html` | permalink kept at the root — Cloudflare's `not_found_handling` wants it there |
 | `/robots.txt`, `/sitemap.xml` | per host |
 

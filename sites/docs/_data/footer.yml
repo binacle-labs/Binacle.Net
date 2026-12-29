@@ -7,3 +7,17 @@ licenses:
   - covers: "Content"
     title: "CC BY 4.0"
     url: "https://creativecommons.org/licenses/by/4.0/"
+
+links:
+  - title: 'Binacle.Net'
+    url: 'https://www.binacle.net'
+  - title: 'Demo'
+    url: 'https://demo.binacle.net'
+  - title: 'Privacy'
+    url: 'https://www.binacle.net/privacy/'
+  - title: 'GitHub'
+    url: 'https://github.com/binacle-labs/Binacle.Net'
+    external: true
+  - title: 'Docker Hub'
+    url: 'https://hub.docker.com/r/binacle/binacle-net'
+    external: true
